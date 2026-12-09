@@ -24,21 +24,31 @@ public abstract class VfxReviewEffect : Component
 	internal static VfxReviewEffect Spawn( PrefabFile prefab, Transform pose, GameObject parent,
 		bool preview, int? childIndex = null, string name = null )
 	{
-		prefab = VfxReviewElement.ResolvePrefab( prefab );
+		if ( preview && !string.IsNullOrEmpty( prefab?.ResourcePath ) )
+			prefab = PrefabFile.Load( prefab.ResourcePath );
+		return Spawn<VfxReviewEffect>( prefab, pose, parent, name: name, preview: preview, childIndex: childIndex );
+	}
+
+	internal static T Spawn<T>( PrefabFile prefab, Transform pose, GameObject parent,
+		System.Action<T> configure = null, string name = null, bool preview = false, int? childIndex = null ) where T : VfxReviewEffect
+	{
 		if ( prefab is null )
 			return null;
 
 		var clone = GameObject.Clone( prefab, global::Transform.Zero, parent, false );
-		var effect = clone.Components.Get<VfxReviewEffect>( FindMode.EverythingInSelf );
+		var effect = clone.Components.Get<T>( FindMode.EverythingInSelf );
 		if ( !effect.IsValid() )
 		{
 			clone.Destroy();
 			return null;
 		}
 
-		clone.Name = string.IsNullOrWhiteSpace( name ) ? VfxReviewElement.EffectName( prefab ) : name;
+		if ( !string.IsNullOrWhiteSpace( name ) )
+			clone.Name = name;
+		clone.NetworkMode = NetworkMode.Never;
 		clone.WorldTransform = pose;
 		effect.ConfigurePlayback( preview, childIndex );
+		configure?.Invoke( effect );
 		clone.Enabled = true;
 		if ( effect.Enabled )
 			return effect;

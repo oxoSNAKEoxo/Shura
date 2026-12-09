@@ -126,10 +126,8 @@ public sealed class ExplosiveSealVfx : Component
 		using var scope = Scene.Push();
 		var position = WorldPosition + WorldRotation.Up * 1.5f;
 		var pose = new Transform( position );
-		var impact = VfxReviewEffect.Spawn( PrefabFile.Load( "vfx/fire/ky-hit-fire-shura.prefab" ),
+		VfxReviewEffect.Spawn( PrefabFile.Load( "vfx/fire/ky-hit-fire-shura.prefab" ),
 			pose.WithScale( ExplosionScale ), null, preview: false, name: "Détonation du sceau" );
-		if ( impact.IsValid() )
-			impact.GameObject.NetworkMode = NetworkMode.Never;
 
 		SpawnLight( position, _field.EffectRadius * 1.4f );
 		Sound.Play( "audio/techniques/fireball/impact.sound", position );

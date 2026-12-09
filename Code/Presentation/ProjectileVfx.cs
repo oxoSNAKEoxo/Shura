@@ -151,18 +151,8 @@ internal sealed partial class ProjectileVfx
 
 	private T Spawn<T>( string path, Transform pose, Action<T> configure = null ) where T : VfxReviewEffect
 	{
-		var obj = CloneLocal( path, pose );
-		if ( !obj.IsValid() )
-			return null;
-		var effect = obj.Components.Get<T>( FindMode.EverythingInSelf );
-		if ( !effect.IsValid() )
-		{
-			obj.Destroy();
-			return null;
-		}
-		configure?.Invoke( effect );
-		obj.Enabled = true;
-		return effect;
+		using var scope = _scene.Push();
+		return VfxReviewEffect.Spawn( PrefabFile.Load( path ), pose, null, configure );
 	}
 
 	private GameObject CloneLocal( string path, Transform pose )

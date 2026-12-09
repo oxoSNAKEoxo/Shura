@@ -44,8 +44,7 @@
 							onclick=@(() => SelectEffect( prefab ))>@VfxReviewElement.EffectName( prefab )</button>
 					}
 				</div>
-				@{ var emitters = VfxReviewElement.EmittersFor( _selectedPrefab ); }
-				@if ( emitters.Length > 0 )
+				@if ( VfxReviewElement.EmittersFor( _selectedPrefab ) is { Length: > 0 } emitters )
 				{
 					<div class="effects emitters">
 						<button class="@(_selectedEmitter is null ? "selected" : "")"
