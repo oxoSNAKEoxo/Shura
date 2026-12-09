@@ -17,22 +17,6 @@
                         import_scale = 0.39370078740157477
                         import_filter = { exclude_by_default = true exception_list = [ "SM_OldCandleHolder_LOD0", ] }
                     },
-                    {
-                        _class = "RenderMeshFile"
-                        name = "SM_OldCandleHolder_LOD1"
-                        filename = "meshes/environment/props/old_candle_holder.fbx"
-                        import_rotation = [ -90.0, 0.0, 0.0 ]
-                        import_scale = 0.39370078740157477
-                        import_filter = { exclude_by_default = true exception_list = [ "SM_OldCandleHolder_LOD1", ] }
-                    },
-                    {
-                        _class = "RenderMeshFile"
-                        name = "SM_OldCandleHolder_LOD2"
-                        filename = "meshes/environment/props/old_candle_holder.fbx"
-                        import_rotation = [ -90.0, 0.0, 0.0 ]
-                        import_scale = 0.39370078740157477
-                        import_filter = { exclude_by_default = true exception_list = [ "SM_OldCandleHolder_LOD2", ] }
-                    },
                 ]
             },
             {
@@ -43,27 +27,6 @@
                         _class = "DefaultMaterialGroup"
                         remaps = [ { from = "mi_oldcandleholder.vmat" to = "materials/props/old_candle_holder.vmat" }, ]
                         use_global_default = false
-                    },
-                ]
-            },
-            {
-                _class = "LODGroupList"
-                children =
-                [
-                    {
-                        _class = "LODGroup"
-                        switch_threshold = 0.0
-                        meshes = [ "SM_OldCandleHolder_LOD0", ]
-                    },
-                    {
-                        _class = "LODGroup"
-                        switch_threshold = 12.0
-                        meshes = [ "SM_OldCandleHolder_LOD1", ]
-                    },
-                    {
-                        _class = "LODGroup"
-                        switch_threshold = 28.0
-                        meshes = [ "SM_OldCandleHolder_LOD2", ]
                     },
                 ]
             },

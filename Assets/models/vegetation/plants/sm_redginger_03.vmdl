@@ -23,48 +23,6 @@
 							]
 						}
 					},
-					{
-						_class = "RenderMeshFile"
-						name = "SM_RedGinger_03_LOD1"
-						filename = "meshes/vegetation/plants/SM_RedGinger_03.FBX"
-						import_scale = 0.39370078740157477
-						import_filter =
-						{
-							exclude_by_default = true
-							exception_list =
-							[
-								"SM_RedGinger_03_LOD1",
-							]
-						}
-					},
-					{
-						_class = "RenderMeshFile"
-						name = "SM_RedGinger_03_LOD2"
-						filename = "meshes/vegetation/plants/SM_RedGinger_03.FBX"
-						import_scale = 0.39370078740157477
-						import_filter =
-						{
-							exclude_by_default = true
-							exception_list =
-							[
-								"SM_RedGinger_03_LOD2",
-							]
-						}
-					},
-					{
-						_class = "RenderMeshFile"
-						name = "SM_RedGinger_03_LOD3"
-						filename = "meshes/vegetation/plants/SM_RedGinger_03.FBX"
-						import_scale = 0.39370078740157477
-						import_filter =
-						{
-							exclude_by_default = true
-							exception_list =
-							[
-								"SM_RedGinger_03_LOD3",
-							]
-						}
-					},
 				]
 			},
 			{
@@ -81,44 +39,6 @@
 							},
 						]
 						use_global_default = false
-					},
-				]
-			},
-			{
-				_class = "LODGroupList"
-				children =
-				[
-					{
-						_class = "LODGroup"
-						switch_threshold = 0.0
-						meshes =
-						[
-							"SM_RedGinger_03_LOD0",
-						]
-					},
-					{
-						_class = "LODGroup"
-						switch_threshold = 12.0
-						meshes =
-						[
-							"SM_RedGinger_03_LOD1",
-						]
-					},
-					{
-						_class = "LODGroup"
-						switch_threshold = 28.0
-						meshes =
-						[
-							"SM_RedGinger_03_LOD2",
-						]
-					},
-					{
-						_class = "LODGroup"
-						switch_threshold = 55.0
-						meshes =
-						[
-							"SM_RedGinger_03_LOD3",
-						]
 					},
 				]
 			},

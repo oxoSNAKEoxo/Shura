@@ -46,9 +46,16 @@ public static partial class VfxReviewTools
 			camera.BackgroundColor = Color.Gray;
 			var anchor = new GameObject( true, "Attache de contrôle VFX" );
 			var origin = Vector3.Forward * 360f;
+			var elevatedCamera = new GameObject( true, "Caméra de contrôle des effets au sol" ).Components.Create<CameraComponent>();
+			elevatedCamera.EnablePostProcessing = false;
+			elevatedCamera.BackgroundColor = camera.BackgroundColor;
+			elevatedCamera.WorldPosition = origin - Rotation.From( new Angles( 25, 0, 0 ) ).Forward * 360f;
+			elevatedCamera.WorldRotation = Rotation.LookAt( origin - elevatedCamera.WorldPosition );
 			using var frame = new Bitmap( 384, 216 );
 			camera.RenderToBitmap( frame );
 			var reference = frame.GetPixels32();
+			elevatedCamera.RenderToBitmap( frame );
+			var elevatedReference = frame.GetPixels32();
 			var masters = new HashSet<string>( StringComparer.OrdinalIgnoreCase );
 
 			foreach ( var entry in entries )
@@ -163,6 +170,11 @@ public static partial class VfxReviewTools
 						{
 							camera.RenderToBitmap( frame );
 							pixels = Math.Max( pixels, CountChangedPixels( baseline, frame.GetPixels32() ) );
+							if ( !measureLighting && pixels < MinimumChangedPixels )
+							{
+								elevatedCamera.RenderToBitmap( frame );
+								pixels = Math.Max( pixels, CountChangedPixels( elevatedReference, frame.GetPixels32() ) );
+							}
 						}
 					}
 					if ( pixels < MinimumChangedPixels )

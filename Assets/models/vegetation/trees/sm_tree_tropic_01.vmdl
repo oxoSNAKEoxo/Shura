@@ -23,62 +23,6 @@
 							]
 						}
 					},
-					{
-						_class = "RenderMeshFile"
-						name = "SM_Tree_Tropic_01_LOD1"
-						filename = "meshes/vegetation/trees/SM_Tree_Tropic_01.FBX"
-						import_scale = 0.39370078740157477
-						import_filter =
-						{
-							exclude_by_default = true
-							exception_list =
-							[
-								"SM_Tree_Tropic_01_LOD1",
-							]
-						}
-					},
-					{
-						_class = "RenderMeshFile"
-						name = "SM_Tree_Tropic_01_LOD2"
-						filename = "meshes/vegetation/trees/SM_Tree_Tropic_01.FBX"
-						import_scale = 0.39370078740157477
-						import_filter =
-						{
-							exclude_by_default = true
-							exception_list =
-							[
-								"SM_Tree_Tropic_01_LOD2",
-							]
-						}
-					},
-					{
-						_class = "RenderMeshFile"
-						name = "SM_Tree_Tropic_01_LOD3"
-						filename = "meshes/vegetation/trees/SM_Tree_Tropic_01.FBX"
-						import_scale = 0.39370078740157477
-						import_filter =
-						{
-							exclude_by_default = true
-							exception_list =
-							[
-								"SM_Tree_Tropic_01_LOD3",
-							]
-						}
-					},
-					{
-						_class = "RenderMeshFile"
-						name = "SM_Tree_Tropic_01_LOD4"
-						filename = "meshes/vegetation/trees/SM_Tree_Tropic_01.FBX"
-						import_scale = 0.39370078740157477
-						import_filter =
-						{
-							exclude_by_default = true
-							exception_list =
-							[
-								"SM_Tree_Tropic_01_LOD4",
-							]
-						}
-					},
 				]
 			},
 			{
@@ -107,52 +51,6 @@
 							},
 						]
 						use_global_default = false
-					},
-				]
-			},
-			{
-				_class = "LODGroupList"
-				children =
-				[
-					{
-						_class = "LODGroup"
-						switch_threshold = 0.0
-						meshes =
-						[
-							"SM_Tree_Tropic_01_LOD0",
-						]
-					},
-					{
-						_class = "LODGroup"
-						switch_threshold = 100.0
-						meshes =
-						[
-							"SM_Tree_Tropic_01_LOD1",
-						]
-					},
-					{
-						_class = "LODGroup"
-						switch_threshold = 200.0
-						meshes =
-						[
-							"SM_Tree_Tropic_01_LOD2",
-						]
-					},
-					{
-						_class = "LODGroup"
-						switch_threshold = 400.0
-						meshes =
-						[
-							"SM_Tree_Tropic_01_LOD3",
-						]
-					},
-					{
-						_class = "LODGroup"
-						switch_threshold = 404.0
-						meshes =
-						[
-							"SM_Tree_Tropic_01_LOD4",
-						]
 					},
 				]
 			},

@@ -16,6 +16,16 @@
 					},
 				]
 			},
+			{
+				_class = "MaterialGroupList"
+				children = [
+					{
+						_class = "DefaultMaterialGroup"
+						use_global_default = true
+						global_default_material = "vfx/fire/materials/fireball-surface.vmat"
+					},
+				]
+			},
 		]
 	}
 }

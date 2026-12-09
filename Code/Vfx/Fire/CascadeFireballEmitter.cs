@@ -474,9 +474,19 @@ public sealed class CascadeFireballEmitter : VfxReviewEffect
 		var mesh = _mesh;
 		var meshFrame = _meshFrame;
 		if ( mesh.IsValid() && meshFrame is not null )
-			Graphics.Render( mesh, meshFrame.Pose, null, ParticleMaterial );
+			DrawParticleModel( mesh, meshFrame.Pose, ParticleMaterial );
 		else
 			DrawSprites();
+	}
+
+	internal static void DrawParticleModel( SceneModel mesh, Transform pose, Material material )
+	{
+		// Borealis' model draw forwards the particle's render attributes.
+		var materials = mesh.Model.Materials;
+		if ( materials.Length == 1 && materials[0] == material )
+			Graphics.DrawModel( mesh.Model, pose, mesh.Attributes );
+		else
+			Graphics.Render( mesh, pose, null, material );
 	}
 
 	private void DrawSprites()

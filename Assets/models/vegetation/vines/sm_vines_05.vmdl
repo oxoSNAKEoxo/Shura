@@ -42,20 +42,6 @@
 					},
 				]
 			},
-			{
-				_class = "LODGroupList"
-				children =
-				[
-					{
-						_class = "LODGroup"
-						switch_threshold = 0.0
-						meshes =
-						[
-							"SM_Vines_05",
-						]
-					},
-				]
-			},
 		]
 		model_archetype = ""
 		primary_associated_entity = ""

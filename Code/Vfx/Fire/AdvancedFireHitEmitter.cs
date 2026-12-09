@@ -567,7 +567,7 @@ public sealed class AdvancedFireHitEmitter : VfxReviewEffect
 		if ( frame.Meshes is { } meshes )
 		{
 			foreach ( var mesh in meshes )
-				Graphics.Render( mesh.Model, mesh.Pose, null, ParticleMaterial );
+				CascadeFireballEmitter.DrawParticleModel( mesh.Model, mesh.Pose, ParticleMaterial );
 			return;
 		}
 		if ( frame.Sprites is not { Length: > 0 } sprites )
