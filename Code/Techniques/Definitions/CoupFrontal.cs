@@ -10,7 +10,10 @@ internal static partial class TechniqueDefinitions
 	internal const int FrontalDamage = 35;
 
 	[SkipHotload]
-	internal static readonly MeleeProfile CoupFrontalSwing = new( Windup: FrontalWindup, Reach: FrontalReach, HalfAngle: FrontalHalfAngle, Damage: FrontalDamage );
+	internal static readonly MeleeProfile CoupFrontalSwing = new( Windup: FrontalWindup, Reach: FrontalReach, HalfAngle: FrontalHalfAngle, Damage: FrontalDamage )
+	{
+		PlayFrontalGesture = true
+	};
 
 	[SkipHotload]
 	internal static readonly TechniqueDefinition CoupFrontal = new(

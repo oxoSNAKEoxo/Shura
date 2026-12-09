@@ -20,6 +20,7 @@ internal sealed record MeleeProfile( float Windup, float Reach, float HalfAngle,
 	internal float FlashDuration { get; init; } = 0.28f;
 	internal bool HitsMultipleTargets { get; init; }
 	internal float RootDuration { get; init; }
+	internal bool PlayFrontalGesture { get; init; }
 	internal MeleeAppearance Appearance { get; init; } = MeleeAppearance.Standard;
 }
 
@@ -42,6 +43,9 @@ public sealed class MeleeSwing : Component
 	[Property] private Color HitTint { get; set; }
 	[Property] private Color ParryTint { get; set; }
 	[Property] private Color MissTint { get; set; }
+	[Property] private GameObject GestureActor { get; set; }
+	[Property] private float GestureWindup { get; set; }
+	[Property] private float GestureRecovery { get; set; }
 
 	private PlayerController _attacker;
 	private MeleeProfile _profile;
@@ -51,6 +55,7 @@ public sealed class MeleeSwing : Component
 	private LineRenderer _arc;
 	private Vector3[] _localArc;
 	private SwingPhase? _renderedPhase;
+	private FrontalGesture _gesture;
 
 	internal static void StartSwing( PlayerController attacker, Rotation facing, MeleeProfile profile )
 	{
@@ -72,6 +77,12 @@ public sealed class MeleeSwing : Component
 		swing.HitTint = appearance.Hit;
 		swing.ParryTint = appearance.Parried;
 		swing.MissTint = appearance.Missed;
+		if ( profile.PlayFrontalGesture )
+		{
+			swing.GestureActor = attacker.GameObject;
+			swing.GestureWindup = profile.Windup;
+			swing.GestureRecovery = profile.FlashDuration;
+		}
 
 		var arc = obj.Components.Create<LineRenderer>();
 		arc.UseVectorPoints = true;
@@ -94,11 +105,22 @@ public sealed class MeleeSwing : Component
 
 	protected override void OnUpdate()
 	{
+		if ( !Application.IsDedicatedServer && GestureActor.IsValid() )
+		{
+			_gesture ??= new FrontalGesture( GestureActor, GestureWindup, GestureRecovery );
+			_gesture.Update( Phase == SwingPhase.Windup );
+		}
 		if ( !_arc.IsValid() )
 			return;
 		UpdateArcPoints();
 		if ( _renderedPhase != Phase )
 			RefreshArc();
+	}
+
+	protected override void OnDisabled()
+	{
+		_gesture?.Stop();
+		_gesture = null;
 	}
 
 	protected override void OnFixedUpdate()
