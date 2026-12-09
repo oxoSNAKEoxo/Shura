@@ -1,0 +1,16 @@
+Layer0
+{
+	shader "shaders/wet_foliage.shader"
+	F_ALPHA_TEST "1"
+	F_RENDER_BACKFACES "1"
+	TextureMetalness "textures/materials/vegetation/inputs/non_metallic.png"
+	g_flMinRoughness "0"
+	TextureTranslucency "textures/materials/vegetation/ground_cover/recovered/shared/t_groundcover_01_1024_opacity.png"
+	TextureColor "textures/materials/vegetation/inputs/dry_branch_basecolor.png"
+	TextureNormal "textures/materials/vegetation/ground_cover/recovered/shared/t_groundcover_01_1024_normal.png"
+	TextureRoughness "textures/materials/vegetation/ground_cover/recovered/mi_branchdry_01/rough.png"
+	TextureAmbientOcclusion "textures/materials/vegetation/ground_cover/recovered/mi_branchdry_01/ao.png"
+	"g_flWetRoughness" "0.300"
+	"g_flWetDarkening" "0.160"
+	"g_flWetNormalSmoothing" "0.100"
+}

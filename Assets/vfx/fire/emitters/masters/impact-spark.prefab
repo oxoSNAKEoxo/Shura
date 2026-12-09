@@ -1,0 +1,43 @@
+{
+  "RootObject": {
+    "__guid": "8ae2841f-10ef-4ad8-ad87-615c08050d05",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "impact-spark",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.FireImpactSparkEmitter",
+        "__enabled": true,
+        "Flags": 0,
+        "SizeMultiplier": 1,
+        "EmissionIntensity": 136.88863,
+        "SparkMaterial": "vfx/fire/materials/spark.vmat",
+        "SparkCount": 55,
+        "SparkLifetime": 1,
+        "SparkSize": 1.583845,
+        "SparkSpeed": 1068.52063,
+        "Brightness": 1114.6604,
+        "__guid": "83d8ee39-ad8c-41b7-8649-978c51bda136",
+        "Emitter": "Spark"
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

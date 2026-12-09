@@ -1,0 +1,50 @@
+{
+  "RootObject": {
+    "__guid": "3b9ce53d-8748-40bb-8b73-6087fd2f0f0a",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "sword-mesh",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.LightningSwordMeshEmitter",
+        "__guid": "4d85661e-838d-4afe-aeb6-23e651782987",
+        "__enabled": true,
+        "Flags": 0,
+        "EmissionColor": "25,5,0.300000012",
+        "Emitter": null,
+        "LifetimeRange": "1.05579996,1.12484801",
+        "ManualPreview": false,
+        "NoiseStrength": 45.96011,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "SwordModel": {
+          "Id": "3b8811a2-eadd-4e13-b4d5-31e3da40f689",
+          "Path": "vfx/lightning/models/sm-groundattack-01.vmdl"
+        },
+        "SwordSize": "0.600000024,0.600000024,1.68673003"
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

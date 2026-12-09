@@ -1,0 +1,38 @@
+{
+  "RootObject": {
+    "__guid": "46900816-dcd4-4612-a8e3-20bb6b7c378d",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "Trail",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.FireSlashRibbonEmitter",
+        "__guid": "770e6678-1dab-4fc8-8905-21fec857046e",
+        "__enabled": true,
+        "Emitter": "Trail",
+        "Variant": "Slash",
+        "RibbonMaterial": "vfx/fire/materials/slash-ribbon.vmat",
+        "RibbonWidthCm": 100,
+        "RibbonLifetime": 0.25
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

@@ -1,0 +1,8 @@
+"Layer0"
+{
+	"shader" "shaders/water_sprite.shader"
+	"F_SPLASH_BREAKUP" "1"
+	"g_flFragmentTravel" "0.12"
+	"TextureMask" "vfx/water/textures/T_water.PNG"
+	"TextureNormal" "vfx/water/textures/T_water_NRM.PNG"
+}

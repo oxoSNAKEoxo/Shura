@@ -1,0 +1,30 @@
+// THIS FILE IS AUTO-GENERATED
+
+Layer0
+{
+	shader "shaders/world_projected_surface.shader"
+	g_bWetGroundPatches "1"
+
+	//---- Fog ----
+	g_bFogEnabled "1"
+
+	//---- Macro Variation ----
+	g_flMacroVariationSizeMeters "3.000"
+	g_flMacroVariationStrength "0.700"
+
+	//---- Projection ----
+	g_flParallaxDepthCentimeters "2.500"
+	g_flRepeatMeters "1.000"
+
+	//---- Surface ----
+	TextureAmbientOcclusion "textures/materials/stone/worn_pavement/worn_pavement_ao.tga"
+	TextureColor "textures/materials/stone/worn_pavement/worn_pavement_color.tga"
+	TextureHeight "textures/materials/stone/worn_pavement/worn_pavement_height.tga"
+	TextureNormal "textures/materials/stone/worn_pavement/worn_pavement_normal.tga"
+	TextureRoughness "textures/materials/stone/worn_pavement/worn_pavement_rough.tga"
+
+	//---- Tile Rotation ----
+	g_flRotationChance "0.750"
+	g_flRotationEdgeBlend "0.040"
+	g_flRotationStepDegrees "90.000"
+}

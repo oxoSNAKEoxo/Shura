@@ -1,0 +1,17 @@
+Layer0
+{
+	shader "shaders/wet_foliage.shader"
+	F_ALPHA_TEST "1"
+	F_RENDER_BACKFACES "1"
+	TextureMetalness "textures/materials/vegetation/inputs/non_metallic.png"
+	g_flMinRoughness "0"
+	F_TRANSMISSIVE "1"
+	TextureTransmissiveColor "textures/materials/vegetation/billboards/tropic/t_tree_tropic_01_billboard_color.png"
+	TextureTranslucency "textures/materials/vegetation/billboards/tropic/t_tree_tropic_01_billboard_opacity.png"
+	TextureColor "textures/materials/vegetation/billboards/tropic/t_tree_tropic_01_billboard_color.png"
+	TextureNormal "textures/materials/vegetation/billboards/tropic/t_tree_tropic_01_billboard_normal.png"
+	TextureRoughness "textures/materials/vegetation/inputs/roughness_191.png"
+	"g_flWetRoughness" "0.440"
+	"g_flWetDarkening" "0.075"
+	"g_flWetNormalSmoothing" "0.000"
+}

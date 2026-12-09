@@ -1,0 +1,238 @@
+@using Sandbox.UI
+@namespace Shura
+@inherits PanelComponent
+@attribute [Alias( "Shura.PracticeTechniqueHud" )]
+
+<root>
+	@if ( LocalLoadout is { } loadout && loadout.Components.Get<TechniqueCaster>() is { } caster )
+	{
+		var status = loadout.Components.Get<CombatStatusEffects>()?.Describe();
+		@if ( InMist )
+		{
+			<div class="mist-screen"></div>
+		}
+		@if ( TechniqueDebug.ShowAudio )
+		{
+			<div class="audio-debug">
+				<div class="audio-title">Debug audio</div>
+				@if ( _audioDebug.Rows.Length == 0 )
+				{
+					<div class="audio-idle">Aucun son actif ou récent</div>
+				}
+				@foreach ( var sound in _audioDebug.Rows )
+				{
+					<div class="audio-row @(sound.Active ? "playing" : "recent")">
+						<span class="audio-asset">@sound.Asset</span>
+						<span class="audio-state">@sound.Status</span>
+					</div>
+				}
+			</div>
+		}
+		<div class="combat">
+			@if ( !string.IsNullOrEmpty( status ) || !string.IsNullOrEmpty( caster.Feedback ) )
+			{
+				<div class="feedback">@(caster.Feedback ?? status)</div>
+			}
+			<div class="bar">
+				@for ( var slot = 0; slot < TechniqueLoadout.SlotCount; slot++ )
+				{
+					var technique = loadout.TechniqueAt( slot );
+					var option = Option( technique );
+					var timer = option is null ? default : caster.Cooldown( technique );
+					var remaining = Tenths( timer );
+					var recharge = remaining > 0;
+					var reactivate = caster.ReadyToReactivate( technique );
+					var percent = recharge ? (int)(System.Math.Clamp( timer.Fraction, 0f, 1f ) * 100) : 100;
+					<div class="combat-slot @(option is null ? "empty" : recharge ? "recharge" : reactivate ? "reactivate" : "")">
+						<div class="slot-top">
+							<span class="key">@(slot + 1)</span>
+							@if ( option is not null )
+							{
+								<span class="availability">@(recharge ? Seconds( remaining ) : reactivate ? "Réactiver" : "Prêt")</span>
+							}
+						</div>
+						<div class="slot-name">@(option?.Name ?? "Vide")</div>
+						<div class="track"><div class="fill" style=@($"width: {(option is null ? 0 : percent)}%")></div></div>
+					</div>
+				}
+			</div>
+			<div class="bar-hint">B · Modifier le build</div>
+		</div>
+
+		@if ( loadout.MenuOpen )
+		{
+			var applications = TechniqueCatalog.ApplicationGroups;
+			var application = loadout.MenuApplication < 0 ? null : applications[loadout.MenuApplication];
+			<div class="overlay">
+				<div class="menu">
+					<div class="menu-header">
+						<div class="menu-title">Build</div>
+						<div class="menu-actions">
+							<div class="menu-command" onclick=@TechniqueDebug.ToggleTraces>
+								Tracés de debug · @(TechniqueDebug.DrawTraces ? "Activés" : "Désactivés")
+							</div>
+							<div class="menu-command" onclick=@TechniqueDebug.ToggleAudio>
+								Debug audio · @(TechniqueDebug.ShowAudio ? "Activé" : "Désactivé")
+							</div>
+							<div class="menu-command" onclick=@loadout.ToggleMenu>B · Fermer</div>
+						</div>
+					</div>
+					<div class="menu-body">
+						<div class="build-slots">
+							<div class="section-title">Emplacements</div>
+							@for ( var slot = 0; slot < TechniqueLoadout.SlotCount; slot++ )
+							{
+								var index = slot;
+								var option = Option( loadout.TechniqueAt( slot ) );
+								<div class="entry build-slot @(loadout.MenuSlot == slot ? "selected" : "")" onclick=@(() => loadout.SelectMenuSlot( index ))>
+									<span class="key">@(slot + 1)</span>
+									<span>@(option?.Name ?? "Vide")</span>
+								</div>
+							}
+							@if ( loadout.MenuSlot >= 0 )
+							{
+								<div class="menu-command" onclick=@loadout.ClearMenuSlot>0 · Vider l’emplacement</div>
+							}
+						</div>
+						<div class="catalogue">
+							@if ( loadout.MenuSlot < 0 )
+							{
+								<div class="section-title">Builds d’essai</div>
+								<div class="hint">Équipe un build complet ou choisis un emplacement pour le modifier.</div>
+								<div class="entries">
+									@for ( var index = 0; index < TechniqueCatalog.BuildPresets.Length; index++ )
+									{
+										var entry = index;
+										var preset = TechniqueCatalog.BuildPresets[index];
+										<div class="entry preset" onclick=@(() => loadout.ApplyPreset( entry ))>
+											<span class="key">@(TechniqueLoadout.SlotCount + index + 1)</span>
+											<div class="variant">
+												<span>@preset.Name</span>
+												<span class="hint">@preset.Description</span>
+											</div>
+											<span class="effect">Équiper</span>
+										</div>
+									}
+								</div>
+							}
+							else if ( application is null )
+							{
+								<div class="section-title">Mode d’application</div>
+								<div class="entries grid">
+									@for ( var index = 0; index < applications.Length; index++ )
+									{
+										var entry = index;
+										<div class="entry" onclick=@(() => loadout.ChooseMenuEntry( entry ))>
+											<span class="key">@(index + 1)</span><span>@applications[index].Name</span>
+										</div>
+									}
+								</div>
+							}
+							else
+							{
+								<div class="catalogue-top">
+									<div class="section-title">@application.Name</div>
+									<div class="menu-command" onclick=@loadout.MenuBack>Applications</div>
+								</div>
+								@if ( loadout.MenuPageCount > 1 )
+								{
+									<div class="page-nav">
+										<div class="menu-command" onclick=@(() => loadout.ChangeMenuPage( -1 ))>‹ Précédente</div>
+										<span class="hint">@($"Page {loadout.MenuPage + 1} sur {loadout.MenuPageCount}")</span>
+										<div class="menu-command" onclick=@(() => loadout.ChangeMenuPage( 1 ))>Suivante ›</div>
+									</div>
+								}
+								var first = loadout.MenuPage * TechniqueLoadout.MenuPageSize;
+								var count = System.Math.Min( TechniqueLoadout.MenuPageSize, application.Techniques.Length - first );
+								<div class="entries grid">
+									@for ( var index = 0; index < count; index++ )
+									{
+										var entry = index;
+										var technique = application.Techniques[first + index];
+										var option = Option( (int)technique );
+										var common = !option.CanEquip;
+										<div class="entry @(common ? "common" : "")" onclick=@(() => loadout.ChooseMenuEntry( entry ))>
+											<span class="key">@(index + 1)</span>
+											<div class="variant">
+												<span>@option.Name</span>
+												<span class="effect">@option.Effect</span>
+												<span class="hint">@option.Trigger</span>
+												@if ( option.Shortcut is not null )
+												{
+													<span class="hint">@(common ? $"Action commune · {option.Shortcut}" : $"Raccourci · {option.Shortcut}")</span>
+												}
+											</div>
+										</div>
+									}
+								</div>
+							}
+						</div>
+					</div>
+				</div>
+			</div>
+		}
+	}
+</root>
+
+@code {
+	private readonly PracticeAudioDebug _audioDebug = new();
+
+	protected override void OnUpdate()
+	{
+		_audioDebug.Update( Scene.Camera );
+		if ( !TechniqueDebug.ShowAudio )
+			return;
+
+		foreach ( var sound in _audioDebug.Rows.Where( row => row.Active && row.Meters.HasValue ).Take( 4 ) )
+		{
+			DebugOverlay.Text( sound.Position + Vector3.Up * 12f, System.IO.Path.GetFileName( sound.Asset ),
+				color: Color.Cyan, overlay: true );
+		}
+	}
+
+	private TechniqueLoadout LocalLoadout => Scene.GetAllComponents<TechniqueLoadout>().FirstOrDefault( x =>
+		!x.IsProxy && !x.Components.Get<PracticeTrainingBot>().IsValid() );
+
+	private bool InMist => Scene.Camera.IsValid() &&
+		TechniqueObject.Obscures( Scene, Scene.Camera.WorldPosition, Scene.Camera.WorldPosition );
+
+	private static TechniqueDefinition Option( int technique ) => TechniqueCatalog.Find( technique );
+
+	private static int Tenths( TimeUntil timer ) => (int)System.Math.Ceiling( System.Math.Max( 0f, timer.Relative ) * 10f );
+
+	private static string Seconds( int tenths ) => $"{tenths / 10},{tenths % 10} s";
+
+	protected override int BuildHash()
+	{
+		var loadout = LocalLoadout;
+		var caster = loadout?.Components.Get<TechniqueCaster>();
+		if ( !caster.IsValid() )
+			return 0;
+
+		var effects = loadout.Components.Get<CombatStatusEffects>();
+		var hash = new System.HashCode();
+		hash.Add( loadout.Id );
+		hash.Add( loadout.MenuOpen );
+		hash.Add( loadout.MenuOpen && TechniqueDebug.DrawTraces );
+		hash.Add( TechniqueDebug.ShowAudio );
+		hash.Add( _audioDebug.Revision );
+		hash.Add( loadout.MenuSlot );
+		hash.Add( loadout.MenuApplication );
+		hash.Add( loadout.MenuPage );
+		hash.Add( caster.Feedback );
+		hash.Add( InMist );
+		hash.Add( effects.ActiveStatuses );
+		hash.Add( effects.ShieldPoints );
+		for ( var slot = 0; slot < TechniqueLoadout.SlotCount; slot++ )
+		{
+			var technique = loadout.TechniqueAt( slot );
+			hash.Add( technique );
+			if ( technique >= 0 )
+			{
+				hash.Add( Tenths( caster.Cooldown( technique ) ) );
+				hash.Add( caster.ReadyToReactivate( technique ) );
+			}
+		}
+		return hash.ToHashCode();
+	}
+}

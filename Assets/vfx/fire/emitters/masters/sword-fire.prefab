@@ -1,0 +1,40 @@
+{
+  "RootObject": {
+    "__guid": "a0890fa7-f381-40b6-89d0-9fe1703d251d",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "Flammes d’épée",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.FireSwordFlameEmitter",
+        "__guid": "f9a2a316-6321-4ffa-bba7-2251bd8482f2",
+        "__enabled": true,
+        "Emitter": "Fire",
+        "Variant": "Sword",
+        "FlameMaterial": "vfx/fire/materials/slash-sprite.vmat",
+        "FlameRate": 24,
+        "FlameLifetime": "0.42424244,0.29104427",
+        "FlameSizeMinCm": "27.549513,39.900696",
+        "FlameSizeMaxCm": "20.410824,27.453121"
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

@@ -1,0 +1,3 @@
+Begin Object Class=/Script/Engine.SoundAttenuation Name="SA_Attenuation_Middle" ExportPath="/Script/Engine.SoundAttenuation'/Game/SlashTrail_SoftTofu/Resource/Audio/SA_Attenuation_Middle.SA_Attenuation_Middle'"
+   Attenuation=(AttenuationShapeExtents=(X=300.000000,Y=0.000000,Z=0.000000),FalloffDistance=900.000000)
+End Object

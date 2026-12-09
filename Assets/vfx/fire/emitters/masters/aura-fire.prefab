@@ -1,0 +1,35 @@
+{
+  "RootObject": {
+    "__guid": "96ccf432-9916-43fd-9d1f-942427e8ea40",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "Flammes d’aura",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.FireAuraFlameEmitter",
+        "__guid": "85ec8872-184e-426f-be70-fbeaf0981340",
+        "__enabled": true,
+        "Emitter": "Fire001_stv",
+        "FlameMaterial": "vfx/fire/materials/flame.vmat"
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

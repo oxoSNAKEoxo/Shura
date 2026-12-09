@@ -1,0 +1,11 @@
+"Layer0"
+{
+	"shader" "shaders/fire_particle.shader"
+	"F_ELECTRIC" "1"
+	"TextureMask" "vfx/fire/textures/flare_mask.png"
+	"TextureNoise" "vfx/fire/textures/cloud_blur.png"
+	"g_flDistortion" "0"
+	"g_flOpacityGain" "155"
+	"g_flScroll" "1.920214"
+	"g_flEmissionScale" "0.003465"
+}

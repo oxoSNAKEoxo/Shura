@@ -1,0 +1,285 @@
+{
+  "RootObject": {
+    "__guid": "422c73cc-4a61-4898-a91f-b693146d415c",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "fire-slash-trail-loop",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.VfxCompositeEffect",
+        "__guid": "b17677e1-cb9d-437c-bc83-501d16e1c6f4",
+        "__enabled": true,
+        "Flags": 0,
+        "Emitter": null,
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "44082102-b40d-421e-8d55-8d65918f6963",
+        "__version": 2,
+        "__Prefab": "vfx/fire/emitters/masters/slash-trail.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "46900816-dcd4-4612-a8e3-20bb6b7c378d"
+              },
+              "Property": "Name",
+              "Value": "Trail"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "770e6678-1dab-4fc8-8905-21fec857046e"
+              },
+              "Property": "RibbonLifetime",
+              "Value": 0.151282
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "770e6678-1dab-4fc8-8905-21fec857046e"
+              },
+              "Property": "RibbonWidthCm",
+              "Value": 80
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "770e6678-1dab-4fc8-8905-21fec857046e"
+              },
+              "Property": "Variant",
+              "Value": "SlashLoop"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "46900816-dcd4-4612-a8e3-20bb6b7c378d": "44082102-b40d-421e-8d55-8d65918f6963",
+          "770e6678-1dab-4fc8-8905-21fec857046e": "91b22eb0-c9ea-4563-b57c-1848d2dddf37"
+        }
+      },
+      {
+        "__guid": "06df84ec-df10-467d-9c64-001b793f8a85",
+        "__version": 2,
+        "__Prefab": "vfx/fire/emitters/masters/slash-fire.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "6dc2c684-c519-4cdb-a646-5135fb482740"
+              },
+              "Property": "Name",
+              "Value": "Fire"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "4e48fc14-b360-463e-9c31-7a9f61cc613e"
+              },
+              "Property": "EmberNoiseFrequency",
+              "Value": 48.164345
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "4e48fc14-b360-463e-9c31-7a9f61cc613e"
+              },
+              "Property": "EmberNoiseStrength",
+              "Value": 618.3734
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "4e48fc14-b360-463e-9c31-7a9f61cc613e"
+              },
+              "Property": "FlameLifetime",
+              "Value": "0.283717006,0.138662994"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "4e48fc14-b360-463e-9c31-7a9f61cc613e"
+              },
+              "Property": "FlameRate",
+              "Value": 182.15688
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "4e48fc14-b360-463e-9c31-7a9f61cc613e"
+              },
+              "Property": "Variant",
+              "Value": "SlashLoop"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "6dc2c684-c519-4cdb-a646-5135fb482740": "06df84ec-df10-467d-9c64-001b793f8a85",
+          "4e48fc14-b360-463e-9c31-7a9f61cc613e": "b3499f13-04c4-4ad4-904f-ebd59f85a623"
+        }
+      },
+      {
+        "__guid": "5ea97d2c-b8af-4cf8-8c32-cc81ad3ef02c",
+        "__version": 2,
+        "__Prefab": "vfx/fire/emitters/masters/slash-embers.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "e00f8f6d-782a-4dd0-95c0-22cc93e66975"
+              },
+              "Property": "Name",
+              "Value": "Ember1"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "7290ec3f-293e-43f9-b979-a3cf65d05e15"
+              },
+              "Property": "EmberNoiseFrequency",
+              "Value": 48.164345
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "7290ec3f-293e-43f9-b979-a3cf65d05e15"
+              },
+              "Property": "EmberNoiseStrength",
+              "Value": 618.3734
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "7290ec3f-293e-43f9-b979-a3cf65d05e15"
+              },
+              "Property": "Variant",
+              "Value": "SlashLoop"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "e00f8f6d-782a-4dd0-95c0-22cc93e66975": "5ea97d2c-b8af-4cf8-8c32-cc81ad3ef02c",
+          "7290ec3f-293e-43f9-b979-a3cf65d05e15": "2ce40be5-4a94-4012-ac59-b681ccd20037"
+        }
+      },
+      {
+        "__guid": "cd8bf445-8cd4-4d50-be08-beb93cf69ea9",
+        "__version": 2,
+        "__Prefab": "vfx/fire/emitters/masters/slash-embers.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "e00f8f6d-782a-4dd0-95c0-22cc93e66975"
+              },
+              "Property": "Name",
+              "Value": "Ember2"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "7290ec3f-293e-43f9-b979-a3cf65d05e15"
+              },
+              "Property": "EmberNoiseFrequency",
+              "Value": 48.164345
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "7290ec3f-293e-43f9-b979-a3cf65d05e15"
+              },
+              "Property": "EmberNoiseStrength",
+              "Value": 618.3734
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "7290ec3f-293e-43f9-b979-a3cf65d05e15"
+              },
+              "Property": "Emitter",
+              "Value": "Ember2"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "7290ec3f-293e-43f9-b979-a3cf65d05e15"
+              },
+              "Property": "Variant",
+              "Value": "SlashLoop"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "e00f8f6d-782a-4dd0-95c0-22cc93e66975": "cd8bf445-8cd4-4d50-be08-beb93cf69ea9",
+          "7290ec3f-293e-43f9-b979-a3cf65d05e15": "837cd7af-8dd2-4b21-aac2-c2382dcb999c"
+        }
+      }
+    ],
+    "__properties": {
+      "NetworkInterpolation": true,
+      "PhysicsMode": "Physics3D",
+      "TimeScale": 1,
+      "WantsSystemScene": true,
+      "Metadata": {},
+      "NavMesh": {
+        "Enabled": false,
+        "IncludeStaticBodies": true,
+        "IncludeKeyframedBodies": true,
+        "EditorAutoUpdate": false,
+        "AgentHeight": 64,
+        "AgentRadius": 16,
+        "AgentStepSize": 18,
+        "AgentMaxSlope": 40,
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "",
+        "IncludedBodies": "",
+        "DeferGeneration": false,
+        "CustomBounds": false
+      }
+    },
+    "__variables": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

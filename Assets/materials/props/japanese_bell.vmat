@@ -1,0 +1,9 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	g_flMetalness "0.650"
+	g_flRoughnessScaleFactor "[1.000 0.000 0.000 0.000]"
+	TextureColor "textures/materials/props/japanese_bell/japanese_bell_color.png"
+	TextureNormal "textures/materials/props/japanese_bell/japanese_bell_normal.png"
+	TextureRoughness "textures/materials/props/japanese_bell/japanese_bell_rough.png"
+}

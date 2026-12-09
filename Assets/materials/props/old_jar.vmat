@@ -1,0 +1,9 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	g_flMetalness "0.000"
+	g_flRoughnessScaleFactor "[1.000 0.000 0.000 0.000]"
+	TextureColor "textures/materials/props/old_jar/old_jar_color.png"
+	TextureNormal "textures/materials/props/old_jar/old_jar_normal.png"
+	TextureRoughness "textures/materials/props/old_jar/old_jar_rough.png"
+}

@@ -1,0 +1,43 @@
+{
+  "RootObject": {
+    "__guid": "dd4f3aba-8624-4c31-8426-d464cad6fb5b",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "impact-flame",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.FireImpactFlameEmitter",
+        "__enabled": true,
+        "Flags": 0,
+        "SizeMultiplier": 1,
+        "EmissionIntensity": 136.88863,
+        "FlameMaterial": "vfx/fire/materials/flame.vmat",
+        "FlameCount": 36,
+        "FlameLifetime": 0.435898,
+        "FlameSizeMin": "66,66",
+        "FlameSizeMax": "45,55",
+        "FlameSpeedRange": "155,255",
+        "__guid": "4377295e-1465-4dac-9092-983ec6456690",
+        "Emitter": "Fire"
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

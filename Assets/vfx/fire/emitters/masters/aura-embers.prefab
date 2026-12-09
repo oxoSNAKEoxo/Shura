@@ -1,0 +1,35 @@
+{
+  "RootObject": {
+    "__guid": "d56f7a6d-99d6-4eeb-87ef-9339deabd880",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "Ember · Aura",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.FireAuraEmberEmitter",
+        "__guid": "c94dd3b3-eda6-405a-a0af-ddd8ff4b9c59",
+        "__enabled": true,
+        "Emitter": "ember_Black_stv",
+        "EmberMaterial": "vfx/fire/materials/aura-ember.vmat"
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

@@ -1,0 +1,199 @@
+{
+  "RootObject": {
+    "__guid": "04225f57-878a-43ea-a075-309a0b145880",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "ky-hit-fire-reference",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.VfxCompositeEffect",
+        "__guid": "2efdf738-951a-4019-806d-b1073db9c05d",
+        "__enabled": true,
+        "Flags": 0,
+        "Emitter": null,
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null
+      },
+      {
+        "__type": "Shura.AdvancedFireHitRenderGroup",
+        "__guid": "947d3677-1293-43ec-8d41-1ee682b9107b",
+        "__enabled": true,
+        "Flags": 0,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "cc38d610-9a99-4b37-9274-6c13a16e1758",
+        "__version": 2,
+        "__Prefab": "vfx/fire/impact-hit/emitters/masters/ky-hit-fire-smoke.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "db2cc7c6-eef7-4fdb-a1ac-9ad0d9f74d90"
+              },
+              "Property": "Name",
+              "Value": "smoke"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "db2cc7c6-eef7-4fdb-a1ac-9ad0d9f74d90": "cc38d610-9a99-4b37-9274-6c13a16e1758",
+          "57adaaa7-29eb-40e8-8aa8-8b48c14c8132": "04fd40af-b8f2-4b8f-b4b1-68b7ebe07d48"
+        }
+      },
+      {
+        "__guid": "012f08f3-57aa-4282-8532-64ba2109aed3",
+        "__version": 2,
+        "__Prefab": "vfx/fire/impact-hit/emitters/masters/ky-hit-fire-fire-dust.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "c511538e-6b05-48aa-a7e1-daaf32a7b20c"
+              },
+              "Property": "Name",
+              "Value": "dust_fire"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "c511538e-6b05-48aa-a7e1-daaf32a7b20c": "012f08f3-57aa-4282-8532-64ba2109aed3",
+          "c4b12332-9e2f-4367-a436-92978ff6e9ac": "ca9f749e-4430-4320-8cb0-0046ecc3226b"
+        }
+      },
+      {
+        "__guid": "06b6803c-aa8d-44c1-9975-ed6cff9ee890",
+        "__version": 2,
+        "__Prefab": "vfx/fire/impact-hit/emitters/masters/ky-hit-fire-shockwave.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "280f6e38-a03c-40e7-9f85-eb682a9bd057"
+              },
+              "Property": "Name",
+              "Value": "shockwave"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "280f6e38-a03c-40e7-9f85-eb682a9bd057": "06b6803c-aa8d-44c1-9975-ed6cff9ee890",
+          "284541d5-5d1c-44fa-a115-e6871fd92778": "15ba6969-b618-4da7-91be-e27983f99423"
+        }
+      },
+      {
+        "__guid": "8dca6e5f-ed15-4798-8c50-756dd175a72c",
+        "__version": 2,
+        "__Prefab": "vfx/fire/impact-hit/emitters/masters/ky-hit-fire-core.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "559ed8e5-35c6-447e-840c-cd7bfc0124a6"
+              },
+              "Property": "Name",
+              "Value": "core"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "559ed8e5-35c6-447e-840c-cd7bfc0124a6": "8dca6e5f-ed15-4798-8c50-756dd175a72c",
+          "8576db95-6ea5-4bea-a003-3fd989f99ad9": "9720d1f4-87c1-4f29-8bdc-f9da26fae3d4"
+        }
+      },
+      {
+        "__guid": "7ce6d666-ec00-4a1e-975f-59f1c7c8d80d",
+        "__version": 2,
+        "__Prefab": "vfx/fire/impact-hit/emitters/masters/ky-hit-fire-flare.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "f6fe04c7-9bc6-4dde-874b-b70b92b413fc"
+              },
+              "Property": "Name",
+              "Value": "flare"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "f6fe04c7-9bc6-4dde-874b-b70b92b413fc": "7ce6d666-ec00-4a1e-975f-59f1c7c8d80d",
+          "0d544116-5690-4d77-ab17-5414bea1d60d": "ed112dec-fb2e-4467-840e-34dffb57d1d4"
+        }
+      },
+      {
+        "__guid": "03bc0fef-f32f-4515-82da-078e72b68f3b",
+        "__version": 2,
+        "__Prefab": "vfx/fire/impact-hit/emitters/masters/ky-hit-fire-square-dust.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "6ac6da8b-07e0-4df6-83c3-711aad2d7cf0"
+              },
+              "Property": "Name",
+              "Value": "dust_sq"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "6ac6da8b-07e0-4df6-83c3-711aad2d7cf0": "03bc0fef-f32f-4515-82da-078e72b68f3b",
+          "3f1c4943-2d58-4f74-9b28-232d465a1bcb": "a8e97e8d-08bc-496c-b496-df8694836b76"
+        }
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

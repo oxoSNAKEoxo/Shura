@@ -1,0 +1,10 @@
+"Layer0"
+{
+	"shader" "shaders/fire_particle.shader"
+	"F_FLIPBOOK" "1"
+	"TextureFlipbook" "vfx/fire/textures/grdbasefire2.TGA"
+	"g_vFlipbookGrid" "[8 8]"
+	"g_flFlipbookRate" "30"
+	"g_flEmissionScale" "0.09"
+	"g_flStandaloneAlpha" "1"
+}

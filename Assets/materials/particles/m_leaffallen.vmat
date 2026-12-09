@@ -1,0 +1,11 @@
+"Layer0"
+{
+	"shader"		"shaders/complex.shader"
+	"F_ALPHA_TEST"		"1"
+	"F_RENDER_BACKFACES"		"1"
+	"g_flMetalness"		"0"
+	"TextureTranslucency"		"textures/materials/particles/recovered/shared/t_leafsingle_256_opacity.png"
+	"TextureColor"		"textures/materials/particles/recovered/m_leaffallen/color.png"
+	"TextureNormal"		"textures/Particle/T_LeafSingle_N.TGA"
+	"TextureRoughness"		"textures/materials/vegetation/inputs/roughness_217.png"
+}

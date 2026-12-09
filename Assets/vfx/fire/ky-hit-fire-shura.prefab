@@ -1,0 +1,370 @@
+{
+  "RootObject": {
+    "__guid": "a96efc0b-fd89-40c8-b0b8-a09f1e1d3ab9",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "ky-hit-fire-shura",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.VfxCompositeEffect",
+        "__guid": "24e57d0b-e1ce-464a-929f-c6de2d251446",
+        "__enabled": true,
+        "Flags": 0,
+        "Emitter": null,
+        "EndOfLifeCurve": [
+          {
+            "x": 0,
+            "y": 1,
+            "in": 0,
+            "out": 0,
+            "mode": "Mirrored"
+          },
+          {
+            "x": 0.75,
+            "y": 1,
+            "in": 0,
+            "out": 0,
+            "mode": "Mirrored"
+          },
+          {
+            "x": 1,
+            "y": 0,
+            "in": 0,
+            "out": 0,
+            "mode": "Mirrored"
+          }
+        ],
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null
+      },
+      {
+        "__type": "Shura.AdvancedFireHitRenderGroup",
+        "__guid": "3e6f9883-c7a3-418c-bff1-6573e297f1fc",
+        "__enabled": true,
+        "Flags": 0,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "6316189b-7a79-4f3f-8a50-5cbb81173834",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "0733dbd2-634d-4b96-9f04-87eee2fb7d32",
+          "Path": "vfx/fire/impact-hit/emitters/masters/ky-hit-shura-smoke.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "cdb4c3ee-866a-4a6d-9633-b086059b93fa"
+              },
+              "Property": "Name",
+              "Value": "smoke"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "1b2de27a-9f29-42c0-b99b-1e0e0ffdbad4"
+              },
+              "Property": "CountScale",
+              "Value": 5
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "1b2de27a-9f29-42c0-b99b-1e0e0ffdbad4"
+              },
+              "Property": "LifetimeScale",
+              "Value": 3
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "1b2de27a-9f29-42c0-b99b-1e0e0ffdbad4"
+              },
+              "Property": "SpawnSpreadScale",
+              "Value": 2
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "1b2de27a-9f29-42c0-b99b-1e0e0ffdbad4"
+              },
+              "Property": "SpeedScale",
+              "Value": 3
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "cdb4c3ee-866a-4a6d-9633-b086059b93fa": "6316189b-7a79-4f3f-8a50-5cbb81173834",
+          "1b2de27a-9f29-42c0-b99b-1e0e0ffdbad4": "a6f8bc6f-f0b4-46b9-a332-b6b38b877375"
+        }
+      },
+      {
+        "__guid": "5d166b04-d116-4d2f-afac-37fc46f69576",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "7aaec160-2841-4119-98ed-d02478d76e6b",
+          "Path": "vfx/fire/impact-hit/emitters/masters/ky-hit-shura-fire-dust.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "ca3159f7-f57e-4592-b3ae-fc62ffdeeac2"
+              },
+              "Property": "Name",
+              "Value": "dust_fire"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "d2a8dd20-53d1-479e-8165-caecf90114b2"
+              },
+              "Property": "CountScale",
+              "Value": 10
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "d2a8dd20-53d1-479e-8165-caecf90114b2"
+              },
+              "Property": "DistanceFadeEndCm",
+              "Value": 260
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "d2a8dd20-53d1-479e-8165-caecf90114b2"
+              },
+              "Property": "DistanceFadeStartCm",
+              "Value": 200
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "d2a8dd20-53d1-479e-8165-caecf90114b2"
+              },
+              "Property": "EmissionDuration",
+              "Value": 0.8
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "d2a8dd20-53d1-479e-8165-caecf90114b2"
+              },
+              "Property": "SizeScale",
+              "Value": "0.600000024,0.600000024,0.600000024"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "d2a8dd20-53d1-479e-8165-caecf90114b2"
+              },
+              "Property": "SpeedScale",
+              "Value": 2.5
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "ca3159f7-f57e-4592-b3ae-fc62ffdeeac2": "5d166b04-d116-4d2f-afac-37fc46f69576",
+          "d2a8dd20-53d1-479e-8165-caecf90114b2": "39b62b73-29e8-4a59-a135-244c99dbb996"
+        }
+      },
+      {
+        "__guid": "f344650f-7a75-48ee-969e-ed4d311879e9",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "940efed2-5e1b-4a33-b842-142a88db001f",
+          "Path": "vfx/fire/impact-hit/emitters/masters/ky-hit-shura-shockwave.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "d577f8e7-9a02-47bf-949b-ed0fccc292e5"
+              },
+              "Property": "Name",
+              "Value": "shockwave"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "d577f8e7-9a02-47bf-949b-ed0fccc292e5": "f344650f-7a75-48ee-969e-ed4d311879e9",
+          "b27adb7a-c1d7-4090-9f1f-83138afbf0f1": "03d03d5f-1975-4a41-b3aa-e87767d2d454"
+        }
+      },
+      {
+        "__guid": "7e3ca3b2-5dd1-4582-9a72-17baf8ad4574",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "f9623bae-4345-4571-b6b8-c2de14805cc4",
+          "Path": "vfx/fire/impact-hit/emitters/masters/ky-hit-shura-core.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "72be905b-ed6f-458a-b0f4-8ba8fb0469ba"
+              },
+              "Property": "Name",
+              "Value": "core"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "66dce704-13c5-4873-8266-123e341e7ed4"
+              },
+              "Property": "CountScale",
+              "Value": 5
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "66dce704-13c5-4873-8266-123e341e7ed4"
+              },
+              "Property": "ExtraSpawnDiameterCm",
+              "Value": 300
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "66dce704-13c5-4873-8266-123e341e7ed4"
+              },
+              "Property": "LifetimeScale",
+              "Value": 3
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "72be905b-ed6f-458a-b0f4-8ba8fb0469ba": "7e3ca3b2-5dd1-4582-9a72-17baf8ad4574",
+          "66dce704-13c5-4873-8266-123e341e7ed4": "06cb7936-9cc0-49bd-b881-10f3963fefee"
+        }
+      },
+      {
+        "__guid": "7b70e93e-81b0-4cfc-a022-31b6cf270fa1",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "3a8e43a1-a6be-4640-8aa3-c1d4a1d3811a",
+          "Path": "vfx/fire/impact-hit/emitters/masters/ky-hit-shura-flare.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "af8a4990-b6c5-4c43-8711-0c8163d37963"
+              },
+              "Property": "Name",
+              "Value": "flare"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "af8a4990-b6c5-4c43-8711-0c8163d37963": "7b70e93e-81b0-4cfc-a022-31b6cf270fa1",
+          "4e4ec544-bc10-4595-a453-2452f4dd4d55": "f5488b45-2b90-46f7-a7b7-397460e17126"
+        }
+      },
+      {
+        "__guid": "10765c8d-c9ec-4e72-a639-b515b904225c",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "fbeb9427-940a-4033-b233-dc0f1eeacbd0",
+          "Path": "vfx/fire/emitters/masters/impact-spark.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "83d8ee39-ad8c-41b7-8649-978c51bda136"
+              },
+              "Property": "SparkDragRange",
+              "Value": "2,3"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "8ae2841f-10ef-4ad8-ad87-615c08050d05": "10765c8d-c9ec-4e72-a639-b515b904225c",
+          "83d8ee39-ad8c-41b7-8649-978c51bda136": "554f695f-38f2-4572-8793-0c8513826b1d"
+        }
+      }
+    ],
+    "__properties": {
+      "NetworkInterpolation": true,
+      "PhysicsMode": "Physics3D",
+      "TimeScale": 1,
+      "WantsSystemScene": true,
+      "Metadata": {},
+      "NavMesh": {
+        "Enabled": false,
+        "IncludeStaticBodies": true,
+        "IncludeKeyframedBodies": true,
+        "EditorAutoUpdate": false,
+        "AgentHeight": 64,
+        "AgentRadius": 16,
+        "AgentStepSize": 18,
+        "AgentMaxSlope": 40,
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "",
+        "IncludedBodies": "",
+        "DeferGeneration": false,
+        "CustomBounds": false
+      }
+    },
+    "__variables": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

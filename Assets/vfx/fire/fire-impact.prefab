@@ -1,0 +1,114 @@
+{
+  "RootObject": {
+    "__guid": "7d843e89-bfdf-4a7e-af4a-ac3465ef679a",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "fire-impact",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.VfxCompositeEffect",
+        "__guid": "1020fd66-551c-45a4-9ef3-c48300e3ca83",
+        "__enabled": true,
+        "Flags": 0,
+        "Emitter": null,
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "9b0266b9-7f0d-475c-a37e-aa792eca0c9c",
+        "__version": 2,
+        "__Prefab": "vfx/fire/emitters/masters/impact-flame.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "dd4f3aba-8624-4c31-8426-d464cad6fb5b": "9b0266b9-7f0d-475c-a37e-aa792eca0c9c",
+          "4377295e-1465-4dac-9092-983ec6456690": "f71b2bb1-14d6-45bf-b011-3eeb56af4037"
+        }
+      },
+      {
+        "__guid": "686cf508-fecf-4946-8192-957325c9f0b0",
+        "__version": 2,
+        "__Prefab": "vfx/fire/emitters/masters/impact-flare.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "e5e51ee7-79b8-466e-acf5-da71b88dd72d": "686cf508-fecf-4946-8192-957325c9f0b0",
+          "37416f33-047e-4fdc-81c4-b573533700de": "94621ee6-f82c-4dc4-a8e2-42bbe38db5e7"
+        }
+      },
+      {
+        "__guid": "83d9d8c3-bc51-47d8-91b4-fff8875f9d50",
+        "__version": 2,
+        "__Prefab": "vfx/fire/emitters/masters/impact-spark.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "8ae2841f-10ef-4ad8-ad87-615c08050d05": "83d9d8c3-bc51-47d8-91b4-fff8875f9d50",
+          "83d8ee39-ad8c-41b7-8649-978c51bda136": "7ad0f60e-9221-4944-95fe-8985d90d61ff"
+        }
+      }
+    ],
+    "__properties": {
+      "NetworkInterpolation": true,
+      "PhysicsMode": "Physics3D",
+      "TimeScale": 1,
+      "WantsSystemScene": true,
+      "Metadata": {},
+      "NavMesh": {
+        "Enabled": false,
+        "IncludeStaticBodies": true,
+        "IncludeKeyframedBodies": true,
+        "EditorAutoUpdate": false,
+        "AgentHeight": 64,
+        "AgentRadius": 16,
+        "AgentStepSize": 18,
+        "AgentMaxSlope": 40,
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "",
+        "IncludedBodies": "",
+        "DeferGeneration": false,
+        "CustomBounds": false
+      }
+    },
+    "__variables": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

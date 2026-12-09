@@ -1,0 +1,53 @@
+{
+  "RootObject": {
+    "__guid": "003de875-a976-407d-855a-250427c3f730",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "water-floor",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.WaterFloorEmitter",
+        "__guid": "f19dd1a2-3805-40dd-ade8-039d9fb376c5",
+        "__enabled": true,
+        "Flags": 0,
+        "Continuous": false,
+        "EmissionDuration": 0,
+        "Emitter": null,
+        "FloorModel": {
+          "Id": "34ec1d56-9ae2-429a-8b59-93f99a9f4044",
+          "Path": "vfx/water/models/sm-groundattackrock-02.vmdl"
+        },
+        "FloorScale": "1.92021406,1.92021406,0.5",
+        "Lifetime": 0.920214,
+        "ManualPreview": false,
+        "Motion": "Static",
+        "OffsetCm": "0,0,-3.27089",
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "SourceColor": "1.40539002,2.92020988,7.54327011"
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

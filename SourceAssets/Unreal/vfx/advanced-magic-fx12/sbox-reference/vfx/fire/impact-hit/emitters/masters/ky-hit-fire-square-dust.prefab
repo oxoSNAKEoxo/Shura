@@ -1,0 +1,49 @@
+{
+  "RootObject": {
+    "__guid": "6ac6da8b-07e0-4df6-83c3-711aad2d7cf0",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "ky-hit-fire-square-dust",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.AdvancedFireHitEmitter",
+        "__guid": "3f1c4943-2d58-4f74-9b28-232d465a1bcb",
+        "__enabled": true,
+        "Flags": 0,
+        "Emitter": null,
+        "Layer": "SquareDust",
+        "LightIntensityScale": 0.2,
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "ParticleMaterial": {
+          "Id": "6a465d46-9d79-4e04-be92-484ac77db648",
+          "Path": "vfx/fire/impact-hit/materials/square-dust.vmat"
+        },
+        "ParticleModel": null
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

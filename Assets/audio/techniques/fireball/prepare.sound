@@ -1,0 +1,12 @@
+{
+  "UI": false,
+  "Volume": "1",
+  "Pitch": "1",
+  "Decibels": 70,
+  "SelectionMode": "Random",
+  "DistanceAttenuation": true,
+  "Distance": 4096,
+  "Sounds": [
+    "audio/techniques/fireball/prepare.vsnd"
+  ]
+}

@@ -1,0 +1,9 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	g_flMetalness "0"
+	TextureAmbientOcclusion "textures/materials/stone/scans/chapel_stonewall/chapel_stonewall_ao.jpg"
+	TextureColor "textures/materials/stone/scans/chapel_stonewall/chapel_stonewall_color.jpg"
+	TextureNormal "textures/materials/stone/scans/chapel_stonewall/chapel_stonewall_normal.jpg"
+	TextureRoughness "textures/materials/stone/scans/chapel_stonewall/chapel_stonewall_rough.jpg"
+}

@@ -1,0 +1,29 @@
+Begin Object Class=/Script/Engine.MaterialInstanceConstant Name="MI_JapaneseBell" ExportPath="/Script/Engine.MaterialInstanceConstant'/Game/Megascans/3D_Assets/JapaneseBell/MI_JapaneseBell.MI_JapaneseBell'"
+   Begin Object Class=/Script/Engine.MaterialInstanceEditorOnlyData Name="MI_JapaneseBellEditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/Megascans/3D_Assets/JapaneseBell/MI_JapaneseBell.MI_JapaneseBell:MI_JapaneseBellEditorOnlyData'"
+   End Object
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfoWithPrimitive Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/Megascans/3D_Assets/JapaneseBell/MI_JapaneseBell.MI_JapaneseBell:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   Begin Object Name="MI_JapaneseBellEditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/Megascans/3D_Assets/JapaneseBell/MI_JapaneseBell.MI_JapaneseBell:MI_JapaneseBellEditorOnlyData'"
+   End Object
+   Begin Object Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/Megascans/3D_Assets/JapaneseBell/MI_JapaneseBell.MI_JapaneseBell:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   ParameterStateId=551C9F354D2E56F4C5E4DF90E3D9F6AB
+   Parent="/Script/Engine.Material'/Game/Masters/01_Masters/M_StandardMaster.M_StandardMaster'"
+   ScalarParameterValues(0)=(ParameterInfo=(Name="RefractionDepthBias"))
+   TextureParameterValues(0)=(ParameterInfo=(Name="ALBEDO"),ParameterValue="/Script/Engine.Texture2D'/Game/Megascans/3D_Assets/JapaneseBell/T_JapaneseBell_A.T_JapaneseBell_A'",ExpressionGUID=72474A414C9478929EA61AA70DBFCD08)
+   TextureParameterValues(1)=(ParameterInfo=(Name="NORMAL"),ParameterValue="/Script/Engine.Texture2D'/Game/Megascans/3D_Assets/JapaneseBell/T_JapaneseBell_N.T_JapaneseBell_N'",ExpressionGUID=22A5F31A4915706E9DADBFB171C03A75)
+   TextureParameterValues(2)=(ParameterInfo=(Name="Roughness"),ParameterValue="/Script/Engine.Texture2D'/Game/Megascans/3D_Assets/JapaneseBell/T_JapaneseBell_R.T_JapaneseBell_R'",ExpressionGUID=915F701C44213FB0434BCAA818CDE936)
+   BasePropertyOverrides=(OpacityMaskClipValue=0.333300)
+   ReferencedTextureGuids(0)=96665EC5457C9574DAEEDC91409233E2
+   ReferencedTextureGuids(1)=B4753D7B4D5E9DBF119BFCA822B4948D
+   ReferencedTextureGuids(2)=54BDB90A4586B30879C4C495A8B65F3A
+   ReferencedTextureGuids(3)=6743C45741C40062629F4A9C4F58C900
+   EditorOnlyData="/Script/Engine.MaterialInstanceEditorOnlyData'MI_JapaneseBellEditorOnlyData'"
+   TextureStreamingDataVersion=1
+   TextureStreamingData(0)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="Black",TextureReference="/Engine/EngineResources/Black_Low.Black")
+   TextureStreamingData(1)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_JapaneseBell_A",TextureReference="/Game/Megascans/3D_Assets/JapaneseBell/T_JapaneseBell_A.T_JapaneseBell_A")
+   TextureStreamingData(2)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_JapaneseBell_N",TextureReference="/Game/Megascans/3D_Assets/JapaneseBell/T_JapaneseBell_N.T_JapaneseBell_N")
+   TextureStreamingData(3)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_JapaneseBell_R",TextureReference="/Game/Megascans/3D_Assets/JapaneseBell/T_JapaneseBell_R.T_JapaneseBell_R")
+   ThumbnailInfo="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'SceneThumbnailInfoWithPrimitive_0'"
+   LightingGuid=6F633E6741705E5CEF2CA5B622EEB604
+End Object

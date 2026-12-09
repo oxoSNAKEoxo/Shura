@@ -1,0 +1,8 @@
+"Layer0"
+{
+  "shader" "shaders/lightning_electric.shader"
+  "TextureMask" "vfx/lightning/textures/electric-atlas.png"
+  "TextureNoise" "vfx/fire/textures/cloud_blur.png"
+  "g_flEmissionScale" "0.01"
+  "g_flAtlas" "1"
+}

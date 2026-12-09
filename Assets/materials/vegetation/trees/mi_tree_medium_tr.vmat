@@ -1,0 +1,14 @@
+"Layer0"
+{
+	"shader"		"shaders/wet_foliage.shader"
+	"g_flMetalness"		"0"
+	"TextureColor"		"textures/materials/vegetation/trees/recovered/mi_tree_medium_tr/color.png"
+	"TextureNormal"		"textures/Trees/t_tree_banyan_01_tr_n.TGA"
+	"TextureRoughness"		"textures/materials/vegetation/trees/recovered/mi_tree_medium_tr/rough.png"
+	"TextureAmbientOcclusion"		"textures/materials/vegetation/trees/recovered/mi_tree_medium_tr/ao.png"
+	"g_flWetRoughness" "0.300"
+	"g_flWetDarkening" "0.160"
+	"g_flWetNormalSmoothing" "0.100"
+	"g_flMinRoughness" "0.000"
+	"g_flNormalVariation" "0.000"
+}

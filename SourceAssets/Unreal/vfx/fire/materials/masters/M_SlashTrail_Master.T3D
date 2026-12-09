@@ -1,0 +1,767 @@
+Begin Object Class=/Script/Engine.Material Name="M_SlashTrail_Master" ExportPath="/Script/Engine.Material'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master'"
+   Begin Object Class=/Script/Engine.MaterialEditorOnlyData Name="M_SlashTrail_MasterEditorOnlyData" ExportPath="/Script/Engine.MaterialEditorOnlyData'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:M_SlashTrail_MasterEditorOnlyData'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAdd Name="MaterialExpressionAdd_0" ExportPath="/Script/Engine.MaterialExpressionAdd'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionAdd_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAdd Name="MaterialExpressionAdd_1" ExportPath="/Script/Engine.MaterialExpressionAdd'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionAdd_1'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAdd Name="MaterialExpressionAdd_2" ExportPath="/Script/Engine.MaterialExpressionAdd'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionAdd_2'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAdd Name="MaterialExpressionAdd_3" ExportPath="/Script/Engine.MaterialExpressionAdd'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionAdd_3'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAdd Name="MaterialExpressionAdd_4" ExportPath="/Script/Engine.MaterialExpressionAdd'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionAdd_4'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAdd Name="MaterialExpressionAdd_8" ExportPath="/Script/Engine.MaterialExpressionAdd'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionAdd_8'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAppendVector Name="MaterialExpressionAppendVector_0" ExportPath="/Script/Engine.MaterialExpressionAppendVector'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionAppendVector_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAppendVector Name="MaterialExpressionAppendVector_10" ExportPath="/Script/Engine.MaterialExpressionAppendVector'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionAppendVector_10'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAppendVector Name="MaterialExpressionAppendVector_11" ExportPath="/Script/Engine.MaterialExpressionAppendVector'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionAppendVector_11'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAppendVector Name="MaterialExpressionAppendVector_9" ExportPath="/Script/Engine.MaterialExpressionAppendVector'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionAppendVector_9'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionComment Name="MaterialExpressionComment_0" ExportPath="/Script/Engine.MaterialExpressionComment'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionComment_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionComment Name="MaterialExpressionComment_1" ExportPath="/Script/Engine.MaterialExpressionComment'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionComment_1'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionComment Name="MaterialExpressionComment_6" ExportPath="/Script/Engine.MaterialExpressionComment'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionComment_6'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionCurveAtlasRowParameter Name="MaterialExpressionCurveAtlasRowParameter_0" ExportPath="/Script/Engine.MaterialExpressionCurveAtlasRowParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionCurveAtlasRowParameter_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionDynamicParameter Name="MaterialExpressionDynamicParameter_0" ExportPath="/Script/Engine.MaterialExpressionDynamicParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionDynamicParameter_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_0" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_1" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_1'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_10" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_10'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_11" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_11'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_12" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_12'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_13" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_13'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_14" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_14'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_15" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_15'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_2" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_2'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_3" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_3'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_4" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_4'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_5" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_5'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_6" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_6'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_7" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_7'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_8" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_8'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_9" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_9'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionOneMinus Name="MaterialExpressionOneMinus_0" ExportPath="/Script/Engine.MaterialExpressionOneMinus'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionOneMinus_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionPanner Name="MaterialExpressionPanner_3" ExportPath="/Script/Engine.MaterialExpressionPanner'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionPanner_3'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionParticleColor Name="MaterialExpressionParticleColor_0" ExportPath="/Script/Engine.MaterialExpressionParticleColor'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionParticleColor_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionPower Name="MaterialExpressionPower_0" ExportPath="/Script/Engine.MaterialExpressionPower'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionPower_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionPower Name="MaterialExpressionPower_2" ExportPath="/Script/Engine.MaterialExpressionPower'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionPower_2'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionPower Name="MaterialExpressionPower_3" ExportPath="/Script/Engine.MaterialExpressionPower'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionPower_3'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_0" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_1" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_1'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_3" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_3'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_34" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_34'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_35" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_35'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_38" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_38'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_39" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_39'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_40" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_40'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_41" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_41'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_42" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_42'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_5" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_5'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_50" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_50'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_6" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_6'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_7" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_7'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionStaticSwitchParameter Name="MaterialExpressionStaticSwitchParameter_0" ExportPath="/Script/Engine.MaterialExpressionStaticSwitchParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionStaticSwitchParameter_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionStaticSwitchParameter Name="MaterialExpressionStaticSwitchParameter_1" ExportPath="/Script/Engine.MaterialExpressionStaticSwitchParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionStaticSwitchParameter_1'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionStaticSwitchParameter Name="MaterialExpressionStaticSwitchParameter_2" ExportPath="/Script/Engine.MaterialExpressionStaticSwitchParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionStaticSwitchParameter_2'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionStaticSwitchParameter Name="MaterialExpressionStaticSwitchParameter_3" ExportPath="/Script/Engine.MaterialExpressionStaticSwitchParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionStaticSwitchParameter_3'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureCoordinate Name="MaterialExpressionTextureCoordinate_0" ExportPath="/Script/Engine.MaterialExpressionTextureCoordinate'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionTextureCoordinate_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureCoordinate Name="MaterialExpressionTextureCoordinate_1" ExportPath="/Script/Engine.MaterialExpressionTextureCoordinate'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionTextureCoordinate_1'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureCoordinate Name="MaterialExpressionTextureCoordinate_2" ExportPath="/Script/Engine.MaterialExpressionTextureCoordinate'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionTextureCoordinate_2'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureCoordinate Name="MaterialExpressionTextureCoordinate_3" ExportPath="/Script/Engine.MaterialExpressionTextureCoordinate'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionTextureCoordinate_3'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureCoordinate Name="MaterialExpressionTextureCoordinate_4" ExportPath="/Script/Engine.MaterialExpressionTextureCoordinate'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionTextureCoordinate_4'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureSampleParameter2D Name="MaterialExpressionTextureSampleParameter2D_0" ExportPath="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureSampleParameter2D Name="MaterialExpressionTextureSampleParameter2D_1" ExportPath="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_1'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureSampleParameter2D Name="MaterialExpressionTextureSampleParameter2D_2" ExportPath="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_2'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureSampleParameter2D Name="MaterialExpressionTextureSampleParameter2D_3" ExportPath="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_3'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureSampleParameter2D Name="MaterialExpressionTextureSampleParameter2D_4" ExportPath="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_4'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionVectorParameter Name="MaterialExpressionVectorParameter_0" ExportPath="/Script/Engine.MaterialExpressionVectorParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionVectorParameter_0'"
+   End Object
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfoWithPrimitive Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   Begin Object Name="M_SlashTrail_MasterEditorOnlyData" ExportPath="/Script/Engine.MaterialEditorOnlyData'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:M_SlashTrail_MasterEditorOnlyData'"
+      EmissiveColor=(Expression="/Script/Engine.MaterialExpressionStaticSwitchParameter'M_SlashTrail_Master:MaterialExpressionStaticSwitchParameter_3'")
+      Opacity=(Expression="/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_1'")
+      Refraction=(Constant=0.000000,Expression="/Script/Engine.MaterialExpressionAdd'M_SlashTrail_Master:MaterialExpressionAdd_4'")
+      ExpressionCollection=(Expressions=("/Script/Engine.MaterialExpressionStaticSwitchParameter'M_SlashTrail_Master:MaterialExpressionStaticSwitchParameter_2'","/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_1'","/Script/Engine.MaterialExpressionAdd'M_SlashTrail_Master:MaterialExpressionAdd_4'","/Script/Engine.MaterialExpressionAdd'M_SlashTrail_Master:MaterialExpressionAdd_0'","/Script/Engine.MaterialExpressionParticleColor'M_SlashTrail_Master:MaterialExpressionParticleColor_0'","/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_0'","/Script/Engine.MaterialExpressionVectorParameter'M_SlashTrail_Master:MaterialExpressionVectorParameter_0'","/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_2'","/Script/Engine.MaterialExpressionPower'M_SlashTrail_Master:MaterialExpressionPower_2'","/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_3'","/Script/Engine.MaterialExpressionTextureSampleParameter2D'M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_0'","/Script/Engine.MaterialExpressionTextureSampleParameter2D'M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_1'","/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_5'","/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_0'","/Script/Engine.MaterialExpressionDynamicParameter'M_SlashTrail_Master:MaterialExpressionDynamicParameter_0'","/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_6'","/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_7'","/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_1'","/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_8'","/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_3'","/Script/Engine.MaterialExpressionTextureCoordinate'M_SlashTrail_Master:MaterialExpressionTextureCoordinate_0'","/Script/Engine.MaterialExpressionTextureSampleParameter2D'M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_2'","/Script/Engine.MaterialExpressionOneMinus'M_SlashTrail_Master:MaterialExpressionOneMinus_0'","/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_9'","/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_10'","/Script/Engine.MaterialExpressionAdd'M_SlashTrail_Master:MaterialExpressionAdd_3'","/Script/Engine.MaterialExpressionCurveAtlasRowParameter'M_SlashTrail_Master:MaterialExpressionCurveAtlasRowParameter_0'","/Script/Engine.MaterialExpressionStaticSwitchParameter'M_SlashTrail_Master:MaterialExpressionStaticSwitchParameter_0'","/Script/Engine.MaterialExpressionTextureCoordinate'M_SlashTrail_Master:MaterialExpressionTextureCoordinate_1'","/Script/Engine.MaterialExpressionTextureSampleParameter2D'M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_3'","/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_11'","/Script/Engine.MaterialExpressionStaticSwitchParameter'M_SlashTrail_Master:MaterialExpressionStaticSwitchParameter_1'","/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_12'","/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_13'","/Script/Engine.MaterialExpressionPower'M_SlashTrail_Master:MaterialExpressionPower_0'","/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_5'","/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_14'","/Script/Engine.MaterialExpressionAppendVector'M_SlashTrail_Master:MaterialExpressionAppendVector_0'","/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_6'","/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_7'","/Script/Engine.MaterialExpressionTextureCoordinate'M_SlashTrail_Master:MaterialExpressionTextureCoordinate_2'","/Script/Engine.MaterialExpressionAdd'M_SlashTrail_Master:MaterialExpressionAdd_8'","/Script/Engine.MaterialExpressionAppendVector'M_SlashTrail_Master:MaterialExpressionAppendVector_9'","/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_34'","/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_35'","/Script/Engine.MaterialExpressionPanner'M_SlashTrail_Master:MaterialExpressionPanner_3'","/Script/Engine.MaterialExpressionAppendVector'M_SlashTrail_Master:MaterialExpressionAppendVector_10'","/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_38'","/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_39'","/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_4'","/Script/Engine.MaterialExpressionAppendVector'M_SlashTrail_Master:MaterialExpressionAppendVector_11'","/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_40'","/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_41'","/Script/Engine.MaterialExpressionTextureSampleParameter2D'M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_4'","/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_15'","/Script/Engine.MaterialExpressionPower'M_SlashTrail_Master:MaterialExpressionPower_3'","/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_42'","/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_50'","/Script/Engine.MaterialExpressionAdd'M_SlashTrail_Master:MaterialExpressionAdd_1'","/Script/Engine.MaterialExpressionTextureCoordinate'M_SlashTrail_Master:MaterialExpressionTextureCoordinate_3'","/Script/Engine.MaterialExpressionAdd'M_SlashTrail_Master:MaterialExpressionAdd_2'","/Script/Engine.MaterialExpressionTextureCoordinate'M_SlashTrail_Master:MaterialExpressionTextureCoordinate_4'","/Script/Engine.MaterialExpressionStaticSwitchParameter'M_SlashTrail_Master:MaterialExpressionStaticSwitchParameter_3'"),EditorComments=("/Script/Engine.MaterialExpressionComment'M_SlashTrail_Master:MaterialExpressionComment_0'","/Script/Engine.MaterialExpressionComment'M_SlashTrail_Master:MaterialExpressionComment_1'","/Script/Engine.MaterialExpressionComment'M_SlashTrail_Master:MaterialExpressionComment_6'"))
+      ParameterGroupData(0)=(GroupName="None")
+      ParameterGroupData(1)=(GroupName="None")
+      ParameterGroupData(2)=(GroupName="None")
+      ParameterGroupData(3)=(GroupName="None")
+      ParameterGroupData(4)=(GroupName="None")
+      ParameterGroupData(5)=(GroupName="None")
+      ParameterGroupData(6)=(GroupName="None")
+      ParameterGroupData(7)=(GroupName="None")
+      ParameterGroupData(8)=(GroupName="None")
+      ParameterGroupData(9)=(GroupName="None")
+      ParameterGroupData(10)=(GroupName="Texture")
+      ParameterGroupData(11)=(GroupName="None")
+      ParameterGroupData(12)=(GroupName="Texture")
+      ParameterGroupData(13)=(GroupName="Texture")
+      ParameterGroupData(14)=(GroupName="Texture")
+      ParameterGroupData(15)=(GroupName="Distort_00")
+      ParameterGroupData(16)=(GroupName="Distort_00")
+      ParameterGroupData(17)=(GroupName="Distort_00")
+      ParameterGroupData(18)=(GroupName="Distort_00")
+      ParameterGroupData(19)=(GroupName="Distort_00")
+      ParameterGroupData(20)=(GroupName="Distort_00")
+      ParameterGroupData(21)=(GroupName="Distort_00")
+      ParameterGroupData(22)=(GroupName="Distort_00")
+      ParameterGroupData(23)=(GroupName="Distort_00")
+      ParameterGroupData(24)=(GroupName="None")
+   End Object
+   Begin Object Name="MaterialExpressionAdd_0" ExportPath="/Script/Engine.MaterialExpressionAdd'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionAdd_0'"
+      A=(Expression="/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_2'")
+      B=(Expression="/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_0'")
+      MaterialExpressionEditorX=48
+      MaterialExpressionEditorY=64
+      MaterialExpressionGuid=1D560F054A913E87BF87EBB69EB611FE
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionAdd_1" ExportPath="/Script/Engine.MaterialExpressionAdd'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionAdd_1'"
+      A=(Expression="/Script/Engine.MaterialExpressionTextureCoordinate'M_SlashTrail_Master:MaterialExpressionTextureCoordinate_3'")
+      B=(Expression="/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_15'")
+      MaterialExpressionEditorX=-1840
+      MaterialExpressionEditorY=16
+      MaterialExpressionGuid=FDBBC04F40DC44959F76AD902934BDF3
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionAdd_2" ExportPath="/Script/Engine.MaterialExpressionAdd'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionAdd_2'"
+      A=(Expression="/Script/Engine.MaterialExpressionTextureCoordinate'M_SlashTrail_Master:MaterialExpressionTextureCoordinate_4'")
+      B=(Expression="/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_15'")
+      MaterialExpressionEditorX=-1520
+      MaterialExpressionEditorY=-992
+      MaterialExpressionGuid=FDBBC04F40DC44959F76AD902934BDF3
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionAdd_3" ExportPath="/Script/Engine.MaterialExpressionAdd'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionAdd_3'"
+      A=(Expression="/Script/Engine.MaterialExpressionTextureSampleParameter2D'M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_1'",OutputIndex=1,Mask=1,MaskR=1)
+      B=(Expression="/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_9'")
+      MaterialExpressionEditorX=-416
+      MaterialExpressionEditorY=-432
+      MaterialExpressionGuid=8195399B42D82ACB5E98509ED757A368
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionAdd_4" ExportPath="/Script/Engine.MaterialExpressionAdd'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionAdd_4'"
+      A=(Expression="/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_5'")
+      MaterialExpressionEditorX=-192
+      MaterialExpressionEditorY=768
+      MaterialExpressionGuid=713AD73043A9D42888A1A19F6E161CE1
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionAdd_8" ExportPath="/Script/Engine.MaterialExpressionAdd'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionAdd_8'"
+      A=(Expression="/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_4'")
+      B=(Expression="/Script/Engine.MaterialExpressionAppendVector'M_SlashTrail_Master:MaterialExpressionAppendVector_9'")
+      MaterialExpressionEditorX=-3040
+      MaterialExpressionGuid=EE2B51CF4112CF85EC94C5925A3CEBAD
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionAppendVector_0" ExportPath="/Script/Engine.MaterialExpressionAppendVector'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionAppendVector_0'"
+      A=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_6'")
+      B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_7'")
+      MaterialExpressionEditorX=-2143
+      MaterialExpressionEditorY=763
+      MaterialExpressionGuid=F70A2A684669AEF99ECDFBB25584D10F
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionAppendVector_10" ExportPath="/Script/Engine.MaterialExpressionAppendVector'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionAppendVector_10'"
+      A=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_38'")
+      B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_39'")
+      MaterialExpressionEditorX=-3456
+      MaterialExpressionEditorY=96
+      MaterialExpressionGuid=F5B8AC694EF35B1CBD4BEE8EB146FA6E
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionAppendVector_11" ExportPath="/Script/Engine.MaterialExpressionAppendVector'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionAppendVector_11'"
+      A=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_40'")
+      B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_41'")
+      MaterialExpressionEditorX=-2800
+      MaterialExpressionEditorY=96
+      MaterialExpressionGuid=F5B8AC694EF35B1CBD4BEE8EB146FA6E
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionAppendVector_9" ExportPath="/Script/Engine.MaterialExpressionAppendVector'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionAppendVector_9'"
+      A=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_34'")
+      B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_35'")
+      MaterialExpressionEditorX=-3136
+      MaterialExpressionEditorY=96
+      MaterialExpressionGuid=F5B8AC694EF35B1CBD4BEE8EB146FA6E
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionComment_0" ExportPath="/Script/Engine.MaterialExpressionComment'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionComment_0'"
+      SizeX=757
+      SizeY=625
+      Text="refraction\\"
+      MaterialExpressionEditorX=-784
+      MaterialExpressionEditorY=672
+      MaterialExpressionGuid=077C7FFE4571DDA5788C86B946E1327F
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionComment_1" ExportPath="/Script/Engine.MaterialExpressionComment'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionComment_1'"
+      SizeX=1725
+      SizeY=604
+      Text="Use Color Curve"
+      MaterialExpressionEditorX=-1426
+      MaterialExpressionEditorY=-642
+      MaterialExpressionGuid=0EF327D54A9752C3D8D6558C7540B4E1
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionComment_6" ExportPath="/Script/Engine.MaterialExpressionComment'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionComment_6'"
+      SizeX=1696
+      SizeY=368
+      Text="00_Distort"
+      MaterialExpressionEditorX=-3648
+      MaterialExpressionEditorY=-48
+      MaterialExpressionGuid=E65C444946286F63D017B18ABF51DB86
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionCurveAtlasRowParameter_0" ExportPath="/Script/Engine.MaterialExpressionCurveAtlasRowParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionCurveAtlasRowParameter_0'"
+      Curve="/Script/Engine.CurveLinearColor'/Game/SlashTrail_SoftTofu/Resource/ColorCurve/CC_DarkSlash.CC_DarkSlash'"
+      Atlas="/Script/Engine.CurveLinearColorAtlas'/Game/SlashTrail_SoftTofu/Resource/ColorCurve/CA_C_SlashTrail.CA_C_SlashTrail'"
+      InputTime=(Expression="/Script/Engine.MaterialExpressionAdd'M_SlashTrail_Master:MaterialExpressionAdd_3'")
+      ParameterName="ColorCurve"
+      ExpressionGUID=888813744F53017B4E88B493B4303FE7
+      MaterialExpressionEditorX=-144
+      MaterialExpressionEditorY=-592
+      MaterialExpressionGuid=D42449224FD798F3E6F9529835CCB4D6
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionDynamicParameter_0" ExportPath="/Script/Engine.MaterialExpressionDynamicParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionDynamicParameter_0'"
+      ParamNames(0)="mul_Refraction"
+      MaterialExpressionEditorX=-576
+      MaterialExpressionEditorY=1024
+      MaterialExpressionGuid=B1E4830B483F083A16C5D2B861AD30FD
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+      Outputs(0)=(OutputName="mul_Refraction")
+      Outputs(1)=(OutputName="Param2")
+      Outputs(2)=(OutputName="Param3")
+      Outputs(3)=(OutputName="Param4")
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_0" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_0'"
+      A=(Expression="/Script/Engine.MaterialExpressionParticleColor'M_SlashTrail_Master:MaterialExpressionParticleColor_0'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+      B=(Expression="/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_12'")
+      MaterialExpressionEditorX=-240
+      MaterialExpressionEditorY=80
+      MaterialExpressionGuid=BC01082B4CF000AB531FADA1A7E48BD5
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+      bCollapsed=False
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_1" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_1'"
+      A=(Expression="/Script/Engine.MaterialExpressionParticleColor'M_SlashTrail_Master:MaterialExpressionParticleColor_0'",OutputIndex=4,Mask=1,MaskA=1)
+      B=(Expression="/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_3'")
+      MaterialExpressionEditorX=-144
+      MaterialExpressionEditorY=320
+      MaterialExpressionGuid=4F8A24444728936B25063C86A76791A9
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_10" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_10'"
+      A=(Expression="/Script/Engine.MaterialExpressionOneMinus'M_SlashTrail_Master:MaterialExpressionOneMinus_0'")
+      B=(Expression="/Script/Engine.MaterialExpressionOneMinus'M_SlashTrail_Master:MaterialExpressionOneMinus_0'")
+      MaterialExpressionEditorX=-720
+      MaterialExpressionEditorY=-256
+      MaterialExpressionGuid=D9D3974D41626DAA7E71EDBCC2AA3B65
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_11" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_11'"
+      A=(Expression="/Script/Engine.MaterialExpressionTextureSampleParameter2D'M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_0'",OutputIndex=1,Mask=1,MaskR=1)
+      B=(Expression="/Script/Engine.MaterialExpressionTextureSampleParameter2D'M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_3'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+      MaterialExpressionEditorX=-1343
+      MaterialExpressionEditorY=444
+      MaterialExpressionGuid=DD5DC6A44546CFD0FE49F3841BA26861
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+      bCollapsed=False
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_12" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_12'"
+      A=(Expression="/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_7'")
+      B=(Expression="/Script/Engine.MaterialExpressionStaticSwitchParameter'M_SlashTrail_Master:MaterialExpressionStaticSwitchParameter_1'")
+      MaterialExpressionEditorX=-592
+      MaterialExpressionEditorY=160
+      MaterialExpressionGuid=64E6F52F45CDFECA55B795A607197D2D
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_13" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_13'"
+      A=(Expression="/Script/Engine.MaterialExpressionVectorParameter'M_SlashTrail_Master:MaterialExpressionVectorParameter_0'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+      B=(Expression="/Script/Engine.MaterialExpressionPower'M_SlashTrail_Master:MaterialExpressionPower_0'")
+      MaterialExpressionEditorX=21
+      MaterialExpressionEditorY=-864
+      MaterialExpressionGuid=D0E92E6C4F21276A0582B187A34EBCF9
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_14" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_14'"
+      A=(Expression="/Script/Engine.MaterialExpressionTextureCoordinate'M_SlashTrail_Master:MaterialExpressionTextureCoordinate_1'")
+      B=(Expression="/Script/Engine.MaterialExpressionAppendVector'M_SlashTrail_Master:MaterialExpressionAppendVector_0'")
+      MaterialExpressionEditorX=-1949
+      MaterialExpressionEditorY=691
+      MaterialExpressionGuid=C477C0894F969C319460488F48E1E766
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_15" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_15'"
+      A=(Expression="/Script/Engine.MaterialExpressionTextureSampleParameter2D'M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_4'",OutputIndex=1,Mask=1,MaskR=1)
+      B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_50'")
+      MaterialExpressionEditorX=-2096
+      MaterialExpressionEditorY=16
+      MaterialExpressionGuid=35BDF12E495DA0B07F667AA1B5F85260
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_2" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_2'"
+      A=(Expression="/Script/Engine.MaterialExpressionVectorParameter'M_SlashTrail_Master:MaterialExpressionVectorParameter_0'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+      B=(Expression="/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_8'")
+      MaterialExpressionEditorX=-592
+      MaterialExpressionEditorY=-1040
+      MaterialExpressionGuid=AA991BC149EC42DFBEC4EC9DDF84C273
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_3" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_3'"
+      A=(Expression="/Script/Engine.MaterialExpressionPower'M_SlashTrail_Master:MaterialExpressionPower_2'")
+      B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_3'")
+      ConstB=4.000000
+      MaterialExpressionEditorX=-368
+      MaterialExpressionEditorY=432
+      MaterialExpressionGuid=78E7ED6248E5DDF7DE1B849C46C84EBB
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_4" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_4'"
+      A=(Expression="/Script/Engine.MaterialExpressionTextureCoordinate'M_SlashTrail_Master:MaterialExpressionTextureCoordinate_2'")
+      B=(Expression="/Script/Engine.MaterialExpressionAppendVector'M_SlashTrail_Master:MaterialExpressionAppendVector_10'")
+      MaterialExpressionEditorX=-3344
+      MaterialExpressionGuid=3A1B552641E6C2782820F4BF429CB6BC
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_5" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_5'"
+      A=(Expression="/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_6'")
+      B=(Expression="/Script/Engine.MaterialExpressionDynamicParameter'M_SlashTrail_Master:MaterialExpressionDynamicParameter_0'",Mask=1,MaskR=1)
+      MaterialExpressionEditorX=-352
+      MaterialExpressionEditorY=736
+      MaterialExpressionGuid=88FF5DFC4900C1CB2215D4931CE32C64
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_6" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_6'"
+      A=(Expression="/Script/Engine.MaterialExpressionPower'M_SlashTrail_Master:MaterialExpressionPower_2'")
+      B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_0'")
+      ConstB=14.000000
+      MaterialExpressionEditorX=-560
+      MaterialExpressionEditorY=768
+      MaterialExpressionGuid=39F713294EBCEB1158846A9381FE9878
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_7" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_7'"
+      A=(Expression="/Script/Engine.MaterialExpressionTextureSampleParameter2D'M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_0'",OutputIndex=1,Mask=1,MaskR=1)
+      B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_1'")
+      ConstB=0.010000
+      MaterialExpressionEditorX=-720
+      MaterialExpressionEditorY=80
+      MaterialExpressionGuid=5F59AA234CADDBC9A102C7963A8DD0F9
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_8" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_8'"
+      A=(Expression="/Script/Engine.MaterialExpressionTextureSampleParameter2D'M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_1'",OutputIndex=1,Mask=1,MaskR=1)
+      B=(Expression="/Script/Engine.MaterialExpressionTextureSampleParameter2D'M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_1'",OutputIndex=1,Mask=1,MaskR=1)
+      MaterialExpressionEditorX=-791
+      MaterialExpressionEditorY=-981
+      MaterialExpressionGuid=DACD0ADB41951F9931CBD49F1B8AD582
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_9" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionMultiply_9'"
+      A=(Expression="/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_10'")
+      ConstB=0.759809
+      MaterialExpressionEditorX=-592
+      MaterialExpressionEditorY=-272
+      MaterialExpressionGuid=AEC8B97542EED125BF5ABFA3D22BA009
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionOneMinus_0" ExportPath="/Script/Engine.MaterialExpressionOneMinus'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionOneMinus_0'"
+      Input=(Expression="/Script/Engine.MaterialExpressionTextureSampleParameter2D'M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_2'",OutputIndex=1,Mask=1,MaskR=1)
+      MaterialExpressionEditorX=-864
+      MaterialExpressionEditorY=-256
+      MaterialExpressionGuid=56E4C8DC433ADAA57DAFCDACE869718C
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+      bCollapsed=False
+   End Object
+   Begin Object Name="MaterialExpressionPanner_3" ExportPath="/Script/Engine.MaterialExpressionPanner'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionPanner_3'"
+      Coordinate=(Expression="/Script/Engine.MaterialExpressionAdd'M_SlashTrail_Master:MaterialExpressionAdd_8'")
+      Speed=(Expression="/Script/Engine.MaterialExpressionAppendVector'M_SlashTrail_Master:MaterialExpressionAppendVector_11'")
+      MaterialExpressionEditorX=-2704
+      MaterialExpressionGuid=D73DD1874B2A52E8BC6C5E90604E577F
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionParticleColor_0" ExportPath="/Script/Engine.MaterialExpressionParticleColor'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionParticleColor_0'"
+      MaterialExpressionEditorX=-448
+      MaterialExpressionEditorY=64
+      MaterialExpressionGuid=BC9CD0CB4D6975A4430BBCBBD8BED9FE
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionPower_0" ExportPath="/Script/Engine.MaterialExpressionPower'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionPower_0'"
+      Base=(Expression="/Script/Engine.MaterialExpressionTextureSampleParameter2D'M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_3'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+      Exponent=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_5'")
+      ConstExponent=8.000000
+      MaterialExpressionEditorX=-400
+      MaterialExpressionEditorY=-816
+      MaterialExpressionGuid=6B5D982C4C826B3600805D9801FD270D
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionPower_2" ExportPath="/Script/Engine.MaterialExpressionPower'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionPower_2'"
+      Base=(Expression="/Script/Engine.MaterialExpressionTextureSampleParameter2D'M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_0'",OutputIndex=1,Mask=1,MaskR=1)
+      ConstExponent=0.500000
+      MaterialExpressionEditorX=-752
+      MaterialExpressionEditorY=432
+      MaterialExpressionGuid=61F954244E4488C68581FFA3F42D766D
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionPower_3" ExportPath="/Script/Engine.MaterialExpressionPower'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionPower_3'"
+      Base=(Expression="/Script/Engine.MaterialExpressionTextureSampleParameter2D'M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_4'",OutputIndex=1,Mask=1,MaskR=1)
+      Exponent=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_SlashTrail_Master:MaterialExpressionScalarParameter_42'")
+      MaterialExpressionEditorX=-2272
+      MaterialExpressionEditorY=16
+      MaterialExpressionGuid=E87494904E13DF15CD69F19475E0066F
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_0" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_0'"
+      DefaultValue=14.000000
+      ParameterName="mul_Refraction"
+      ExpressionGUID=1A67E8EB4CBB8A193A8C22B02A8900F4
+      MaterialExpressionEditorX=-736
+      MaterialExpressionEditorY=896
+      MaterialExpressionGuid=7E440260461C15F4C30A19AD72342B85
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_1" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_1'"
+      DefaultValue=1.000000
+      ParameterName="mul_Basic"
+      ExpressionGUID=04A857114E605AA22AF571A9F94E25F0
+      MaterialExpressionEditorX=-960
+      MaterialExpressionEditorY=16
+      MaterialExpressionGuid=6D454130420EA3A81792BB9887DB2814
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_3" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_3'"
+      DefaultValue=4.000000
+      ParameterName="mul_Opacity"
+      ExpressionGUID=D357C9E84F29FF0944C92E9221B031C6
+      MaterialExpressionEditorX=-576
+      MaterialExpressionEditorY=544
+      MaterialExpressionGuid=0D6CAF6B4BC23915306DD0B6BC2ECC90
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_34" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_34'"
+      ParameterName="U_pos_00_Distort"
+      ExpressionGUID=E42B5C05452F894F89566981DBBD360E
+      Group="Distort_00"
+      MaterialExpressionEditorX=-3312
+      MaterialExpressionEditorY=96
+      MaterialExpressionGuid=DA9A2FF94F7071429EB2909E52679BBB
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_35" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_35'"
+      ParameterName="V_pos_00_Distort"
+      ExpressionGUID=1D598ECC4AA3A6A01E32B98EB7598A91
+      Group="Distort_00"
+      MaterialExpressionEditorX=-3312
+      MaterialExpressionEditorY=192
+      MaterialExpressionGuid=DA9A2FF94F7071429EB2909E52679BBB
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_38" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_38'"
+      DefaultValue=2.000000
+      ParameterName="U_TexC_00_Distort"
+      ExpressionGUID=A15AC30944B7BBC9D593959DD4265760
+      Group="Distort_00"
+      MaterialExpressionEditorX=-3632
+      MaterialExpressionEditorY=80
+      MaterialExpressionGuid=DA9A2FF94F7071429EB2909E52679BBB
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_39" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_39'"
+      DefaultValue=2.000000
+      ParameterName="V_TexC_00_Distort"
+      ExpressionGUID=B577A32A44D562E290B145963F9E852E
+      Group="Distort_00"
+      MaterialExpressionEditorX=-3632
+      MaterialExpressionEditorY=176
+      MaterialExpressionGuid=DA9A2FF94F7071429EB2909E52679BBB
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_40" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_40'"
+      DefaultValue=2.000000
+      ParameterName="U_Speed_00_Distort"
+      ExpressionGUID=6E22629F457CF8B988A1138A86EF9EA5
+      Group="Distort_00"
+      MaterialExpressionEditorX=-2992
+      MaterialExpressionEditorY=96
+      MaterialExpressionGuid=DA9A2FF94F7071429EB2909E52679BBB
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_41" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_41'"
+      DefaultValue=1.000000
+      ParameterName="V_Speed_00_Distort"
+      ExpressionGUID=D64BBBA24E4AC5D316F8C5BA830DEAEA
+      Group="Distort_00"
+      MaterialExpressionEditorX=-2992
+      MaterialExpressionEditorY=192
+      MaterialExpressionGuid=DA9A2FF94F7071429EB2909E52679BBB
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_42" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_42'"
+      DefaultValue=2.000000
+      ParameterName="Exp_00_Distort"
+      ExpressionGUID=238FCB0C41558133BEAB3581D6DF98B0
+      Group="Distort_00"
+      MaterialExpressionEditorX=-2336
+      MaterialExpressionEditorY=128
+      MaterialExpressionGuid=6F77FDDD400DAAFED16B448E166B8C2C
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_5" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_5'"
+      DefaultValue=8.000000
+      ParameterName="Pow_Texture"
+      ExpressionGUID=A8BCB21E45C546C56B26BB9F055D401C
+      Group="Texture"
+      MaterialExpressionEditorX=-617
+      MaterialExpressionEditorY=-819
+      MaterialExpressionGuid=089F98134D254265FACA55AEE056FECB
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_50" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_50'"
+      ParameterName="Mul_00_Distort"
+      ExpressionGUID=963EB08847B30B33146450A46CFDD338
+      Group="Distort_00"
+      MaterialExpressionEditorX=-2160
+      MaterialExpressionEditorY=128
+      MaterialExpressionGuid=6F77FDDD400DAAFED16B448E166B8C2C
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_6" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_6'"
+      DefaultValue=2.000000
+      ParameterName="Ucoord_Texture"
+      ExpressionGUID=4F1B016B4B6C593A0C3311B6A65A8940
+      Group="Texture"
+      MaterialExpressionEditorX=-2361
+      MaterialExpressionEditorY=773
+      MaterialExpressionGuid=CF0E158341FB62741C99DEB2020E1D2A
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_7" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionScalarParameter_7'"
+      DefaultValue=2.000000
+      ParameterName="Vcoord_Texture"
+      ExpressionGUID=021A894C4CCB5E0F71381E87A671AD0C
+      Group="Texture"
+      MaterialExpressionEditorX=-2352
+      MaterialExpressionEditorY=880
+      MaterialExpressionGuid=CF0E158341FB62741C99DEB2020E1D2A
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionStaticSwitchParameter_0" ExportPath="/Script/Engine.MaterialExpressionStaticSwitchParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionStaticSwitchParameter_0'"
+      A=(Expression="/Script/Engine.MaterialExpressionCurveAtlasRowParameter'M_SlashTrail_Master:MaterialExpressionCurveAtlasRowParameter_0'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+      B=(Expression="/Script/Engine.MaterialExpressionAdd'M_SlashTrail_Master:MaterialExpressionAdd_0'")
+      ParameterName="Use_ColorCurve"
+      ExpressionGUID=CD09302647AFBF898AFB3AB8DB83C4EC
+      MaterialExpressionEditorX=80
+      MaterialExpressionEditorY=-352
+      MaterialExpressionGuid=E796F9364E1659358B9F94B38E33684F
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionStaticSwitchParameter_1" ExportPath="/Script/Engine.MaterialExpressionStaticSwitchParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionStaticSwitchParameter_1'"
+      A=(Expression="/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_11'")
+      B=(Expression="/Script/Engine.MaterialExpressionTextureSampleParameter2D'M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_0'",OutputIndex=1,Mask=1,MaskR=1)
+      ParameterName="Use_Multiply_Texture"
+      ExpressionGUID=737D97644B47C61F42D522BE59802C01
+      MaterialExpressionEditorX=-1136
+      MaterialExpressionEditorY=448
+      MaterialExpressionGuid=FCBE523441B136462D24DF841B5915D0
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionStaticSwitchParameter_2" ExportPath="/Script/Engine.MaterialExpressionStaticSwitchParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionStaticSwitchParameter_2'"
+      A=(Expression="/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_13'")
+      B=(Expression="/Script/Engine.MaterialExpressionStaticSwitchParameter'M_SlashTrail_Master:MaterialExpressionStaticSwitchParameter_0'")
+      ParameterName="Use_Texture_Emssive"
+      ExpressionGUID=B494B22B461F59288EF7D0B62CEB2AD6
+      MaterialExpressionEditorX=160
+      MaterialExpressionEditorY=-864
+      MaterialExpressionGuid=8067D4944175B0979E84F6B326588E90
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionStaticSwitchParameter_3" ExportPath="/Script/Engine.MaterialExpressionStaticSwitchParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionStaticSwitchParameter_3'"
+      A=(Expression="/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_0'")
+      B=(Expression="/Script/Engine.MaterialExpressionStaticSwitchParameter'M_SlashTrail_Master:MaterialExpressionStaticSwitchParameter_2'")
+      ParameterName="Use_Basic"
+      ExpressionGUID=FEEDF36841DB5A33B192C99E51BD502A
+      MaterialExpressionEditorX=448
+      MaterialExpressionEditorY=-125
+      MaterialExpressionGuid=AB389FE34EE21F36BD00079322EB148C
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionTextureCoordinate_0" ExportPath="/Script/Engine.MaterialExpressionTextureCoordinate'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionTextureCoordinate_0'"
+      UTiling=2.000000
+      VTiling=2.000000
+      MaterialExpressionEditorX=-1376
+      MaterialExpressionEditorY=-304
+      MaterialExpressionGuid=C261ED9E4587501E284929BD356EE1A8
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionTextureCoordinate_1" ExportPath="/Script/Engine.MaterialExpressionTextureCoordinate'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionTextureCoordinate_1'"
+      MaterialExpressionEditorX=-2208
+      MaterialExpressionEditorY=608
+      MaterialExpressionGuid=C261ED9E4587501E284929BD356EE1A8
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionTextureCoordinate_2" ExportPath="/Script/Engine.MaterialExpressionTextureCoordinate'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionTextureCoordinate_2'"
+      MaterialExpressionEditorX=-3520
+      MaterialExpressionGuid=BF5854A04707772D732468A8F70E03E9
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionTextureCoordinate_3" ExportPath="/Script/Engine.MaterialExpressionTextureCoordinate'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionTextureCoordinate_3'"
+      MaterialExpressionEditorX=-2144
+      MaterialExpressionEditorY=-176
+      MaterialExpressionGuid=56586FB04D5B703BFD58AB9D8BE20DB6
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionTextureCoordinate_4" ExportPath="/Script/Engine.MaterialExpressionTextureCoordinate'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionTextureCoordinate_4'"
+      MaterialExpressionEditorX=-1840
+      MaterialExpressionEditorY=-1040
+      MaterialExpressionGuid=56586FB04D5B703BFD58AB9D8BE20DB6
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionTextureSampleParameter2D_0" ExportPath="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_0'"
+      ParameterName="T_Basic"
+      ExpressionGUID=575A64DA46CB107DDE1E2E88BF4A7C9F
+      Coordinates=(Expression="/Script/Engine.MaterialExpressionAdd'M_SlashTrail_Master:MaterialExpressionAdd_1'")
+      SamplerSource=SSM_Clamp_WorldGroupSettings
+      Texture="/Script/Engine.Texture2D'/Game/SlashTrail_SoftTofu/Resource/Texture/T_slash_Ribbon.T_slash_Ribbon'"
+      MaterialExpressionEditorX=-1584
+      MaterialExpressionEditorY=32
+      MaterialExpressionGuid=DEE5C16643524207C2CE29AC69F5F691
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionTextureSampleParameter2D_1" ExportPath="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_1'"
+      ParameterName="Emissive"
+      ExpressionGUID=1C6F0EF84CA33EB39DF3339D50A427BB
+      Coordinates=(Expression="/Script/Engine.MaterialExpressionAdd'M_SlashTrail_Master:MaterialExpressionAdd_2'")
+      Texture="/Script/Engine.Texture2D'/Game/SlashTrail_SoftTofu/Resource/Texture/T_slash_Ribbon_01.T_slash_Ribbon_01'"
+      MaterialExpressionEditorX=-1079
+      MaterialExpressionEditorY=-981
+      MaterialExpressionGuid=CC1942FE4A50B72F743524A5298D90BC
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionTextureSampleParameter2D_2" ExportPath="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_2'"
+      ParameterName="mul"
+      ExpressionGUID=1D32C9F64A27D2F9D5E7C590886CE092
+      Coordinates=(Expression="/Script/Engine.MaterialExpressionTextureCoordinate'M_SlashTrail_Master:MaterialExpressionTextureCoordinate_0'")
+      Texture="/Script/Engine.Texture2D'/Game/SlashTrail_SoftTofu/Resource/Texture/T_CloudTiled_03_M.T_CloudTiled_03_M'"
+      MaterialExpressionEditorX=-1088
+      MaterialExpressionEditorY=-336
+      MaterialExpressionGuid=540D6A214B2076FEC77CD78A25BA50A9
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionTextureSampleParameter2D_3" ExportPath="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_3'"
+      ParameterName="T_Texture"
+      ExpressionGUID=DC3FB06B430A5AB87E5D24AF6BA753A2
+      Group="Texture"
+      Coordinates=(Expression="/Script/Engine.MaterialExpressionMultiply'M_SlashTrail_Master:MaterialExpressionMultiply_14'")
+      Texture="/Script/Engine.Texture2D'/Game/SlashTrail_SoftTofu/Resource/Texture/T_Ice_01.T_Ice_01'"
+      MaterialExpressionEditorX=-1632
+      MaterialExpressionEditorY=608
+      MaterialExpressionGuid=540D6A214B2076FEC77CD78A25BA50A9
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionTextureSampleParameter2D_4" ExportPath="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionTextureSampleParameter2D_4'"
+      ParameterName="Tex_00_Distort"
+      ExpressionGUID=B2AECB64496D44B49BFEE681905AB7B8
+      Group="Distort_00"
+      Coordinates=(Expression="/Script/Engine.MaterialExpressionPanner'M_SlashTrail_Master:MaterialExpressionPanner_3'")
+      Texture="/Script/Engine.Texture2D'/Game/SlashTrail_SoftTofu/Resource/Texture/T_CloudTiled_03_M.T_CloudTiled_03_M'"
+      MaterialExpressionEditorX=-2544
+      MaterialExpressionGuid=C0A887964AE30A5DC1E6CC8D79F96A1F
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="MaterialExpressionVectorParameter_0" ExportPath="/Script/Engine.MaterialExpressionVectorParameter'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:MaterialExpressionVectorParameter_0'"
+      DefaultValue=(R=1555.000000,G=5.363320,B=62.975647,A=1.000000)
+      ParameterName="emissive color"
+      ExpressionGUID=869CCE0546B16927D08673A659410EE2
+      MaterialExpressionEditorX=-951
+      MaterialExpressionEditorY=-1205
+      MaterialExpressionGuid=A803703247A536ED47A112A54CD7F8F2
+      Material="/Script/Engine.Material'M_SlashTrail_Master'"
+   End Object
+   Begin Object Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   BlendMode=BLEND_Translucent
+   ShadingModel=MSM_Unlit
+   ShadingModels=(ShadingModelField=1)
+   TwoSided=True
+   bUsedWithNiagaraSprites=True
+   bUsedWithNiagaraRibbons=True
+   bUsesDistortion=True
+   bRootNodeOverridesDefaultDistortion=True
+   EditorX=752
+   EditorY=-192
+   bCanMaskedBeAssumedOpaque=True
+   RefractionMethod=RM_IndexOfRefraction
+   PixelDepthOffsetMode=PDOM_Legacy
+   StateId=CD4E1BD54DCEA53D584B3E841E7F3316
+   ReferencedTextureGuids(0)=261D63444243681B2AAC9E9C3519E08D
+   ReferencedTextureGuids(1)=39A6C7484C9C543A2ABE3B954A000D9D
+   ReferencedTextureGuids(2)=655AA26E4DE6467908CE0B848269042B
+   EditorOnlyData="/Script/Engine.MaterialEditorOnlyData'M_SlashTrail_MasterEditorOnlyData'"
+   TextureStreamingDataVersion=1
+   TextureStreamingData(0)=(SamplingScale=2.000000,UVChannelIndex=0,TextureName="T_CloudTiled_03_M",TextureReference="/Game/SlashTrail_SoftTofu/Resource/Texture/T_CloudTiled_03_M.T_CloudTiled_03_M")
+   TextureStreamingData(1)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_slash_Ribbon",TextureReference="/Game/SlashTrail_SoftTofu/Resource/Texture/T_slash_Ribbon.T_slash_Ribbon")
+   TextureStreamingData(2)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_slash_Ribbon_01",TextureReference="/Game/SlashTrail_SoftTofu/Resource/Texture/T_slash_Ribbon_01.T_slash_Ribbon_01")
+   ThumbnailInfo="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'SceneThumbnailInfoWithPrimitive_0'"
+   ParameterOverviewExpansion=(("-12Global", True))
+   LightingGuid=45D6E68942400CFDC9FECB9E59F5C93A
+End Object

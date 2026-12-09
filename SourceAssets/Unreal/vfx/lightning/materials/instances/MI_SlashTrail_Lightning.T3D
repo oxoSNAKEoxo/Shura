@@ -1,0 +1,27 @@
+Begin Object Class=/Script/Engine.MaterialInstanceConstant Name="MI_SlashTrail_Lightning" ExportPath="/Script/Engine.MaterialInstanceConstant'/Game/SlashTrail_SoftTofu/Material/SlashTrail/Instances/MI_SlashTrail_Lightning.MI_SlashTrail_Lightning'"
+   Begin Object Class=/Script/Engine.MaterialInstanceEditorOnlyData Name="MI_SlashTrail_LightningEditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/SlashTrail_SoftTofu/Material/SlashTrail/Instances/MI_SlashTrail_Lightning.MI_SlashTrail_Lightning:MI_SlashTrail_LightningEditorOnlyData'"
+   End Object
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfoWithPrimitive Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/SlashTrail_SoftTofu/Material/SlashTrail/Instances/MI_SlashTrail_Lightning.MI_SlashTrail_Lightning:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   Begin Object Name="MI_SlashTrail_LightningEditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/SlashTrail_SoftTofu/Material/SlashTrail/Instances/MI_SlashTrail_Lightning.MI_SlashTrail_Lightning:MI_SlashTrail_LightningEditorOnlyData'"
+   End Object
+   Begin Object Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/SlashTrail_SoftTofu/Material/SlashTrail/Instances/MI_SlashTrail_Lightning.MI_SlashTrail_Lightning:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   ParameterStateId=1541E6D946D99A17C4AACE9EB65E064B
+   Parent="/Script/Engine.Material'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master'"
+   ScalarParameterValues(0)=(ParameterInfo=(Name="mul_Basic"),ParameterValue=0.050000,ExpressionGUID=04A857114E605AA22AF571A9F94E25F0)
+   ScalarParameterValues(1)=(ParameterInfo=(Name="mul_Opacity"),ParameterValue=1.000000,ExpressionGUID=D357C9E84F29FF0944C92E9221B031C6)
+   ScalarParameterValues(2)=(ParameterInfo=(Name="RefractionDepthBias"))
+   VectorParameterValues(0)=(ParameterInfo=(Name="emissive color"),ParameterValue=(R=555.000000,G=93.761101,B=15.000000,A=1.000000),ExpressionGUID=869CCE0546B16927D08673A659410EE2)
+   BasePropertyOverrides=(TwoSided=True,BlendMode=BLEND_Translucent,ShadingModel=MSM_Unlit,OpacityMaskClipValue=0.333300)
+   ReferencedTextureGuids(0)=261D63444243681B2AAC9E9C3519E08D
+   ReferencedTextureGuids(1)=39A6C7484C9C543A2ABE3B954A000D9D
+   ReferencedTextureGuids(2)=655AA26E4DE6467908CE0B848269042B
+   EditorOnlyData="/Script/Engine.MaterialInstanceEditorOnlyData'MI_SlashTrail_LightningEditorOnlyData'"
+   TextureStreamingDataVersion=1
+   TextureStreamingData(0)=(SamplingScale=2.000000,UVChannelIndex=0,TextureName="T_CloudTiled_03_M",TextureReference="/Game/SlashTrail_SoftTofu/Resource/Texture/T_CloudTiled_03_M.T_CloudTiled_03_M")
+   TextureStreamingData(1)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_slash_Ribbon",TextureReference="/Game/SlashTrail_SoftTofu/Resource/Texture/T_slash_Ribbon.T_slash_Ribbon")
+   TextureStreamingData(2)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_slash_Ribbon_01",TextureReference="/Game/SlashTrail_SoftTofu/Resource/Texture/T_slash_Ribbon_01.T_slash_Ribbon_01")
+   ThumbnailInfo="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'SceneThumbnailInfoWithPrimitive_0'"
+   LightingGuid=991EAAD6421BA5B9BFE02BA5D24B64B0
+End Object

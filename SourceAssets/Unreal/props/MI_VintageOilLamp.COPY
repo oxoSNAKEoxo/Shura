@@ -1,0 +1,35 @@
+Begin Object Class=/Script/Engine.MaterialInstanceConstant Name="MI_VintageOilLamp" ExportPath="/Script/Engine.MaterialInstanceConstant'/Game/Megascans/3D_Assets/VintageOilLamp/MI_VintageOilLamp.MI_VintageOilLamp'"
+   Begin Object Class=/Script/Engine.MaterialInstanceEditorOnlyData Name="MI_VintageOilLampEditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/Megascans/3D_Assets/VintageOilLamp/MI_VintageOilLamp.MI_VintageOilLamp:MI_VintageOilLampEditorOnlyData'"
+   End Object
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfoWithPrimitive Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/Megascans/3D_Assets/VintageOilLamp/MI_VintageOilLamp.MI_VintageOilLamp:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   Begin Object Name="MI_VintageOilLampEditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/Megascans/3D_Assets/VintageOilLamp/MI_VintageOilLamp.MI_VintageOilLamp:MI_VintageOilLampEditorOnlyData'"
+   End Object
+   Begin Object Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/Megascans/3D_Assets/VintageOilLamp/MI_VintageOilLamp.MI_VintageOilLamp:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   ParameterStateId=EC2271074D7CE87D10D2BCB42BBCCF81
+   Parent="/Script/Engine.Material'/Game/Masters/01_Masters/M_StandardMaster.M_StandardMaster'"
+   ScalarParameterValues(0)=(ParameterInfo=(Name="ALBEDO_Desaturation"),ParameterValue=1.000000,ExpressionGUID=CA885BF1475AB9E6FC1B75A7A27E0638)
+   ScalarParameterValues(1)=(ParameterInfo=(Name="ALBEDO_Intensity"),ParameterValue=4.000000,ExpressionGUID=83C6F75B4218A62FDE3F469526222A03)
+   ScalarParameterValues(2)=(ParameterInfo=(Name="ALBEDO_Overlay_Strength"),ParameterValue=0.700000,ExpressionGUID=5CB5FD904E4F2A51F5E470834AD6ADAD)
+   ScalarParameterValues(3)=(ParameterInfo=(Name="METALLIC_Strength"),ParameterValue=10.000000,ExpressionGUID=5FF7EFA8435F9BEBEE7F2D93FC19CA62)
+   ScalarParameterValues(4)=(ParameterInfo=(Name="ROUGHNESS_Strength"),ParameterValue=0.400000,ExpressionGUID=D67FBC724BB28C4FC8503880758A53F1)
+   ScalarParameterValues(5)=(ParameterInfo=(Name="RefractionDepthBias"))
+   VectorParameterValues(0)=(ParameterInfo=(Name="ALBEDO_Color_Overlay"),ParameterValue=(R=1.000000,G=0.505620,B=0.048941,A=1.000000),ExpressionGUID=A460F1824CEFCB4433CFB586A11282C6)
+   TextureParameterValues(0)=(ParameterInfo=(Name="ALBEDO"),ParameterValue="/Script/Engine.Texture2D'/Game/Megascans/3D_Assets/VintageOilLamp/T_VintageOilLamp_A.T_VintageOilLamp_A'",ExpressionGUID=72474A414C9478929EA61AA70DBFCD08)
+   TextureParameterValues(1)=(ParameterInfo=(Name="METALLIC"),ParameterValue="/Script/Engine.Texture2D'/Game/Megascans/3D_Assets/VintageOilLamp/T_VintageOilLamp_R.T_VintageOilLamp_R'",ExpressionGUID=5688A8B849450EE59AF48FA04F437516)
+   TextureParameterValues(2)=(ParameterInfo=(Name="NORMAL"),ParameterValue="/Script/Engine.Texture2D'/Game/Megascans/3D_Assets/VintageOilLamp/T_VintageOilLamp_N.T_VintageOilLamp_N'",ExpressionGUID=22A5F31A4915706E9DADBFB171C03A75)
+   TextureParameterValues(3)=(ParameterInfo=(Name="Roughness"),ParameterValue="/Script/Engine.Texture2D'/Game/Megascans/3D_Assets/VintageOilLamp/T_VintageOilLamp_R.T_VintageOilLamp_R'",ExpressionGUID=915F701C44213FB0434BCAA818CDE936)
+   BasePropertyOverrides=(OpacityMaskClipValue=0.333300)
+   ReferencedTextureGuids(0)=C006D76B4F8F04660F8190B023CDC1DB
+   ReferencedTextureGuids(1)=0D966A2F47B71724F463A8A82DF2EFDF
+   ReferencedTextureGuids(2)=27B8568740323938AABE008EFFE4988A
+   EditorOnlyData="/Script/Engine.MaterialInstanceEditorOnlyData'MI_VintageOilLampEditorOnlyData'"
+   TextureStreamingDataVersion=1
+   TextureStreamingData(0)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_VintageOilLamp_A",TextureReference="/Game/Megascans/3D_Assets/VintageOilLamp/T_VintageOilLamp_A.T_VintageOilLamp_A")
+   TextureStreamingData(1)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_VintageOilLamp_N",TextureReference="/Game/Megascans/3D_Assets/VintageOilLamp/T_VintageOilLamp_N.T_VintageOilLamp_N")
+   TextureStreamingData(2)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_VintageOilLamp_R",TextureReference="/Game/Megascans/3D_Assets/VintageOilLamp/T_VintageOilLamp_R.T_VintageOilLamp_R")
+   TextureStreamingData(3)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_VintageOilLamp_R",TextureReference="/Game/Megascans/3D_Assets/VintageOilLamp/T_VintageOilLamp_R.T_VintageOilLamp_R")
+   ThumbnailInfo="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'SceneThumbnailInfoWithPrimitive_0'"
+   LightingGuid=F91273A642D9A8357FE37A89F8934436
+End Object

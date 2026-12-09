@@ -1,0 +1,7 @@
+"Layer0"
+{
+	"shader" "shaders/water_ribbon.shader"
+	"TextureBody" "vfx/fire/textures/slash_ribbon_body.png"
+	"TextureCore" "vfx/fire/textures/slash_ribbon_core.png"
+	"TextureDistortion" "vfx/water/textures/T_CloudTiled_03_M.PNG"
+}

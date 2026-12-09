@@ -1,0 +1,14 @@
+"Layer0"
+{
+	"shader"		"shaders/wet_foliage.shader"
+	"g_flMetalness"		"0"
+	"TextureColor"		"textures/Trees/t_tree_banyan_01_tr_d.TGA"
+	"TextureNormal"		"textures/Trees/t_tree_banyan_01_tr_n.TGA"
+	"TextureRoughness"		"textures/materials/vegetation/trees/tree_banyan_01_tr/t_tree_banyan_01_tr_rough.png"
+	"TextureAmbientOcclusion"		"textures/materials/vegetation/trees/tree_banyan_01_tr/t_tree_banyan_01_tr_ao.png"
+	"g_flMinRoughness" "0.000"
+	"g_flNormalVariation" "0.000"
+	"g_flWetRoughness" "0.300"
+	"g_flWetDarkening" "0.160"
+	"g_flWetNormalSmoothing" "0.100"
+}

@@ -1,0 +1,79 @@
+VfxReviewHud {
+	position: absolute;
+	inset: 0;
+	align-items: center;
+	justify-content: flex-end;
+	flex-direction: column;
+	padding: 0 16px 24px;
+	pointer-events: none;
+	font-family: Roboto;
+	color: #f3f5f4;
+
+	.review {
+		pointer-events: all;
+		width: 690px;
+		max-width: 100%;
+		flex-direction: column;
+		gap: 8px;
+		padding: 12px 14px;
+		background-color: #111918f5;
+		border: 1px solid #53615b;
+		border-radius: 9px;
+	}
+
+	.review.overview-controls { width: 590px; }
+
+	.header {
+		justify-content: space-between;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.effect { font-size: 17px; font-weight: 700; }
+	.time { font-size: 15px; color: #b7c8c0; }
+	.timeline { width: 100%; }
+	.elements, .views { align-items: center; flex-wrap: wrap; gap: 6px; }
+	.effects { align-items: center; flex-wrap: wrap; gap: 6px; }
+	.emitters { padding-top: 6px; border-top: 1px solid #53615b; }
+	.controls { align-items: center; flex-wrap: wrap; gap: 6px; }
+	.speeds { margin-left: auto; gap: 4px; }
+
+	button {
+		padding: 6px 10px;
+		background-color: #252f2c;
+		border: 1px solid #4a5953;
+		border-radius: 5px;
+		font-size: 15px;
+		color: #f3f5f4;
+		cursor: pointer;
+	}
+
+	button:hover { background-color: #354940; }
+	button.primary, button.selected { background-color: #355a4b; border-color: #85bda8; }
+	button.primary:hover, button.selected:hover { background-color: #477362; }
+
+	.overview-label {
+		position: absolute;
+		transform: translateX(-50%);
+		white-space: nowrap;
+		color: #e4ede8;
+		font-size: 13px;
+		text-shadow: 0 1px 3px #000;
+	}
+
+	.overview-label.heading {
+		transform: none;
+		font-size: 19px;
+		font-weight: 700;
+	}
+
+	.overview-label.surface-label { font-size: 12px; }
+
+	button.overview-label {
+		pointer-events: all;
+		padding: 4px 8px;
+		font-size: 13px;
+	}
+
+	button.overview-label.emitter-label { font-size: 12px; padding: 2px 6px; }
+}

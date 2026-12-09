@@ -1,0 +1,7 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	g_flMetalness "0.000"
+	TextureColor "textures/materials/stone/statues/raijin_statue/raijin_statue_color.jpg"
+	g_flRoughnessScaleFactor "[1.000 0.000 0.000 0.000]"
+}

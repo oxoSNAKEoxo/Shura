@@ -1,0 +1,30 @@
+// THIS FILE IS AUTO-GENERATED
+
+Layer0
+{
+	shader "shaders/world_projected_surface.shader"
+	g_bWetGroundPatches "1"
+
+	//---- Fog ----
+	g_bFogEnabled "1"
+
+	//---- Macro Variation ----
+	g_flMacroVariationSizeMeters "3.000"
+	g_flMacroVariationStrength "0.500"
+
+	//---- Projection ----
+	g_flParallaxDepthCentimeters "2.000"
+	g_flRepeatMeters "1.000"
+
+	//---- Surface ----
+	TextureAmbientOcclusion "textures/materials/stone/japanese_shrine_stone_floor_tmgnacudy/japanese_shrine_stone_floor_tmgnacudy_ao.jpg"
+	TextureColor "textures/materials/stone/japanese_shrine_stone_floor_tmgnacudy/japanese_shrine_stone_floor_tmgnacudy_color.jpg"
+	TextureHeight "textures/materials/stone/japanese_shrine_stone_floor_tmgnacudy/japanese_shrine_stone_floor_tmgnacudy_height.jpg"
+	TextureNormal "textures/materials/stone/japanese_shrine_stone_floor_tmgnacudy/japanese_shrine_stone_floor_tmgnacudy_normal.jpg"
+	TextureRoughness "textures/materials/stone/japanese_shrine_stone_floor_tmgnacudy/japanese_shrine_stone_floor_tmgnacudy_rough.jpg"
+
+	//---- Tile Rotation ----
+	g_flRotationChance "0.750"
+	g_flRotationEdgeBlend "0.040"
+	g_flRotationStepDegrees "90.000"
+}

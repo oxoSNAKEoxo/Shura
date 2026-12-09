@@ -1,0 +1,147 @@
+TechniqueHud {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	font-family: Roboto;
+	color: #f0f7fa;
+
+	.mist-screen {
+		position: absolute;
+		inset: 0;
+		background-color: #98aebbe6;
+	}
+
+	.audio-debug {
+		position: absolute;
+		top: 24px;
+		right: 24px;
+		width: 480px;
+		max-width: 46%;
+		flex-direction: column;
+		padding: 10px 12px;
+		gap: 4px;
+		background-color: #17242cf5;
+		border: 1px solid #49656a;
+		border-radius: 7px;
+	}
+	.audio-title { font-size: 17px; font-weight: 700; }
+	.audio-row { align-items: center; justify-content: space-between; gap: 8px; font-size: 15px; }
+	.audio-asset { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+	.audio-state { flex-shrink: 0; }
+	.audio-row.playing .audio-state { color: #b7ebe1; }
+	.audio-row.recent, .audio-idle { color: #a8bdc6; }
+	.audio-idle { font-size: 15px; }
+
+	.combat {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 32px;
+		flex-direction: column;
+		align-items: center;
+		gap: 7px;
+	}
+
+	.bar {
+		width: 780px;
+		max-width: 60%;
+		gap: 6px;
+	}
+
+	.combat-slot {
+		flex: 1 1 0;
+		min-width: 0;
+		padding: 8px 10px;
+		gap: 7px;
+		flex-direction: column;
+		background-color: #17242cf5;
+		border: 1px solid #49656a;
+		border-radius: 7px;
+	}
+
+	.combat-slot.recharge { background-color: #252831f5; border-color: #8b714a; }
+	.combat-slot.reactivate { border-color: #c6a9f2; }
+	.combat-slot.empty { border-color: #3a4950; color: #a8bdc6; }
+	.slot-top { align-items: center; justify-content: space-between; }
+	.slot-name { min-height: 42px; font-size: 18px; font-weight: 700; }
+	.availability { color: #b7ebe1; font-size: 16px; font-weight: 700; }
+	.recharge .availability { color: #f2c777; }
+	.reactivate .availability { color: #d8bdf9; }
+	.track { height: 4px; background-color: #3b4c54; overflow: hidden; border-radius: 2px; }
+	.fill { height: 100%; background-color: #86dfd1; }
+	.recharge .fill { background-color: #efbd6f; }
+	.bar-hint, .feedback {
+		background-color: #17242cf5;
+		border-radius: 5px;
+		padding: 4px 8px;
+		font-size: 17px;
+	}
+	.bar-hint { color: #a8bdc6; }
+	.feedback { color: #f2c777; }
+	.key {
+		flex-shrink: 0;
+		padding: 2px 7px;
+		color: #c5eee7;
+		background-color: #2d444b;
+		border-radius: 4px;
+		font-size: 16px;
+	}
+
+	.overlay {
+		position: absolute;
+		inset: 0;
+		pointer-events: all;
+		justify-content: center;
+		align-items: center;
+		background-color: #0c151cb0;
+	}
+
+	.menu {
+		width: 1240px;
+		max-width: 92%;
+		padding: 22px;
+		gap: 16px;
+		flex-direction: column;
+		background-color: #142129;
+		border: 1px solid #49656a;
+		border-radius: 10px;
+	}
+
+	.menu-header, .catalogue-top, .page-nav { align-items: center; justify-content: space-between; }
+	.menu-actions { gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+	.menu-title { font-size: 34px; font-weight: 700; }
+	.menu-body { gap: 20px; }
+	.build-slots, .catalogue { flex-direction: column; gap: 8px; }
+	.build-slots { width: 27%; flex-shrink: 0; }
+	.catalogue { flex: 1 1 0; min-width: 0; }
+	.section-title { font-size: 22px; font-weight: 700; }
+	.entries { flex-direction: column; gap: 8px; }
+	.entries.grid { flex-direction: row; flex-wrap: wrap; }
+	.entries.grid .entry { width: 49%; }
+	.entry {
+		align-items: center;
+		gap: 8px;
+		padding: 9px;
+		background-color: #21343d;
+		border: 1px solid #334a53;
+		border-radius: 6px;
+		font-size: 20px;
+		cursor: pointer;
+	}
+	.entry:hover, .build-slot.selected { background-color: #2b464c; border-color: #86c5b9; }
+	.entry.preset { padding: 12px 10px; }
+	.entry.common { opacity: 0.65; cursor: default; }
+	.variant { flex: 1 1 0; min-width: 0; flex-direction: column; gap: 3px; }
+	.effect { color: #b7ebe1; font-size: 17px; }
+	.hint { color: #b4c6cd; font-size: 17px; }
+	.menu-command {
+		align-self: flex-start;
+		padding: 6px 9px;
+		font-size: 17px;
+		color: #b7ebe1;
+		background-color: #21343d;
+		border-radius: 5px;
+		cursor: pointer;
+	}
+	.menu-command:hover { background-color: #2b464c; }
+}

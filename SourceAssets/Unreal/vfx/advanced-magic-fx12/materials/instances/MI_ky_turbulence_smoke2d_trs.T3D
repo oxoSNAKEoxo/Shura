@@ -1,0 +1,16 @@
+Begin Object Class=/Script/Engine.MaterialInstanceConstant Name="MI_ky_turbulence_smoke2d_trs"
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfoWithPrimitive Name="SceneThumbnailInfoWithPrimitive_0"
+   End Object
+   Begin Object Name="SceneThumbnailInfoWithPrimitive_0"
+   End Object
+   ParameterStateId=A657E34DD64306A6EE2A03BEA71983E8
+   Parent=Material'"/Game/vfx/AdvancedMagicFX12/Materials/M_ky_base_turbulence.M_ky_base_turbulence"'
+   ScalarParameterValues(0)=(ParameterInfo=(Name="alphaValue"),ParameterValue=0.500000,ExpressionGUID=907621720843F2DDFA19EA943A4E68EA)
+   ScalarParameterValues(1)=(ParameterInfo=(Name="fadeDistance"),ParameterValue=50.000000,ExpressionGUID=1A49A18BF549F8760292399167311D70)
+   ScalarParameterValues(2)=(ParameterInfo=(Name="RefractionDepthBias"))
+   BasePropertyOverrides=(bOverride_BlendMode=True,BlendMode=BLEND_Translucent,ShadingModel=MSM_Unlit,OpacityMaskClipValue=0.333300)
+   ReferencedTextureGuids(0)=58F83AFA584A653529440E996E213E14
+   ReferencedTextureGuids(1)=D33582603F49B0BDBD1DDEA29037BA59
+   ThumbnailInfo=SceneThumbnailInfoWithPrimitive'"SceneThumbnailInfoWithPrimitive_0"'
+   LightingGuid=1DCBF5F9D042885838334EB5D5DBEA7B
+End Object

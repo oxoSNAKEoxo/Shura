@@ -1,0 +1,66 @@
+{
+  "Entries": [
+    {
+      "Prefab": {
+        "_type": "gameobject",
+        "prefab": "prefabs/vegetation/sm_grass_03.prefab"
+      },
+      "Model": null,
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": false,
+      "EnablePhysics": false,
+      "HasAsset": true,
+      "AssetName": "sm_grass_03"
+    },
+    {
+      "Prefab": {
+        "_type": "gameobject",
+        "prefab": "prefabs/vegetation/sm_grass_01.prefab"
+      },
+      "Model": null,
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": false,
+      "EnablePhysics": false,
+      "HasAsset": true,
+      "AssetName": "sm_grass_01"
+    }
+  ],
+  "IsEmpty": false,
+  "TileSizeEnum": "Size512",
+  "TileRadius": 4,
+  "Scatterer": {
+    "Type": "TerrainMaterialScatterer",
+    "Scale": "0.800000012 1.20000005",
+    "Density": 4,
+    "HeightOffset": 0,
+    "AlignToNormal": false,
+    "RandomYaw": true,
+    "Mappings": [
+      {
+        "Material": {
+          "Id": "f3b9c45c-a1f6-4f29-a089-f3260014a70f",
+          "Path": "materials/terrain/mossy_grass.tmat"
+        },
+        "EntryIndices": [
+          0,
+          1
+        ]
+      },
+      {
+        "Material": {
+          "Id": "6e6ba883-f9af-4475-9343-0107b4b8b765",
+          "Path": "materials/terrain/stone/worn_pavement.tmat"
+        },
+        "EntryIndices": [
+          0,
+          1
+        ]
+      }
+    ],
+    "UseFallback": false
+  },
+  "__references": [],
+  "__version": 0
+}

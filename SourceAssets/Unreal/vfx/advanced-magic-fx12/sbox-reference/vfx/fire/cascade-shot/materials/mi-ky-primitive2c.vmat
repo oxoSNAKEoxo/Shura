@@ -1,0 +1,5 @@
+"Layer0"
+{
+  "shader" "shaders/cascade_fireball_sprite.shader"
+  "g_flMaterialMode" "0"
+}

@@ -1,0 +1,9 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	g_flMetalness "0"
+	TextureAmbientOcclusion "textures/materials/wood/scans/japanese_bridge_railing_vdkfcdc/japanese_bridge_railing_vdkfcdc_ao.jpg"
+	TextureColor "textures/materials/wood/scans/japanese_bridge_railing_vdkfcdc/japanese_bridge_railing_vdkfcdc_color.jpg"
+	TextureNormal "textures/materials/wood/scans/japanese_bridge_railing_vdkfcdc/japanese_bridge_railing_vdkfcdc_normal.jpg"
+	TextureRoughness "textures/materials/wood/scans/japanese_bridge_railing_vdkfcdc/japanese_bridge_railing_vdkfcdc_rough.jpg"
+}

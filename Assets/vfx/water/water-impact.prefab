@@ -1,0 +1,115 @@
+{
+  "RootObject": {
+    "__guid": "d435013f-c710-4479-9fd2-468749d4d412",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "water-impact",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.VfxCompositeEffect",
+        "__guid": "2cc9cf62-a5f3-4e75-ba4c-9d850a53b720",
+        "__enabled": true,
+        "Flags": 0,
+        "Emitter": null,
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "62daa212-5846-429f-9a21-085c54ce92b7",
+        "__version": 2,
+        "__Prefab": "vfx/water/emitters/masters/water-spark.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "edfa8e04-1f2d-414c-9750-4cade659b578"
+              },
+              "Property": "Name",
+              "Value": "Spark"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "edfa8e04-1f2d-414c-9750-4cade659b578": "62daa212-5846-429f-9a21-085c54ce92b7",
+          "33f6f7e2-c4da-4ab6-a40c-417b5d5f54d1": "c544b7ce-f0d7-4a63-861a-55e15f8a9cd1"
+        }
+      },
+      {
+        "__guid": "9893031a-0ce6-47cd-956b-4ab2ec02ef28",
+        "__version": 2,
+        "__Prefab": "vfx/water/emitters/masters/water-flare.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "e11ae535-07d2-4000-850c-3a4ae7cee88d"
+              },
+              "Property": "Name",
+              "Value": "Flare"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "e11ae535-07d2-4000-850c-3a4ae7cee88d": "9893031a-0ce6-47cd-956b-4ab2ec02ef28",
+          "6d575116-99fb-4ba5-ab7e-951ab28f6ea3": "ea44d9df-d3f0-419e-8cab-44efd8459d88"
+        }
+      },
+      {
+        "__guid": "9e85c163-7adc-4147-a69c-a3350992d647",
+        "__version": 2,
+        "__Prefab": "vfx/water/emitters/masters/water-splash.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "6ae2c069-1d8d-4b52-8cdd-6724941b09b3"
+              },
+              "Property": "Name",
+              "Value": "Splash"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "6ae2c069-1d8d-4b52-8cdd-6724941b09b3": "9e85c163-7adc-4147-a69c-a3350992d647",
+          "3e0b2c76-6d88-4ed9-8d93-001c20bb4873": "53cf7d44-254e-47b0-979c-9580a8c9cebd"
+        }
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

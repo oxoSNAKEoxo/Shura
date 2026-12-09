@@ -1,0 +1,27 @@
+Begin Object Class=/Script/Engine.MaterialInstanceConstant Name="MI_spark" ExportPath="/Script/Engine.MaterialInstanceConstant'/Game/SlashTrail_SoftTofu/Material/Instances/MI_spark.MI_spark'"
+   Begin Object Class=/Script/Engine.MaterialInstanceEditorOnlyData Name="MI_sparkEditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/SlashTrail_SoftTofu/Material/Instances/MI_spark.MI_spark:MI_sparkEditorOnlyData'"
+   End Object
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfoWithPrimitive Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/SlashTrail_SoftTofu/Material/Instances/MI_spark.MI_spark:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   Begin Object Name="MI_sparkEditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/SlashTrail_SoftTofu/Material/Instances/MI_spark.MI_spark:MI_sparkEditorOnlyData'"
+   End Object
+   Begin Object Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/SlashTrail_SoftTofu/Material/Instances/MI_spark.MI_spark:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   ParameterStateId=8192826843B87CD7C81864A17C55240F
+   Parent="/Script/Engine.Material'/Game/SlashTrail_SoftTofu/Material/M_Electric.M_Electric'"
+   ScalarParameterValues(0)=(ParameterInfo=(Name="mul_UVnoise"),ExpressionGUID=0ABE62E24859926010E229B13D456834)
+   ScalarParameterValues(1)=(ParameterInfo=(Name="RefractionDepthBias"))
+   TextureParameterValues(0)=(ParameterInfo=(Name="Texture_stv"),ParameterValue="/Script/Engine.Texture2D'/Game/SlashTrail_SoftTofu/Resource/Texture/T_Spark_M.T_Spark_M'",ExpressionGUID=922894704D30B1DD6CAC63B0FCFCF812)
+   BasePropertyOverrides=(TwoSided=True,BlendMode=BLEND_Masked,ShadingModel=MSM_Unlit,OpacityMaskClipValue=0.333300)
+   ReferencedTextureGuids(0)=5B03F307462E28BB46C37C9CF40103EF
+   ReferencedTextureGuids(1)=175FEC1842F2D95A562C91921B31F50B
+   ReferencedTextureGuids(2)=261D63444243681B2AAC9E9C3519E08D
+   ReferencedTextureGuids(3)=307757E1458E615C7D97A39E32219707
+   EditorOnlyData="/Script/Engine.MaterialInstanceEditorOnlyData'MI_sparkEditorOnlyData'"
+   TextureStreamingDataVersion=1
+   TextureStreamingData(0)=(SamplingScale=0.500000,UVChannelIndex=0,TextureName="Good64x64TilingNoiseHighFreq",TextureReference="/Engine/EngineMaterials/Good64x64TilingNoiseHighFreq.Good64x64TilingNoiseHighFreq")
+   TextureStreamingData(1)=(SamplingScale=2.000000,UVChannelIndex=0,TextureName="T_Cloud_Blur_M",TextureReference="/Game/SlashTrail_SoftTofu/Resource/Texture/T_Cloud_Blur_M.T_Cloud_Blur_M")
+   TextureStreamingData(2)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_Spark_M",TextureReference="/Game/SlashTrail_SoftTofu/Resource/Texture/T_Spark_M.T_Spark_M")
+   ThumbnailInfo="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'SceneThumbnailInfoWithPrimitive_0'"
+   LightingGuid=CE16440A4802AA996B294496F912EF92
+End Object

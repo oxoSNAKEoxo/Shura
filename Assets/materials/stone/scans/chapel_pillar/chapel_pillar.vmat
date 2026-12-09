@@ -1,0 +1,9 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	g_flMetalness "0"
+	TextureAmbientOcclusion "textures/materials/stone/scans/chapel_pillar/chapel_pillar_ao.jpg"
+	TextureColor "textures/materials/stone/scans/chapel_pillar/chapel_pillar_color.jpg"
+	TextureNormal "textures/materials/stone/scans/chapel_pillar/chapel_pillar_normal.jpg"
+	TextureRoughness "textures/materials/stone/scans/chapel_pillar/chapel_pillar_rough.jpg"
+}

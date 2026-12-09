@@ -1,0 +1,91 @@
+{
+  "RootObject": {
+    "__guid": "ac50c13c-2e5f-4e71-a291-94e1f8f20305",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "lightning-aura",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.VfxCompositeEffect",
+        "__guid": "d8245764-b69c-4dc2-ab9b-930571c2a4cb",
+        "__enabled": true,
+        "Flags": 0,
+        "Emitter": null,
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "9f98623b-41aa-4df6-9272-7af90329124b",
+        "__version": 2,
+        "__Prefab": "vfx/lightning/emitters/masters/aura-spark.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "99bb9ec7-8c7d-454f-8aab-ab919ab8960e"
+              },
+              "Property": "Name",
+              "Value": "ember_Black001"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "99bb9ec7-8c7d-454f-8aab-ab919ab8960e": "9f98623b-41aa-4df6-9272-7af90329124b",
+          "9636cbe4-2e4a-43a6-9ac2-72b2452f8032": "e079cda5-55f3-4e8e-add2-9e42c93b2ebc"
+        }
+      },
+      {
+        "__guid": "dc3ddac7-5be6-46d3-83fb-5486b57e79ba",
+        "__version": 2,
+        "__Prefab": "vfx/lightning/emitters/masters/aura-bolt.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "c8cc5ea7-20bc-43f8-98ed-35bddd45cd79"
+              },
+              "Property": "Name",
+              "Value": "ember_Black"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "c8cc5ea7-20bc-43f8-98ed-35bddd45cd79": "dc3ddac7-5be6-46d3-83fb-5486b57e79ba",
+          "ddddca24-9105-4b2e-bbe3-b0f7112e4b42": "41daa780-59e7-4c2e-a2e0-2f13ff66962a"
+        }
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

@@ -1,0 +1,225 @@
+{
+  "RootObject": {
+    "__guid": "9d16e6fd-db02-43a2-813f-1a2449f2eda9",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "cascade-fireball-reference",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.VfxCompositeEffect",
+        "__guid": "3dd99e22-0ce1-44e3-9662-be59850aa1ea",
+        "__enabled": true,
+        "Flags": 0,
+        "Emitter": null,
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null
+      },
+      {
+        "__type": "Shura.CascadeFireballRenderGroup",
+        "__guid": "a8606f5c-658e-42aa-87a1-aab3dced8f63",
+        "__enabled": true,
+        "Flags": 0,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "ab352cb3-fbb5-4eb4-8ab6-ecf144e73bea",
+        "__version": 2,
+        "__Prefab": "vfx/fire/cascade-shot/emitters/masters/cascade-shot-light.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "973a352f-58bc-431f-965a-216cc765cd68"
+              },
+              "Property": "Name",
+              "Value": "light"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "973a352f-58bc-431f-965a-216cc765cd68": "ab352cb3-fbb5-4eb4-8ab6-ecf144e73bea",
+          "c805633e-2278-48e8-8645-c03941b02c52": "34d5ffa7-966a-4e34-9f90-d0aaae50bc3d"
+        }
+      },
+      {
+        "__guid": "4c8aed8d-6e02-4d6b-addd-644cdac3f38e",
+        "__version": 2,
+        "__Prefab": "vfx/fire/cascade-shot/emitters/masters/cascade-shot-fire-dust.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "e5f07ed9-51fc-4ee7-a796-8167e03681c6"
+              },
+              "Property": "Name",
+              "Value": "dust_fire"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "e5f07ed9-51fc-4ee7-a796-8167e03681c6": "4c8aed8d-6e02-4d6b-addd-644cdac3f38e",
+          "5e3abb29-2e7c-43d2-8dce-6bad7bbdd786": "fce1d45a-e5d9-4a0d-891a-f358b125aade"
+        }
+      },
+      {
+        "__guid": "5f6914ef-4b89-48bd-999a-29272dd91348",
+        "__version": 2,
+        "__Prefab": "vfx/fire/cascade-shot/emitters/masters/cascade-shot-dust-line.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "0f52d6fc-6cee-496e-acb1-3cd616e3946d"
+              },
+              "Property": "Name",
+              "Value": "dust_line"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "0f52d6fc-6cee-496e-acb1-3cd616e3946d": "5f6914ef-4b89-48bd-999a-29272dd91348",
+          "75cec47e-1d02-46fa-9624-dd5ea5c50bd7": "7b321945-6f04-4add-9d4b-f66b4fe7d724"
+        }
+      },
+      {
+        "__guid": "ddb626a2-4e54-486f-94e5-d8c14d69eaf8",
+        "__version": 2,
+        "__Prefab": "vfx/fire/cascade-shot/emitters/masters/cascade-shot-trail.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "8b6fcf28-3d26-4258-b53a-2a2ace874efe"
+              },
+              "Property": "Name",
+              "Value": "auratrail"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "8b6fcf28-3d26-4258-b53a-2a2ace874efe": "ddb626a2-4e54-486f-94e5-d8c14d69eaf8",
+          "11a00fdb-fb1d-4da8-8c55-b402e902a6eb": "727d286a-0643-4d8f-93d3-ce049d704a4a"
+        }
+      },
+      {
+        "__guid": "64a40f04-3dd7-4ace-8ca7-1604aab201f3",
+        "__version": 2,
+        "__Prefab": "vfx/fire/cascade-shot/emitters/masters/cascade-shot-smoke.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "6091e240-be96-4672-b0a7-435d2de1d668"
+              },
+              "Property": "Name",
+              "Value": "smoke"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "6091e240-be96-4672-b0a7-435d2de1d668": "64a40f04-3dd7-4ace-8ca7-1604aab201f3",
+          "860b9546-a1ec-46f6-90b8-3f3d3c78e698": "ffd46a3d-000c-4857-ab50-4e22f0a2ee86"
+        }
+      },
+      {
+        "__guid": "2ccc77a9-4fe8-4df1-9e41-1867e3fe4027",
+        "__version": 2,
+        "__Prefab": "vfx/fire/cascade-shot/emitters/masters/cascade-shot-aura.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "be4e56d2-a2f5-4117-8382-383c528b7731"
+              },
+              "Property": "Name",
+              "Value": "auraOut"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "be4e56d2-a2f5-4117-8382-383c528b7731": "2ccc77a9-4fe8-4df1-9e41-1867e3fe4027",
+          "589f14bc-48d6-4e19-ae5d-452e2e7e9f88": "fb66ce14-7852-414c-a3f3-fb1864a12954"
+        }
+      }
+    ],
+    "__properties": {
+      "NetworkInterpolation": true,
+      "PhysicsMode": "Physics3D",
+      "TimeScale": 1,
+      "WantsSystemScene": true,
+      "Metadata": {},
+      "NavMesh": {
+        "Enabled": false,
+        "IncludeStaticBodies": true,
+        "IncludeKeyframedBodies": true,
+        "EditorAutoUpdate": false,
+        "AgentHeight": 64,
+        "AgentRadius": 16,
+        "AgentStepSize": 18,
+        "AgentMaxSlope": 40,
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "",
+        "IncludedBodies": "",
+        "DeferGeneration": false,
+        "CustomBounds": false
+      }
+    },
+    "__variables": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

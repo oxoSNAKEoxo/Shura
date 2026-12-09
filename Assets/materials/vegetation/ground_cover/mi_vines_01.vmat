@@ -1,0 +1,18 @@
+Layer0
+{
+	shader "shaders/wet_foliage.shader"
+	F_ALPHA_TEST "1"
+	F_RENDER_BACKFACES "1"
+	TextureMetalness "textures/materials/vegetation/inputs/non_metallic.png"
+	g_flMinRoughness "0"
+	F_TRANSMISSIVE "1"
+	TextureTransmissiveColor "textures/materials/vegetation/ground_cover/recovered/mi_vines_01/transmission.png"
+	TextureTranslucency "textures/materials/vegetation/ground_cover/recovered/shared/t_vines_01_1024_opacity.png"
+	TextureColor "textures/materials/vegetation/ground_cover/recovered/mi_vines_01/color.png"
+	TextureNormal "textures/materials/vegetation/ground_cover/recovered/shared/t_vines_01_1024_normal.png"
+	TextureRoughness "textures/materials/vegetation/ground_cover/recovered/mi_vines_01/rough.png"
+	TextureAmbientOcclusion "textures/materials/vegetation/ground_cover/recovered/mi_vines_01/ao.png"
+	"g_flWetRoughness" "0.200"
+	"g_flWetDarkening" "0.070"
+	"g_flWetNormalSmoothing" "0.060"
+}

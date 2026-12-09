@@ -1,0 +1,31 @@
+Begin Object Class=/Script/Engine.MaterialInstanceConstant Name="MI_ky_dynDust01"
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfoWithPrimitive Name="SceneThumbnailInfoWithPrimitive_1"
+   End Object
+   Begin Object Name="SceneThumbnailInfoWithPrimitive_1"
+   End Object
+   ParameterStateId=05C447EE8449C981DFDBBE95A33255AF
+   Parent=Material'"/Game/vfx/AdvancedMagicFX12/Materials/M_ky_dynDust.M_ky_dynDust"'
+   ScalarParameterValues(0)=(ParameterInfo=(Name="alphaPower"),ParameterValue=2.000000,ExpressionGUID=EAE93CD47344BDCEE3EF8DBA71529649)
+   ScalarParameterValues(1)=(ParameterInfo=(Name="baseTileU"),ParameterValue=1.000000,ExpressionGUID=00F2E3E7014B4A872A44058468040CD6)
+   ScalarParameterValues(2)=(ParameterInfo=(Name="baseTileV"),ParameterValue=0.500000,ExpressionGUID=644950241448D4BB6E5C6B90D4AC3CB1)
+   ScalarParameterValues(3)=(ParameterInfo=(Name="noiseDensity"),ParameterValue=0.500000,ExpressionGUID=F6CBFDEAD74E0B14EFFAD190138DED01)
+   ScalarParameterValues(4)=(ParameterInfo=(Name="noisePower"),ParameterValue=0.500000,ExpressionGUID=0453A4D4A146A988358DAE9A9D416242)
+   ScalarParameterValues(5)=(ParameterInfo=(Name="noiseSpdX"),ExpressionGUID=A920BCE65645A49B6DD5EDABAD241DEC)
+   ScalarParameterValues(6)=(ParameterInfo=(Name="noiseSpdY"),ParameterValue=0.350000,ExpressionGUID=CC4218C27345FEBE93AFBA8E0B0BD191)
+   ScalarParameterValues(7)=(AtlasData=(bIsUsedAsAtlasPosition=True),ParameterInfo=(Name="noiseTileU"),ParameterValue=0.500000,ExpressionGUID=9E1818F2DF4A7B23E904028319B2733F)
+   ScalarParameterValues(8)=(ParameterInfo=(Name="noiseTileV"),ParameterValue=1.000000,ExpressionGUID=A80B700A3946CE116D980A8058AF908A)
+   ScalarParameterValues(9)=(ParameterInfo=(Name="radius"),ParameterValue=0.400000,ExpressionGUID=4B9998B3E447D6F819EE079FA2F7EA65)
+   ScalarParameterValues(10)=(ParameterInfo=(Name="radiusDensity"),ParameterValue=2.000000,ExpressionGUID=1DA31186274C9F1E8F56FD97A04D95F6)
+   ScalarParameterValues(11)=(ParameterInfo=(Name="subTileV"),ParameterValue=0.500000,ExpressionGUID=869BFB04014B3D9B6D93D8ACD2D3DEEE)
+   ScalarParameterValues(12)=(ParameterInfo=(Name="texDensity"),ParameterValue=1.000000,ExpressionGUID=6253C31C4B4155037DD0429E8B9606D0)
+   ScalarParameterValues(13)=(ParameterInfo=(Name="texPower"),ParameterValue=3.000000,ExpressionGUID=3CEFBE6141210744E4061E96CB783435)
+   ScalarParameterValues(14)=(ParameterInfo=(Name="RefractionDepthBias"))
+   TextureParameterValues(0)=(ParameterInfo=(Name="baseTex"),ParameterValue=Texture2D'"/Game/vfx/AdvancedMagicFX12/Textures/T_ky_smoke2.T_ky_smoke2"',ExpressionGUID=D6489810497F8F9DB3D029B3A7519520)
+   TextureParameterValues(1)=(ParameterInfo=(Name="noiseTex"),ParameterValue=Texture2D'"/Game/vfx/AdvancedMagicFX12/Textures/T_ky_noise6.T_ky_noise6"',ExpressionGUID=D6706B57F940A9B989EBADB1CA31E3D3)
+   TextureParameterValues(2)=(ParameterInfo=(Name="subTex"),ParameterValue=Texture2D'"/Game/vfx/AdvancedMagicFX12/Textures/T_ky_smoke2.T_ky_smoke2"',ExpressionGUID=3D60715948AAA63B61D0CE8EC61565A3)
+   BasePropertyOverrides=(BlendMode=BLEND_Translucent,ShadingModel=MSM_Unlit,OpacityMaskClipValue=0.333300)
+   ReferencedTextureGuids(0)=CBB70BB2804FBB3856F7E49E78D6BCF6
+   ReferencedTextureGuids(1)=10267168784D86F54A39958859F78958
+   ThumbnailInfo=SceneThumbnailInfoWithPrimitive'"SceneThumbnailInfoWithPrimitive_1"'
+   LightingGuid=5ECA8092794BF6091BC2B2A01DE0B30A
+End Object

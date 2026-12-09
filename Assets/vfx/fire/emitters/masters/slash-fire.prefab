@@ -1,0 +1,40 @@
+{
+  "RootObject": {
+    "__guid": "6dc2c684-c519-4cdb-a646-5135fb482740",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "Flammes de Slash",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.FireSlashFlameEmitter",
+        "__guid": "4e48fc14-b360-463e-9c31-7a9f61cc613e",
+        "__enabled": true,
+        "Emitter": "Fire",
+        "Variant": "Slash",
+        "FlameMaterial": "vfx/fire/materials/slash-sprite.vmat",
+        "FlameRate": 822.4009,
+        "FlameLifetime": "0.6060607,0.4243776",
+        "EmberNoiseFrequency": 16,
+        "EmberNoiseStrength": 439.0578
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

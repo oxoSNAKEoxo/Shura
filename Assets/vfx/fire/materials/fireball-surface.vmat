@@ -1,0 +1,22 @@
+// THIS FILE IS AUTO-GENERATED
+
+Layer0
+{
+	shader "shaders/cascade_fireball_aura.shader"
+
+	//---- Rendering ----
+	F_SHURA_FIRE 1
+
+	g_flDissolvePosition "-1.577"
+
+	//---- Emission ----
+	g_flShuraEmission "12.000"
+
+	//---- Textures ----
+	g_flFirePatternZoom "1.25"
+	TextureBase "vfx/fire/cascade-shot/textures/t_ky_noise16.tga"
+	TextureDissolve "vfx/fire/cascade-shot/textures/t_ky_noise6.tga"
+	TextureFireNoise "vfx/fire/textures/cloud_blur.png"
+	TextureFirePattern "vfx/fire/textures/weapon_fire_tile.png"
+	TextureUvNoise "vfx/fire/cascade-shot/textures/t_ky_noise4.tga"
+}

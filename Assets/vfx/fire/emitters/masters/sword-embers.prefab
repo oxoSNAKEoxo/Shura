@@ -1,0 +1,41 @@
+{
+  "RootObject": {
+    "__guid": "9726614d-3a63-465a-b1fb-10b3163d7211",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "Ember · Épée",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.FireSwordEmberEmitter",
+        "__guid": "a7801dfb-92bf-47fd-b3b0-2a082f329d34",
+        "__enabled": true,
+        "Emitter": "Ember2",
+        "Variant": "Sword",
+        "EmberMaterial": "vfx/fire/materials/weapon-ember.vmat",
+        "EmberRate": 122,
+        "EmberLifetime": 2,
+        "EmberSizeCm": "2.1825869,6.839851",
+        "EmberNoiseFrequency": 38.772957,
+        "EmberNoiseStrength": 127.69363
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

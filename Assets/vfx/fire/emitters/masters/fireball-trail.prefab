@@ -1,0 +1,54 @@
+{
+  "RootObject": {
+    "__guid": "66dbc623-6848-4ff2-84af-a3b042df7b79",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "fireball-trail",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.CascadeFireballEmitter",
+        "__guid": "e27c9aa5-63cd-4c8f-9a35-9809de219c18",
+        "__enabled": true,
+        "Flags": 0,
+        "Alpha": 1,
+        "DistancePerParticleCm": 0,
+        "Emitter": null,
+        "Layer": "Trail",
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "ParticleMaterial": {
+          "Id": "8e7d67d0-1823-4ef1-a0c3-b7ee5c8f2426",
+          "Path": "vfx/fire/materials/fireball-surface.vmat"
+        },
+        "ParticleModel": {
+          "Id": "8f03d475-db72-4b89-9fa8-5d221c405a2b",
+          "Path": "vfx/fire/cascade-shot/models/sm_ky_cylinderbend04.vmdl"
+        },
+        "SmokeInWorldSpace": false
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

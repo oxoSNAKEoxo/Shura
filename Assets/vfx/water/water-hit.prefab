@@ -1,0 +1,291 @@
+{
+  "RootObject": {
+    "__guid": "355c67fb-3adf-47da-9b4e-ccffa2265127",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "water-hit",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.VfxCompositeEffect",
+        "__guid": "e7382647-46d7-4a6e-88d2-2367837442c7",
+        "__enabled": true,
+        "Flags": 0,
+        "Emitter": null,
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "ae234144-78a4-4cc1-bb5b-b067299a09d3",
+        "__version": 2,
+        "__Prefab": "vfx/water/emitters/masters/water-spark.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "edfa8e04-1f2d-414c-9750-4cade659b578"
+              },
+              "Property": "Name",
+              "Value": "Spark"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "33f6f7e2-c4da-4ab6-a40c-417b5d5f54d1"
+              },
+              "Property": "BurstCount",
+              "Value": 25
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "33f6f7e2-c4da-4ab6-a40c-417b5d5f54d1"
+              },
+              "Property": "BurstInterval",
+              "Value": 1
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "33f6f7e2-c4da-4ab6-a40c-417b5d5f54d1"
+              },
+              "Property": "Continuous",
+              "Value": true
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "33f6f7e2-c4da-4ab6-a40c-417b5d5f54d1"
+              },
+              "Property": "EmissionDuration",
+              "Value": 1
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "33f6f7e2-c4da-4ab6-a40c-417b5d5f54d1"
+              },
+              "Property": "Lifetime",
+              "Value": 0.5
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "33f6f7e2-c4da-4ab6-a40c-417b5d5f54d1"
+              },
+              "Property": "SizeMaxCm",
+              "Value": "1.35875702,1.35875702"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "33f6f7e2-c4da-4ab6-a40c-417b5d5f54d1"
+              },
+              "Property": "SizeMinCm",
+              "Value": "0.74731636,0.74731636"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "33f6f7e2-c4da-4ab6-a40c-417b5d5f54d1"
+              },
+              "Property": "SpeedRangeCm",
+              "Value": "461.559296,692.338928"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "edfa8e04-1f2d-414c-9750-4cade659b578": "ae234144-78a4-4cc1-bb5b-b067299a09d3",
+          "33f6f7e2-c4da-4ab6-a40c-417b5d5f54d1": "50c52d4f-2525-4dc6-a496-5a761a66f2a7"
+        }
+      },
+      {
+        "__guid": "cd74194a-8719-46a6-ab40-c3a18e1025d6",
+        "__version": 2,
+        "__Prefab": "vfx/water/emitters/masters/water-flare.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "e11ae535-07d2-4000-850c-3a4ae7cee88d"
+              },
+              "Property": "Name",
+              "Value": "Flare"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "6d575116-99fb-4ba5-ab7e-951ab28f6ea3"
+              },
+              "Property": "BurstInterval",
+              "Value": 1
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "6d575116-99fb-4ba5-ab7e-951ab28f6ea3"
+              },
+              "Property": "Continuous",
+              "Value": true
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "6d575116-99fb-4ba5-ab7e-951ab28f6ea3"
+              },
+              "Property": "EmissionDuration",
+              "Value": 1
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "6d575116-99fb-4ba5-ab7e-951ab28f6ea3"
+              },
+              "Property": "SizeMaxCm",
+              "Value": "4,255"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "6d575116-99fb-4ba5-ab7e-951ab28f6ea3"
+              },
+              "Property": "SizeMinCm",
+              "Value": "4,255"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "e11ae535-07d2-4000-850c-3a4ae7cee88d": "cd74194a-8719-46a6-ab40-c3a18e1025d6",
+          "6d575116-99fb-4ba5-ab7e-951ab28f6ea3": "e25cd9b2-fd8f-40f1-b1f3-60a5d85e7e9e"
+        }
+      },
+      {
+        "__guid": "4160e2cc-6a93-47f9-90c3-b01b8af17117",
+        "__version": 2,
+        "__Prefab": "vfx/water/emitters/masters/water-splash.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "6ae2c069-1d8d-4b52-8cdd-6724941b09b3"
+              },
+              "Property": "Name",
+              "Value": "Splash"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "3e0b2c76-6d88-4ed9-8d93-001c20bb4873"
+              },
+              "Property": "BurstCount",
+              "Value": 12
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "3e0b2c76-6d88-4ed9-8d93-001c20bb4873"
+              },
+              "Property": "BurstInterval",
+              "Value": 1
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "3e0b2c76-6d88-4ed9-8d93-001c20bb4873"
+              },
+              "Property": "Continuous",
+              "Value": true
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "3e0b2c76-6d88-4ed9-8d93-001c20bb4873"
+              },
+              "Property": "DragRange",
+              "Value": "2,2"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "3e0b2c76-6d88-4ed9-8d93-001c20bb4873"
+              },
+              "Property": "EmissionDuration",
+              "Value": 1
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "3e0b2c76-6d88-4ed9-8d93-001c20bb4873"
+              },
+              "Property": "GravityCm",
+              "Value": 0
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "3e0b2c76-6d88-4ed9-8d93-001c20bb4873"
+              },
+              "Property": "SizeMaxCm",
+              "Value": "44,45"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "3e0b2c76-6d88-4ed9-8d93-001c20bb4873"
+              },
+              "Property": "SizeMinCm",
+              "Value": "25,35"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "3e0b2c76-6d88-4ed9-8d93-001c20bb4873"
+              },
+              "Property": "SpeedRangeCm",
+              "Value": "47.1305161,125.886162"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "6ae2c069-1d8d-4b52-8cdd-6724941b09b3": "4160e2cc-6a93-47f9-90c3-b01b8af17117",
+          "3e0b2c76-6d88-4ed9-8d93-001c20bb4873": "8234f882-6313-429f-a1ec-b67b52466563"
+        }
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

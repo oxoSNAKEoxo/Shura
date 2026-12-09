@@ -1,0 +1,11 @@
+Begin Object Class=/Script/Engine.CurveLinearColor Name="CC_DarkSlash" ExportPath="/Script/Engine.CurveLinearColor'/Game/SlashTrail_SoftTofu/Resource/ColorCurve/CC_DarkSlash.CC_DarkSlash'"
+   Begin Object Class=/Script/Engine.AssetImportData Name="AssetImportData" ExportPath="/Script/Engine.AssetImportData'/Game/SlashTrail_SoftTofu/Resource/ColorCurve/CC_DarkSlash.CC_DarkSlash:AssetImportData'"
+   End Object
+   Begin Object Name="AssetImportData" ExportPath="/Script/Engine.AssetImportData'/Game/SlashTrail_SoftTofu/Resource/ColorCurve/CC_DarkSlash.CC_DarkSlash:AssetImportData'"
+   End Object
+   FloatCurves(0)=(Keys=((),(Time=0.240659,Value=0.006727),(Time=0.359100,Value=0.145833),(Time=0.655767,Value=1.000000),(Time=0.685095,Value=1555.000000),(Time=0.865577),(Time=1.000000)))
+   FloatCurves(1)=(Keys=((),(Time=0.240659),(Time=0.359100),(Time=0.655767),(Time=0.685095),(Time=0.865577),(Time=1.000000)))
+   FloatCurves(2)=(Keys=((),(Time=0.240659,Value=0.125000),(Time=0.359100,Value=0.009589),(Time=0.655767),(Time=0.685095),(Time=0.865577),(Time=1.000000)))
+   FloatCurves(3)=()
+   AssetImportData="/Script/Engine.AssetImportData'AssetImportData'"
+End Object

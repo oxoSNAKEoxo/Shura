@@ -1,0 +1,364 @@
+Begin Object Class=/Script/Engine.MaterialFunction Name="MF_ky_AddHilight"
+   Begin Object Class=/Script/Engine.MaterialExpressionAdd Name="MaterialExpressionAdd_2"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAdd Name="MaterialExpressionAdd_4"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAdd Name="MaterialExpressionAdd_5"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionConstant Name="MaterialExpressionConstant_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionConstant Name="MaterialExpressionConstant_3"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionConstant2Vector Name="MaterialExpressionConstant2Vector_2"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionConstant2Vector Name="MaterialExpressionConstant2Vector_3"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionConstant2Vector Name="MaterialExpressionConstant2Vector_4"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionFunctionInput Name="MaterialExpressionFunctionInput_1"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionFunctionInput Name="MaterialExpressionFunctionInput_3"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionFunctionInput Name="MaterialExpressionFunctionInput_6"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionFunctionInput Name="MaterialExpressionFunctionInput_7"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionFunctionInput Name="MaterialExpressionFunctionInput_8"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionFunctionOutput Name="MaterialExpressionFunctionOutput_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_10"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_11"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_12"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_13"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_14"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_15"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_16"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_17"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureCoordinate Name="MaterialExpressionTextureCoordinate_2"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureObject Name="MaterialExpressionTextureObject_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureSample Name="MaterialExpressionTextureSample_5"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureSample Name="MaterialExpressionTextureSample_8"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTime Name="MaterialExpressionTime_0"
+   End Object
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfoWithPrimitive Name="SceneThumbnailInfoWithPrimitive_0"
+   End Object
+   Begin Object Class=/Script/Engine.Material Name="Material_0"
+   End Object
+   Begin Object Name="MaterialExpressionAdd_2"
+      A=(Expression=MaterialExpressionTextureSample'"MF_ky_AddHilight:MaterialExpressionTextureSample_8"',OutputIndex=1,Mask=1,MaskR=1)
+      B=(Expression=MaterialExpressionTextureSample'"MF_ky_AddHilight:MaterialExpressionTextureSample_5"',OutputIndex=3,Mask=1,MaskB=1)
+      MaterialExpressionEditorX=-624
+      MaterialExpressionEditorY=192
+      MaterialExpressionGuid=A50E777F66442563EA3300AF6B96F3A8
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionAdd_4"
+      A=(Expression=MaterialExpressionMultiply'"MF_ky_AddHilight:MaterialExpressionMultiply_17"')
+      B=(Expression=MaterialExpressionMultiply'"MF_ky_AddHilight:MaterialExpressionMultiply_15"')
+      MaterialExpressionEditorX=-1216
+      MaterialExpressionEditorY=176
+      MaterialExpressionGuid=8BF9F4006D46B02003F66286567767F2
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionAdd_5"
+      A=(Expression=MaterialExpressionMultiply'"MF_ky_AddHilight:MaterialExpressionMultiply_17"')
+      B=(Expression=MaterialExpressionMultiply'"MF_ky_AddHilight:MaterialExpressionMultiply_16"')
+      MaterialExpressionEditorX=-1216
+      MaterialExpressionEditorY=384
+      MaterialExpressionGuid=1AC37E2D0842F66EAD2FDC9038B3EF6E
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionConstant_0"
+      R=50.000000
+      MaterialExpressionEditorX=-592
+      MaterialExpressionEditorY=448
+      MaterialExpressionGuid=C7197130884B1CC55E3A119700B76175
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionConstant_3"
+      R=10.000000
+      MaterialExpressionEditorX=-512
+      MaterialExpressionEditorY=576
+      MaterialExpressionGuid=768BD03EA743C3D4847049868B8000FD
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionConstant2Vector_2"
+      R=0.300000
+      G=1.000000
+      MaterialExpressionEditorX=-1856
+      MaterialExpressionEditorY=48
+      MaterialExpressionGuid=A8705106354D9F5A7B09C7B26B522ACD
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionConstant2Vector_3"
+      R=-0.200000
+      G=-0.200000
+      MaterialExpressionEditorX=-1856
+      MaterialExpressionEditorY=496
+      MaterialExpressionGuid=A8705106354D9F5A7B09C7B26B522ACD
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionConstant2Vector_4"
+      R=1.000000
+      G=1.000000
+      MaterialExpressionEditorX=-2294
+      MaterialExpressionEditorY=296
+      MaterialExpressionGuid=52D6770F75409017CF39F7B32E314551
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionFunctionInput_1"
+      Preview=(Expression=MaterialExpressionTextureObject'"MF_ky_AddHilight:MaterialExpressionTextureObject_0"')
+      InputName="noiseTex"
+      Description="this texture is use hilight base"
+      Id=B9E5725C7A4BA30FB11177827ECA8B15
+      InputType=FunctionInput_Texture2D
+      bUsePreviewValueAsDefault=True
+      MaterialExpressionEditorX=-1296
+      MaterialExpressionEditorY=576
+      MaterialExpressionGuid=BDC697F7CD4B024373B9DB91D8BFCE6B
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionFunctionInput_3"
+      Preview=(Expression=MaterialExpressionConstant'"MF_ky_AddHilight:MaterialExpressionConstant_3"')
+      InputName="hilightPower"
+      Description="hilight power control"
+      Id=541DBB6EA9493CFB1BD24E9540335D9A
+      InputType=FunctionInput_Scalar
+      bUsePreviewValueAsDefault=True
+      MaterialExpressionEditorX=-368
+      MaterialExpressionEditorY=560
+      MaterialExpressionGuid=8515AE9C8349D330E733CBA9C84425BD
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionFunctionInput_6"
+      Preview=(Expression=MaterialExpressionConstant2Vector'"MF_ky_AddHilight:MaterialExpressionConstant2Vector_2"')
+      InputName="noiseSpdA"
+      Description="hilight noise speed control"
+      Id=86BB14A5234BFDB3409F41943EF0261A
+      InputType=FunctionInput_Vector2
+      bUsePreviewValueAsDefault=True
+      MaterialExpressionEditorX=-1712
+      MaterialExpressionEditorY=48
+      MaterialExpressionGuid=8515AE9C8349D330E733CBA9C84425BD
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionFunctionInput_7"
+      Preview=(Expression=MaterialExpressionConstant2Vector'"MF_ky_AddHilight:MaterialExpressionConstant2Vector_3"')
+      InputName="noiseSpdB"
+      Description="hilight noise speed control"
+      Id=4B9A7A55D4465ED1329E87B20E5C4E12
+      InputType=FunctionInput_Vector2
+      bUsePreviewValueAsDefault=True
+      MaterialExpressionEditorX=-1728
+      MaterialExpressionEditorY=480
+      MaterialExpressionGuid=8515AE9C8349D330E733CBA9C84425BD
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionFunctionInput_8"
+      Preview=(Expression=MaterialExpressionConstant2Vector'"MF_ky_AddHilight:MaterialExpressionConstant2Vector_4"')
+      InputName="texCord"
+      Description="texture tiling control"
+      Id=50BE9E2B43467B6C6AEAA78810D3689C
+      InputType=FunctionInput_Vector2
+      bUsePreviewValueAsDefault=True
+      MaterialExpressionEditorX=-2144
+      MaterialExpressionEditorY=288
+      MaterialExpressionGuid=ED6C60072D4979E0850B07985AA20F63
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionFunctionOutput_0"
+      A=(Expression=MaterialExpressionMultiply'"MF_ky_AddHilight:MaterialExpressionMultiply_14"')
+      bLastPreviewed=True
+      Id=1810281E5A4FF8129E0254AEFAF1011C
+      MaterialExpressionEditorX=200
+      MaterialExpressionEditorY=300
+      MaterialExpressionGuid=701D80F6A64770BB01DB09A004594CD2
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_10"
+      A=(Expression=MaterialExpressionTextureSample'"MF_ky_AddHilight:MaterialExpressionTextureSample_8"',OutputIndex=1,Mask=1,MaskR=1)
+      B=(Expression=MaterialExpressionTextureSample'"MF_ky_AddHilight:MaterialExpressionTextureSample_5"',OutputIndex=3,Mask=1,MaskB=1)
+      MaterialExpressionEditorX=-624
+      MaterialExpressionEditorY=304
+      MaterialExpressionGuid=BCC98E3B2847D255E971698E28B1DDF9
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_11"
+      A=(Expression=MaterialExpressionMultiply'"MF_ky_AddHilight:MaterialExpressionMultiply_10"')
+      B=(Expression=MaterialExpressionConstant'"MF_ky_AddHilight:MaterialExpressionConstant_0"')
+      MaterialExpressionEditorX=-384
+      MaterialExpressionEditorY=336
+      MaterialExpressionGuid=5A271D9443498FE23FBF43A4A5AEC352
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_12"
+      A=(Expression=MaterialExpressionAdd'"MF_ky_AddHilight:MaterialExpressionAdd_2"')
+      B=(Expression=MaterialExpressionConstant'"MF_ky_AddHilight:MaterialExpressionConstant_0"')
+      MaterialExpressionEditorX=-368
+      MaterialExpressionEditorY=208
+      MaterialExpressionGuid=9FBCEB42DC4B6E5E04D11A80E2A125DC
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_13"
+      A=(Expression=MaterialExpressionMultiply'"MF_ky_AddHilight:MaterialExpressionMultiply_12"')
+      B=(Expression=MaterialExpressionMultiply'"MF_ky_AddHilight:MaterialExpressionMultiply_11"')
+      MaterialExpressionEditorX=-176
+      MaterialExpressionEditorY=304
+      MaterialExpressionGuid=5010F1695943D1A662BE4F846518A022
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_14"
+      A=(Expression=MaterialExpressionMultiply'"MF_ky_AddHilight:MaterialExpressionMultiply_13"')
+      B=(Expression=MaterialExpressionFunctionInput'"MF_ky_AddHilight:MaterialExpressionFunctionInput_3"')
+      ConstB=100.000000
+      MaterialExpressionEditorY=352
+      MaterialExpressionGuid=1EF8A9766B438B0A9D753AB11C675048
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_15"
+      A=(Expression=MaterialExpressionFunctionInput'"MF_ky_AddHilight:MaterialExpressionFunctionInput_6"')
+      B=(Expression=MaterialExpressionTime'"MF_ky_AddHilight:MaterialExpressionTime_0"')
+      MaterialExpressionEditorX=-1392
+      MaterialExpressionEditorY=240
+      MaterialExpressionGuid=C69C0B35AE4766EE49F46481CB89C9DA
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_16"
+      A=(Expression=MaterialExpressionTime'"MF_ky_AddHilight:MaterialExpressionTime_0"')
+      B=(Expression=MaterialExpressionFunctionInput'"MF_ky_AddHilight:MaterialExpressionFunctionInput_7"')
+      MaterialExpressionEditorX=-1383
+      MaterialExpressionEditorY=461
+      MaterialExpressionGuid=808BB1079C4E186716F823B7A88D2224
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_17"
+      A=(Expression=MaterialExpressionTextureCoordinate'"MF_ky_AddHilight:MaterialExpressionTextureCoordinate_2"')
+      B=(Expression=MaterialExpressionFunctionInput'"MF_ky_AddHilight:MaterialExpressionFunctionInput_8"')
+      MaterialExpressionEditorX=-1680
+      MaterialExpressionEditorY=240
+      MaterialExpressionGuid=E6EAD88FD1487AD4694F60898773C473
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionTextureCoordinate_2"
+      MaterialExpressionEditorX=-2000
+      MaterialExpressionEditorY=192
+      MaterialExpressionGuid=5CE251731243E94B5C474E8C0029D1F2
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionTextureObject_0"
+      Texture=Texture2D'"/Game/vfx/AdvancedMagicFX12/Textures/T_ky_maskRGB3.T_ky_maskRGB3"'
+      MaterialExpressionEditorX=-1520
+      MaterialExpressionEditorY=576
+      MaterialExpressionGuid=B75E3B8588405F784488EF92DADB1B04
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionTextureSample_5"
+      Coordinates=(Expression=MaterialExpressionAdd'"MF_ky_AddHilight:MaterialExpressionAdd_5"')
+      TextureObject=(Expression=MaterialExpressionFunctionInput'"MF_ky_AddHilight:MaterialExpressionFunctionInput_1"')
+      Texture=Texture2D'"/Engine/EngineResources/DefaultTexture.DefaultTexture"'
+      MaterialExpressionEditorX=-912
+      MaterialExpressionEditorY=368
+      MaterialExpressionGuid=A4C217763546B0314B0224BA0E79A7C7
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionTextureSample_8"
+      Coordinates=(Expression=MaterialExpressionAdd'"MF_ky_AddHilight:MaterialExpressionAdd_4"')
+      TextureObject=(Expression=MaterialExpressionFunctionInput'"MF_ky_AddHilight:MaterialExpressionFunctionInput_1"')
+      Texture=Texture2D'"/Engine/EngineResources/DefaultTexture.DefaultTexture"'
+      MaterialExpressionEditorX=-1040
+      MaterialExpressionEditorY=144
+      MaterialExpressionGuid=A4C217763546B0314B0224BA0E79A7C7
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="MaterialExpressionTime_0"
+      MaterialExpressionEditorX=-1888
+      MaterialExpressionEditorY=336
+      MaterialExpressionGuid=10B67986BA488E4A041F4982AE726447
+      Function=MaterialFunction'"MF_ky_AddHilight"'
+   End Object
+   Begin Object Name="SceneThumbnailInfoWithPrimitive_0"
+   End Object
+   Begin Object Name="Material_0"
+      EmissiveColor=(Expression=MaterialExpressionFunctionOutput'"MF_ky_AddHilight:MaterialExpressionFunctionOutput_0"')
+      ShadingModel=MSM_Unlit
+      ShadingModels=(ShadingModelField=1)
+      Expressions(0)=MaterialExpressionFunctionOutput'"MF_ky_AddHilight:MaterialExpressionFunctionOutput_0"'
+      Expressions(1)=MaterialExpressionTextureCoordinate'"MF_ky_AddHilight:MaterialExpressionTextureCoordinate_2"'
+      Expressions(2)=MaterialExpressionMultiply'"MF_ky_AddHilight:MaterialExpressionMultiply_14"'
+      Expressions(3)=MaterialExpressionMultiply'"MF_ky_AddHilight:MaterialExpressionMultiply_13"'
+      Expressions(4)=MaterialExpressionMultiply'"MF_ky_AddHilight:MaterialExpressionMultiply_12"'
+      Expressions(5)=MaterialExpressionAdd'"MF_ky_AddHilight:MaterialExpressionAdd_2"'
+      Expressions(6)=MaterialExpressionMultiply'"MF_ky_AddHilight:MaterialExpressionMultiply_11"'
+      Expressions(7)=MaterialExpressionMultiply'"MF_ky_AddHilight:MaterialExpressionMultiply_10"'
+      Expressions(8)=MaterialExpressionTextureSample'"MF_ky_AddHilight:MaterialExpressionTextureSample_5"'
+      Expressions(9)=MaterialExpressionTextureSample'"MF_ky_AddHilight:MaterialExpressionTextureSample_8"'
+      Expressions(10)=MaterialExpressionConstant'"MF_ky_AddHilight:MaterialExpressionConstant_0"'
+      Expressions(11)=MaterialExpressionFunctionInput'"MF_ky_AddHilight:MaterialExpressionFunctionInput_3"'
+      Expressions(12)=MaterialExpressionConstant'"MF_ky_AddHilight:MaterialExpressionConstant_3"'
+      Expressions(13)=MaterialExpressionFunctionInput'"MF_ky_AddHilight:MaterialExpressionFunctionInput_1"'
+      Expressions(14)=MaterialExpressionTextureObject'"MF_ky_AddHilight:MaterialExpressionTextureObject_0"'
+      Expressions(15)=MaterialExpressionFunctionInput'"MF_ky_AddHilight:MaterialExpressionFunctionInput_6"'
+      Expressions(16)=MaterialExpressionConstant2Vector'"MF_ky_AddHilight:MaterialExpressionConstant2Vector_2"'
+      Expressions(17)=MaterialExpressionConstant2Vector'"MF_ky_AddHilight:MaterialExpressionConstant2Vector_3"'
+      Expressions(18)=MaterialExpressionFunctionInput'"MF_ky_AddHilight:MaterialExpressionFunctionInput_7"'
+      Expressions(19)=MaterialExpressionTime'"MF_ky_AddHilight:MaterialExpressionTime_0"'
+      Expressions(20)=MaterialExpressionMultiply'"MF_ky_AddHilight:MaterialExpressionMultiply_15"'
+      Expressions(21)=MaterialExpressionAdd'"MF_ky_AddHilight:MaterialExpressionAdd_4"'
+      Expressions(22)=MaterialExpressionMultiply'"MF_ky_AddHilight:MaterialExpressionMultiply_16"'
+      Expressions(23)=MaterialExpressionAdd'"MF_ky_AddHilight:MaterialExpressionAdd_5"'
+      Expressions(24)=MaterialExpressionMultiply'"MF_ky_AddHilight:MaterialExpressionMultiply_17"'
+      Expressions(25)=MaterialExpressionFunctionInput'"MF_ky_AddHilight:MaterialExpressionFunctionInput_8"'
+      Expressions(26)=MaterialExpressionConstant2Vector'"MF_ky_AddHilight:MaterialExpressionConstant2Vector_4"'
+      bCanMaskedBeAssumedOpaque=True
+      StateId=076FC2244AB7A729F52393BF61EFAEC0
+      ReferencedTextureGuids(0)=05BD612F4D459595D3E88098B2CFBAF7
+      ThumbnailInfo=SceneThumbnailInfoWithPrimitive'"MF_ky_AddHilight:SceneThumbnailInfoWithPrimitive_0"'
+      LightingGuid=E62E1D3144AB16FA3EBB75A6217BCA96
+   End Object
+   Description="hilight add"
+   FunctionExpressions(0)=MaterialExpressionFunctionOutput'"MaterialExpressionFunctionOutput_0"'
+   FunctionExpressions(1)=MaterialExpressionTextureCoordinate'"MaterialExpressionTextureCoordinate_2"'
+   FunctionExpressions(2)=MaterialExpressionMultiply'"MaterialExpressionMultiply_14"'
+   FunctionExpressions(3)=MaterialExpressionMultiply'"MaterialExpressionMultiply_13"'
+   FunctionExpressions(4)=MaterialExpressionMultiply'"MaterialExpressionMultiply_12"'
+   FunctionExpressions(5)=MaterialExpressionAdd'"MaterialExpressionAdd_2"'
+   FunctionExpressions(6)=MaterialExpressionMultiply'"MaterialExpressionMultiply_11"'
+   FunctionExpressions(7)=MaterialExpressionMultiply'"MaterialExpressionMultiply_10"'
+   FunctionExpressions(8)=MaterialExpressionTextureSample'"MaterialExpressionTextureSample_5"'
+   FunctionExpressions(9)=MaterialExpressionTextureSample'"MaterialExpressionTextureSample_8"'
+   FunctionExpressions(10)=MaterialExpressionConstant'"MaterialExpressionConstant_0"'
+   FunctionExpressions(11)=MaterialExpressionFunctionInput'"MaterialExpressionFunctionInput_3"'
+   FunctionExpressions(12)=MaterialExpressionConstant'"MaterialExpressionConstant_3"'
+   FunctionExpressions(13)=MaterialExpressionFunctionInput'"MaterialExpressionFunctionInput_1"'
+   FunctionExpressions(14)=MaterialExpressionTextureObject'"MaterialExpressionTextureObject_0"'
+   FunctionExpressions(15)=MaterialExpressionFunctionInput'"MaterialExpressionFunctionInput_6"'
+   FunctionExpressions(16)=MaterialExpressionConstant2Vector'"MaterialExpressionConstant2Vector_2"'
+   FunctionExpressions(17)=MaterialExpressionConstant2Vector'"MaterialExpressionConstant2Vector_3"'
+   FunctionExpressions(18)=MaterialExpressionFunctionInput'"MaterialExpressionFunctionInput_7"'
+   FunctionExpressions(19)=MaterialExpressionTime'"MaterialExpressionTime_0"'
+   FunctionExpressions(20)=MaterialExpressionMultiply'"MaterialExpressionMultiply_15"'
+   FunctionExpressions(21)=MaterialExpressionAdd'"MaterialExpressionAdd_4"'
+   FunctionExpressions(22)=MaterialExpressionMultiply'"MaterialExpressionMultiply_16"'
+   FunctionExpressions(23)=MaterialExpressionAdd'"MaterialExpressionAdd_5"'
+   FunctionExpressions(24)=MaterialExpressionMultiply'"MaterialExpressionMultiply_17"'
+   FunctionExpressions(25)=MaterialExpressionFunctionInput'"MaterialExpressionFunctionInput_8"'
+   FunctionExpressions(26)=MaterialExpressionConstant2Vector'"MaterialExpressionConstant2Vector_4"'
+   bExposeToLibrary=True
+   StateId=E3DB12AB634ADF9F657F15847AD6D18F
+   CombinedInputTypes=31
+   CombinedOutputTypes=15
+   ThumbnailInfo=SceneThumbnailInfoWithPrimitive'"SceneThumbnailInfoWithPrimitive_0"'
+End Object

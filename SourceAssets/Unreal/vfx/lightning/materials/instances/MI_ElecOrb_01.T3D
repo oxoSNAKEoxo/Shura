@@ -1,0 +1,27 @@
+Begin Object Class=/Script/Engine.MaterialInstanceConstant Name="MI_ElecOrb_01" ExportPath="/Script/Engine.MaterialInstanceConstant'/Game/SlashTrail_SoftTofu/Material/Instances/MI_ElecOrb_01.MI_ElecOrb_01'"
+   Begin Object Class=/Script/Engine.MaterialInstanceEditorOnlyData Name="MI_ElecOrb_01EditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/SlashTrail_SoftTofu/Material/Instances/MI_ElecOrb_01.MI_ElecOrb_01:MI_ElecOrb_01EditorOnlyData'"
+   End Object
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfoWithPrimitive Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/SlashTrail_SoftTofu/Material/Instances/MI_ElecOrb_01.MI_ElecOrb_01:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   Begin Object Name="MI_ElecOrb_01EditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/SlashTrail_SoftTofu/Material/Instances/MI_ElecOrb_01.MI_ElecOrb_01:MI_ElecOrb_01EditorOnlyData'"
+   End Object
+   Begin Object Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/SlashTrail_SoftTofu/Material/Instances/MI_ElecOrb_01.MI_ElecOrb_01:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   ParameterStateId=D0217D2E4F75D43BDA295EA3A1C03194
+   Parent="/Script/Engine.Material'/Game/SlashTrail_SoftTofu/Material/M_ElecOrb.M_ElecOrb'"
+   ScalarParameterValues(0)=(ParameterInfo=(Name="Exp_VN"),ParameterValue=2.000000,ExpressionGUID=FFCF65214CE78A379F889ABE8FBF81A8)
+   ScalarParameterValues(1)=(ParameterInfo=(Name="U_speed_VN"),ExpressionGUID=0292D60F4D04EB10DAA038AC362FA60A)
+   ScalarParameterValues(2)=(ParameterInfo=(Name="U_TexC_VN"),ParameterValue=0.500000,ExpressionGUID=40D92C2244D2765C5A3F9AA49BA0F088)
+   ScalarParameterValues(3)=(ParameterInfo=(Name="V_speed_VN"),ParameterValue=6.854745,ExpressionGUID=2836814246134E4B95D8D7B7977FD593)
+   ScalarParameterValues(4)=(ParameterInfo=(Name="V_TexC_VN"),ParameterValue=1.000000,ExpressionGUID=75B6B16B4A4A13A269FE0693E7833EDC)
+   ScalarParameterValues(5)=(ParameterInfo=(Name="RefractionDepthBias"))
+   TextureParameterValues(0)=(ParameterInfo=(Name="Tex_VN_stv"),ParameterValue="/Script/Engine.Texture2D'/Game/SlashTrail_SoftTofu/Resource/Texture/T_Cloud_M.T_Cloud_M'",ExpressionGUID=E3CB900F43E38249412195A936D9983F)
+   BasePropertyOverrides=(OpacityMaskClipValue=0.333300)
+   ReferencedTextureGuids(0)=753ECA3D42D61F7E7085EB9A74A5C07F
+   ReferencedTextureGuids(1)=E0640B4D46CF377E95303AB3055DB58C
+   EditorOnlyData="/Script/Engine.MaterialInstanceEditorOnlyData'MI_ElecOrb_01EditorOnlyData'"
+   TextureStreamingDataVersion=1
+   TextureStreamingData(0)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_Cloud_M",TextureReference="/Game/SlashTrail_SoftTofu/Resource/Texture/T_Cloud_M.T_Cloud_M")
+   ThumbnailInfo="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'SceneThumbnailInfoWithPrimitive_0'"
+   LightingGuid=9E18822F4C987D9A2CF9588058A0B7C0
+End Object

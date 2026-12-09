@@ -1,0 +1,15 @@
+Layer0
+{
+	shader "shaders/world_projected_surface.shader"
+	g_bWetGroundPatches "1"
+	g_bFogEnabled "1"
+	g_flRepeatMeters "1.0"
+	g_flParallaxDepthCentimeters "2.0"
+	g_flMacroVariationSizeMeters "3.0"
+	g_flMacroVariationStrength "0.5"
+	TextureAmbientOcclusion "textures/materials/stone/japanese_shrine_stone_floor_ubqlfdgcw/japanese_shrine_stone_floor_ubqlfdgcw_ao.jpg"
+	TextureColor "textures/materials/stone/japanese_shrine_stone_floor_ubqlfdgcw/japanese_shrine_stone_floor_ubqlfdgcw_color.jpg"
+	TextureHeight "textures/materials/stone/japanese_shrine_stone_floor_ubqlfdgcw/japanese_shrine_stone_floor_ubqlfdgcw_height.jpg"
+	TextureNormal "textures/materials/stone/japanese_shrine_stone_floor_ubqlfdgcw/japanese_shrine_stone_floor_ubqlfdgcw_normal.jpg"
+	TextureRoughness "textures/materials/stone/japanese_shrine_stone_floor_ubqlfdgcw/japanese_shrine_stone_floor_ubqlfdgcw_rough.jpg"
+}

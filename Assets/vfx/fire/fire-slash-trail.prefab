@@ -1,0 +1,173 @@
+{
+  "RootObject": {
+    "__guid": "6dcc5f9b-4c8a-40e3-b8fd-e9e07c7ef32d",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "fire-slash-trail",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.VfxCompositeEffect",
+        "__guid": "a57df548-1d85-4a4a-8019-3324b87731e6",
+        "__enabled": true,
+        "Flags": 0,
+        "Emitter": null,
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "d843a903-c476-454d-a5fe-28d35f7e92e5",
+        "__version": 2,
+        "__Prefab": "vfx/fire/emitters/masters/slash-trail.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "46900816-dcd4-4612-a8e3-20bb6b7c378d"
+              },
+              "Property": "Name",
+              "Value": "Trail"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "46900816-dcd4-4612-a8e3-20bb6b7c378d": "d843a903-c476-454d-a5fe-28d35f7e92e5",
+          "770e6678-1dab-4fc8-8905-21fec857046e": "13e2cccc-feaf-4478-8821-584cf0d19f50"
+        }
+      },
+      {
+        "__guid": "4249f590-45b7-41d3-97fb-fc43e6ef77cb",
+        "__version": 2,
+        "__Prefab": "vfx/fire/emitters/masters/slash-fire.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "6dc2c684-c519-4cdb-a646-5135fb482740"
+              },
+              "Property": "Name",
+              "Value": "Fire"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "6dc2c684-c519-4cdb-a646-5135fb482740": "4249f590-45b7-41d3-97fb-fc43e6ef77cb",
+          "4e48fc14-b360-463e-9c31-7a9f61cc613e": "c987af92-fd6b-482c-8be7-dd5fd46e1d1f"
+        }
+      },
+      {
+        "__guid": "c04d561b-957e-45f5-bec8-02c6bda0a0a6",
+        "__version": 2,
+        "__Prefab": "vfx/fire/emitters/masters/slash-embers.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "e00f8f6d-782a-4dd0-95c0-22cc93e66975"
+              },
+              "Property": "Name",
+              "Value": "Ember1"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "e00f8f6d-782a-4dd0-95c0-22cc93e66975": "c04d561b-957e-45f5-bec8-02c6bda0a0a6",
+          "7290ec3f-293e-43f9-b979-a3cf65d05e15": "59e59b02-412b-42d1-90ff-d69d982b0921"
+        }
+      },
+      {
+        "__guid": "bc8fb11c-660b-456b-9ae6-516c6238ab15",
+        "__version": 2,
+        "__Prefab": "vfx/fire/emitters/masters/slash-embers.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "e00f8f6d-782a-4dd0-95c0-22cc93e66975"
+              },
+              "Property": "Name",
+              "Value": "Ember2"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "7290ec3f-293e-43f9-b979-a3cf65d05e15"
+              },
+              "Property": "Emitter",
+              "Value": "Ember2"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "e00f8f6d-782a-4dd0-95c0-22cc93e66975": "bc8fb11c-660b-456b-9ae6-516c6238ab15",
+          "7290ec3f-293e-43f9-b979-a3cf65d05e15": "d3d98175-5f1d-4143-9f00-45cbf5611d8c"
+        }
+      }
+    ],
+    "__properties": {
+      "NetworkInterpolation": true,
+      "PhysicsMode": "Physics3D",
+      "TimeScale": 1,
+      "WantsSystemScene": true,
+      "Metadata": {},
+      "NavMesh": {
+        "Enabled": false,
+        "IncludeStaticBodies": true,
+        "IncludeKeyframedBodies": true,
+        "EditorAutoUpdate": false,
+        "AgentHeight": 64,
+        "AgentRadius": 16,
+        "AgentStepSize": 18,
+        "AgentMaxSlope": 40,
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "",
+        "IncludedBodies": "",
+        "DeferGeneration": false,
+        "CustomBounds": false
+      }
+    },
+    "__variables": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

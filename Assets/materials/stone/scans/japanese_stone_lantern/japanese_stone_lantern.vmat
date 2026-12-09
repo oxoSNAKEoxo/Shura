@@ -1,0 +1,9 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	g_flMetalness "0.000"
+	TextureColor "textures/materials/stone/scans/japanese_stone_lantern/japanese_stone_lantern_color.jpg"
+	TextureNormal "textures/materials/stone/scans/japanese_stone_lantern/japanese_stone_lantern_normal.jpg"
+	TextureRoughness "textures/materials/stone/scans/japanese_stone_lantern/japanese_stone_lantern_rough.jpg"
+	TextureAmbientOcclusion "textures/materials/stone/scans/japanese_stone_lantern/japanese_stone_lantern_ao.jpg"
+}

@@ -1,0 +1,53 @@
+{
+  "RootObject": {
+    "__guid": "be4e56d2-a2f5-4117-8382-383c528b7731",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "cascade-shot-aura",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.CascadeFireballEmitter",
+        "__guid": "589f14bc-48d6-4e19-ae5d-452e2e7e9f88",
+        "__enabled": true,
+        "Flags": 0,
+        "Alpha": 1,
+        "DistancePerParticleCm": 0,
+        "Emitter": null,
+        "Layer": "Aura",
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "ParticleMaterial": {
+          "Id": "60632616-6bd6-4025-ab99-043fc21ac80c",
+          "Path": "vfx/fire/cascade-shot/materials/mi-ky-aura14-fire.vmat"
+        },
+        "ParticleModel": {
+          "Id": "cca8299e-ec47-435a-adaf-c04bec32deb6",
+          "Path": "vfx/fire/cascade-shot/models/sm_ky_sphereharf03.vmdl"
+        }
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

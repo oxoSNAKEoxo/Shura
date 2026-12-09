@@ -1,0 +1,18 @@
+Layer0
+{
+	shader "shaders/wet_foliage.shader"
+	F_ALPHA_TEST "1"
+	F_RENDER_BACKFACES "1"
+	TextureMetalness "textures/materials/vegetation/inputs/non_metallic.png"
+	g_flMinRoughness "0"
+	F_TRANSMISSIVE "1"
+	TextureTransmissiveColor "textures/materials/vegetation/plants/recovered/mi_monstera_02/transmission.png"
+	TextureTranslucency "textures/materials/vegetation/plants/recovered/shared/t_monstera_fo_2048_opacity.png"
+	TextureColor "textures/materials/vegetation/plants/recovered/mi_monstera_02/color.png"
+	TextureNormal "textures/Trees/t_monstera_fo_n.TGA"
+	TextureRoughness "textures/materials/vegetation/plants/recovered/mi_monstera_02/rough.png"
+	TextureAmbientOcclusion "textures/materials/vegetation/plants/recovered/mi_monstera_02/ao.png"
+	"g_flWetRoughness" "0.200"
+	"g_flWetDarkening" "0.070"
+	"g_flWetNormalSmoothing" "0.060"
+}

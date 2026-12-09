@@ -1,0 +1,10 @@
+"Layer0"
+{
+	"shader" "shaders/advanced_fire_hit.shader"
+	"F_HIT_SURFACE" "3"
+	"F_SHURA_FIRE" "1"
+	"TextureShuraPattern" "vfx/fire/textures/weapon_fire_tile.png"
+	"TextureNoise" "vfx/fire/textures/cloud_blur.png"
+	"TextureDissolve" "vfx/fire/textures/cloud_dissolve.png"
+	"g_flShuraEmission" "0.35"
+}

@@ -1,0 +1,11 @@
+"Layer0"
+{
+  "shader" "shaders/lightning_ribbon.shader"
+  "TextureBody" "vfx/fire/textures/slash_ribbon_body.png"
+  "TextureCore" "vfx/fire/textures/slash_ribbon_core.png"
+  "TextureDistortion" "vfx/fire/textures/cloud_dissolve.png"
+  "g_vCoreColor" "[555 93.761101 15]"
+  "g_flBasicGain" "0.05"
+  "g_flOpacityGain" "1"
+  "g_flEmissionScale" "0.02"
+}

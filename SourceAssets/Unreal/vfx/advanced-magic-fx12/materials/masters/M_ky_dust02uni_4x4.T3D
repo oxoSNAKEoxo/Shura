@@ -1,0 +1,121 @@
+Begin Object Class=/Script/Engine.Material Name="M_ky_dust02uni_4x4"
+   Begin Object Class=/Script/Engine.MaterialExpressionDepthFade Name="MaterialExpressionDepthFade_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionDynamicParameter Name="MaterialExpressionDynamicParameter_7"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMaterialFunctionCall Name="MaterialExpressionMaterialFunctionCall_1"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_25"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionParticleColor Name="MaterialExpressionParticleColor_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionPower Name="MaterialExpressionPower_1"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_2"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureObject Name="MaterialExpressionTextureObject_1"
+   End Object
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfoWithPrimitive Name="SceneThumbnailInfoWithPrimitive_0"
+   End Object
+   Begin Object Name="MaterialExpressionDepthFade_0"
+      InOpacity=(Expression=MaterialExpressionPower'"M_ky_dust02uni_4x4:MaterialExpressionPower_1"')
+      MaterialExpressionEditorX=1504
+      MaterialExpressionEditorY=736
+      MaterialExpressionGuid=6FB0C9C9544643167AA6279EF250E9C5
+      Material=Material'"M_ky_dust02uni_4x4"'
+   End Object
+   Begin Object Name="MaterialExpressionDynamicParameter_7"
+      ParamNames(0)="UV"
+      DefaultValue=(R=0.000000,G=1.000000,B=1.000000,A=1.000000)
+      MaterialExpressionEditorX=496
+      MaterialExpressionEditorY=848
+      MaterialExpressionGuid=904A42504A4B8373D776B0A1B43C19FD
+      Material=Material'"M_ky_dust02uni_4x4"'
+      Outputs(0)=(OutputName="UV")
+      Outputs(1)=(OutputName="Param2")
+      Outputs(2)=(OutputName="Param3")
+      Outputs(3)=(OutputName="Param4")
+   End Object
+   Begin Object Name="MaterialExpressionMaterialFunctionCall_1"
+      MaterialFunction=MaterialFunction'"/Game/vfx/AdvancedMagicFX12/Materials/Mfunction/MF_ky_UVcontrol_4x4.MF_ky_UVcontrol_4x4"'
+      FunctionInputs(0)=(ExpressionInputId=9D971A511C4DF71282FDE0834AE951F4,Input=(InputName="UVextension"))
+      FunctionInputs(1)=(ExpressionInputId=8AE9639AD745AE1B707ADDA2F04DEB1A,Input=(Expression=MaterialExpressionTextureObject'"M_ky_dust02uni_4x4:MaterialExpressionTextureObject_1"',InputName="Texture"))
+      FunctionInputs(2)=(ExpressionInputId=EC0CDAC905438ECE38A6C2B71080B371,Input=(OutputIndex=-1,InputName="pickUpCh"))
+      FunctionInputs(3)=(ExpressionInputId=EA1D7E08324CF085A341AF8DA5A4E984,Input=(Expression=MaterialExpressionDynamicParameter'"M_ky_dust02uni_4x4:MaterialExpressionDynamicParameter_7"',InputName="UV number(Dynamic)",Mask=1,MaskR=1))
+      FunctionOutputs(0)=(ExpressionOutputId=BA3D1C2A5740EE12F7885F9255FE3DFE,Output=(OutputName="alpha"))
+      FunctionOutputs(1)=(ExpressionOutputId=C7517F03BB4F6CDE589900B5C3879FB3,Output=(OutputName="output"))
+      MaterialExpressionEditorX=736
+      MaterialExpressionEditorY=720
+      MaterialExpressionGuid=49D072FCE146A9A8283870A00B5650B1
+      Material=Material'"M_ky_dust02uni_4x4"'
+      Outputs(0)=(OutputName="alpha")
+      Outputs(1)=(OutputName="output")
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_25"
+      A=(Expression=MaterialExpressionParticleColor'"M_ky_dust02uni_4x4:MaterialExpressionParticleColor_0"',OutputIndex=4,Mask=1,MaskA=1)
+      B=(Expression=MaterialExpressionMaterialFunctionCall'"M_ky_dust02uni_4x4:MaterialExpressionMaterialFunctionCall_1"',OutputIndex=1)
+      MaterialExpressionEditorX=1101
+      MaterialExpressionEditorY=653
+      MaterialExpressionGuid=4904A0BEB24F0026993539B62E9F741F
+      Material=Material'"M_ky_dust02uni_4x4"'
+   End Object
+   Begin Object Name="MaterialExpressionParticleColor_0"
+      MaterialExpressionEditorX=896
+      MaterialExpressionEditorY=496
+      MaterialExpressionGuid=95363EED5B40711097CB659A751BEAA1
+      Material=Material'"M_ky_dust02uni_4x4"'
+   End Object
+   Begin Object Name="MaterialExpressionPower_1"
+      Base=(Expression=MaterialExpressionMultiply'"M_ky_dust02uni_4x4:MaterialExpressionMultiply_25"')
+      Exponent=(Expression=MaterialExpressionScalarParameter'"M_ky_dust02uni_4x4:MaterialExpressionScalarParameter_2"')
+      MaterialExpressionEditorX=1312
+      MaterialExpressionEditorY=752
+      MaterialExpressionGuid=E670FDE6E4483F6BA7819F85E263C9A9
+      Material=Material'"M_ky_dust02uni_4x4"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_2"
+      DefaultValue=3.000000
+      ParameterName="alphaDensity"
+      ExpressionGUID=AEC80DAE6B4FAA9EE88824A79492FED5
+      MaterialExpressionEditorX=1163
+      MaterialExpressionEditorY=832
+      MaterialExpressionGuid=F82D4259064B0D200FA59DA7B8923EC2
+      Material=Material'"M_ky_dust02uni_4x4"'
+   End Object
+   Begin Object Name="MaterialExpressionTextureObject_1"
+      Texture=Texture2D'"/Game/vfx/AdvancedMagicFX12/Textures/T_ky_dust02uni_4x4.T_ky_dust02uni_4x4"'
+      SamplerType=SAMPLERTYPE_LinearColor
+      MaterialExpressionEditorX=496
+      MaterialExpressionEditorY=672
+      MaterialExpressionGuid=F19E5782984F4C5DC11E1FBA72B416EB
+      Material=Material'"M_ky_dust02uni_4x4"'
+   End Object
+   Begin Object Name="SceneThumbnailInfoWithPrimitive_0"
+   End Object
+   EmissiveColor=(Expression=MaterialExpressionParticleColor'"MaterialExpressionParticleColor_0"',Mask=1,MaskR=1,MaskG=1,MaskB=1)
+   Opacity=(Expression=MaterialExpressionDepthFade'"MaterialExpressionDepthFade_0"')
+   BlendMode=BLEND_Translucent
+   ShadingModel=MSM_Unlit
+   ShadingModels=(ShadingModelField=1)
+   TwoSided=True
+   bUsedWithParticleSprites=True
+   bUsedWithBeamTrails=True
+   bUsedWithMeshParticles=True
+   bUsedWithNiagaraSprites=True
+   bUsedWithNiagaraMeshParticles=True
+   EditorX=1824
+   EditorY=416
+   Expressions(0)=MaterialExpressionDepthFade'"MaterialExpressionDepthFade_0"'
+   Expressions(1)=MaterialExpressionMaterialFunctionCall'"MaterialExpressionMaterialFunctionCall_1"'
+   Expressions(2)=MaterialExpressionTextureObject'"MaterialExpressionTextureObject_1"'
+   Expressions(3)=MaterialExpressionParticleColor'"MaterialExpressionParticleColor_0"'
+   Expressions(4)=MaterialExpressionDynamicParameter'"MaterialExpressionDynamicParameter_7"'
+   Expressions(5)=MaterialExpressionMultiply'"MaterialExpressionMultiply_25"'
+   Expressions(6)=MaterialExpressionPower'"MaterialExpressionPower_1"'
+   Expressions(7)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_2"'
+   bCanMaskedBeAssumedOpaque=True
+   StateId=E5574B384E2D83BD224E148A421D1268
+   ReferencedTextureGuids(0)=DA5EAFDD93441224F9665687759626EC
+   ThumbnailInfo=SceneThumbnailInfoWithPrimitive'"SceneThumbnailInfoWithPrimitive_0"'
+   LightingGuid=4D4DD290FC44D06723C6C283B0279AF2
+End Object

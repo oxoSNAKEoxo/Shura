@@ -1,0 +1,16 @@
+{
+  "AlbedoImage": "textures/materials/stone/worn_pavement/worn_pavement_color.tga",
+  "RoughnessImage": "textures/materials/stone/worn_pavement/worn_pavement_rough.tga",
+  "NormalImage": "textures/materials/stone/worn_pavement/worn_pavement_normal.tga",
+  "HeightImage": "textures/materials/stone/worn_pavement/worn_pavement_height.tga",
+  "AOImage": "textures/materials/stone/worn_pavement/worn_pavement_ao.tga",
+  "UVScale": 0.8128,
+  "Metalness": 0,
+  "NormalStrength": 1,
+  "HeightBlendStrength": 1,
+  "DisplacementScale": 0,
+  "NoTiling": false,
+  "Surface": null,
+  "__references": [],
+  "__version": 0
+}

@@ -1,0 +1,11 @@
+"Layer0"
+{
+  "shader" "shaders/cascade_fireball_aura.shader"
+  "TextureBase" "vfx/fire/cascade-shot/textures/t_ky_noise16.tga"
+  "TextureUvNoise" "vfx/fire/cascade-shot/textures/t_ky_noise4.tga"
+  "TextureDissolve" "vfx/fire/cascade-shot/textures/t_ky_noise6.tga"
+  "TextureHighlight" "vfx/fire/cascade-shot/textures/t_ky_maskrgb3.tga"
+  "g_flDissolvePosition" "-1.576769"
+  "g_vDustColor" "[90.000008 54.248959 47.050064]"
+  "g_vHighlightColor" "[5 0.745428 0]"
+}

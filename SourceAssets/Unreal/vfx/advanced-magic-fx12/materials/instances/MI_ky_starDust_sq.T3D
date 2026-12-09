@@ -1,0 +1,15 @@
+Begin Object Class=/Script/Engine.MaterialInstanceConstant Name="MI_ky_starDust_sq"
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfoWithPrimitive Name="SceneThumbnailInfoWithPrimitive_0"
+   End Object
+   Begin Object Name="SceneThumbnailInfoWithPrimitive_0"
+   End Object
+   Parent=Material'"/Game/vfx/AdvancedMagicFX12/Materials/M_ky_starDust.M_ky_starDust"'
+   bHasStaticPermutationResource=True
+   ScalarParameterValues(0)=(ParameterInfo=(Name="maskDensity"),ParameterValue=1.000000,ExpressionGUID=347772BF5145066D9613119D93C4179C)
+   ScalarParameterValues(1)=(ParameterInfo=(Name="maskRadius"),ParameterValue=0.500000,ExpressionGUID=76B5B6CA4E47593AA305DDA169528D23)
+   ScalarParameterValues(2)=(ParameterInfo=(Name="RefractionDepthBias"))
+   BasePropertyOverrides=(BlendMode=BLEND_Translucent,ShadingModel=MSM_Unlit,OpacityMaskClipValue=0.333300)
+   StaticParameters=(StaticSwitchParameters=((ParameterInfo=(Name="swSQdust"),bOverride=True,ExpressionGUID=6ED31D904249B6F20E5C20987B0E2F0D)))
+   ThumbnailInfo=SceneThumbnailInfoWithPrimitive'"SceneThumbnailInfoWithPrimitive_0"'
+   LightingGuid=ACDE378E0D4E343C79001C8C37921DAC
+End Object

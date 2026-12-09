@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader" "shaders/fire_weapon.shader"
+	"TexturePattern" "vfx/fire/textures/weapon_galaxy.png"
+	"TextureUvNoise" "vfx/fire/textures/cloud_blur.png"
+}

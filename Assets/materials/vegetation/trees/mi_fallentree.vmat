@@ -1,0 +1,13 @@
+"Layer0"
+{
+	"shader"		"shaders/wet_foliage.shader"
+	"g_flMetalness"		"0"
+	"TextureColor"		"textures/materials/vegetation/trees/recovered/mi_fallentree/color.png"
+	"TextureNormal"		"textures/materials/vegetation/trees/recovered/mi_fallentree/normal.png"
+	"TextureRoughness"		"textures/materials/vegetation/trees/recovered/mi_fallentree/rough.png"
+	"g_flWetRoughness" "0.300"
+	"g_flWetDarkening" "0.160"
+	"g_flWetNormalSmoothing" "0.100"
+	"g_flMinRoughness" "0.000"
+	"g_flNormalVariation" "0.000"
+}

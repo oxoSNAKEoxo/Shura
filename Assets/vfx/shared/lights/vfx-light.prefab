@@ -1,0 +1,48 @@
+{
+  "RootObject": {
+    "__guid": "82335529-990c-4830-b49a-db6c86d415c3",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "VFX Light",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.VfxLightEffect",
+        "__guid": "f993b4c0-5801-4c7b-ac8a-e09d7b613094",
+        "__enabled": true,
+        "Flags": 0,
+        "Attenuation": 8,
+        "FadeIn": 0.025,
+        "FadeOut": 0.18,
+        "HoldDuration": 0.035,
+        "HoldUntilStopped": false,
+        "Intensity": 3,
+        "LightColor": "1,0.92,0.78,1",
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "Radius": 128
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

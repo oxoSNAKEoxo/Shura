@@ -1,0 +1,11 @@
+"Layer0"
+{
+    "shader" "shaders/fire_particle.shader"
+    "TextureMask" "vfx/fire/textures/fire_mask.png"
+    "TextureNoise" "vfx/fire/textures/fractal_noise.png"
+    "g_flDistortion" "1"
+    "g_flScroll" "0.920214"
+    "g_flEmissionMaskPower" "1"
+    "g_flEmissionScale" "0.02"
+    "g_flWrapMask" "1"
+}

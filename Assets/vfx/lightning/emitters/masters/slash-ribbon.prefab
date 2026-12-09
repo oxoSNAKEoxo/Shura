@@ -1,0 +1,54 @@
+{
+  "RootObject": {
+    "__guid": "71c9e736-3fb8-4526-9126-3b56cd229554",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "slash-ribbon",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.LightningRibbonEmitter",
+        "__guid": "cc8e1564-8637-4797-8324-bc919510ba66",
+        "__enabled": true,
+        "Flags": 0,
+        "Continuous": false,
+        "EmissionDuration": 0.6,
+        "Emitter": null,
+        "EndpointCm": "0,0,75",
+        "Lifetime": 0.159091,
+        "ManualPreview": false,
+        "Motion": "Swing",
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "RibbonMaterial": {
+          "Id": "ad1b61d9-0c90-477e-a5ac-1558c7e3f0c7",
+          "Path": "vfx/lightning/materials/mi-slashtrail-lightning.vmat"
+        },
+        "SourceColor": "25,5,0.300000012",
+        "SpawnRate": 50,
+        "WidthCm": 97.71363
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

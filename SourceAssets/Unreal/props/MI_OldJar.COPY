@@ -1,0 +1,30 @@
+Begin Object Class=/Script/Engine.MaterialInstanceConstant Name="MI_OldJar" ExportPath="/Script/Engine.MaterialInstanceConstant'/Game/Megascans/3D_Assets/OldJar/MI_OldJar.MI_OldJar'"
+   Begin Object Class=/Script/Engine.MaterialInstanceEditorOnlyData Name="MI_OldJarEditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/Megascans/3D_Assets/OldJar/MI_OldJar.MI_OldJar:MI_OldJarEditorOnlyData'"
+   End Object
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfoWithPrimitive Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/Megascans/3D_Assets/OldJar/MI_OldJar.MI_OldJar:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   Begin Object Name="MI_OldJarEditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/Megascans/3D_Assets/OldJar/MI_OldJar.MI_OldJar:MI_OldJarEditorOnlyData'"
+   End Object
+   Begin Object Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/Megascans/3D_Assets/OldJar/MI_OldJar.MI_OldJar:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   ParameterStateId=963A72AA4182CC8381E105B80DC6BE5E
+   Parent="/Script/Engine.Material'/Game/Masters/01_Masters/M_StandardMaster.M_StandardMaster'"
+   ScalarParameterValues(0)=(ParameterInfo=(Name="SPECULAR_BaseValue"),ParameterValue=1.000000,ExpressionGUID=A33AD2844BA6F6DED677CAB306C71793)
+   ScalarParameterValues(1)=(ParameterInfo=(Name="RefractionDepthBias"))
+   TextureParameterValues(0)=(ParameterInfo=(Name="ALBEDO"),ParameterValue="/Script/Engine.Texture2D'/Game/Megascans/3D_Assets/OldJar/T_OldJar_A.T_OldJar_A'",ExpressionGUID=72474A414C9478929EA61AA70DBFCD08)
+   TextureParameterValues(1)=(ParameterInfo=(Name="NORMAL"),ParameterValue="/Script/Engine.Texture2D'/Game/Megascans/3D_Assets/OldJar/T_OldJar_N.T_OldJar_N'",ExpressionGUID=22A5F31A4915706E9DADBFB171C03A75)
+   TextureParameterValues(2)=(ParameterInfo=(Name="Roughness"),ParameterValue="/Script/Engine.Texture2D'/Game/Megascans/3D_Assets/OldJar/T_OldJar_R.T_OldJar_R'",ExpressionGUID=915F701C44213FB0434BCAA818CDE936)
+   BasePropertyOverrides=(OpacityMaskClipValue=0.333300)
+   ReferencedTextureGuids(0)=B5EC12C24218FDEA4FB717BD0E755F5B
+   ReferencedTextureGuids(1)=F083B77D4A89A83AEF4B398D1399B7AB
+   ReferencedTextureGuids(2)=54BDB90A4586B30879C4C495A8B65F3A
+   ReferencedTextureGuids(3)=9B8EFA8A4A19F63E0EE60DA491C23EE2
+   EditorOnlyData="/Script/Engine.MaterialInstanceEditorOnlyData'MI_OldJarEditorOnlyData'"
+   TextureStreamingDataVersion=1
+   TextureStreamingData(0)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="Black",TextureReference="/Engine/EngineResources/Black_Low.Black")
+   TextureStreamingData(1)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_OldJar_A",TextureReference="/Game/Megascans/3D_Assets/OldJar/T_OldJar_A.T_OldJar_A")
+   TextureStreamingData(2)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_OldJar_N",TextureReference="/Game/Megascans/3D_Assets/OldJar/T_OldJar_N.T_OldJar_N")
+   TextureStreamingData(3)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_OldJar_R",TextureReference="/Game/Megascans/3D_Assets/OldJar/T_OldJar_R.T_OldJar_R")
+   ThumbnailInfo="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'SceneThumbnailInfoWithPrimitive_0'"
+   LightingGuid=1DCC524543D77F2A252291A029184955
+End Object

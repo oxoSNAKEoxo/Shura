@@ -1,0 +1,49 @@
+{
+  "RootObject": {
+    "__guid": "4ed2bd63-7d9d-4aa4-b67f-2e64ce613e57",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "ky-hit-shura-square-dust",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.AdvancedFireHitEmitter",
+        "__guid": "42480cf8-a2fd-4fd6-b81b-2a5a1186fe8e",
+        "__enabled": true,
+        "Flags": 0,
+        "Emitter": null,
+        "FireEmissionIntensity": 9000,
+        "Layer": "SquareDust",
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "ParticleMaterial": {
+          "Id": "2255147a-a108-4ef5-a6d3-0ab36cc47ae6",
+          "Path": "vfx/fire/materials/spark.vmat"
+        },
+        "ParticleModel": null
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

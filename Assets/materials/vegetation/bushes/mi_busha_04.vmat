@@ -1,0 +1,18 @@
+Layer0
+{
+	shader "shaders/wet_foliage.shader"
+	F_ALPHA_TEST "1"
+	F_RENDER_BACKFACES "1"
+	TextureMetalness "textures/materials/vegetation/inputs/non_metallic.png"
+	g_flMinRoughness "0"
+	F_TRANSMISSIVE "1"
+	TextureTransmissiveColor "textures/materials/vegetation/bushes/recovered/mi_busha_04/transmission.png"
+	TextureTranslucency "textures/materials/vegetation/bushes/recovered/shared/t_bush_01_fo_2048_opacity.png"
+	TextureColor "textures/materials/vegetation/bushes/recovered/mi_busha_04/color.png"
+	TextureNormal "textures/materials/vegetation/bushes/recovered/shared/t_bush_01_fo_2048_normal.png"
+	TextureRoughness "textures/materials/vegetation/bushes/recovered/mi_busha_04/rough.png"
+	TextureAmbientOcclusion "textures/materials/vegetation/bushes/recovered/mi_busha_04/ao.png"
+	"g_flWetRoughness" "0.200"
+	"g_flWetDarkening" "0.070"
+	"g_flWetNormalSmoothing" "0.060"
+}

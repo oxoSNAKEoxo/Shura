@@ -1,0 +1,602 @@
+Begin Object Class=/Script/Engine.Material Name="water"
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfoWithPrimitive Name="SceneThumbnailInfoWithPrimitive_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionReroute Name="MaterialExpressionReroute_6"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionReroute Name="MaterialExpressionReroute_2"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionReroute Name="MaterialExpressionReroute_3"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionReroute Name="MaterialExpressionReroute_5"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionReroute Name="MaterialExpressionReroute_4"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionLinearInterpolate Name="MaterialExpressionLinearInterpolate_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionLinearInterpolate Name="MaterialExpressionLinearInterpolate_1"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_13"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_12"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionPower Name="MaterialExpressionPower_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionDepthFade Name="MaterialExpressionDepthFade_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureSampleParameter2D Name="MaterialExpressionTextureSampleParameter2D_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureSampleParameter2D Name="MaterialExpressionTextureSampleParameter2D_1"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMaterialFunctionCall Name="MaterialExpressionMaterialFunctionCall_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionConstant Name="MaterialExpressionConstant_1"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMaterialFunctionCall Name="MaterialExpressionMaterialFunctionCall_2"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureCoordinate Name="MaterialExpressionTextureCoordinate_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_1"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_1"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureCoordinate Name="MaterialExpressionTextureCoordinate_1"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_2"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_2"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionPanner Name="MaterialExpressionPanner_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_3"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_4"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAppendVector Name="MaterialExpressionAppendVector_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionPanner Name="MaterialExpressionPanner_2"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_5"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_6"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAppendVector Name="MaterialExpressionAppendVector_1"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionFresnel Name="MaterialExpressionFresnel_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_7"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_8"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_9"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionVectorParameter Name="MaterialExpressionVectorParameter_1"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionVectorParameter Name="MaterialExpressionVectorParameter_2"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_10"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionDepthFade Name="MaterialExpressionDepthFade_1"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_11"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionReroute Name="MaterialExpressionReroute_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionReroute Name="MaterialExpressionReroute_1"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionComment Name="MaterialExpressionComment_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionComment Name="MaterialExpressionComment_1"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionComment Name="MaterialExpressionComment_2"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionComment Name="MaterialExpressionComment_3"
+   End Object
+   Begin Object Name="SceneThumbnailInfoWithPrimitive_0"
+   End Object
+   Begin Object Name="MaterialExpressionReroute_6"
+      Input=(Expression=MaterialExpressionLinearInterpolate'"water:MaterialExpressionLinearInterpolate_1"')
+      MaterialExpressionEditorX=-400
+      MaterialExpressionEditorY=-480
+      MaterialExpressionGuid=CA8D5BA54E95F9F9A3887F807F69E9EB
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionReroute_2"
+      Input=(Expression=MaterialExpressionScalarParameter'"water:MaterialExpressionScalarParameter_13"')
+      MaterialExpressionEditorX=-144
+      MaterialExpressionEditorY=-464
+      MaterialExpressionGuid=B90CC72343A39D54451F9A8F2098F129
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionReroute_3"
+      Input=(Expression=MaterialExpressionScalarParameter'"water:MaterialExpressionScalarParameter_12"')
+      MaterialExpressionEditorX=-160
+      MaterialExpressionEditorY=-416
+      MaterialExpressionGuid=ED55B203480C452F810AEF9DAE505D12
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionReroute_5"
+      Input=(Expression=MaterialExpressionMultiply'"water:MaterialExpressionMultiply_0"')
+      MaterialExpressionEditorX=-80
+      MaterialExpressionEditorY=-288
+      MaterialExpressionGuid=D0EA81BC4B901EAF1F8043BA4D75E494
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionReroute_4"
+      Input=(Expression=MaterialExpressionPower'"water:MaterialExpressionPower_0"')
+      MaterialExpressionEditorX=-128
+      MaterialExpressionEditorY=-336
+      MaterialExpressionGuid=C758713544EF4080AE377FA071EF9666
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionLinearInterpolate_0"
+      Alpha=(Expression=MaterialExpressionDepthFade'"water:MaterialExpressionDepthFade_1"')
+      ConstA=1.000000
+      ConstB=1.330000
+      MaterialExpressionEditorX=352
+      MaterialExpressionEditorY=-80
+      MaterialExpressionGuid=2A739E8640CA2270D5F610B02633B17B
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionLinearInterpolate_1"
+      A=(Expression=MaterialExpressionReroute'"water:MaterialExpressionReroute_1"')
+      B=(Expression=MaterialExpressionVectorParameter'"water:MaterialExpressionVectorParameter_2"',Mask=1,MaskR=1,MaskG=1,MaskB=1)
+      Alpha=(Expression=MaterialExpressionFresnel'"water:MaterialExpressionFresnel_0"')
+      MaterialExpressionEditorX=-560
+      MaterialExpressionEditorY=-480
+      MaterialExpressionGuid=ADED400F423F7B397630A2A617CCC833
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_13"
+      ParameterName="MetallicIntensity"
+      ExpressionGUID=7C07A95C4E3FF814730D8AA4749074E8
+      Group="Reflection"
+      MaterialExpressionEditorX=-352
+      MaterialExpressionEditorY=-448
+      MaterialExpressionGuid=BDEE175B4F63A29024245A99399C122C
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_12"
+      DefaultValue=0.100000
+      ParameterName="RoughnessIntensity"
+      ExpressionGUID=80C231DC47C7D2EB56D560A1161C827F
+      Group="Reflection"
+      MaterialExpressionEditorX=-368
+      MaterialExpressionEditorY=-368
+      MaterialExpressionGuid=F97873CA425FD6D5F70A31961FD5E6D6
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_0"
+      A=(Expression=MaterialExpressionMaterialFunctionCall'"water:MaterialExpressionMaterialFunctionCall_0"')
+      B=(Expression=MaterialExpressionMaterialFunctionCall'"water:MaterialExpressionMaterialFunctionCall_2"',OutputIndex=1)
+      MaterialExpressionEditorX=-336
+      MaterialExpressionEditorY=160
+      MaterialExpressionGuid=5BCB2EAF4C0CDEA877E6DBA805AC9427
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionPower_0"
+      Base=(Expression=MaterialExpressionDepthFade'"water:MaterialExpressionDepthFade_0"')
+      Exponent=(Expression=MaterialExpressionScalarParameter'"water:MaterialExpressionScalarParameter_10"')
+      MaterialExpressionEditorX=-336
+      MaterialExpressionEditorY=-128
+      MaterialExpressionGuid=A62729A7410743435F7C1C9545939F6A
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionDepthFade_0"
+      InOpacity=(Expression=MaterialExpressionFresnel'"water:MaterialExpressionFresnel_0"')
+      FadeDistance=(Expression=MaterialExpressionScalarParameter'"water:MaterialExpressionScalarParameter_9"')
+      MaterialExpressionEditorX=-768
+      MaterialExpressionEditorY=-128
+      MaterialExpressionGuid=BA6FCDC740F20D58C44B408472F98C7B
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionTextureSampleParameter2D_0"
+      ParameterName="NormalMap"
+      ExpressionGUID=BD00DE06460479FF43F3CBACD9CBBD42
+      Group="Normal"
+      Coordinates=(Expression=MaterialExpressionPanner'"water:MaterialExpressionPanner_0"')
+      Texture=Texture2D'"/Game/Tropical_Jungle_Pack/Textures/Water/T_Water_N.T_Water_N"'
+      SamplerType=SAMPLERTYPE_Normal
+      MaterialExpressionEditorX=-928
+      MaterialExpressionEditorY=144
+      MaterialExpressionGuid=AB88AFC1464DB33FB6EC33BEE3105F13
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionTextureSampleParameter2D_1"
+      ParameterName="NormalMap"
+      ExpressionGUID=266C6BE04CA4F69913996CB892D9A5F7
+      Group="Normal"
+      Coordinates=(Expression=MaterialExpressionPanner'"water:MaterialExpressionPanner_2"')
+      Texture=Texture2D'"/Game/Tropical_Jungle_Pack/Textures/Water/T_Water_N.T_Water_N"'
+      SamplerType=SAMPLERTYPE_Normal
+      MaterialExpressionEditorX=-1040
+      MaterialExpressionEditorY=368
+      MaterialExpressionGuid=AB88AFC1464DB33FB6EC33BEE3105F13
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionMaterialFunctionCall_0"
+      MaterialFunction=MaterialFunction'"/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals"'
+      FunctionInputs(0)=(ExpressionInputId=471965E548C55D27E606D3832C490AD3,Input=(Expression=MaterialExpressionTextureSampleParameter2D'"water:MaterialExpressionTextureSampleParameter2D_0"',InputName="BaseNormal",Mask=1,MaskR=1,MaskG=1,MaskB=1))
+      FunctionInputs(1)=(ExpressionInputId=7E2E487F49DE5A67E3A1EFA3FD83D041,Input=(Expression=MaterialExpressionTextureSampleParameter2D'"water:MaterialExpressionTextureSampleParameter2D_1"',InputName="AdditionalNormal",Mask=1,MaskR=1,MaskG=1,MaskB=1))
+      FunctionOutputs(0)=(ExpressionOutputId=E2F3EA0E41E2637BBAA2A4A0FEF38E6A,Output=(OutputName="Result"))
+      MaterialExpressionEditorX=-672
+      MaterialExpressionEditorY=160
+      MaterialExpressionGuid=21EFF5D946AE1430A98F7194C7B1642F
+      Material=Material'"water"'
+      Outputs(0)=(OutputName="Result")
+   End Object
+   Begin Object Name="MaterialExpressionConstant_1"
+      R=1.000000
+      MaterialExpressionEditorX=-608
+      MaterialExpressionEditorY=352
+      MaterialExpressionGuid=35773ACE4CE573A9869BFE950639F52B
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionMaterialFunctionCall_2"
+      MaterialFunction=MaterialFunction'"/Engine/Functions/Engine_MaterialFunctions02/Utility/AppendMany.AppendMany"'
+      FunctionInputs(0)=(ExpressionInputId=885D0D3941709A0021D522BB0D350E84,Input=(Expression=MaterialExpressionScalarParameter'"water:MaterialExpressionScalarParameter_0"',InputName="R"))
+      FunctionInputs(1)=(ExpressionInputId=66655BEF4DEEE4FBB682D1B2533B646B,Input=(Expression=MaterialExpressionScalarParameter'"water:MaterialExpressionScalarParameter_0"',InputName="G"))
+      FunctionInputs(2)=(ExpressionInputId=7971790B4C1CF3D12A6BD5849BF51222,Input=(Expression=MaterialExpressionConstant'"water:MaterialExpressionConstant_1"',InputName="B"))
+      FunctionInputs(3)=(ExpressionInputId=E0358D7C4B4022F69AB64786F99318D6,Input=(OutputIndex=-1,InputName="A"))
+      FunctionOutputs(0)=(ExpressionOutputId=FA6B13694608C010AF452E92B3981900,Output=(OutputName="RG"))
+      FunctionOutputs(1)=(ExpressionOutputId=C48A5AA9468A429E4D9984AD43B50CE5,Output=(OutputName="RGB"))
+      FunctionOutputs(2)=(ExpressionOutputId=B55BAD0C44C4D883F0D33CB57D00AB3C,Output=(OutputName="RGBA"))
+      MaterialExpressionEditorX=-512
+      MaterialExpressionEditorY=288
+      MaterialExpressionGuid=02F610584F3FD7AB49095184E96E62BC
+      Material=Material'"water"'
+      Outputs(0)=(OutputName="RG")
+      Outputs(1)=(OutputName="RGB")
+      Outputs(2)=(OutputName="RGBA")
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_0"
+      DefaultValue=1.000000
+      ParameterName="NormalIntensity"
+      ExpressionGUID=1F3841004B9A3FDABBE3E3843E8FAB1A
+      Group="Normal"
+      MaterialExpressionEditorX=-720
+      MaterialExpressionEditorY=272
+      MaterialExpressionGuid=8C2EA68144922F529CE987B47489D4AE
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionTextureCoordinate_0"
+      MaterialExpressionEditorX=-1520
+      MaterialExpressionEditorY=160
+      MaterialExpressionGuid=4ED4CF2745E25DFC0697F5810E5AD1BA
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_1"
+      A=(Expression=MaterialExpressionTextureCoordinate'"water:MaterialExpressionTextureCoordinate_0"')
+      B=(Expression=MaterialExpressionScalarParameter'"water:MaterialExpressionScalarParameter_1"')
+      MaterialExpressionEditorX=-1360
+      MaterialExpressionEditorY=160
+      MaterialExpressionGuid=77F0144D4EDFF9FC02D409A04614D16D
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_1"
+      DefaultValue=1.000000
+      ParameterName="UVScale_Ch1"
+      ExpressionGUID=E7F2E59F4F31F0B520E4EC92FE52F532
+      Group="UV\'s"
+      MaterialExpressionEditorX=-1520
+      MaterialExpressionEditorY=256
+      MaterialExpressionGuid=E5EA35F84003C44F86D67593D6A72DA2
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionTextureCoordinate_1"
+      MaterialExpressionEditorX=-1616
+      MaterialExpressionEditorY=384
+      MaterialExpressionGuid=4ED4CF2745E25DFC0697F5810E5AD1BA
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_2"
+      A=(Expression=MaterialExpressionTextureCoordinate'"water:MaterialExpressionTextureCoordinate_1"')
+      B=(Expression=MaterialExpressionScalarParameter'"water:MaterialExpressionScalarParameter_2"')
+      MaterialExpressionEditorX=-1472
+      MaterialExpressionEditorY=384
+      MaterialExpressionGuid=77F0144D4EDFF9FC02D409A04614D16D
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_2"
+      DefaultValue=0.700000
+      ParameterName="UVScale_Ch2"
+      ExpressionGUID=C26F9510460C2301F8237CA0DB1A20CC
+      Group="UV\'s"
+      MaterialExpressionEditorX=-1632
+      MaterialExpressionEditorY=480
+      MaterialExpressionGuid=E5EA35F84003C44F86D67593D6A72DA2
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionPanner_0"
+      Coordinate=(Expression=MaterialExpressionMultiply'"water:MaterialExpressionMultiply_1"')
+      Speed=(Expression=MaterialExpressionAppendVector'"water:MaterialExpressionAppendVector_0"')
+      MaterialExpressionEditorX=-1104
+      MaterialExpressionEditorY=160
+      MaterialExpressionGuid=CAD2DD1A4D23FB830E89A39D04ED144F
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_3"
+      DefaultValue=0.050000
+      ParameterName="USpeed_Ch1"
+      ExpressionGUID=1C93C2DA4B9FF2CDE276EFAA0C22C3DF
+      Group="UV\'s"
+      MaterialExpressionEditorX=-1360
+      MaterialExpressionEditorY=256
+      MaterialExpressionGuid=3E97EDF24DD6E01E9CA10C8103812966
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_4"
+      ParameterName="VSpeed_Ch1"
+      ExpressionGUID=B41EF93E44942B3CC4113DADFD15CD6F
+      Group="UV\'s"
+      MaterialExpressionEditorX=-1360
+      MaterialExpressionEditorY=336
+      MaterialExpressionGuid=3E97EDF24DD6E01E9CA10C8103812966
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionAppendVector_0"
+      A=(Expression=MaterialExpressionScalarParameter'"water:MaterialExpressionScalarParameter_3"')
+      B=(Expression=MaterialExpressionScalarParameter'"water:MaterialExpressionScalarParameter_4"')
+      MaterialExpressionEditorX=-1216
+      MaterialExpressionEditorY=272
+      MaterialExpressionGuid=DE6DF7924C4F8A9F09DB59A30552FBAE
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionPanner_2"
+      Coordinate=(Expression=MaterialExpressionMultiply'"water:MaterialExpressionMultiply_2"')
+      Speed=(Expression=MaterialExpressionAppendVector'"water:MaterialExpressionAppendVector_1"')
+      MaterialExpressionEditorX=-1216
+      MaterialExpressionEditorY=384
+      MaterialExpressionGuid=CAD2DD1A4D23FB830E89A39D04ED144F
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_5"
+      DefaultValue=-0.050000
+      ParameterName="USpeed_Ch2"
+      ExpressionGUID=764E848142D1183F6BF25BB5E78020CA
+      Group="UV\'s"
+      MaterialExpressionEditorX=-1472
+      MaterialExpressionEditorY=480
+      MaterialExpressionGuid=3E97EDF24DD6E01E9CA10C8103812966
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_6"
+      ParameterName="VSpeed_Ch2"
+      ExpressionGUID=A3E140824D2B4CA91C37FCA845E32B6A
+      Group="UV\'s"
+      MaterialExpressionEditorX=-1472
+      MaterialExpressionEditorY=560
+      MaterialExpressionGuid=3E97EDF24DD6E01E9CA10C8103812966
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionAppendVector_1"
+      A=(Expression=MaterialExpressionScalarParameter'"water:MaterialExpressionScalarParameter_5"')
+      B=(Expression=MaterialExpressionScalarParameter'"water:MaterialExpressionScalarParameter_6"')
+      MaterialExpressionEditorX=-1328
+      MaterialExpressionEditorY=496
+      MaterialExpressionGuid=DE6DF7924C4F8A9F09DB59A30552FBAE
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionFresnel_0"
+      ExponentIn=(Expression=MaterialExpressionScalarParameter'"water:MaterialExpressionScalarParameter_7"')
+      Exponent=1.000000
+      BaseReflectFractionIn=(Expression=MaterialExpressionScalarParameter'"water:MaterialExpressionScalarParameter_8"')
+      BaseReflectFraction=0.000000
+      MaterialExpressionEditorX=-1008
+      MaterialExpressionEditorY=-160
+      MaterialExpressionGuid=5ED7DBAE411D7D89E6187ABD148E1BDC
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_7"
+      DefaultValue=0.791905
+      ParameterName="OpacityFresnelExponent"
+      ExpressionGUID=7603F71F48F8CCF0E926E68E89534C91
+      Group="Opacity"
+      MaterialExpressionEditorX=-1296
+      MaterialExpressionEditorY=-192
+      MaterialExpressionGuid=B136D9F6445959CDE64369B88C83345F
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_8"
+      DefaultValue=0.019048
+      ParameterName="OpacityFresnelFraction"
+      ExpressionGUID=C098121D4D776108537877BA5E5E4774
+      Group="Opacity"
+      MaterialExpressionEditorX=-1296
+      MaterialExpressionEditorY=-112
+      MaterialExpressionGuid=B136D9F6445959CDE64369B88C83345F
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_9"
+      DefaultValue=50.000000
+      ParameterName="OpacityDistanceFade"
+      ExpressionGUID=0FED0D8F4593A2725767048793962764
+      Group="Opacity"
+      MaterialExpressionEditorX=-1008
+      MaterialExpressionEditorY=-16
+      MaterialExpressionGuid=925694124D3C1D4EAB088CBAB3C2A74C
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionVectorParameter_1"
+      DefaultValue=(R=0.003869,G=0.005208,B=0.003366,A=0.000000)
+      ParameterName="Color_Steep"
+      ExpressionGUID=2EF14B5446EBC1B2C44C6BBFBD321861
+      Group="Color"
+      MaterialExpressionEditorX=-1184
+      MaterialExpressionEditorY=-512
+      MaterialExpressionGuid=9A16CBA440CEA08757C04B9318F67C35
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionVectorParameter_2"
+      DefaultValue=(R=0.041667,G=0.041667,B=0.041667,A=0.000000)
+      ParameterName="Color_Flat"
+      ExpressionGUID=F50783CF4B4031D5B694E6AF5EE6914E
+      Group="Color"
+      MaterialExpressionEditorX=-864
+      MaterialExpressionEditorY=-512
+      MaterialExpressionGuid=9A16CBA440CEA08757C04B9318F67C35
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_10"
+      DefaultValue=1.000000
+      ParameterName="DistanceFadePower"
+      ExpressionGUID=876D1EC34467C12F6EA20EA5CBBCF38F
+      Group="Opacity"
+      MaterialExpressionEditorX=-544
+      MaterialExpressionEditorY=-64
+      MaterialExpressionGuid=DE9894C84C5CA55C5E7CE0B5DA563E9A
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionDepthFade_1"
+      FadeDistance=(Expression=MaterialExpressionScalarParameter'"water:MaterialExpressionScalarParameter_11"')
+      MaterialExpressionEditorX=128
+      MaterialExpressionEditorY=-16
+      MaterialExpressionGuid=BA6FCDC740F20D58C44B408472F98C7B
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_11"
+      DefaultValue=50.000000
+      ParameterName="RefractionDistanceFade"
+      ExpressionGUID=E107D99242A648B8E1A576A512E8816C
+      Group="Refraction"
+      MaterialExpressionEditorX=-80
+      MaterialExpressionGuid=0A5CEBDE4A8BE22EDFE103862045CA98
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionReroute_0"
+      Input=(Expression=MaterialExpressionVectorParameter'"water:MaterialExpressionVectorParameter_1"',Mask=1,MaskR=1,MaskG=1,MaskB=1)
+      MaterialExpressionEditorX=-912
+      MaterialExpressionEditorY=-560
+      MaterialExpressionGuid=719D2D874F96255622A944B29124884E
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionReroute_1"
+      Input=(Expression=MaterialExpressionReroute'"water:MaterialExpressionReroute_0"')
+      MaterialExpressionEditorX=-656
+      MaterialExpressionEditorY=-560
+      MaterialExpressionGuid=78A301C84B4A22C77B3266AA908E48C9
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionComment_0"
+      SizeX=672
+      SizeY=325
+      Text="Refraction"
+      MaterialExpressionEditorX=-144
+      MaterialExpressionEditorY=-128
+      MaterialExpressionGuid=A7710090437F8826BBB0C486C93B7541
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionComment_1"
+      SizeX=1456
+      SizeY=544
+      Text="Normal"
+      MaterialExpressionEditorX=-1664
+      MaterialExpressionEditorY=96
+      MaterialExpressionGuid=D126F9C649C016C48E4722A2C18E3940
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionComment_2"
+      SizeX=1120
+      SizeY=320
+      Text="Opacity"
+      MaterialExpressionEditorX=-1328
+      MaterialExpressionEditorY=-240
+      MaterialExpressionGuid=E9E70244400FCC638C39BB8C93C79052
+      Material=Material'"water"'
+   End Object
+   Begin Object Name="MaterialExpressionComment_3"
+      SizeX=784
+      SizeY=288
+      Text="Color"
+      MaterialExpressionEditorX=-1200
+      MaterialExpressionEditorY=-592
+      MaterialExpressionGuid=D596EFD74254B797FBAEBF951DD54CE7
+      Material=Material'"water"'
+   End Object
+   BaseColor=(Expression=MaterialExpressionReroute'"MaterialExpressionReroute_6"')
+   Metallic=(Expression=MaterialExpressionReroute'"MaterialExpressionReroute_2"')
+   Roughness=(Expression=MaterialExpressionReroute'"MaterialExpressionReroute_3"')
+   Normal=(Expression=MaterialExpressionReroute'"MaterialExpressionReroute_5"')
+   Opacity=(Expression=MaterialExpressionReroute'"MaterialExpressionReroute_4"')
+   BlendMode=BLEND_Translucent
+   Refraction=(Expression=MaterialExpressionLinearInterpolate'"MaterialExpressionLinearInterpolate_0"')
+   TranslucencyLightingMode=TLM_Surface
+   bUsesDistortion=True
+   EditorX=640
+   EditorY=-528
+   Expressions(0)=MaterialExpressionLinearInterpolate'"MaterialExpressionLinearInterpolate_1"'
+   Expressions(1)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_13"'
+   Expressions(2)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_12"'
+   Expressions(3)=MaterialExpressionMultiply'"MaterialExpressionMultiply_0"'
+   Expressions(4)=MaterialExpressionPower'"MaterialExpressionPower_0"'
+   Expressions(5)=MaterialExpressionLinearInterpolate'"MaterialExpressionLinearInterpolate_0"'
+   Expressions(6)=MaterialExpressionDepthFade'"MaterialExpressionDepthFade_0"'
+   Expressions(7)=MaterialExpressionTextureSampleParameter2D'"MaterialExpressionTextureSampleParameter2D_0"'
+   Expressions(8)=MaterialExpressionTextureSampleParameter2D'"MaterialExpressionTextureSampleParameter2D_1"'
+   Expressions(9)=MaterialExpressionMaterialFunctionCall'"MaterialExpressionMaterialFunctionCall_0"'
+   Expressions(10)=MaterialExpressionConstant'"MaterialExpressionConstant_1"'
+   Expressions(11)=MaterialExpressionMaterialFunctionCall'"MaterialExpressionMaterialFunctionCall_2"'
+   Expressions(12)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_0"'
+   Expressions(13)=MaterialExpressionTextureCoordinate'"MaterialExpressionTextureCoordinate_0"'
+   Expressions(14)=MaterialExpressionMultiply'"MaterialExpressionMultiply_1"'
+   Expressions(15)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_1"'
+   Expressions(16)=MaterialExpressionTextureCoordinate'"MaterialExpressionTextureCoordinate_1"'
+   Expressions(17)=MaterialExpressionMultiply'"MaterialExpressionMultiply_2"'
+   Expressions(18)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_2"'
+   Expressions(19)=MaterialExpressionPanner'"MaterialExpressionPanner_0"'
+   Expressions(20)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_3"'
+   Expressions(21)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_4"'
+   Expressions(22)=MaterialExpressionAppendVector'"MaterialExpressionAppendVector_0"'
+   Expressions(23)=MaterialExpressionPanner'"MaterialExpressionPanner_2"'
+   Expressions(24)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_5"'
+   Expressions(25)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_6"'
+   Expressions(26)=MaterialExpressionAppendVector'"MaterialExpressionAppendVector_1"'
+   Expressions(27)=MaterialExpressionFresnel'"MaterialExpressionFresnel_0"'
+   Expressions(28)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_7"'
+   Expressions(29)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_8"'
+   Expressions(30)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_9"'
+   Expressions(31)=MaterialExpressionVectorParameter'"MaterialExpressionVectorParameter_1"'
+   Expressions(32)=MaterialExpressionVectorParameter'"MaterialExpressionVectorParameter_2"'
+   Expressions(33)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_10"'
+   Expressions(34)=MaterialExpressionDepthFade'"MaterialExpressionDepthFade_1"'
+   Expressions(35)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_11"'
+   Expressions(36)=MaterialExpressionReroute'"MaterialExpressionReroute_0"'
+   Expressions(37)=MaterialExpressionReroute'"MaterialExpressionReroute_1"'
+   Expressions(38)=MaterialExpressionReroute'"MaterialExpressionReroute_2"'
+   Expressions(39)=MaterialExpressionReroute'"MaterialExpressionReroute_3"'
+   Expressions(40)=MaterialExpressionReroute'"MaterialExpressionReroute_4"'
+   Expressions(41)=MaterialExpressionReroute'"MaterialExpressionReroute_5"'
+   Expressions(42)=MaterialExpressionReroute'"MaterialExpressionReroute_6"'
+   EditorComments(0)=MaterialExpressionComment'"MaterialExpressionComment_0"'
+   EditorComments(1)=MaterialExpressionComment'"MaterialExpressionComment_1"'
+   EditorComments(2)=MaterialExpressionComment'"MaterialExpressionComment_2"'
+   EditorComments(3)=MaterialExpressionComment'"MaterialExpressionComment_3"'
+   ParameterGroupData(0)=(GroupName="Reflection")
+   ParameterGroupData(1)=(GroupName="Reflection")
+   ParameterGroupData(2)=(GroupName="Normal")
+   ParameterGroupData(3)=(GroupName="Normal")
+   ParameterGroupData(4)=(GroupName="Normal")
+   ParameterGroupData(5)=(GroupName="UV\'s")
+   ParameterGroupData(6)=(GroupName="UV\'s")
+   ParameterGroupData(7)=(GroupName="UV\'s")
+   ParameterGroupData(8)=(GroupName="UV\'s")
+   ParameterGroupData(9)=(GroupName="UV\'s")
+   ParameterGroupData(10)=(GroupName="UV\'s")
+   ParameterGroupData(11)=(GroupName="Opacity")
+   ParameterGroupData(12)=(GroupName="Opacity")
+   ParameterGroupData(13)=(GroupName="Opacity")
+   ParameterGroupData(14)=(GroupName="Color")
+   ParameterGroupData(15)=(GroupName="Color")
+   ParameterGroupData(16)=(GroupName="Opacity")
+   ParameterGroupData(17)=(GroupName="Refraction")
+   bCanMaskedBeAssumedOpaque=True
+   StateId=A9257D4F4D4DC3C48C3FAD95741D7A02
+   ReferencedTextureGuids(0)=0662E7E748A126EE0B5FA58926C8A705
+   TextureStreamingDataVersion=1
+   TextureStreamingData(0)=(SamplingScale=0.703125,UVChannelIndex=0,TextureName="T_Water_N",TextureReference="/Game/Tropical_Jungle_Pack/Textures/Water/T_Water_N.T_Water_N")
+   ThumbnailInfo=SceneThumbnailInfoWithPrimitive'"SceneThumbnailInfoWithPrimitive_0"'
+   LightingGuid=B18782664F0BB42AA0A9FF832CA007E2
+End Object

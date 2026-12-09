@@ -1,0 +1,8 @@
+"Layer0"
+{
+	"shader"		"shaders/complex.shader"
+	"g_flMetalness"		"0"
+	"TextureColor"		"textures/materials/rocks/recovered/mi_rock_flat/color.png"
+	"TextureNormal"		"textures/Rocks/t_rock_flat_n.TGA"
+	"TextureRoughness"		"[0.566816 0.566816 0.566816 0]"
+}

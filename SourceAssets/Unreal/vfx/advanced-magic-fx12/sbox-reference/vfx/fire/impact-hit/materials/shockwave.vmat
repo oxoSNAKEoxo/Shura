@@ -1,0 +1,9 @@
+"Layer0"
+{
+	"shader" "shaders/advanced_fire_hit.shader"
+	"F_HIT_SURFACE" "3"
+	"TextureBase" "vfx/fire/cascade-shot/textures/T_ky_noise16.TGA"
+	"TextureNoise" "vfx/fire/cascade-shot/textures/T_ky_noise4.TGA"
+	"TextureDissolve" "vfx/fire/cascade-shot/textures/T_ky_noise6.TGA"
+	"TextureHighlight" "vfx/fire/impact-hit/textures/T_ky_maskRGB3.TGA"
+}

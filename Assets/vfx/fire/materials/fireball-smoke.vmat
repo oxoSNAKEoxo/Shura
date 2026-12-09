@@ -1,0 +1,7 @@
+"Layer0"
+{
+	"shader" "shaders/cascade_fireball_sprite.shader"
+	"F_SMOKE_FLIPBOOK" "1"
+	"TextureSmokeAtlas" "vfx/fire/textures/smoke-rise-1b.exr"
+	"g_flSmokeDensity" "4"
+}

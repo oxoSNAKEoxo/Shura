@@ -1,0 +1,9 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	g_flMetalness "0"
+	TextureAmbientOcclusion "textures/materials/stone/scans/ancient_temple_stairs/ancient_temple_stairs_ao.jpg"
+	TextureColor "textures/materials/stone/scans/ancient_temple_stairs/ancient_temple_stairs_color.jpg"
+	TextureNormal "textures/materials/stone/scans/ancient_temple_stairs/ancient_temple_stairs_normal.jpg"
+	TextureRoughness "textures/materials/stone/scans/ancient_temple_stairs/ancient_temple_stairs_rough.jpg"
+}

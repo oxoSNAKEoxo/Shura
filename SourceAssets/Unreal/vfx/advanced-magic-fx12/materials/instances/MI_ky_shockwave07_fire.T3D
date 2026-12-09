@@ -1,0 +1,18 @@
+Begin Object Class=/Script/Engine.MaterialInstanceConstant Name="MI_ky_shockwave07_fire"
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfoWithPrimitive Name="SceneThumbnailInfoWithPrimitive_0"
+   End Object
+   Begin Object Name="SceneThumbnailInfoWithPrimitive_0"
+   End Object
+   ParameterStateId=16DB8F75E64446E666E7E79ADCDD11CF
+   Parent=Material'"/Game/vfx/AdvancedMagicFX12/Materials/M_ky_shockwave07.M_ky_shockwave07"'
+   ScalarParameterValues(0)=(ParameterInfo=(Name="hilightColorDensity"),ParameterValue=0.800000,ExpressionGUID=4F0BB6076C401AF76093ADAA3D2F31F5)
+   ScalarParameterValues(1)=(ParameterInfo=(Name="RefractionDepthBias"))
+   VectorParameterValues(0)=(ParameterInfo=(Name="hilightColor"),ParameterValue=(R=3.000000,G=0.230706,B=0.000000,A=1.000000),ExpressionGUID=BF6BC8A708419BA37579C48C0CF94C6E)
+   BasePropertyOverrides=(TwoSided=True,BlendMode=BLEND_Translucent,ShadingModel=MSM_Unlit,OpacityMaskClipValue=0.333300)
+   ReferencedTextureGuids(0)=05BD612F4D459595D3E88098B2CFBAF7
+   ReferencedTextureGuids(1)=036BEEC6AE43595BFF8F7B8F7426550A
+   ReferencedTextureGuids(2)=2326CB657446C47C7329FA94F230CE6C
+   ReferencedTextureGuids(3)=CBB70BB2804FBB3856F7E49E78D6BCF6
+   ThumbnailInfo=SceneThumbnailInfoWithPrimitive'"SceneThumbnailInfoWithPrimitive_0"'
+   LightingGuid=1BF32167EE445AC0F135F2A138CA591F
+End Object

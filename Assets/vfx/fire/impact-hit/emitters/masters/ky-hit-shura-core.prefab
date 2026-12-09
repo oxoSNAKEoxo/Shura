@@ -1,0 +1,49 @@
+{
+  "RootObject": {
+    "__guid": "72be905b-ed6f-458a-b0f4-8ba8fb0469ba",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "ky-hit-shura-core",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.AdvancedFireHitEmitter",
+        "__guid": "66dce704-13c5-4873-8266-123e341e7ed4",
+        "__enabled": true,
+        "Flags": 0,
+        "Emitter": null,
+        "FireEmissionIntensity": 218,
+        "Layer": "Core",
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "ParticleMaterial": {
+          "Id": "e64335f8-035c-4708-850d-323d92d6c195",
+          "Path": "vfx/fire/impact-hit/materials/shura-core.vmat"
+        },
+        "ParticleModel": null
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

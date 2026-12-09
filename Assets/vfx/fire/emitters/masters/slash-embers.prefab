@@ -1,0 +1,38 @@
+{
+  "RootObject": {
+    "__guid": "e00f8f6d-782a-4dd0-95c0-22cc93e66975",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "Ember · Slash",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.FireSlashEmberEmitter",
+        "__guid": "7290ec3f-293e-43f9-b979-a3cf65d05e15",
+        "__enabled": true,
+        "Emitter": "Ember1",
+        "Variant": "Slash",
+        "EmberMaterial": "vfx/fire/materials/weapon-ember.vmat",
+        "EmberNoiseFrequency": 16,
+        "EmberNoiseStrength": 439.0578
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

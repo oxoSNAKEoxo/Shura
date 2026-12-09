@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "4520e979-4cbf-46f4-897e-1e49e98c6414",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "fireball-smoke",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.CascadeFireballEmitter",
+        "__guid": "cefd4fca-bffc-4f55-b235-a312816340b1",
+        "__enabled": true,
+        "Flags": 0,
+        "Alpha": 1,
+        "DistancePerParticleCm": 0,
+        "Emitter": null,
+        "Layer": "Smoke",
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "ParticleMaterial": {
+          "Id": "90331343-9f59-4ab6-b9a0-d5732684dd70",
+          "Path": "vfx/fire/materials/fireball-smoke.vmat"
+        },
+        "ParticleModel": null,
+        "SmokeInWorldSpace": true
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

@@ -1,0 +1,9 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	g_flMetalness "0"
+	TextureAmbientOcclusion "textures/materials/wood/scans/urban_japanese_park_log_wood_weathered/urban_japanese_park_log_wood_weathered_ao.jpg"
+	TextureColor "textures/materials/wood/scans/urban_japanese_park_log_wood_weathered/urban_japanese_park_log_wood_weathered_color.jpg"
+	TextureNormal "textures/materials/wood/scans/urban_japanese_park_log_wood_weathered/urban_japanese_park_log_wood_weathered_normal.jpg"
+	TextureRoughness "textures/materials/wood/scans/urban_japanese_park_log_wood_weathered/urban_japanese_park_log_wood_weathered_rough.jpg"
+}

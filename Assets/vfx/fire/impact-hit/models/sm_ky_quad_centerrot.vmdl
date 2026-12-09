@@ -1,0 +1,31 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc29:version{3cec427c-1b0e-4d48-a90a-0436f33a6041} -->
+{
+	rootNode =
+	{
+		_class = "RootNode"
+		children =
+		[
+			{
+				_class = "RenderMeshList"
+				children = [
+					{
+						_class = "RenderMeshFile"
+						name = "SM_ky_quad_centerRot"
+						filename = "vfx/fire/impact-hit/models/SM_ky_quad_centerRot.FBX"
+						import_scale = 0.39370078740157477
+					},
+				]
+			},
+			{
+				_class = "MaterialGroupList"
+				children = [
+					{
+						_class = "DefaultMaterialGroup"
+						use_global_default = true
+						global_default_material = "vfx/fire/impact-hit/materials/shura-flare.vmat"
+					},
+				]
+			},
+		]
+	}
+}

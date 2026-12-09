@@ -1,0 +1,9 @@
+"Layer0"
+{
+  "shader" "shaders/lightning_electric.shader"
+  "TextureMask" "vfx/fire/textures/spark_mask.png"
+  "TextureNoise" "vfx/fire/textures/cloud_blur.png"
+  "g_flEmissionScale" "0.001"
+  "g_flDistortion" "0"
+  "g_flPaletteFromSpriteCenter" "1"
+}

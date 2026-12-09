@@ -1,0 +1,224 @@
+{
+  "RootObject": {
+    "__guid": "9686f916-20e5-416e-b954-39008953370d",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "cascade-fireball-shura",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.VfxCompositeEffect",
+        "__guid": "3ee45bca-a49c-450e-8a86-8bca4599b7a7",
+        "__enabled": true,
+        "Flags": 0,
+        "Emitter": null,
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null
+      },
+      {
+        "__type": "Shura.CascadeFireballRenderGroup",
+        "__guid": "c5b6a118-cca2-4157-ab63-101f116acc30",
+        "__enabled": true,
+        "Flags": 0,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "cddcae6a-29f3-4bbd-952b-54c2975eb7e9",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "263bf5db-92bf-40c2-b3f4-bfa180c9a5e5",
+          "Path": "vfx/fire/emitters/masters/fireball-embers.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "2a959b56-eb1f-4452-8442-b161ba9875a5"
+              },
+              "Property": "Name",
+              "Value": "dust_fire"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "2a959b56-eb1f-4452-8442-b161ba9875a5": "cddcae6a-29f3-4bbd-952b-54c2975eb7e9",
+          "3bd8c9df-4f78-48e6-8537-dc870d123cb2": "d986efed-e42e-44f9-aa0a-6093f0e9c415"
+        }
+      },
+      {
+        "__guid": "449d6d74-ed86-4589-bd66-46d3a5945eec",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "a7a08bc2-7545-4308-8e5c-b0852caef1fa",
+          "Path": "vfx/fire/emitters/masters/fireball-sparks.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "ea4aff45-441e-443a-aeb3-a911d85fd44d"
+              },
+              "Property": "Name",
+              "Value": "dust_line"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "e2984dc6-d112-4c69-9005-a03e0bcc678d"
+              },
+              "Property": "SpawnRearOffsetCm",
+              "Value": 170
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "ea4aff45-441e-443a-aeb3-a911d85fd44d": "449d6d74-ed86-4589-bd66-46d3a5945eec",
+          "e2984dc6-d112-4c69-9005-a03e0bcc678d": "8e274c8f-2528-4c99-8d9b-ff36c3a153db"
+        }
+      },
+      {
+        "__guid": "0f7c4faa-d998-433d-8598-24aba61cedc0",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "11c66d64-d9d7-42c7-b102-5507e7cf6891",
+          "Path": "vfx/fire/emitters/masters/fireball-trail.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "66dbc623-6848-4ff2-84af-a3b042df7b79"
+              },
+              "Property": "Name",
+              "Value": "auratrail"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "66dbc623-6848-4ff2-84af-a3b042df7b79": "0f7c4faa-d998-433d-8598-24aba61cedc0",
+          "e27c9aa5-63cd-4c8f-9a35-9809de219c18": "439759b5-9532-4747-be42-c2953c912ecd"
+        }
+      },
+      {
+        "__guid": "972dd388-a1ee-4333-9918-f95cdb36c9e9",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "f89e3809-4164-4749-9d35-301bd6790412",
+          "Path": "vfx/fire/emitters/masters/fireball-smoke.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "4520e979-4cbf-46f4-897e-1e49e98c6414"
+              },
+              "Property": "Name",
+              "Value": "smoke"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "4520e979-4cbf-46f4-897e-1e49e98c6414": "972dd388-a1ee-4333-9918-f95cdb36c9e9",
+          "cefd4fca-bffc-4f55-b235-a312816340b1": "704d1285-264d-4ff6-92d6-2973d60d230a"
+        }
+      },
+      {
+        "__guid": "f04e8ca3-0db0-4b23-8077-db8564f27d5a",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "10756ace-b7da-43a8-9fc3-418cfdfd4def",
+          "Path": "vfx/fire/emitters/masters/fireball-aura.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "1c201398-882c-4741-bfef-ada0f3cea114"
+              },
+              "Property": "Name",
+              "Value": "auraOut"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "1c201398-882c-4741-bfef-ada0f3cea114": "f04e8ca3-0db0-4b23-8077-db8564f27d5a",
+          "29c1d797-e31f-47fe-9f4f-5561051959e4": "1a2ffd69-10ac-4580-a074-b01195c8e6ec"
+        }
+      }
+    ],
+    "__properties": {
+      "NetworkInterpolation": true,
+      "PhysicsMode": 0,
+      "TimeScale": 1,
+      "WantsSystemScene": true,
+      "Metadata": {},
+      "NavMesh": {
+        "Enabled": false,
+        "IncludeStaticBodies": true,
+        "IncludeKeyframedBodies": true,
+        "EditorAutoUpdate": false,
+        "AgentHeight": 64,
+        "AgentRadius": 16,
+        "AgentStepSize": 18,
+        "AgentMaxSlope": 40,
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "",
+        "IncludedBodies": "",
+        "DeferGeneration": false,
+        "CustomBounds": false
+      }
+    },
+    "__variables": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

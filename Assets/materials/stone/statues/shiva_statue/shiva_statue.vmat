@@ -1,0 +1,11 @@
+Layer0
+{
+	shader "shaders/world_projected_surface.shader"
+	g_bFogEnabled "1"
+	g_flRepeatMeters "0.450"
+	g_flMacroVariationSizeMeters "0.750"
+	g_flMacroVariationStrength "0.260"
+	TextureColor "textures/materials/stone/statues/shiva_statue/shiva_stone_color.png"
+	TextureNormal "textures/materials/stone/statues/shiva_statue/shiva_stone_normal.png"
+	TextureRoughness "textures/materials/stone/statues/shiva_statue/shiva_stone_rough.png"
+}

@@ -1,0 +1,31 @@
+Begin Object Class=/Script/Engine.MaterialInstanceConstant Name="MI_SlashTrail_water" ExportPath="/Script/Engine.MaterialInstanceConstant'/Game/SlashTrail_SoftTofu/Material/SlashTrail/Instances/MI_SlashTrail_water.MI_SlashTrail_water'"
+   Begin Object Class=/Script/Engine.MaterialInstanceEditorOnlyData Name="MI_SlashTrail_waterEditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/SlashTrail_SoftTofu/Material/SlashTrail/Instances/MI_SlashTrail_water.MI_SlashTrail_water:MI_SlashTrail_waterEditorOnlyData'"
+   End Object
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfoWithPrimitive Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/SlashTrail_SoftTofu/Material/SlashTrail/Instances/MI_SlashTrail_water.MI_SlashTrail_water:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   Begin Object Name="MI_SlashTrail_waterEditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/SlashTrail_SoftTofu/Material/SlashTrail/Instances/MI_SlashTrail_water.MI_SlashTrail_water:MI_SlashTrail_waterEditorOnlyData'"
+   End Object
+   Begin Object Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/SlashTrail_SoftTofu/Material/SlashTrail/Instances/MI_SlashTrail_water.MI_SlashTrail_water:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   ParameterStateId=07ACB5BD48CE9C96C2F7349A27570F6A
+   Parent="/Script/Engine.Material'/Game/SlashTrail_SoftTofu/Material/SlashTrail/M_SlashTrail_Master.M_SlashTrail_Master'"
+   ScalarParameterValues(0)=(ParameterInfo=(Name="Mul_00_Distort"),ParameterValue=0.441333,ExpressionGUID=963EB08847B30B33146450A46CFDD338)
+   ScalarParameterValues(1)=(ParameterInfo=(Name="U_Speed_00_Distort"),ParameterValue=5.825813,ExpressionGUID=6E22629F457CF8B988A1138A86EF9EA5)
+   ScalarParameterValues(2)=(ParameterInfo=(Name="U_TexC_00_Distort"),ParameterValue=4.000000,ExpressionGUID=A15AC30944B7BBC9D593959DD4265760)
+   ScalarParameterValues(3)=(ParameterInfo=(Name="V_Speed_00_Distort"),ParameterValue=1.000000,ExpressionGUID=D64BBBA24E4AC5D316F8C5BA830DEAEA)
+   ScalarParameterValues(4)=(ParameterInfo=(Name="V_TexC_00_Distort"),ParameterValue=2.000000,ExpressionGUID=B577A32A44D562E290B145963F9E852E)
+   ScalarParameterValues(5)=(ParameterInfo=(Name="mul_Basic"),ParameterValue=0.642667,ExpressionGUID=04A857114E605AA22AF571A9F94E25F0)
+   ScalarParameterValues(6)=(ParameterInfo=(Name="mul_Opacity"),ParameterValue=1.000000,ExpressionGUID=D357C9E84F29FF0944C92E9221B031C6)
+   ScalarParameterValues(7)=(ParameterInfo=(Name="mul_Refraction"),ParameterValue=22.003159,ExpressionGUID=1A67E8EB4CBB8A193A8C22B02A8900F4)
+   ScalarParameterValues(8)=(ParameterInfo=(Name="RefractionDepthBias"))
+   VectorParameterValues(0)=(ParameterInfo=(Name="emissive color"),ParameterValue=(R=676.034302,G=1651.860229,B=4444.000000,A=1.000000),ExpressionGUID=869CCE0546B16927D08673A659410EE2)
+   BasePropertyOverrides=(TwoSided=True,BlendMode=BLEND_Translucent,ShadingModel=MSM_Unlit,OpacityMaskClipValue=0.333300)
+   ReferencedTextureGuids(0)=261D63444243681B2AAC9E9C3519E08D
+   ReferencedTextureGuids(1)=39A6C7484C9C543A2ABE3B954A000D9D
+   ReferencedTextureGuids(2)=655AA26E4DE6467908CE0B848269042B
+   EditorOnlyData="/Script/Engine.MaterialInstanceEditorOnlyData'MI_SlashTrail_waterEditorOnlyData'"
+   TextureStreamingDataVersion=1
+   TextureStreamingData(0)=(SamplingScale=2.000000,UVChannelIndex=0,TextureName="T_Cloud_photoshop",TextureReference="/Game/SlashTrail_SoftTofu/Resource/Texture/T_CloudTiled_03_M.T_CloudTiled_03_M")
+   ThumbnailInfo="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'SceneThumbnailInfoWithPrimitive_0'"
+   LightingGuid=8E90268E43DF5A1CFFAE0A9DBEE0E015
+End Object

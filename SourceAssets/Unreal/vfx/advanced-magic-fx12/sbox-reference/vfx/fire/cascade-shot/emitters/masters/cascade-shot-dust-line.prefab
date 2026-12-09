@@ -1,0 +1,50 @@
+{
+  "RootObject": {
+    "__guid": "0f52d6fc-6cee-496e-acb1-3cd616e3946d",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "cascade-shot-dust-line",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.CascadeFireballEmitter",
+        "__guid": "75cec47e-1d02-46fa-9624-dd5ea5c50bd7",
+        "__enabled": true,
+        "Flags": 0,
+        "Alpha": 1,
+        "DistancePerParticleCm": 12,
+        "Emitter": null,
+        "Layer": "DustLine",
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "ParticleMaterial": {
+          "Id": "f5e9373a-b9c6-4e0a-8562-d78541461aef",
+          "Path": "vfx/fire/cascade-shot/materials/mi-ky-primitive2c.vmat"
+        },
+        "ParticleModel": null
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

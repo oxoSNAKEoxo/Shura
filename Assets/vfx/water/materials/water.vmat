@@ -1,0 +1,18 @@
+"Layer0"
+{
+	"shader" "shaders/tropical_water.shader"
+	"TextureNormal" "vfx/water/textures/T_Water_N.TGA"
+	"g_flNormalIntensity" "1"
+	"g_flUVScale1" "1"
+	"g_flUVScale2" "0.7"
+	"g_vWaveSpeed1" "[0.05 0]"
+	"g_vWaveSpeed2" "[-0.05 0]"
+	"g_flRoughness" "0.1"
+	"g_flMetalness" "0"
+	"g_flFresnelExponent" "0.791905"
+	"g_flFresnelFraction" "0.019048"
+	"g_flOpacityFadeCm" "50"
+	"g_flOpacityPower" "1"
+	"g_flRefractionFadeCm" "50"
+	"g_flRefractionIndex" "1.33"
+}

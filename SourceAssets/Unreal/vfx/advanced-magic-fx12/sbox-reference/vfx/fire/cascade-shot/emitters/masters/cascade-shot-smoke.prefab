@@ -1,0 +1,50 @@
+{
+  "RootObject": {
+    "__guid": "6091e240-be96-4672-b0a7-435d2de1d668",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "cascade-shot-smoke",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.CascadeFireballEmitter",
+        "__guid": "860b9546-a1ec-46f6-90b8-3f3d3c78e698",
+        "__enabled": true,
+        "Flags": 0,
+        "Alpha": 1,
+        "DistancePerParticleCm": 0,
+        "Emitter": null,
+        "Layer": "Smoke",
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "ParticleMaterial": {
+          "Id": "02a3249e-09cf-4d81-b925-dc5284786327",
+          "Path": "vfx/fire/cascade-shot/materials/mi-ky-turbulence-smoke2d-trs.vmat"
+        },
+        "ParticleModel": null
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

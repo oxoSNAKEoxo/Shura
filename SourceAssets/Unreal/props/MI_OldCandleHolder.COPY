@@ -1,0 +1,31 @@
+Begin Object Class=/Script/Engine.MaterialInstanceConstant Name="MI_OldCandleHolder" ExportPath="/Script/Engine.MaterialInstanceConstant'/Game/Megascans/3D_Assets/OldCandleHolder/MI_OldCandleHolder.MI_OldCandleHolder'"
+   Begin Object Class=/Script/Engine.MaterialInstanceEditorOnlyData Name="MI_OldCandleHolderEditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/Megascans/3D_Assets/OldCandleHolder/MI_OldCandleHolder.MI_OldCandleHolder:MI_OldCandleHolderEditorOnlyData'"
+   End Object
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfoWithPrimitive Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/Megascans/3D_Assets/OldCandleHolder/MI_OldCandleHolder.MI_OldCandleHolder:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   Begin Object Name="MI_OldCandleHolderEditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/Megascans/3D_Assets/OldCandleHolder/MI_OldCandleHolder.MI_OldCandleHolder:MI_OldCandleHolderEditorOnlyData'"
+   End Object
+   Begin Object Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/Megascans/3D_Assets/OldCandleHolder/MI_OldCandleHolder.MI_OldCandleHolder:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   ParameterStateId=4E1D372441FB83ABA19E28A7D8F28F4D
+   Parent="/Script/Engine.Material'/Game/Masters/01_Masters/M_StandardMaster.M_StandardMaster'"
+   ScalarParameterValues(0)=(ParameterInfo=(Name="METALLIC_Strength"),ParameterValue=1.000000,ExpressionGUID=5FF7EFA8435F9BEBEE7F2D93FC19CA62)
+   ScalarParameterValues(1)=(ParameterInfo=(Name="SPECULAR_BaseValue"),ParameterValue=1.000000,ExpressionGUID=A33AD2844BA6F6DED677CAB306C71793)
+   ScalarParameterValues(2)=(ParameterInfo=(Name="RefractionDepthBias"))
+   TextureParameterValues(0)=(ParameterInfo=(Name="ALBEDO"),ParameterValue="/Script/Engine.Texture2D'/Game/Megascans/3D_Assets/OldCandleHolder/T_OldCandleHolder_A.T_OldCandleHolder_A'",ExpressionGUID=72474A414C9478929EA61AA70DBFCD08)
+   TextureParameterValues(1)=(ParameterInfo=(Name="METALLIC"),ParameterValue="/Script/Engine.Texture2D'/Game/Megascans/3D_Assets/OldCandleHolder/T_OldCandleHolder_A.T_OldCandleHolder_A'",ExpressionGUID=5688A8B849450EE59AF48FA04F437516)
+   TextureParameterValues(2)=(ParameterInfo=(Name="NORMAL"),ParameterValue="/Script/Engine.Texture2D'/Game/Megascans/3D_Assets/OldCandleHolder/T_OldCandleHolder_N.T_OldCandleHolder_N'",ExpressionGUID=22A5F31A4915706E9DADBFB171C03A75)
+   TextureParameterValues(3)=(ParameterInfo=(Name="Roughness"),ParameterValue="/Script/Engine.Texture2D'/Game/Megascans/3D_Assets/OldCandleHolder/T_OldCandleHolder_R.T_OldCandleHolder_R'",ExpressionGUID=915F701C44213FB0434BCAA818CDE936)
+   BasePropertyOverrides=(OpacityMaskClipValue=0.333300)
+   ReferencedTextureGuids(0)=8C159810411561DFA84EA79ED4DD1B3C
+   ReferencedTextureGuids(1)=0AFC0955437713293C1D20A79A44E137
+   ReferencedTextureGuids(2)=B45421FC419D3C5300886FA5203FBFE6
+   EditorOnlyData="/Script/Engine.MaterialInstanceEditorOnlyData'MI_OldCandleHolderEditorOnlyData'"
+   TextureStreamingDataVersion=1
+   TextureStreamingData(0)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_OldCandleHolder_A",TextureReference="/Game/Megascans/3D_Assets/OldCandleHolder/T_OldCandleHolder_A.T_OldCandleHolder_A")
+   TextureStreamingData(1)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_OldCandleHolder_A",TextureReference="/Game/Megascans/3D_Assets/OldCandleHolder/T_OldCandleHolder_A.T_OldCandleHolder_A")
+   TextureStreamingData(2)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_OldCandleHolder_N",TextureReference="/Game/Megascans/3D_Assets/OldCandleHolder/T_OldCandleHolder_N.T_OldCandleHolder_N")
+   TextureStreamingData(3)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_OldCandleHolder_R",TextureReference="/Game/Megascans/3D_Assets/OldCandleHolder/T_OldCandleHolder_R.T_OldCandleHolder_R")
+   ThumbnailInfo="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'SceneThumbnailInfoWithPrimitive_0'"
+   LightingGuid=55F7C47D46B6C7384A07DFABB8FEC23D
+End Object

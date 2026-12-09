@@ -1,0 +1,9 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	g_flMetalness "0.000"
+	g_flRoughnessScaleFactor "[1.000 0.000 0.000 0.000]"
+	TextureColor "textures/materials/props/rusted_japanese_torii_gate/torii_rope_color.png"
+	TextureNormal "textures/materials/props/rusted_japanese_torii_gate/torii_rope_normal.png"
+	TextureRoughness "textures/materials/props/rusted_japanese_torii_gate/torii_rope_rough.png"
+}

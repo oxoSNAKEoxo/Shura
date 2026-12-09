@@ -1,0 +1,199 @@
+{
+  "Entries": [
+    {
+      "Prefab": {
+        "_type": "gameobject",
+        "prefab": "prefabs/vegetation/sm_redginger_03.prefab"
+      },
+      "Model": null,
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": true,
+      "EnablePhysics": false,
+      "HasAsset": true,
+      "AssetName": "sm_redginger_03"
+    },
+    {
+      "Prefab": {
+        "_type": "gameobject",
+        "prefab": "prefabs/vegetation/sm_taroplant_01.prefab"
+      },
+      "Model": null,
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": true,
+      "EnablePhysics": true,
+      "HasAsset": true,
+      "AssetName": "sm_taroplant_01"
+    },
+    {
+      "Prefab": {
+        "_type": "gameobject",
+        "prefab": "prefabs/vegetation/sm_taroplant_02.prefab"
+      },
+      "Model": null,
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": true,
+      "EnablePhysics": true,
+      "HasAsset": true,
+      "AssetName": "sm_taroplant_02"
+    },
+    {
+      "Prefab": {
+        "_type": "gameobject",
+        "prefab": "prefabs/vegetation/sm_redginger_02.prefab"
+      },
+      "Model": null,
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": true,
+      "EnablePhysics": true,
+      "HasAsset": true,
+      "AssetName": "sm_redginger_02"
+    },
+    {
+      "Prefab": {
+        "_type": "gameobject",
+        "prefab": "prefabs/vegetation/sm_redginger_01.prefab"
+      },
+      "Model": null,
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": true,
+      "EnablePhysics": true,
+      "HasAsset": true,
+      "AssetName": "sm_redginger_01"
+    },
+    {
+      "Prefab": {
+        "_type": "gameobject",
+        "prefab": "prefabs/vegetation/sm_rafflesia.prefab"
+      },
+      "Model": null,
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": true,
+      "EnablePhysics": true,
+      "HasAsset": true,
+      "AssetName": "sm_rafflesia"
+    },
+    {
+      "Prefab": {
+        "_type": "gameobject",
+        "prefab": "prefabs/vegetation/sm_plant02.prefab"
+      },
+      "Model": null,
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": true,
+      "EnablePhysics": true,
+      "HasAsset": true,
+      "AssetName": "sm_plant02"
+    },
+    {
+      "Prefab": {
+        "_type": "gameobject",
+        "prefab": "prefabs/vegetation/sm_plant01.prefab"
+      },
+      "Model": null,
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": true,
+      "EnablePhysics": true,
+      "HasAsset": true,
+      "AssetName": "sm_plant01"
+    },
+    {
+      "Prefab": {
+        "_type": "gameobject",
+        "prefab": "prefabs/vegetation/sm_monstera_02.prefab"
+      },
+      "Model": null,
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": true,
+      "EnablePhysics": true,
+      "HasAsset": true,
+      "AssetName": "sm_monstera_02"
+    },
+    {
+      "Prefab": {
+        "_type": "gameobject",
+        "prefab": "prefabs/vegetation/sm_monstera_01.prefab"
+      },
+      "Model": null,
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": true,
+      "EnablePhysics": true,
+      "HasAsset": true,
+      "AssetName": "sm_monstera_01"
+    },
+    {
+      "Prefab": {
+        "_type": "gameobject",
+        "prefab": "prefabs/vegetation/sm_fern_04.prefab"
+      },
+      "Model": null,
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": true,
+      "EnablePhysics": true,
+      "HasAsset": true,
+      "AssetName": "sm_fern_04"
+    },
+    {
+      "Prefab": {
+        "_type": "gameobject",
+        "prefab": "prefabs/vegetation/sm_fern_03.prefab"
+      },
+      "Model": null,
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": true,
+      "EnablePhysics": true,
+      "HasAsset": true,
+      "AssetName": "sm_fern_03"
+    },
+    {
+      "Prefab": {
+        "_type": "gameobject",
+        "prefab": "prefabs/vegetation/sm_fern_02.prefab"
+      },
+      "Model": null,
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": true,
+      "EnablePhysics": true,
+      "HasAsset": true,
+      "AssetName": "sm_fern_02"
+    },
+    {
+      "Prefab": {
+        "_type": "gameobject",
+        "prefab": "prefabs/vegetation/sm_fern_01.prefab"
+      },
+      "Model": null,
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": true,
+      "EnablePhysics": true,
+      "HasAsset": true,
+      "AssetName": "sm_fern_01"
+    }
+  ],
+  "IsEmpty": false,
+  "TileSizeEnum": "Size512",
+  "TileRadius": 4,
+  "Scatterer": {
+    "Type": "SimpleScatterer",
+    "Scale": "0.800000012 1.20000005",
+    "Density": 7,
+    "PlaceOnGround": true,
+    "HeightOffset": 0,
+    "AlignToNormal": false
+  },
+  "__references": [],
+  "__version": 0
+}

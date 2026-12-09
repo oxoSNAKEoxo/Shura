@@ -1,0 +1,16 @@
+Layer0
+{
+	shader "shaders/wet_foliage.shader"
+	F_ALPHA_TEST "1"
+	F_RENDER_BACKFACES "1"
+	TextureMetalness "textures/materials/vegetation/inputs/non_metallic.png"
+	g_flMinRoughness "0"
+	TextureTranslucency "textures/materials/vegetation/trees/recovered/shared/t_treepalmcoconut01_fo_2048_opacity.png"
+	TextureColor "textures/materials/vegetation/trees/recovered/mi_tree_palm_fruit/color.png"
+	TextureNormal "textures/Trees/T_TreePalmCoconut01_FO_N.TGA"
+	TextureRoughness "textures/materials/vegetation/trees/recovered/mi_tree_palm_fruit/rough.png"
+	TextureAmbientOcclusion "textures/materials/vegetation/trees/recovered/mi_tree_palm_fruit/ao.png"
+	"g_flWetRoughness" "0.200"
+	"g_flWetDarkening" "0.070"
+	"g_flWetNormalSmoothing" "0.060"
+}

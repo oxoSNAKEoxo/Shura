@@ -1,0 +1,26 @@
+Begin Object Class=/Script/Engine.MaterialInstanceConstant Name="MI_Water_2" ExportPath="/Script/Engine.MaterialInstanceConstant'/Game/SlashTrail_SoftTofu/Material/Instances/MI_Water_2.MI_Water_2'"
+   Begin Object Class=/Script/Engine.MaterialInstanceEditorOnlyData Name="MI_Water_2EditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/SlashTrail_SoftTofu/Material/Instances/MI_Water_2.MI_Water_2:MI_Water_2EditorOnlyData'"
+   End Object
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfoWithPrimitive Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/SlashTrail_SoftTofu/Material/Instances/MI_Water_2.MI_Water_2:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   Begin Object Name="MI_Water_2EditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/SlashTrail_SoftTofu/Material/Instances/MI_Water_2.MI_Water_2:MI_Water_2EditorOnlyData'"
+   End Object
+   Begin Object Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/SlashTrail_SoftTofu/Material/Instances/MI_Water_2.MI_Water_2:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   ParameterStateId=8BBF40404AB5ABBD68B68695B3F3F349
+   Parent="/Script/Engine.Material'/Game/SlashTrail_SoftTofu/Material/M_Water.M_Water'"
+   ScalarParameterValues(0)=(ParameterInfo=(Name="RefractionDepthBias"))
+   TextureParameterValues(0)=(ParameterInfo=(Name="normalMap_stv"),ParameterValue="/Script/Engine.Texture2D'/Game/SlashTrail_SoftTofu/Resource/Texture/T_water_NRM.T_water_NRM'",ExpressionGUID=FA4149E44BC12AA5C9736493B41D439A)
+   TextureParameterValues(1)=(ParameterInfo=(Name="T_920214"),ParameterValue="/Script/Engine.Texture2D'/Game/SlashTrail_SoftTofu/Resource/Texture/T_water.T_water'",ExpressionGUID=0B1E35294F9D4C7890D8EDACD8EB0A62)
+   BasePropertyOverrides=(bOverride_BlendMode=True,BlendMode=BLEND_Masked,ShadingModel=MSM_Unlit,OpacityMaskClipValue=0.333300)
+   ReferencedTextureGuids(0)=4EC6C2F04EE17008E4614FAA4B12F0F0
+   ReferencedTextureGuids(1)=8D486B794E57881C4ABEF48200855CE3
+   ReferencedTextureGuids(2)=307757E1458E615C7D97A39E32219707
+   EditorOnlyData="/Script/Engine.MaterialInstanceEditorOnlyData'MI_Water_2EditorOnlyData'"
+   TextureStreamingDataVersion=1
+   TextureStreamingData(0)=(SamplingScale=0.500000,UVChannelIndex=0,TextureName="Good64x64TilingNoiseHighFreq",TextureReference="/Engine/EngineMaterials/Good64x64TilingNoiseHighFreq.Good64x64TilingNoiseHighFreq")
+   TextureStreamingData(1)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_water",TextureReference="/Game/SlashTrail_SoftTofu/Resource/Texture/T_water.T_water")
+   TextureStreamingData(2)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_water_NRM",TextureReference="/Game/SlashTrail_SoftTofu/Resource/Texture/T_water_NRM.T_water_NRM")
+   ThumbnailInfo="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'SceneThumbnailInfoWithPrimitive_0'"
+   LightingGuid=BE4645324382BD92F8AA5893AE1BA7D0
+End Object

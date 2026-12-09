@@ -1,0 +1,9 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	g_flMetalness "0"
+	TextureAmbientOcclusion "textures/materials/stone/scans/mossy_stone_wall_ujyjbehqx/mossy_stone_wall_ujyjbehqx_ao.jpg"
+	TextureColor "textures/materials/stone/scans/mossy_stone_wall_ujyjbehqx/mossy_stone_wall_ujyjbehqx_color.jpg"
+	TextureNormal "textures/materials/stone/scans/mossy_stone_wall_ujyjbehqx/mossy_stone_wall_ujyjbehqx_normal.jpg"
+	TextureRoughness "textures/materials/stone/scans/mossy_stone_wall_ujyjbehqx/mossy_stone_wall_ujyjbehqx_rough.jpg"
+}

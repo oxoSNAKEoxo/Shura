@@ -1,0 +1,52 @@
+{
+  "RootObject": {
+    "__guid": "280f6e38-a03c-40e7-9f85-eb682a9bd057",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "ky-hit-fire-shockwave",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.AdvancedFireHitEmitter",
+        "__guid": "284541d5-5d1c-44fa-a115-e6871fd92778",
+        "__enabled": true,
+        "Flags": 0,
+        "Emitter": null,
+        "Layer": "Shockwave",
+        "LightIntensityScale": 0.2,
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "ParticleMaterial": {
+          "Id": "88b8e24b-c5fe-44ac-b590-81f14c0cded7",
+          "Path": "vfx/fire/impact-hit/materials/shockwave.vmat"
+        },
+        "ParticleModel": {
+          "Id": "e547623a-bafe-4755-886f-0c1b60fa427d",
+          "Path": "vfx/fire/impact-hit/models/sm_ky_circle_midpoly.vmdl"
+        }
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

@@ -1,0 +1,14 @@
+"Layer0"
+{
+	"shader"		"shaders/wet_foliage.shader"
+	"g_flMetalness"		"0"
+	"TextureColor"		"textures/materials/vegetation/plants/recovered/mi_rafflesia_01/color.png"
+	"TextureNormal"		"textures/Trees/T_Rafflesia_n.TGA"
+	"TextureRoughness"		"textures/materials/vegetation/plants/recovered/mi_rafflesia_01/rough.png"
+	"TextureAmbientOcclusion"		"textures/materials/vegetation/plants/recovered/mi_rafflesia_01/ao.png"
+	"g_flWetRoughness" "0.200"
+	"g_flWetDarkening" "0.070"
+	"g_flWetNormalSmoothing" "0.060"
+	"g_flMinRoughness" "0.000"
+	"g_flNormalVariation" "0.000"
+}

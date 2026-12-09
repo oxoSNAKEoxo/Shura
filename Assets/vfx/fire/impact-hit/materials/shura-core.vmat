@@ -1,0 +1,8 @@
+"Layer0"
+{
+	"shader" "shaders/advanced_fire_hit.shader"
+	"F_SHURA_FIRE" "1"
+	"TextureAtlas" "vfx/fire/impact-hit/textures/T_ky_dust02uni_4x4.TGA"
+	"TextureShuraPattern" "vfx/fire/textures/cloud_blur.png"
+	"g_flShuraEmission" "0.65"
+}

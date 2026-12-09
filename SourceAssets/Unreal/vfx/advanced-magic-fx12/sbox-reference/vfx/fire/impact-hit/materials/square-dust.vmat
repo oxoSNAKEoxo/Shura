@@ -1,0 +1,5 @@
+"Layer0"
+{
+	"shader" "shaders/advanced_fire_hit.shader"
+	"F_HIT_SURFACE" "1"
+}

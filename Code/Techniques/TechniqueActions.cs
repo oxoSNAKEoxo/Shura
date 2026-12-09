@@ -1,0 +1,94 @@
+using System;
+
+namespace Shura;
+
+[Flags]
+internal enum TechniqueRecast { None = 0, Wire = 1, Mark = 2, Puppet = 4, Swarm = 8 }
+
+public sealed partial class TechniqueActions : Component
+{
+	[Sync( SyncFlags.FromHost )] private TechniqueRecast Recast { get; set; }
+
+	private PlayerController Controller => Components.Get<PlayerController>();
+	private PlayerMovement Movement => Components.Get<PlayerMovement>();
+	private CombatHealth Health => Components.Get<CombatHealth>();
+	private CombatStatusEffects Effects => Components.Get<CombatStatusEffects>();
+	private TechniqueCaster Caster => Components.Get<TechniqueCaster>();
+	private CombatFeedback Feedback => Components.Get<CombatFeedback>();
+
+	private const float ChannelTolerance = 15f;
+	private Vector3 _channelOrigin;
+
+	internal bool CanReactivate( TechniqueId technique ) => (Recast & TechniqueCatalog.Get( technique ).Recast) != 0;
+
+	internal bool GroundAt( Vector3 point, float range, out Vector3 position, GroundTargeting targeting = null ) =>
+		Caster.TryGround( point, range, Controller.EyePosition, out position, requireLineOfSight: true, targeting ?? GroundTargeting.FromEyes );
+
+	private bool CanOccupy( Vector3 position )
+	{
+		var clearance = position + Vector3.Up * 2f;
+		var trace = Controller.TraceBody( clearance, clearance + Vector3.Up * 1f );
+		return !trace.Hit && !trace.StartedSolid;
+	}
+
+	private void MoveInstantly( Vector3 position )
+	{
+		// Update the authority's position immediately, then move the owning controller.
+		WorldPosition = position;
+		Transform.ClearInterpolation();
+		Movement.RelocateForTechnique( position );
+	}
+
+	private void ExpirePlaced( TechniqueObject placed, TechniqueId technique )
+	{
+		var flag = TechniqueCatalog.Get( technique ).Recast;
+		if ( placed.IsValid() || (Recast & flag) == 0 )
+			return;
+		Recast &= ~flag;
+		Caster.StartCooldown( technique, TechniqueCatalog.Get( technique ).Cooldown );
+	}
+
+	internal bool Interrupt()
+	{
+		var interrupted = _healUntil > 0f || _prisoner.IsValid() || _charge.IsValid();
+		_healUntil = 0f;
+		StopPrison();
+		CancelCharge();
+		return interrupted;
+	}
+
+	internal void OnDamaged()
+	{
+		BreakDisguise();
+		Interrupt();
+	}
+
+	protected override void OnFixedUpdate()
+	{
+		if ( !Networking.IsHost || !Health.IsValid() )
+			return;
+		if ( Health.IsKnockedOut )
+		{
+			OnDamaged();
+			return;
+		}
+
+		TickDisguise();
+		var movedWhileChanneling = _channelOrigin.DistanceSquared( WorldPosition ) > ChannelTolerance * ChannelTolerance;
+		TickHealing( movedWhileChanneling );
+		TickPrison( movedWhileChanneling );
+		TickCharge();
+		ExpirePlaced( _wireAnchor, TechniqueId.Tripwire );
+		ExpirePlaced( _mark, TechniqueId.RecallMark );
+		ExpirePlaced( _puppet, TechniqueId.Puppet );
+		ExpirePlaced( _swarm, TechniqueId.Swarm );
+	}
+
+	protected override void OnDestroy()
+	{
+		if ( Networking.IsHost )
+			StopPrison();
+	}
+
+	private void Report( string text, CombatFeedbackKind kind ) => Feedback?.Report( text, kind );
+}

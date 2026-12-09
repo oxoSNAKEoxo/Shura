@@ -1,0 +1,7 @@
+"Layer0"
+{
+	"shader" "shaders/water_sprite.shader"
+	"TextureMask" "vfx/water/textures/T_raindrop.PNG"
+	"TextureNormal" "vfx/water/textures/T_raindrop_normal.PNG"
+	"g_flPaletteMaskPeak" "0.55"
+}

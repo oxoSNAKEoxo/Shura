@@ -1,0 +1,127 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc29:version{3cec427c-1b0e-4d48-a90a-0436f33a6041} -->
+{
+    rootNode =
+    {
+        _class = "RootNode"
+        children =
+        [
+            {
+                _class = "RenderMeshList"
+                children =
+                [
+                    {
+                        _class = "RenderMeshFile"
+                        name = "SM_IncenseBurner_LOD0"
+                        filename = "meshes/environment/props/incense_burner.fbx"
+                        import_rotation = [ -90.0, 0.0, 0.0 ]
+                        import_scale = 0.39370078740157477
+                        import_filter = { exclude_by_default = true exception_list = [ "SM_IncenseBurner_LOD0", ] }
+                    },
+                    {
+                        _class = "RenderMeshFile"
+                        name = "SM_IncenseBurner_LOD1"
+                        filename = "meshes/environment/props/incense_burner.fbx"
+                        import_rotation = [ -90.0, 0.0, 0.0 ]
+                        import_scale = 0.39370078740157477
+                        import_filter = { exclude_by_default = true exception_list = [ "SM_IncenseBurner_LOD1", ] }
+                    },
+                    {
+                        _class = "RenderMeshFile"
+                        name = "SM_IncenseBurner_LOD2"
+                        filename = "meshes/environment/props/incense_burner.fbx"
+                        import_rotation = [ -90.0, 0.0, 0.0 ]
+                        import_scale = 0.39370078740157477
+                        import_filter = { exclude_by_default = true exception_list = [ "SM_IncenseBurner_LOD2", ] }
+                    },
+                    {
+                        _class = "RenderMeshFile"
+                        name = "SM_IncenseBurner_LOD3"
+                        filename = "meshes/environment/props/incense_burner.fbx"
+                        import_rotation = [ -90.0, 0.0, 0.0 ]
+                        import_scale = 0.39370078740157477
+                        import_filter = { exclude_by_default = true exception_list = [ "SM_IncenseBurner_LOD3", ] }
+                    },
+                    {
+                        _class = "RenderMeshFile"
+                        name = "SM_IncenseBurner_LOD4"
+                        filename = "meshes/environment/props/incense_burner.fbx"
+                        import_rotation = [ -90.0, 0.0, 0.0 ]
+                        import_scale = 0.39370078740157477
+                        import_filter = { exclude_by_default = true exception_list = [ "SM_IncenseBurner_LOD4", ] }
+                    },
+                    {
+                        _class = "RenderMeshFile"
+                        name = "SM_IncenseBurner_LOD5"
+                        filename = "meshes/environment/props/incense_burner.fbx"
+                        import_rotation = [ -90.0, 0.0, 0.0 ]
+                        import_scale = 0.39370078740157477
+                        import_filter = { exclude_by_default = true exception_list = [ "SM_IncenseBurner_LOD5", ] }
+                    },
+                    {
+                        _class = "RenderMeshFile"
+                        name = "SM_IncenseBurner_LOD6"
+                        filename = "meshes/environment/props/incense_burner.fbx"
+                        import_rotation = [ -90.0, 0.0, 0.0 ]
+                        import_scale = 0.39370078740157477
+                        import_filter = { exclude_by_default = true exception_list = [ "SM_IncenseBurner_LOD6", ] }
+                    },
+                ]
+            },
+            {
+                _class = "MaterialGroupList"
+                children =
+                [
+                    {
+                        _class = "DefaultMaterialGroup"
+                        remaps = [ { from = "mi_incenseburner_highgloss.vmat" to = "materials/props/incense_burner.vmat" }, ]
+                        use_global_default = false
+                    },
+                ]
+            },
+            {
+                _class = "LODGroupList"
+                children =
+                [
+                    {
+                        _class = "LODGroup"
+                        switch_threshold = 0.0
+                        meshes = [ "SM_IncenseBurner_LOD0", ]
+                    },
+                    {
+                        _class = "LODGroup"
+                        switch_threshold = 12.0
+                        meshes = [ "SM_IncenseBurner_LOD1", ]
+                    },
+                    {
+                        _class = "LODGroup"
+                        switch_threshold = 28.0
+                        meshes = [ "SM_IncenseBurner_LOD2", ]
+                    },
+                    {
+                        _class = "LODGroup"
+                        switch_threshold = 55.0
+                        meshes = [ "SM_IncenseBurner_LOD3", ]
+                    },
+                    {
+                        _class = "LODGroup"
+                        switch_threshold = 100.0
+                        meshes = [ "SM_IncenseBurner_LOD4", ]
+                    },
+                    {
+                        _class = "LODGroup"
+                        switch_threshold = 180.0
+                        meshes = [ "SM_IncenseBurner_LOD5", ]
+                    },
+                    {
+                        _class = "LODGroup"
+                        switch_threshold = 320.0
+                        meshes = [ "SM_IncenseBurner_LOD6", ]
+                    },
+                ]
+            },
+        ]
+        model_archetype = ""
+        primary_associated_entity = ""
+        anim_graph_name = ""
+    }
+}

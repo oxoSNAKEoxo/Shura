@@ -1,0 +1,36 @@
+Begin Object Class=/Script/Engine.MaterialInstanceConstant Name="MI_Weapon_Basic_Fire" ExportPath="/Script/Engine.MaterialInstanceConstant'/Game/SlashTrail_SoftTofu/Material/Weapon/Instances/MI_Weapon_Basic_Fire.MI_Weapon_Basic_Fire'"
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfoWithPrimitive Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/SlashTrail_SoftTofu/Material/Weapon/Instances/MI_Weapon_Basic_Fire.MI_Weapon_Basic_Fire:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialInstanceEditorOnlyData Name="MI_Weapon_Basic_FireEditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/SlashTrail_SoftTofu/Material/Weapon/Instances/MI_Weapon_Basic_Fire.MI_Weapon_Basic_Fire:MI_Weapon_Basic_FireEditorOnlyData'"
+   End Object
+   Begin Object Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/SlashTrail_SoftTofu/Material/Weapon/Instances/MI_Weapon_Basic_Fire.MI_Weapon_Basic_Fire:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   Begin Object Name="MI_Weapon_Basic_FireEditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/SlashTrail_SoftTofu/Material/Weapon/Instances/MI_Weapon_Basic_Fire.MI_Weapon_Basic_Fire:MI_Weapon_Basic_FireEditorOnlyData'"
+   End Object
+   ParameterStateId=C7F5C3524D4AE083F4DBDABA86E55C92
+   Parent="/Script/Engine.Material'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic'"
+   bHasStaticPermutationResource=True
+   ScalarParameterValues(0)=(ParameterInfo=(Name="Exp_Fresnel"),ParameterValue=1.361397,ExpressionGUID=B7988D2342920F1B902F86A5EE9367F8)
+   ScalarParameterValues(1)=(ParameterInfo=(Name="ExponentIn"),ParameterValue=4.000000,ExpressionGUID=BA601F2A4822BBE5063AC39584482237)
+   ScalarParameterValues(2)=(ParameterInfo=(Name="Exp_Texture"),ParameterValue=0.664000,ExpressionGUID=0C76D4EC4B62740BCA5B6097405239DD)
+   ScalarParameterValues(3)=(ParameterInfo=(Name="Mul_Texture"),ParameterValue=4.000000,ExpressionGUID=6C48D69A4F44C5B525066CAA724043E1)
+   ScalarParameterValues(4)=(ParameterInfo=(Name="UCoord_Texture"),ParameterValue=1.000000,ExpressionGUID=03EF66824BC3D54F9A7580B70A065EBF)
+   ScalarParameterValues(5)=(ParameterInfo=(Name="Upannel_Texture"),ParameterValue=0.312000,ExpressionGUID=E6CD8F334ACCC538028DDBA25626C41D)
+   ScalarParameterValues(6)=(ParameterInfo=(Name="VCoord_Texture"),ParameterValue=1.000000,ExpressionGUID=C589B33A419B5B5442BCCFBC2C72D3AC)
+   ScalarParameterValues(7)=(ParameterInfo=(Name="Vpannel_Texture"),ParameterValue=-0.234355,ExpressionGUID=F12B3B894B61DAB3CC2BC29DB72B7AB6)
+   ScalarParameterValues(8)=(ParameterInfo=(Name="Mul_Texture2"),ParameterValue=6.000000,ExpressionGUID=D09F2FEF4FEF977B38A4B58E198451D8)
+   ScalarParameterValues(9)=(ParameterInfo=(Name="Upannel_Texture2"),ParameterValue=0.213333,ExpressionGUID=39B024E14AEB61CC836F159C3B1645C2)
+   ScalarParameterValues(10)=(ParameterInfo=(Name="Vpannel_Texture2"),ParameterValue=0.085333,ExpressionGUID=B6FDD31042B04AD526B545BB6AF8FBA8)
+   ScalarParameterValues(11)=(ParameterInfo=(Name="RefractionDepthBias"))
+   VectorParameterValues(0)=(ParameterInfo=(Name="Color"),ParameterValue=(R=155.000000,G=15.000000,B=15.000000,A=1.000000),ExpressionGUID=4E55C76C4B97F248CB148792EBA6112C)
+   TextureParameterValues(0)=(ParameterInfo=(Name="Texture"),ParameterValue="/Script/Engine.Texture2D'/Game/SlashTrail_SoftTofu/Resource/Texture/T_Fire_tile.T_Fire_tile'",ExpressionGUID=B3CF5454459A457AEA176CBAA4194E7F)
+   BasePropertyOverrides=(ShadingModel=MSM_Unlit,OpacityMaskClipValue=0.333300)
+   StaticParametersRuntime=(StaticSwitchParameters=((Value=True,ParameterInfo=(Name="Use_Texture"),bOverride=True,ExpressionGUID=309B4BB74B45831B989324B279D1E384)))
+   ReferencedTextureGuids(0)=5B03F307462E28BB46C37C9CF40103EF
+   ReferencedTextureGuids(1)=CD87BBF7494C920ACA25D7A133975C73
+   EditorOnlyData="/Script/Engine.MaterialInstanceEditorOnlyData'MI_Weapon_Basic_FireEditorOnlyData'"
+   TextureStreamingDataVersion=1
+   TextureStreamingData(0)=(SamplingScale=2.000000,UVChannelIndex=0,TextureName="T_Cloud_Blur_M",TextureReference="/Game/SlashTrail_SoftTofu/Resource/Texture/T_Cloud_Blur_M.T_Cloud_Blur_M")
+   ThumbnailInfo="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'SceneThumbnailInfoWithPrimitive_0'"
+   LightingGuid=17B14D7F47EB04D95AEFE49A74196EE1
+End Object

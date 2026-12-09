@@ -1,0 +1,7 @@
+"Layer0"
+{
+	"shader" "shaders/water_floor.shader"
+	"TextureWater" "vfx/water/textures/T_water_google.PNG"
+	"TextureDissolve" "vfx/water/textures/T_Cloud_M.PNG"
+	"TextureVertexNoise" "vfx/water/textures/T_Cloud_Blur_M.PNG"
+}

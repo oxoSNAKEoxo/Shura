@@ -1,0 +1,15 @@
+"Layer0"
+{
+	"shader" "shaders/tropical_water.shader"
+	"TextureNormal" "vfx/water/textures/T_Water_N.TGA"
+	"g_flNormalIntensity" "0.35"
+	"g_flUVScale1" "1"
+	"g_flUVScale2" "0.7"
+	"g_vWaveSpeed1" "[0.05 0]"
+	"g_vWaveSpeed2" "[-0.05 0]"
+	"g_flRoughness" "0.1"
+	"g_flFresnelExponent" "1.5"
+	"g_flRefractionIndex" "1.08"
+	"g_flSurfaceOpacity" "0.32"
+	"g_flEdgeEmission" "0.55"
+}

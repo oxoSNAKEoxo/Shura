@@ -1,0 +1,149 @@
+{
+  "RootObject": {
+    "__guid": "9ac3fa3c-4d91-4d23-80c2-6867a359ad09",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "fire-sword",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.VfxCompositeEffect",
+        "__guid": "27599712-1a5f-4ce7-b88c-627b6fd54cec",
+        "__enabled": true,
+        "Flags": 0,
+        "Emitter": null,
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "b1424176-49d4-4fa0-96bc-641e0a892691",
+        "__version": 2,
+        "__Prefab": "vfx/fire/emitters/masters/sword-fire.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "a0890fa7-f381-40b6-89d0-9fe1703d251d"
+              },
+              "Property": "Name",
+              "Value": "Fire"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "a0890fa7-f381-40b6-89d0-9fe1703d251d": "b1424176-49d4-4fa0-96bc-641e0a892691",
+          "f9a2a316-6321-4ffa-bba7-2251bd8482f2": "0f5a2516-d0b5-4a10-a70b-7a48abea3446"
+        }
+      },
+      {
+        "__guid": "a1e0c03c-4ba1-4ceb-9541-c34a6316f040",
+        "__version": 2,
+        "__Prefab": "vfx/fire/emitters/masters/sword-embers.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "9726614d-3a63-465a-b1fb-10b3163d7211"
+              },
+              "Property": "Name",
+              "Value": "Ember1"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "a7801dfb-92bf-47fd-b3b0-2a082f329d34"
+              },
+              "Property": "Emitter",
+              "Value": "Ember1"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "9726614d-3a63-465a-b1fb-10b3163d7211": "a1e0c03c-4ba1-4ceb-9541-c34a6316f040",
+          "a7801dfb-92bf-47fd-b3b0-2a082f329d34": "4234591e-e208-41a2-89f9-b370c48613bc"
+        }
+      },
+      {
+        "__guid": "4cfbbcb8-ee3c-46eb-b1dd-e9a4abaa8381",
+        "__version": 2,
+        "__Prefab": "vfx/fire/emitters/masters/sword-embers.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "9726614d-3a63-465a-b1fb-10b3163d7211"
+              },
+              "Property": "Name",
+              "Value": "Ember2"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "9726614d-3a63-465a-b1fb-10b3163d7211": "4cfbbcb8-ee3c-46eb-b1dd-e9a4abaa8381",
+          "a7801dfb-92bf-47fd-b3b0-2a082f329d34": "5e8b8f4b-4d53-4b4c-83f5-907b7182385a"
+        }
+      }
+    ],
+    "__properties": {
+      "NetworkInterpolation": true,
+      "PhysicsMode": "Physics3D",
+      "TimeScale": 1,
+      "WantsSystemScene": true,
+      "Metadata": {},
+      "NavMesh": {
+        "Enabled": false,
+        "IncludeStaticBodies": true,
+        "IncludeKeyframedBodies": true,
+        "EditorAutoUpdate": false,
+        "AgentHeight": 64,
+        "AgentRadius": 16,
+        "AgentStepSize": 18,
+        "AgentMaxSlope": 40,
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "",
+        "IncludedBodies": "",
+        "DeferGeneration": false,
+        "CustomBounds": false
+      }
+    },
+    "__variables": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

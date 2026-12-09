@@ -1,0 +1,9 @@
+Layer0
+{
+	shader "shaders/complex.shader"
+	g_flMetalness "0.900"
+	g_flRoughnessScaleFactor "[0.750 0.000 0.000 0.000]"
+	TextureColor "textures/materials/props/incense_burner/incense_burner_color.png"
+	TextureNormal "textures/materials/props/incense_burner/incense_burner_normal.png"
+	TextureRoughness "textures/materials/props/incense_burner/incense_burner_rough.png"
+}

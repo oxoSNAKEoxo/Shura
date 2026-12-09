@@ -1,0 +1,655 @@
+Begin Object Class=/Script/Engine.Material Name="M_Weapon_Basic" ExportPath="/Script/Engine.Material'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic'"
+   Begin Object Class=/Script/Engine.MaterialExpressionVectorParameter Name="MaterialExpressionVectorParameter_0" ExportPath="/Script/Engine.MaterialExpressionVectorParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionVectorParameter_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTime Name="MaterialExpressionTime_0" ExportPath="/Script/Engine.MaterialExpressionTime'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionTime_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureSampleParameter2D Name="MaterialExpressionTextureSampleParameter2D_6" ExportPath="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionTextureSampleParameter2D_6'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureSampleParameter2D Name="MaterialExpressionTextureSampleParameter2D_1" ExportPath="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionTextureSampleParameter2D_1'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureSampleParameter2D Name="MaterialExpressionTextureSampleParameter2D_0" ExportPath="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionTextureSampleParameter2D_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureCoordinate Name="MaterialExpressionTextureCoordinate_4" ExportPath="/Script/Engine.MaterialExpressionTextureCoordinate'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionTextureCoordinate_4'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureCoordinate Name="MaterialExpressionTextureCoordinate_1" ExportPath="/Script/Engine.MaterialExpressionTextureCoordinate'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionTextureCoordinate_1'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureCoordinate Name="MaterialExpressionTextureCoordinate_0" ExportPath="/Script/Engine.MaterialExpressionTextureCoordinate'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionTextureCoordinate_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionStaticSwitchParameter Name="MaterialExpressionStaticSwitchParameter_2" ExportPath="/Script/Engine.MaterialExpressionStaticSwitchParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionStaticSwitchParameter_2'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionStaticSwitchParameter Name="MaterialExpressionStaticSwitchParameter_1" ExportPath="/Script/Engine.MaterialExpressionStaticSwitchParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionStaticSwitchParameter_1'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionStaticSwitchParameter Name="MaterialExpressionStaticSwitchParameter_0" ExportPath="/Script/Engine.MaterialExpressionStaticSwitchParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionStaticSwitchParameter_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionSine Name="MaterialExpressionSine_0" ExportPath="/Script/Engine.MaterialExpressionSine'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionSine_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_67" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_67'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_6" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_6'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_55" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_55'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_54" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_54'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_5" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_5'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_4" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_4'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_3" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_3'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_2" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_2'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_17" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_17'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_15" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_15'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_14" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_14'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_13" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_13'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_12" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_12'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_11" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_11'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_10" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_10'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_1" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_1'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_0" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionPower Name="MaterialExpressionPower_2" ExportPath="/Script/Engine.MaterialExpressionPower'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionPower_2'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionPower Name="MaterialExpressionPower_1" ExportPath="/Script/Engine.MaterialExpressionPower'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionPower_1'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionPanner Name="MaterialExpressionPanner_4" ExportPath="/Script/Engine.MaterialExpressionPanner'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionPanner_4'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionPanner Name="MaterialExpressionPanner_1" ExportPath="/Script/Engine.MaterialExpressionPanner'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionPanner_1'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionPanner Name="MaterialExpressionPanner_0" ExportPath="/Script/Engine.MaterialExpressionPanner'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionPanner_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_9" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionMultiply_9'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_8" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionMultiply_8'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_7" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionMultiply_7'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_6" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionMultiply_6'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_5" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionMultiply_5'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_3" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionMultiply_3'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_2" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionMultiply_2'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_16" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionMultiply_16'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_1" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionMultiply_1'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_0" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionMultiply_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionFresnel Name="MaterialExpressionFresnel_0" ExportPath="/Script/Engine.MaterialExpressionFresnel'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionFresnel_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionComment Name="MaterialExpressionComment_1" ExportPath="/Script/Engine.MaterialExpressionComment'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionComment_1'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionComment Name="MaterialExpressionComment_0" ExportPath="/Script/Engine.MaterialExpressionComment'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionComment_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAppendVector Name="MaterialExpressionAppendVector_3" ExportPath="/Script/Engine.MaterialExpressionAppendVector'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionAppendVector_3'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAppendVector Name="MaterialExpressionAppendVector_2" ExportPath="/Script/Engine.MaterialExpressionAppendVector'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionAppendVector_2'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAppendVector Name="MaterialExpressionAppendVector_14" ExportPath="/Script/Engine.MaterialExpressionAppendVector'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionAppendVector_14'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAppendVector Name="MaterialExpressionAppendVector_1" ExportPath="/Script/Engine.MaterialExpressionAppendVector'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionAppendVector_1'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAppendVector Name="MaterialExpressionAppendVector_0" ExportPath="/Script/Engine.MaterialExpressionAppendVector'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionAppendVector_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAdd Name="MaterialExpressionAdd_3" ExportPath="/Script/Engine.MaterialExpressionAdd'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionAdd_3'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAdd Name="MaterialExpressionAdd_2" ExportPath="/Script/Engine.MaterialExpressionAdd'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionAdd_2'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAdd Name="MaterialExpressionAdd_0" ExportPath="/Script/Engine.MaterialExpressionAdd'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionAdd_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAbs Name="MaterialExpressionAbs_0" ExportPath="/Script/Engine.MaterialExpressionAbs'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionAbs_0'"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialEditorOnlyData Name="M_Weapon_BasicEditorOnlyData" ExportPath="/Script/Engine.MaterialEditorOnlyData'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:M_Weapon_BasicEditorOnlyData'"
+   End Object
+   Begin Object Name="MaterialExpressionVectorParameter_0" ExportPath="/Script/Engine.MaterialExpressionVectorParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionVectorParameter_0'"
+      DefaultValue=(R=155.000000,G=15.000000,B=15.000000,A=1.000000)
+      ParameterName="Color"
+      ExpressionGUID=4E55C76C4B97F248CB148792EBA6112C
+      MaterialExpressionEditorX=-1168
+      MaterialExpressionEditorY=-96
+      MaterialExpressionGuid=F03D9F014A2F20C5922809BA5970152B
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionTime_0" ExportPath="/Script/Engine.MaterialExpressionTime'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionTime_0'"
+      MaterialExpressionEditorX=-1152
+      MaterialExpressionEditorY=448
+      MaterialExpressionGuid=BDD21C0E47C73E9D12B6BABBCEB57630
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionTextureSampleParameter2D_6" ExportPath="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionTextureSampleParameter2D_6'"
+      ParameterName="T_UVnoise"
+      ExpressionGUID=DDF5413A456826C6E7BBBABE7BBD92B4
+      Group="UVnoise"
+      Coordinates=(Expression="/Script/Engine.MaterialExpressionPanner'M_Weapon_Basic:MaterialExpressionPanner_4'")
+      Texture="/Script/Engine.Texture2D'/Game/SlashTrail_SoftTofu/Resource/Texture/T_Cloud_Blur_M.T_Cloud_Blur_M'"
+      MaterialExpressionEditorX=-3152
+      MaterialExpressionEditorY=-32
+      MaterialExpressionGuid=C0A887964AE30A5DC1E6CC8D79F96A1F
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionTextureSampleParameter2D_1" ExportPath="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionTextureSampleParameter2D_1'"
+      ParameterName="Texture"
+      ExpressionGUID=60D727E247E0CDC01D0DCF92CCC31D21
+      Group="Texture"
+      Coordinates=(Expression="/Script/Engine.MaterialExpressionAdd'M_Weapon_Basic:MaterialExpressionAdd_3'")
+      Texture="/Script/Engine.Texture2D'/Game/SlashTrail_SoftTofu/Resource/Texture/T_Galaxy_00.T_Galaxy_00'"
+      MaterialExpressionEditorX=-1472
+      MaterialExpressionEditorY=-528
+      MaterialExpressionGuid=3DDCD5D1459E153DA312B795340DD0BC
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionTextureSampleParameter2D_0" ExportPath="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionTextureSampleParameter2D_0'"
+      ParameterName="Texture"
+      ExpressionGUID=B3CF5454459A457AEA176CBAA4194E7F
+      Group="Texture"
+      Coordinates=(Expression="/Script/Engine.MaterialExpressionAdd'M_Weapon_Basic:MaterialExpressionAdd_2'")
+      Texture="/Script/Engine.Texture2D'/Game/SlashTrail_SoftTofu/Resource/Texture/T_Galaxy_00.T_Galaxy_00'"
+      MaterialExpressionEditorX=-1406
+      MaterialExpressionEditorY=-1022
+      MaterialExpressionGuid=3DDCD5D1459E153DA312B795340DD0BC
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionTextureCoordinate_4" ExportPath="/Script/Engine.MaterialExpressionTextureCoordinate'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionTextureCoordinate_4'"
+      UTiling=2.000000
+      VTiling=2.000000
+      MaterialExpressionEditorX=-3568
+      MaterialExpressionEditorY=-32
+      MaterialExpressionGuid=BF5854A04707772D732468A8F70E03E9
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionTextureCoordinate_1" ExportPath="/Script/Engine.MaterialExpressionTextureCoordinate'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionTextureCoordinate_1'"
+      MaterialExpressionEditorX=-2464
+      MaterialExpressionEditorY=-512
+      MaterialExpressionGuid=7C2F96DC4CF8658118E7CA9EF27EAE49
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionTextureCoordinate_0" ExportPath="/Script/Engine.MaterialExpressionTextureCoordinate'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionTextureCoordinate_0'"
+      MaterialExpressionEditorX=-2254
+      MaterialExpressionEditorY=-1022
+      MaterialExpressionGuid=7C2F96DC4CF8658118E7CA9EF27EAE49
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionStaticSwitchParameter_2" ExportPath="/Script/Engine.MaterialExpressionStaticSwitchParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionStaticSwitchParameter_2'"
+      A=(Expression="/Script/Engine.MaterialExpressionAdd'M_Weapon_Basic:MaterialExpressionAdd_0'")
+      B=(Expression="/Script/Engine.MaterialExpressionMultiply'M_Weapon_Basic:MaterialExpressionMultiply_9'")
+      ParameterName="Use_Add_Textures"
+      ExpressionGUID=F177DBA84C4414BB5F50049C52D4D35D
+      MaterialExpressionEditorX=-641
+      MaterialExpressionEditorY=-642
+      MaterialExpressionGuid=195A24C74DE8D37EF14E6A8BD08210C9
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionStaticSwitchParameter_1" ExportPath="/Script/Engine.MaterialExpressionStaticSwitchParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionStaticSwitchParameter_1'"
+      A=(Expression="/Script/Engine.MaterialExpressionMultiply'M_Weapon_Basic:MaterialExpressionMultiply_0'")
+      B=(Expression="/Script/Engine.MaterialExpressionStaticSwitchParameter'M_Weapon_Basic:MaterialExpressionStaticSwitchParameter_0'")
+      ParameterName="Use_Texture"
+      ExpressionGUID=309B4BB74B45831B989324B279D1E384
+      MaterialExpressionEditorX=-192
+      MaterialExpressionEditorY=-224
+      MaterialExpressionGuid=C2F53C584EDF64E69794A2BE1A13B63F
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionStaticSwitchParameter_0" ExportPath="/Script/Engine.MaterialExpressionStaticSwitchParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionStaticSwitchParameter_0'"
+      A=(Expression="/Script/Engine.MaterialExpressionMultiply'M_Weapon_Basic:MaterialExpressionMultiply_3'")
+      B=(Expression="/Script/Engine.MaterialExpressionMultiply'M_Weapon_Basic:MaterialExpressionMultiply_1'")
+      ParameterName="Use_Flickring"
+      ExpressionGUID=C0C357DC41EBF098FC4FF99EFBE6706F
+      MaterialExpressionEditorX=-272
+      MaterialExpressionEditorY=272
+      MaterialExpressionGuid=798327B240108FF8677E40AF9706DC26
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionSine_0" ExportPath="/Script/Engine.MaterialExpressionSine'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionSine_0'"
+      Input=(Expression="/Script/Engine.MaterialExpressionMultiply'M_Weapon_Basic:MaterialExpressionMultiply_2'")
+      MaterialExpressionEditorX=-832
+      MaterialExpressionEditorY=528
+      MaterialExpressionGuid=9EC6B0074A10CE3F273EBDAB7C7F2DC2
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_67" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_67'"
+      DefaultValue=0.050000
+      ParameterName="mul_UVnoise"
+      ExpressionGUID=7A17E9B944FBB38048D70AB7842A7DE8
+      Group="UVnoise"
+      MaterialExpressionEditorX=-2944
+      MaterialExpressionEditorY=96
+      MaterialExpressionGuid=6F77FDDD400DAAFED16B448E166B8C2C
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_6" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_6'"
+      DefaultValue=0.500000
+      ParameterName="VCoord_Texture"
+      ExpressionGUID=C589B33A419B5B5442BCCFBC2C72D3AC
+      Group="Texture"
+      MaterialExpressionEditorX=-2318
+      MaterialExpressionEditorY=-782
+      MaterialExpressionGuid=6245498C47B2A0AD77C4079F35D4477F
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_55" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_55'"
+      DefaultValue=1.352328
+      ParameterName="Vspeed_UVnoise"
+      ExpressionGUID=66195EAF4EC965C2C95A1AB03ADCCCE2
+      Group="UVnoise"
+      MaterialExpressionEditorX=-3584
+      MaterialExpressionEditorY=160
+      MaterialExpressionGuid=DA9A2FF94F7071429EB2909E52679BBB
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_54" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_54'"
+      DefaultValue=1.936374
+      ParameterName="Uspeed_UVnoise"
+      ExpressionGUID=D09E148948AA1BC1FF09359225B4C803
+      Group="UVnoise"
+      MaterialExpressionEditorX=-3584
+      MaterialExpressionEditorY=64
+      MaterialExpressionGuid=DA9A2FF94F7071429EB2909E52679BBB
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_5" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_5'"
+      DefaultValue=0.500000
+      ParameterName="UCoord_Texture"
+      ExpressionGUID=03EF66824BC3D54F9A7580B70A065EBF
+      Group="Texture"
+      MaterialExpressionEditorX=-2334
+      MaterialExpressionEditorY=-894
+      MaterialExpressionGuid=6245498C47B2A0AD77C4079F35D4477F
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_4" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_4'"
+      DefaultValue=0.296000
+      ParameterName="Vpannel_Texture"
+      ExpressionGUID=F12B3B894B61DAB3CC2BC29DB72B7AB6
+      Group="Texture"
+      MaterialExpressionEditorX=-1918
+      MaterialExpressionEditorY=-750
+      MaterialExpressionGuid=6245498C47B2A0AD77C4079F35D4477F
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_3" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_3'"
+      DefaultValue=0.264000
+      ParameterName="Upannel_Texture"
+      ExpressionGUID=E6CD8F334ACCC538028DDBA25626C41D
+      Group="Texture"
+      MaterialExpressionEditorX=-1936
+      MaterialExpressionEditorY=-861
+      MaterialExpressionGuid=6245498C47B2A0AD77C4079F35D4477F
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_2" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_2'"
+      DefaultValue=4.000000
+      ParameterName="Flickering_Speed"
+      ExpressionGUID=B729FAE4402B73DD0CA720A65477C085
+      MaterialExpressionEditorX=-1242
+      MaterialExpressionEditorY=602
+      MaterialExpressionGuid=6D7F7D8A4BBDEC456CE25D8BC47B7449
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_17" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_17'"
+      DefaultValue=5.000000
+      ParameterName="Mul_Texture2"
+      ExpressionGUID=D09F2FEF4FEF977B38A4B58E198451D8
+      Group="Texture2"
+      MaterialExpressionEditorX=-1248
+      MaterialExpressionEditorY=-368
+      MaterialExpressionGuid=6583243146AF91733DEE1B9AD0210188
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_15" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_15'"
+      DefaultValue=1.000000
+      ParameterName="VCoord_Texture2"
+      ExpressionGUID=D087B4F84868CBB67E5F7A8C1F2701EE
+      Group="Texture2"
+      MaterialExpressionEditorX=-2528
+      MaterialExpressionEditorY=-272
+      MaterialExpressionGuid=6245498C47B2A0AD77C4079F35D4477F
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_14" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_14'"
+      DefaultValue=1.000000
+      ParameterName="UCoord_Texture2"
+      ExpressionGUID=C8779E9C4E688BCD06C323B6FF880DE5
+      Group="Texture2"
+      MaterialExpressionEditorX=-2544
+      MaterialExpressionEditorY=-384
+      MaterialExpressionGuid=6245498C47B2A0AD77C4079F35D4477F
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_13" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_13'"
+      DefaultValue=0.653333
+      ParameterName="Vpannel_Texture2"
+      ExpressionGUID=B6FDD31042B04AD526B545BB6AF8FBA8
+      Group="Texture2"
+      MaterialExpressionEditorX=-2128
+      MaterialExpressionEditorY=-240
+      MaterialExpressionGuid=6245498C47B2A0AD77C4079F35D4477F
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_12" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_12'"
+      DefaultValue=-0.434667
+      ParameterName="Upannel_Texture2"
+      ExpressionGUID=39B024E14AEB61CC836F159C3B1645C2
+      Group="Texture2"
+      MaterialExpressionEditorX=-2144
+      MaterialExpressionEditorY=-352
+      MaterialExpressionGuid=6245498C47B2A0AD77C4079F35D4477F
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_11" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_11'"
+      DefaultValue=5.000000
+      ParameterName="Mul_Texture"
+      ExpressionGUID=6C48D69A4F44C5B525066CAA724043E1
+      Group="Texture"
+      MaterialExpressionEditorX=-1038
+      MaterialExpressionEditorY=-878
+      MaterialExpressionGuid=6583243146AF91733DEE1B9AD0210188
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_10" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_10'"
+      DefaultValue=2.000000
+      ParameterName="Exp_Texture"
+      ExpressionGUID=0C76D4EC4B62740BCA5B6097405239DD
+      Group="Texture"
+      MaterialExpressionEditorX=-1198
+      MaterialExpressionEditorY=-830
+      MaterialExpressionGuid=5B14066246BDF4732731D784F7D2B384
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_1" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_1'"
+      DefaultValue=2.000000
+      ParameterName="Exp_Fresnel"
+      ExpressionGUID=B7988D2342920F1B902F86A5EE9367F8
+      MaterialExpressionEditorX=-1136
+      MaterialExpressionEditorY=320
+      MaterialExpressionGuid=F6B90130463B2354E280EC97567F0B8D
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_0" ExportPath="/Script/Engine.MaterialExpressionScalarParameter'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionScalarParameter_0'"
+      DefaultValue=5.000000
+      ParameterName="ExponentIn"
+      ExpressionGUID=BA601F2A4822BBE5063AC39584482237
+      MaterialExpressionEditorX=-1360
+      MaterialExpressionEditorY=160
+      MaterialExpressionGuid=72B4578B4B05AF70847B649C4496F06A
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionPower_2" ExportPath="/Script/Engine.MaterialExpressionPower'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionPower_2'"
+      Base=(Expression="/Script/Engine.MaterialExpressionFresnel'M_Weapon_Basic:MaterialExpressionFresnel_0'")
+      Exponent=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_1'")
+      MaterialExpressionEditorX=-873
+      MaterialExpressionEditorY=208
+      MaterialExpressionGuid=E4461E7048B122874B9E9FA21663ED60
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionPower_1" ExportPath="/Script/Engine.MaterialExpressionPower'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionPower_1'"
+      Base=(Expression="/Script/Engine.MaterialExpressionTextureSampleParameter2D'M_Weapon_Basic:MaterialExpressionTextureSampleParameter2D_0'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+      Exponent=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_10'")
+      MaterialExpressionEditorX=-1150
+      MaterialExpressionEditorY=-990
+      MaterialExpressionGuid=970DF3E54C6EBB9609EDA399FCEFA310
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionPanner_4" ExportPath="/Script/Engine.MaterialExpressionPanner'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionPanner_4'"
+      Coordinate=(Expression="/Script/Engine.MaterialExpressionTextureCoordinate'M_Weapon_Basic:MaterialExpressionTextureCoordinate_4'")
+      Speed=(Expression="/Script/Engine.MaterialExpressionAppendVector'M_Weapon_Basic:MaterialExpressionAppendVector_14'")
+      MaterialExpressionEditorX=-3312
+      MaterialExpressionEditorY=-32
+      MaterialExpressionGuid=D73DD1874B2A52E8BC6C5E90604E577F
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionPanner_1" ExportPath="/Script/Engine.MaterialExpressionPanner'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionPanner_1'"
+      Coordinate=(Expression="/Script/Engine.MaterialExpressionMultiply'M_Weapon_Basic:MaterialExpressionMultiply_8'")
+      Speed=(Expression="/Script/Engine.MaterialExpressionAppendVector'M_Weapon_Basic:MaterialExpressionAppendVector_2'")
+      SpeedX=0.264000
+      SpeedY=0.296000
+      MaterialExpressionEditorX=-1792
+      MaterialExpressionEditorY=-512
+      MaterialExpressionGuid=C98F6AEE4D69DD9FF1B803BD8713712E
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionPanner_0" ExportPath="/Script/Engine.MaterialExpressionPanner'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionPanner_0'"
+      Coordinate=(Expression="/Script/Engine.MaterialExpressionMultiply'M_Weapon_Basic:MaterialExpressionMultiply_6'")
+      Speed=(Expression="/Script/Engine.MaterialExpressionAppendVector'M_Weapon_Basic:MaterialExpressionAppendVector_0'")
+      SpeedX=0.264000
+      SpeedY=0.296000
+      MaterialExpressionEditorX=-1600
+      MaterialExpressionEditorY=-1008
+      MaterialExpressionGuid=C98F6AEE4D69DD9FF1B803BD8713712E
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_9" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionMultiply_9'"
+      A=(Expression="/Script/Engine.MaterialExpressionMultiply'M_Weapon_Basic:MaterialExpressionMultiply_5'")
+      B=(Expression="/Script/Engine.MaterialExpressionMultiply'M_Weapon_Basic:MaterialExpressionMultiply_7'")
+      MaterialExpressionEditorX=-830
+      MaterialExpressionEditorY=-566
+      MaterialExpressionGuid=3E1C18C94A6A6FD3E0EBC7B5491E186F
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_8" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionMultiply_8'"
+      A=(Expression="/Script/Engine.MaterialExpressionTextureCoordinate'M_Weapon_Basic:MaterialExpressionTextureCoordinate_1'")
+      B=(Expression="/Script/Engine.MaterialExpressionAppendVector'M_Weapon_Basic:MaterialExpressionAppendVector_3'")
+      MaterialExpressionEditorX=-2176
+      MaterialExpressionEditorY=-512
+      MaterialExpressionGuid=8FD4633E4C5664C7118F639B31C079DD
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_7" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionMultiply_7'"
+      A=(Expression="/Script/Engine.MaterialExpressionTextureSampleParameter2D'M_Weapon_Basic:MaterialExpressionTextureSampleParameter2D_1'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+      B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_17'")
+      ConstB=5.000000
+      MaterialExpressionEditorX=-1184
+      MaterialExpressionEditorY=-480
+      MaterialExpressionGuid=34F8B590489AD0D7E13F819D16028FBB
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_6" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionMultiply_6'"
+      A=(Expression="/Script/Engine.MaterialExpressionTextureCoordinate'M_Weapon_Basic:MaterialExpressionTextureCoordinate_0'")
+      B=(Expression="/Script/Engine.MaterialExpressionAppendVector'M_Weapon_Basic:MaterialExpressionAppendVector_1'")
+      MaterialExpressionEditorX=-1956
+      MaterialExpressionEditorY=-1019
+      MaterialExpressionGuid=8FD4633E4C5664C7118F639B31C079DD
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_5" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionMultiply_5'"
+      A=(Expression="/Script/Engine.MaterialExpressionPower'M_Weapon_Basic:MaterialExpressionPower_1'")
+      B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_11'")
+      ConstB=5.000000
+      MaterialExpressionEditorX=-974
+      MaterialExpressionEditorY=-990
+      MaterialExpressionGuid=34F8B590489AD0D7E13F819D16028FBB
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_3" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionMultiply_3'"
+      A=(Expression="/Script/Engine.MaterialExpressionMultiply'M_Weapon_Basic:MaterialExpressionMultiply_1'")
+      B=(Expression="/Script/Engine.MaterialExpressionAbs'M_Weapon_Basic:MaterialExpressionAbs_0'")
+      MaterialExpressionEditorX=-464
+      MaterialExpressionEditorY=320
+      MaterialExpressionGuid=1E5ABBB740C773F8CA532298B7A6E553
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_2" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionMultiply_2'"
+      A=(Expression="/Script/Engine.MaterialExpressionTime'M_Weapon_Basic:MaterialExpressionTime_0'")
+      B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_2'")
+      ConstB=3.000000
+      MaterialExpressionEditorX=-1013
+      MaterialExpressionEditorY=531
+      MaterialExpressionGuid=BB3444994EDBCA019A8540874C5E27D0
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_16" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionMultiply_16'"
+      A=(Expression="/Script/Engine.MaterialExpressionTextureSampleParameter2D'M_Weapon_Basic:MaterialExpressionTextureSampleParameter2D_6'",OutputIndex=1,Mask=1,MaskR=1)
+      B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_67'")
+      MaterialExpressionEditorX=-2848
+      MaterialExpressionEditorY=-32
+      MaterialExpressionGuid=35BDF12E495DA0B07F667AA1B5F85260
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_1" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionMultiply_1'"
+      A=(Expression="/Script/Engine.MaterialExpressionVectorParameter'M_Weapon_Basic:MaterialExpressionVectorParameter_0'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+      B=(Expression="/Script/Engine.MaterialExpressionPower'M_Weapon_Basic:MaterialExpressionPower_2'")
+      MaterialExpressionEditorX=-704
+      MaterialExpressionEditorY=16
+      MaterialExpressionGuid=C22B74FC489775BF38BBF1AE0B6F2BF2
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+      bCollapsed=False
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_0" ExportPath="/Script/Engine.MaterialExpressionMultiply'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionMultiply_0'"
+      A=(Expression="/Script/Engine.MaterialExpressionMultiply'M_Weapon_Basic:MaterialExpressionMultiply_1'")
+      B=(Expression="/Script/Engine.MaterialExpressionStaticSwitchParameter'M_Weapon_Basic:MaterialExpressionStaticSwitchParameter_2'")
+      MaterialExpressionEditorX=-384
+      MaterialExpressionEditorY=-480
+      MaterialExpressionGuid=F99AC84746E68010D56C2CABB6FC3AF3
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+      bCollapsed=False
+   End Object
+   Begin Object Name="MaterialExpressionFresnel_0" ExportPath="/Script/Engine.MaterialExpressionFresnel'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionFresnel_0'"
+      ExponentIn=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_0'")
+      MaterialExpressionEditorX=-1120
+      MaterialExpressionEditorY=144
+      MaterialExpressionGuid=BB5F1CEC4E6B95FC90315FA7A41BAB17
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionComment_1" ExportPath="/Script/Engine.MaterialExpressionComment'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionComment_1'"
+      SizeX=1576
+      SizeY=453
+      Text="Texture"
+      MaterialExpressionEditorX=-2592
+      MaterialExpressionEditorY=-560
+      MaterialExpressionGuid=D1F294FD455C6C9AA8026CAA5B0E7A16
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionComment_0" ExportPath="/Script/Engine.MaterialExpressionComment'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionComment_0'"
+      SizeX=1576
+      SizeY=453
+      Text="Texture"
+      MaterialExpressionEditorX=-2384
+      MaterialExpressionEditorY=-1072
+      MaterialExpressionGuid=D1F294FD455C6C9AA8026CAA5B0E7A16
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionAppendVector_3" ExportPath="/Script/Engine.MaterialExpressionAppendVector'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionAppendVector_3'"
+      A=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_14'")
+      B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_15'")
+      MaterialExpressionEditorX=-2304
+      MaterialExpressionEditorY=-384
+      MaterialExpressionGuid=9B1197864AEEDD8E468094A4228F4B78
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionAppendVector_2" ExportPath="/Script/Engine.MaterialExpressionAppendVector'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionAppendVector_2'"
+      A=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_12'")
+      B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_13'")
+      MaterialExpressionEditorX=-1920
+      MaterialExpressionEditorY=-400
+      MaterialExpressionGuid=9B1197864AEEDD8E468094A4228F4B78
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionAppendVector_14" ExportPath="/Script/Engine.MaterialExpressionAppendVector'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionAppendVector_14'"
+      A=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_54'")
+      B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_55'")
+      MaterialExpressionEditorX=-3424
+      MaterialExpressionEditorY=64
+      MaterialExpressionGuid=F5B8AC694EF35B1CBD4BEE8EB146FA6E
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionAppendVector_1" ExportPath="/Script/Engine.MaterialExpressionAppendVector'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionAppendVector_1'"
+      A=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_5'")
+      B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_6'")
+      MaterialExpressionEditorX=-2094
+      MaterialExpressionEditorY=-894
+      MaterialExpressionGuid=9B1197864AEEDD8E468094A4228F4B78
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionAppendVector_0" ExportPath="/Script/Engine.MaterialExpressionAppendVector'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionAppendVector_0'"
+      A=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_3'")
+      B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_4'")
+      MaterialExpressionEditorX=-1710
+      MaterialExpressionEditorY=-910
+      MaterialExpressionGuid=9B1197864AEEDD8E468094A4228F4B78
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionAdd_3" ExportPath="/Script/Engine.MaterialExpressionAdd'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionAdd_3'"
+      A=(Expression="/Script/Engine.MaterialExpressionPanner'M_Weapon_Basic:MaterialExpressionPanner_1'")
+      B=(Expression="/Script/Engine.MaterialExpressionMultiply'M_Weapon_Basic:MaterialExpressionMultiply_16'")
+      MaterialExpressionEditorX=-1712
+      MaterialExpressionEditorY=-320
+      MaterialExpressionGuid=31BC4A2F425FB7671D9778B391AEC2F0
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionAdd_2" ExportPath="/Script/Engine.MaterialExpressionAdd'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionAdd_2'"
+      A=(Expression="/Script/Engine.MaterialExpressionPanner'M_Weapon_Basic:MaterialExpressionPanner_0'")
+      B=(Expression="/Script/Engine.MaterialExpressionMultiply'M_Weapon_Basic:MaterialExpressionMultiply_16'")
+      MaterialExpressionEditorX=-1624
+      MaterialExpressionEditorY=-758
+      MaterialExpressionGuid=31BC4A2F425FB7671D9778B391AEC2F0
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionAdd_0" ExportPath="/Script/Engine.MaterialExpressionAdd'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionAdd_0'"
+      A=(Expression="/Script/Engine.MaterialExpressionMultiply'M_Weapon_Basic:MaterialExpressionMultiply_5'")
+      B=(Expression="/Script/Engine.MaterialExpressionMultiply'M_Weapon_Basic:MaterialExpressionMultiply_7'")
+      MaterialExpressionEditorX=-832
+      MaterialExpressionEditorY=-432
+      MaterialExpressionGuid=3E92A4394718650B74B61A97FFD5B6EF
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+   End Object
+   Begin Object Name="MaterialExpressionAbs_0" ExportPath="/Script/Engine.MaterialExpressionAbs'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:MaterialExpressionAbs_0'"
+      Input=(Expression="/Script/Engine.MaterialExpressionSine'M_Weapon_Basic:MaterialExpressionSine_0'")
+      MaterialExpressionEditorX=-720
+      MaterialExpressionEditorY=496
+      MaterialExpressionGuid=6EE3C4C0472A077FF4EC98A73C343110
+      Material="/Script/Engine.Material'M_Weapon_Basic'"
+      bCollapsed=False
+   End Object
+   Begin Object Name="M_Weapon_BasicEditorOnlyData" ExportPath="/Script/Engine.MaterialEditorOnlyData'/Game/SlashTrail_SoftTofu/Material/Weapon/M_Weapon_Basic.M_Weapon_Basic:M_Weapon_BasicEditorOnlyData'"
+      EmissiveColor=(Expression="/Script/Engine.MaterialExpressionStaticSwitchParameter'M_Weapon_Basic:MaterialExpressionStaticSwitchParameter_1'")
+      ExpressionCollection=(Expressions=("/Script/Engine.MaterialExpressionStaticSwitchParameter'M_Weapon_Basic:MaterialExpressionStaticSwitchParameter_1'","/Script/Engine.MaterialExpressionStaticSwitchParameter'M_Weapon_Basic:MaterialExpressionStaticSwitchParameter_0'","/Script/Engine.MaterialExpressionMultiply'M_Weapon_Basic:MaterialExpressionMultiply_1'","/Script/Engine.MaterialExpressionVectorParameter'M_Weapon_Basic:MaterialExpressionVectorParameter_0'","/Script/Engine.MaterialExpressionFresnel'M_Weapon_Basic:MaterialExpressionFresnel_0'","/Script/Engine.MaterialExpressionPower'M_Weapon_Basic:MaterialExpressionPower_2'","/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_0'","/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_1'","/Script/Engine.MaterialExpressionTime'M_Weapon_Basic:MaterialExpressionTime_0'","/Script/Engine.MaterialExpressionSine'M_Weapon_Basic:MaterialExpressionSine_0'","/Script/Engine.MaterialExpressionMultiply'M_Weapon_Basic:MaterialExpressionMultiply_2'","/Script/Engine.MaterialExpressionAbs'M_Weapon_Basic:MaterialExpressionAbs_0'","/Script/Engine.MaterialExpressionMultiply'M_Weapon_Basic:MaterialExpressionMultiply_3'","/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_2'","/Script/Engine.MaterialExpressionMultiply'M_Weapon_Basic:MaterialExpressionMultiply_0'","/Script/Engine.MaterialExpressionPower'M_Weapon_Basic:MaterialExpressionPower_1'","/Script/Engine.MaterialExpressionMultiply'M_Weapon_Basic:MaterialExpressionMultiply_5'","/Script/Engine.MaterialExpressionPanner'M_Weapon_Basic:MaterialExpressionPanner_0'","/Script/Engine.MaterialExpressionTextureCoordinate'M_Weapon_Basic:MaterialExpressionTextureCoordinate_0'","/Script/Engine.MaterialExpressionTextureSampleParameter2D'M_Weapon_Basic:MaterialExpressionTextureSampleParameter2D_0'","/Script/Engine.MaterialExpressionAppendVector'M_Weapon_Basic:MaterialExpressionAppendVector_0'","/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_3'","/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_4'","/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_5'","/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_6'","/Script/Engine.MaterialExpressionAppendVector'M_Weapon_Basic:MaterialExpressionAppendVector_1'","/Script/Engine.MaterialExpressionMultiply'M_Weapon_Basic:MaterialExpressionMultiply_6'","/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_10'","/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_11'","/Script/Engine.MaterialExpressionMultiply'M_Weapon_Basic:MaterialExpressionMultiply_7'","/Script/Engine.MaterialExpressionPanner'M_Weapon_Basic:MaterialExpressionPanner_1'","/Script/Engine.MaterialExpressionTextureCoordinate'M_Weapon_Basic:MaterialExpressionTextureCoordinate_1'","/Script/Engine.MaterialExpressionTextureSampleParameter2D'M_Weapon_Basic:MaterialExpressionTextureSampleParameter2D_1'","/Script/Engine.MaterialExpressionAppendVector'M_Weapon_Basic:MaterialExpressionAppendVector_2'","/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_12'","/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_13'","/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_14'","/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_15'","/Script/Engine.MaterialExpressionAppendVector'M_Weapon_Basic:MaterialExpressionAppendVector_3'","/Script/Engine.MaterialExpressionMultiply'M_Weapon_Basic:MaterialExpressionMultiply_8'","/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_17'","/Script/Engine.MaterialExpressionAdd'M_Weapon_Basic:MaterialExpressionAdd_0'","/Script/Engine.MaterialExpressionMultiply'M_Weapon_Basic:MaterialExpressionMultiply_9'","/Script/Engine.MaterialExpressionTextureCoordinate'M_Weapon_Basic:MaterialExpressionTextureCoordinate_4'","/Script/Engine.MaterialExpressionPanner'M_Weapon_Basic:MaterialExpressionPanner_4'","/Script/Engine.MaterialExpressionAppendVector'M_Weapon_Basic:MaterialExpressionAppendVector_14'","/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_54'","/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_55'","/Script/Engine.MaterialExpressionTextureSampleParameter2D'M_Weapon_Basic:MaterialExpressionTextureSampleParameter2D_6'","/Script/Engine.MaterialExpressionMultiply'M_Weapon_Basic:MaterialExpressionMultiply_16'","/Script/Engine.MaterialExpressionScalarParameter'M_Weapon_Basic:MaterialExpressionScalarParameter_67'","/Script/Engine.MaterialExpressionAdd'M_Weapon_Basic:MaterialExpressionAdd_2'","/Script/Engine.MaterialExpressionAdd'M_Weapon_Basic:MaterialExpressionAdd_3'","/Script/Engine.MaterialExpressionStaticSwitchParameter'M_Weapon_Basic:MaterialExpressionStaticSwitchParameter_2'"),EditorComments=("/Script/Engine.MaterialExpressionComment'M_Weapon_Basic:MaterialExpressionComment_0'","/Script/Engine.MaterialExpressionComment'M_Weapon_Basic:MaterialExpressionComment_1'"))
+      ParameterGroupData(0)=(GroupName="None")
+      ParameterGroupData(1)=(GroupName="None")
+      ParameterGroupData(2)=(GroupName="None")
+      ParameterGroupData(3)=(GroupName="None")
+      ParameterGroupData(4)=(GroupName="None")
+      ParameterGroupData(5)=(GroupName="None")
+      ParameterGroupData(6)=(GroupName="Texture")
+      ParameterGroupData(7)=(GroupName="Texture")
+      ParameterGroupData(8)=(GroupName="Texture")
+      ParameterGroupData(9)=(GroupName="Texture")
+      ParameterGroupData(10)=(GroupName="Texture")
+      ParameterGroupData(11)=(GroupName="Texture")
+      ParameterGroupData(12)=(GroupName="Texture")
+      ParameterGroupData(13)=(GroupName="Texture")
+      ParameterGroupData(14)=(GroupName="Texture2")
+      ParameterGroupData(15)=(GroupName="Texture2")
+      ParameterGroupData(16)=(GroupName="Texture2")
+      ParameterGroupData(17)=(GroupName="Texture2")
+      ParameterGroupData(18)=(GroupName="Texture2")
+      ParameterGroupData(19)=(GroupName="UVnoise")
+      ParameterGroupData(20)=(GroupName="UVnoise")
+      ParameterGroupData(21)=(GroupName="UVnoise")
+      ParameterGroupData(22)=(GroupName="UVnoise")
+      ParameterGroupData(23)=(GroupName="None")
+   End Object
+   BlendMode=BLEND_Masked
+   ShadingModel=MSM_Unlit
+   ShadingModels=(ShadingModelField=1)
+   bUsedWithSkeletalMesh=True
+   EditorX=336
+   EditorY=-192
+   bCanMaskedBeAssumedOpaque=True
+   bCastRayTracedShadows=False
+   PixelDepthOffsetMode=PDOM_Legacy
+   StateId=3345A006400A9D43637C16B6598CD2DC
+   EditorOnlyData="/Script/Engine.MaterialEditorOnlyData'M_Weapon_BasicEditorOnlyData'"
+   ParameterOverviewExpansion=(("-12Global", True),("-12Global Texture", True),("-12Global Texture2", True),("-12Global UVnoise", True))
+   LightingGuid=C8A952F74194DB130802839D327E4613
+End Object

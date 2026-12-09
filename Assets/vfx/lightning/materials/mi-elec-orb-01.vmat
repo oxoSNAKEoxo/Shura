@@ -1,0 +1,10 @@
+"Layer0"
+{
+	"shader" "shaders/lightning_elec_orb.shader"
+	"TextureClouds" "vfx/lightning/textures/orb-clouds.png"
+	"TextureVertexNoise" "vfx/lightning/textures/orb-vertex-noise.png"
+	"g_flEmissionCeiling" "6"
+	"g_vVertexNoiseScale" "[0.5 1]"
+	"g_vVertexNoiseSpeed" "[0 6.854745]"
+	"g_flVertexNoiseExponent" "2"
+}

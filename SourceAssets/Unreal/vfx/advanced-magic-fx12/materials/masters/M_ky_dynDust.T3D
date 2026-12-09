@@ -1,0 +1,1111 @@
+Begin Object Class=/Script/Engine.Material Name="M_ky_dynDust"
+   Begin Object Class=/Script/Engine.MaterialExpressionAdd Name="MaterialExpressionAdd_11"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAdd Name="MaterialExpressionAdd_15"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAdd Name="MaterialExpressionAdd_4"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAdd Name="MaterialExpressionAdd_5"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAdd Name="MaterialExpressionAdd_6"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAdd Name="MaterialExpressionAdd_7"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAdd Name="MaterialExpressionAdd_8"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionAdd Name="MaterialExpressionAdd_9"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionComment Name="MaterialExpressionComment_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionComment Name="MaterialExpressionComment_1"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionComment Name="MaterialExpressionComment_32"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionComment Name="MaterialExpressionComment_33"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionComment Name="MaterialExpressionComment_34"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionComment Name="MaterialExpressionComment_6"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionComment Name="MaterialExpressionComment_7"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionDepthFade Name="MaterialExpressionDepthFade_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionDynamicParameter Name="MaterialExpressionDynamicParameter_1"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionDynamicParameter Name="MaterialExpressionDynamicParameter_2"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionDynamicParameter Name="MaterialExpressionDynamicParameter_3"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMaterialFunctionCall Name="MaterialExpressionMaterialFunctionCall_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_1"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_11"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_12"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_13"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_14"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_16"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_17"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_18"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_19"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_2"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_20"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_24"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_27"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_28"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_29"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_30"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_33"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_34"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_36"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_37"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_38"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_39"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_40"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionMultiply Name="MaterialExpressionMultiply_5"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionPanner Name="MaterialExpressionPanner_10"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionPanner Name="MaterialExpressionPanner_11"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionPanner Name="MaterialExpressionPanner_2"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionPanner Name="MaterialExpressionPanner_3"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionPanner Name="MaterialExpressionPanner_4"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionPanner Name="MaterialExpressionPanner_5"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionParticleColor Name="MaterialExpressionParticleColor_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionPower Name="MaterialExpressionPower_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionPower Name="MaterialExpressionPower_1"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionPower Name="MaterialExpressionPower_2"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionPower Name="MaterialExpressionPower_3"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionReroute Name="MaterialExpressionReroute_2"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionReroute Name="MaterialExpressionReroute_3"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_1"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_11"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_13"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_14"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_15"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_16"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_18"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_2"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_21"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_24"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_25"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_32"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_33"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_34"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_35"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_36"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_37"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_57"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_58"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionScalarParameter Name="MaterialExpressionScalarParameter_7"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureCoordinate Name="MaterialExpressionTextureCoordinate_10"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureCoordinate Name="MaterialExpressionTextureCoordinate_11"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureCoordinate Name="MaterialExpressionTextureCoordinate_4"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureCoordinate Name="MaterialExpressionTextureCoordinate_5"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureCoordinate Name="MaterialExpressionTextureCoordinate_6"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureCoordinate Name="MaterialExpressionTextureCoordinate_7"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureSampleParameter2D Name="MaterialExpressionTextureSampleParameter2D_2"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureSampleParameter2D Name="MaterialExpressionTextureSampleParameter2D_3"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTextureSampleParameter2D Name="MaterialExpressionTextureSampleParameter2D_6"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTime Name="MaterialExpressionTime_0"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTime Name="MaterialExpressionTime_2"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTime Name="MaterialExpressionTime_3"
+   End Object
+   Begin Object Class=/Script/Engine.MaterialExpressionTime Name="MaterialExpressionTime_5"
+   End Object
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfoWithPrimitive Name="SceneThumbnailInfoWithPrimitive_0"
+   End Object
+   Begin Object Name="MaterialExpressionAdd_11"
+      A=(Expression=MaterialExpressionDynamicParameter'"M_ky_dynDust:MaterialExpressionDynamicParameter_1"',OutputIndex=2,Mask=1,MaskB=1)
+      B=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_29"')
+      MaterialExpressionEditorX=-1216
+      MaterialExpressionEditorY=992
+      MaterialExpressionGuid=A56B9997EB48077B26BC9E975E2F7DBB
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionAdd_15"
+      A=(Expression=MaterialExpressionPanner'"M_ky_dynDust:MaterialExpressionPanner_10"')
+      B=(Expression=MaterialExpressionPanner'"M_ky_dynDust:MaterialExpressionPanner_11"')
+      MaterialExpressionEditorX=-1694
+      MaterialExpressionEditorY=306
+      MaterialExpressionGuid=B80DDF4BC6442FB1A8E9A9B93DA97F01
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionAdd_4"
+      A=(Expression=MaterialExpressionPanner'"M_ky_dynDust:MaterialExpressionPanner_2"')
+      B=(Expression=MaterialExpressionPanner'"M_ky_dynDust:MaterialExpressionPanner_3"')
+      MaterialExpressionEditorX=-785
+      MaterialExpressionEditorY=-403
+      MaterialExpressionGuid=A388D793ED4F57F80FD217AB8299C87C
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionAdd_5"
+      A=(Expression=MaterialExpressionScalarParameter'"M_ky_dynDust:MaterialExpressionScalarParameter_14"')
+      B=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_24"')
+      MaterialExpressionEditorX=-1105
+      MaterialExpressionEditorY=-483
+      MaterialExpressionGuid=A56B9997EB48077B26BC9E975E2F7DBB
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionAdd_6"
+      A=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_20"')
+      B=(Expression=MaterialExpressionScalarParameter'"M_ky_dynDust:MaterialExpressionScalarParameter_16"')
+      MaterialExpressionEditorX=-1105
+      MaterialExpressionEditorY=-211
+      MaterialExpressionGuid=A56B9997EB48077B26BC9E975E2F7DBB
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionAdd_7"
+      A=(Expression=MaterialExpressionPanner'"M_ky_dynDust:MaterialExpressionPanner_4"')
+      B=(Expression=MaterialExpressionPanner'"M_ky_dynDust:MaterialExpressionPanner_5"')
+      MaterialExpressionEditorX=-464
+      MaterialExpressionEditorY=432
+      MaterialExpressionGuid=A388D793ED4F57F80FD217AB8299C87C
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionAdd_8"
+      A=(Expression=MaterialExpressionDynamicParameter'"M_ky_dynDust:MaterialExpressionDynamicParameter_1"',OutputIndex=1,Mask=1,MaskG=1)
+      B=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_30"')
+      MaterialExpressionEditorX=-1040
+      MaterialExpressionEditorY=704
+      MaterialExpressionGuid=A56B9997EB48077B26BC9E975E2F7DBB
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionAdd_9"
+      A=(Expression=MaterialExpressionAdd'"M_ky_dynDust:MaterialExpressionAdd_4"')
+      B=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_40"')
+      MaterialExpressionEditorX=-448
+      MaterialExpressionEditorY=128
+      MaterialExpressionGuid=17389E957743E295E42AF5975D2B1B6B
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionComment_0"
+      SizeX=976
+      SizeY=736
+      Text="base texture uv control"
+      MaterialExpressionEditorX=-1664
+      MaterialExpressionEditorY=-736
+      MaterialExpressionGuid=3343D7D63A4098609400D0B289D3442B
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionComment_1"
+      SizeX=2064
+      SizeY=1120
+      Text="noise and mask to base texture"
+      MaterialExpressionEditorX=-2756
+      MaterialExpressionEditorY=32
+      MaterialExpressionGuid=36CB9D1C8D4249B5028390BF2D2571EA
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionComment_32"
+      SizeX=648
+      SizeY=278
+      Text="raius mask to color and alpha"
+      MaterialExpressionEditorX=-432
+      MaterialExpressionEditorY=736
+      MaterialExpressionGuid=0F989A2D0D4A2AB529B738B35D46B1D2
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionComment_33"
+      SizeX=1398
+      SizeY=425
+      Text="alpha control"
+      MaterialExpressionEditorX=32
+      MaterialExpressionEditorY=304
+      MaterialExpressionGuid=5A3683A8934C01F8D453DEB30A95B568
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionComment_34"
+      SizeX=1360
+      SizeY=352
+      Text="color control"
+      MaterialExpressionEditorX=30
+      MaterialExpressionEditorY=-62
+      MaterialExpressionGuid=F5F73F14DA45E4E1003C40BCE3196B05
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionComment_6"
+      SizeX=688
+      SizeY=633
+      Text="noise tex uv control"
+      CommentColor=(R=0.000000,G=1.000000,B=0.000000,A=1.000000)
+      MaterialExpressionEditorX=-2258
+      MaterialExpressionEditorY=94
+      MaterialExpressionGuid=CEEA93C5CC43966FAA8E218C60DEAC8C
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionComment_7"
+      SizeX=808
+      SizeY=600
+      Text="subTex uv control"
+      CommentColor=(R=0.000000,G=0.000000,B=1.000000,A=1.000000)
+      MaterialExpressionEditorX=-1538
+      MaterialExpressionEditorY=524
+      MaterialExpressionGuid=1C06A7999142885339DE3F865C987FA0
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionDepthFade_0"
+      InOpacity=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_11"')
+      FadeDistance=(Expression=MaterialExpressionScalarParameter'"M_ky_dynDust:MaterialExpressionScalarParameter_58"')
+      FadeDistanceDefault=30.000000
+      MaterialExpressionEditorX=1234
+      MaterialExpressionEditorY=466
+      MaterialExpressionGuid=1474054942482206C9B0839CC37C32E5
+      Material=Material'"M_ky_dynDust"'
+      bCollapsed=True
+   End Object
+   Begin Object Name="MaterialExpressionDynamicParameter_1"
+      ParamNames(0)="dynNoiseSpd"
+      ParamNames(1)="dynOffsetX"
+      ParamNames(2)="dynOffsetY"
+      ParamNames(3)="dynBaseSpdY"
+      DefaultValue=(R=0.000000,G=0.000000,B=0.000000,A=1.000000)
+      MaterialExpressionEditorX=-1488
+      MaterialExpressionEditorY=672
+      MaterialExpressionGuid=3BF6D1088446FAA5D491A5B882262E58
+      Material=Material'"M_ky_dynDust"'
+      Outputs(0)=(OutputName="dynNoiseSpd")
+      Outputs(1)=(OutputName="dynOffsetX")
+      Outputs(2)=(OutputName="dynOffsetY")
+      Outputs(3)=(OutputName="dynBaseSpdY")
+   End Object
+   Begin Object Name="MaterialExpressionDynamicParameter_2"
+      ParamNames(0)="dynNoiseSpd"
+      ParamNames(1)="dynOffsetX"
+      ParamNames(2)="dynOffsetY"
+      ParamNames(3)="dynBaseSpdY"
+      DefaultValue=(R=0.000000,G=0.000000,B=0.000000,A=1.000000)
+      MaterialExpressionEditorX=-1633
+      MaterialExpressionEditorY=-243
+      MaterialExpressionGuid=3BF6D1088446FAA5D491A5B882262E58
+      Material=Material'"M_ky_dynDust"'
+      Outputs(0)=(OutputName="dynNoiseSpd")
+      Outputs(1)=(OutputName="dynOffsetX")
+      Outputs(2)=(OutputName="dynOffsetY")
+      Outputs(3)=(OutputName="dynBaseSpdY")
+   End Object
+   Begin Object Name="MaterialExpressionDynamicParameter_3"
+      ParamNames(0)="dynNoiseSpd"
+      ParamNames(1)="dynOffsetX"
+      ParamNames(2)="dynOffsetY"
+      ParamNames(3)="dynBaseSpdY"
+      DefaultValue=(R=0.000000,G=0.000000,B=0.000000,A=1.000000)
+      MaterialExpressionEditorX=-2736
+      MaterialExpressionEditorY=720
+      MaterialExpressionGuid=3BF6D1088446FAA5D491A5B882262E58
+      Material=Material'"M_ky_dynDust"'
+      Outputs(0)=(OutputName="dynNoiseSpd")
+      Outputs(1)=(OutputName="dynOffsetX")
+      Outputs(2)=(OutputName="dynOffsetY")
+      Outputs(3)=(OutputName="dynBaseSpdY")
+   End Object
+   Begin Object Name="MaterialExpressionMaterialFunctionCall_0"
+      MaterialFunction=MaterialFunction'"/Engine/Functions/Engine_MaterialFunctions01/Gradient/RadialGradientExponential.RadialGradientExponential"'
+      FunctionInputs(0)=(ExpressionInputId=D38E6C0F499293F6CC65C0AE55AE0D4E,Input=(OutputIndex=-1,InputName="UVs"))
+      FunctionInputs(1)=(ExpressionInputId=2997555B436C735459B9D695B58F219E,Input=(OutputIndex=-1,InputName="CenterPosition"))
+      FunctionInputs(2)=(ExpressionInputId=B330351C4B254660CCDCA5923C8F3F26,Input=(Expression=MaterialExpressionScalarParameter'"M_ky_dynDust:MaterialExpressionScalarParameter_24"',InputName="Radius"))
+      FunctionInputs(3)=(ExpressionInputId=2B61E834449DAE3BC4D079B953B5DE0E,Input=(Expression=MaterialExpressionScalarParameter'"M_ky_dynDust:MaterialExpressionScalarParameter_25"',InputName="Density"))
+      FunctionInputs(4)=(ExpressionInputId=7D5AC5254448D12A92351AA36BEED90A,Input=(OutputIndex=-1,InputName="Invert Density"))
+      FunctionOutputs(0)=(ExpressionOutputId=8D0763534D7AAC86623FB1AE8CD0CC39,Output=(OutputName="RadialGradientExponential"))
+      MaterialExpressionEditorX=-153
+      MaterialExpressionEditorY=802
+      MaterialExpressionGuid=987A36289745C350F44A45871D33A7F2
+      Material=Material'"M_ky_dynDust"'
+      Outputs(0)=(OutputName="RadialGradientExponential")
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_0"
+      A=(Expression=MaterialExpressionPower'"M_ky_dynDust:MaterialExpressionPower_3"')
+      B=(Expression=MaterialExpressionScalarParameter'"M_ky_dynDust:MaterialExpressionScalarParameter_1"')
+      MaterialExpressionEditorX=1248
+      MaterialExpressionEditorY=96
+      MaterialExpressionGuid=3A60DC7AA641BC44BBC2AE85EFA993B9
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_1"
+      A=(Expression=MaterialExpressionParticleColor'"M_ky_dynDust:MaterialExpressionParticleColor_0"',Mask=1,MaskR=1,MaskG=1,MaskB=1)
+      B=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_13"')
+      MaterialExpressionEditorX=960
+      MaterialExpressionEditorY=80
+      MaterialExpressionGuid=D039388746B5DDE437FBA7A53E301151
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_11"
+      A=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_2"')
+      B=(Expression=MaterialExpressionScalarParameter'"M_ky_dynDust:MaterialExpressionScalarParameter_57"')
+      MaterialExpressionEditorX=1090
+      MaterialExpressionEditorY=450
+      MaterialExpressionGuid=08FF70C042FD9C24C216DC8248022C31
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_12"
+      A=(Expression=MaterialExpressionTextureSampleParameter2D'"M_ky_dynDust:MaterialExpressionTextureSampleParameter2D_6"',Mask=1,MaskR=1,MaskG=1,MaskB=1)
+      B=(Expression=MaterialExpressionTextureSampleParameter2D'"M_ky_dynDust:MaterialExpressionTextureSampleParameter2D_3"',Mask=1,MaskR=1,MaskG=1,MaskB=1)
+      MaterialExpressionEditorX=80
+      MaterialExpressionEditorY=96
+      MaterialExpressionGuid=F572905B45F583A42161979D29A5D5AD
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_13"
+      A=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_5"')
+      B=(Expression=MaterialExpressionScalarParameter'"M_ky_dynDust:MaterialExpressionScalarParameter_2"')
+      MaterialExpressionEditorX=672
+      MaterialExpressionEditorY=160
+      MaterialExpressionGuid=7428F8624EC3FDDD98A9F0A0DCACEE34
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_14"
+      A=(Expression=MaterialExpressionTextureCoordinate'"M_ky_dynDust:MaterialExpressionTextureCoordinate_5"')
+      B=(Expression=MaterialExpressionScalarParameter'"M_ky_dynDust:MaterialExpressionScalarParameter_15"')
+      MaterialExpressionEditorX=-1137
+      MaterialExpressionEditorY=-307
+      MaterialExpressionGuid=4D5FC1D5B2432128BE7E49AF98C1364C
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_16"
+      A=(Expression=MaterialExpressionTextureCoordinate'"M_ky_dynDust:MaterialExpressionTextureCoordinate_4"')
+      B=(Expression=MaterialExpressionScalarParameter'"M_ky_dynDust:MaterialExpressionScalarParameter_11"')
+      MaterialExpressionEditorX=-1121
+      MaterialExpressionEditorY=-627
+      MaterialExpressionGuid=995621F0D44ACA14C81F92AF2BB5F0C2
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_17"
+      A=(Expression=MaterialExpressionTextureSampleParameter2D'"M_ky_dynDust:MaterialExpressionTextureSampleParameter2D_6"',OutputIndex=4,Mask=1,MaskA=1)
+      B=(Expression=MaterialExpressionTextureSampleParameter2D'"M_ky_dynDust:MaterialExpressionTextureSampleParameter2D_3"',OutputIndex=4,Mask=1,MaskA=1)
+      MaterialExpressionEditorX=82
+      MaterialExpressionEditorY=402
+      MaterialExpressionGuid=53F2EA95483F91189C278485836E9B8C
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_18"
+      A=(Expression=MaterialExpressionScalarParameter'"M_ky_dynDust:MaterialExpressionScalarParameter_2"')
+      B=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_19"')
+      MaterialExpressionEditorX=722
+      MaterialExpressionEditorY=386
+      MaterialExpressionGuid=32B2285C429CC94667B8D7AB430BB296
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_19"
+      A=(Expression=MaterialExpressionPower'"M_ky_dynDust:MaterialExpressionPower_1"')
+      B=(Expression=MaterialExpressionMaterialFunctionCall'"M_ky_dynDust:MaterialExpressionMaterialFunctionCall_0"')
+      MaterialExpressionEditorX=450
+      MaterialExpressionEditorY=546
+      MaterialExpressionGuid=E2CF9BDF438F3C34365FFFA385AD09B8
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_2"
+      A=(Expression=MaterialExpressionParticleColor'"M_ky_dynDust:MaterialExpressionParticleColor_0"',OutputIndex=4,Mask=1,MaskA=1)
+      B=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_18"')
+      MaterialExpressionEditorX=914
+      MaterialExpressionEditorY=354
+      MaterialExpressionGuid=FEF287C9429103BD154130BC7AC75197
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_20"
+      A=(Expression=MaterialExpressionTime'"M_ky_dynDust:MaterialExpressionTime_2"')
+      B=(Expression=MaterialExpressionDynamicParameter'"M_ky_dynDust:MaterialExpressionDynamicParameter_2"',OutputIndex=3,Mask=1,MaskA=1)
+      MaterialExpressionEditorX=-1265
+      MaterialExpressionEditorY=-179
+      MaterialExpressionGuid=FFFA3068A94DE3472135B0B37AB95AD4
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_24"
+      A=(Expression=MaterialExpressionTime'"M_ky_dynDust:MaterialExpressionTime_2"')
+      B=(Expression=MaterialExpressionScalarParameter'"M_ky_dynDust:MaterialExpressionScalarParameter_13"')
+      MaterialExpressionEditorX=-1249
+      MaterialExpressionEditorY=-419
+      MaterialExpressionGuid=EA363356DA4C4F17E4B1E4B01D7CB621
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_27"
+      A=(Expression=MaterialExpressionTextureCoordinate'"M_ky_dynDust:MaterialExpressionTextureCoordinate_7"')
+      B=(Expression=MaterialExpressionScalarParameter'"M_ky_dynDust:MaterialExpressionScalarParameter_21"')
+      MaterialExpressionEditorX=-1056
+      MaterialExpressionEditorY=848
+      MaterialExpressionGuid=4D5FC1D5B2432128BE7E49AF98C1364C
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_28"
+      A=(Expression=MaterialExpressionTextureCoordinate'"M_ky_dynDust:MaterialExpressionTextureCoordinate_6"')
+      B=(Expression=MaterialExpressionScalarParameter'"M_ky_dynDust:MaterialExpressionScalarParameter_18"')
+      MaterialExpressionEditorX=-1056
+      MaterialExpressionEditorY=608
+      MaterialExpressionGuid=995621F0D44ACA14C81F92AF2BB5F0C2
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_29"
+      A=(Expression=MaterialExpressionTime'"M_ky_dynDust:MaterialExpressionTime_3"')
+      B=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_33"')
+      MaterialExpressionEditorX=-1650
+      MaterialExpressionEditorY=878
+      MaterialExpressionGuid=FFFA3068A94DE3472135B0B37AB95AD4
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_30"
+      A=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_34"')
+      B=(Expression=MaterialExpressionTime'"M_ky_dynDust:MaterialExpressionTime_3"')
+      MaterialExpressionEditorX=-1664
+      MaterialExpressionEditorY=720
+      MaterialExpressionGuid=EA363356DA4C4F17E4B1E4B01D7CB621
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_33"
+      A=(Expression=MaterialExpressionDynamicParameter'"M_ky_dynDust:MaterialExpressionDynamicParameter_3"',Mask=1,MaskR=1)
+      B=(Expression=MaterialExpressionScalarParameter'"M_ky_dynDust:MaterialExpressionScalarParameter_35"')
+      MaterialExpressionEditorX=-2384
+      MaterialExpressionEditorY=752
+      MaterialExpressionGuid=CE15DA577741D5FA36DA899CC0A93E0F
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_34"
+      A=(Expression=MaterialExpressionReroute'"M_ky_dynDust:MaterialExpressionReroute_2"')
+      B=(Expression=MaterialExpressionScalarParameter'"M_ky_dynDust:MaterialExpressionScalarParameter_34"')
+      MaterialExpressionEditorX=-2384
+      MaterialExpressionEditorY=640
+      MaterialExpressionGuid=3F027805A1445AE8B47CC68580D08F52
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_36"
+      A=(Expression=MaterialExpressionTextureCoordinate'"M_ky_dynDust:MaterialExpressionTextureCoordinate_11"')
+      B=(Expression=MaterialExpressionScalarParameter'"M_ky_dynDust:MaterialExpressionScalarParameter_33"')
+      MaterialExpressionEditorX=-2032
+      MaterialExpressionEditorY=480
+      MaterialExpressionGuid=4D5FC1D5B2432128BE7E49AF98C1364C
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_37"
+      A=(Expression=MaterialExpressionTextureCoordinate'"M_ky_dynDust:MaterialExpressionTextureCoordinate_10"')
+      B=(Expression=MaterialExpressionScalarParameter'"M_ky_dynDust:MaterialExpressionScalarParameter_32"')
+      MaterialExpressionEditorX=-2034
+      MaterialExpressionEditorY=174
+      MaterialExpressionGuid=995621F0D44ACA14C81F92AF2BB5F0C2
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_38"
+      A=(Expression=MaterialExpressionTime'"M_ky_dynDust:MaterialExpressionTime_0"')
+      B=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_33"')
+      MaterialExpressionEditorX=-2030
+      MaterialExpressionEditorY=594
+      MaterialExpressionGuid=FFFA3068A94DE3472135B0B37AB95AD4
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_39"
+      A=(Expression=MaterialExpressionTime'"M_ky_dynDust:MaterialExpressionTime_5"')
+      B=(Expression=MaterialExpressionReroute'"M_ky_dynDust:MaterialExpressionReroute_3"')
+      MaterialExpressionEditorX=-2032
+      MaterialExpressionEditorY=336
+      MaterialExpressionGuid=EA363356DA4C4F17E4B1E4B01D7CB621
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_40"
+      A=(Expression=MaterialExpressionPower'"M_ky_dynDust:MaterialExpressionPower_2"')
+      B=(Expression=MaterialExpressionScalarParameter'"M_ky_dynDust:MaterialExpressionScalarParameter_37"')
+      ConstB=0.500000
+      MaterialExpressionEditorX=-960
+      MaterialExpressionEditorY=272
+      MaterialExpressionGuid=CFDC5D3B8542C99C3DF16A9D8700E156
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionMultiply_5"
+      A=(Expression=MaterialExpressionPower'"M_ky_dynDust:MaterialExpressionPower_0"')
+      B=(Expression=MaterialExpressionMaterialFunctionCall'"M_ky_dynDust:MaterialExpressionMaterialFunctionCall_0"')
+      MaterialExpressionEditorX=464
+      MaterialExpressionEditorY=160
+      MaterialExpressionGuid=B8C469B4431782107F3E9DA8F62B4053
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionPanner_10"
+      Coordinate=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_37"')
+      Time=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_39"')
+      SpeedX=1.000000
+      MaterialExpressionEditorX=-1874
+      MaterialExpressionEditorY=222
+      MaterialExpressionGuid=FA606213164B1117C3A1CCBA61A135E4
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionPanner_11"
+      Coordinate=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_36"')
+      Time=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_38"')
+      SpeedY=1.000000
+      MaterialExpressionEditorX=-1888
+      MaterialExpressionEditorY=496
+      MaterialExpressionGuid=FA606213164B1117C3A1CCBA61A135E4
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionPanner_2"
+      Coordinate=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_16"')
+      Time=(Expression=MaterialExpressionAdd'"M_ky_dynDust:MaterialExpressionAdd_5"')
+      SpeedX=1.000000
+      MaterialExpressionEditorX=-975
+      MaterialExpressionEditorY=-513
+      MaterialExpressionGuid=FA606213164B1117C3A1CCBA61A135E4
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionPanner_3"
+      Coordinate=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_14"')
+      Time=(Expression=MaterialExpressionAdd'"M_ky_dynDust:MaterialExpressionAdd_6"')
+      SpeedY=1.000000
+      MaterialExpressionEditorX=-977
+      MaterialExpressionEditorY=-307
+      MaterialExpressionGuid=FA606213164B1117C3A1CCBA61A135E4
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionPanner_4"
+      Coordinate=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_28"')
+      Time=(Expression=MaterialExpressionAdd'"M_ky_dynDust:MaterialExpressionAdd_8"')
+      SpeedX=1.000000
+      MaterialExpressionEditorX=-912
+      MaterialExpressionEditorY=608
+      MaterialExpressionGuid=FA606213164B1117C3A1CCBA61A135E4
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionPanner_5"
+      Coordinate=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_27"')
+      Time=(Expression=MaterialExpressionAdd'"M_ky_dynDust:MaterialExpressionAdd_11"')
+      SpeedY=1.000000
+      MaterialExpressionEditorX=-928
+      MaterialExpressionEditorY=960
+      MaterialExpressionGuid=FA606213164B1117C3A1CCBA61A135E4
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionParticleColor_0"
+      MaterialExpressionEditorX=784
+      MaterialExpressionGuid=864F0B17464844F37B0D368365137F72
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionPower_0"
+      Base=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_12"')
+      Exponent=(Expression=MaterialExpressionScalarParameter'"M_ky_dynDust:MaterialExpressionScalarParameter_7"')
+      MaterialExpressionEditorX=288
+      MaterialExpressionEditorY=128
+      MaterialExpressionGuid=D7AFE928410F5CC074F2AB9632E9EF5C
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionPower_1"
+      Base=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_17"')
+      Exponent=(Expression=MaterialExpressionScalarParameter'"M_ky_dynDust:MaterialExpressionScalarParameter_7"')
+      MaterialExpressionEditorX=306
+      MaterialExpressionEditorY=402
+      MaterialExpressionGuid=2E33ECAF407B8B27DA94B5B19DBCF147
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionPower_2"
+      Base=(Expression=MaterialExpressionTextureSampleParameter2D'"M_ky_dynDust:MaterialExpressionTextureSampleParameter2D_2"',OutputIndex=1,Mask=1,MaskR=1)
+      Exponent=(Expression=MaterialExpressionScalarParameter'"M_ky_dynDust:MaterialExpressionScalarParameter_36"')
+      ConstExponent=1.000000
+      MaterialExpressionEditorX=-1104
+      MaterialExpressionEditorY=272
+      MaterialExpressionGuid=AD82AD2D9D424FE884A88AA645B693A8
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionPower_3"
+      Base=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_1"')
+      Exponent=(Expression=MaterialExpressionScalarParameter'"M_ky_dynDust:MaterialExpressionScalarParameter_0"')
+      MaterialExpressionEditorX=1126
+      MaterialExpressionEditorY=87
+      MaterialExpressionGuid=05165D7FD0470AF382A5869CF896B27D
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionReroute_2"
+      Input=(Expression=MaterialExpressionDynamicParameter'"M_ky_dynDust:MaterialExpressionDynamicParameter_3"',Mask=1,MaskR=1)
+      MaterialExpressionEditorX=-2544
+      MaterialExpressionEditorY=672
+      MaterialExpressionGuid=75E6C0B64B44AC9610563EB931EE498A
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionReroute_3"
+      Input=(Expression=MaterialExpressionMultiply'"M_ky_dynDust:MaterialExpressionMultiply_34"')
+      MaterialExpressionEditorX=-2208
+      MaterialExpressionEditorY=416
+      MaterialExpressionGuid=F5B8B883A54C58F2F3D2F9AE6090D579
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_0"
+      DefaultValue=1.000000
+      ParameterName="colorDensity"
+      ExpressionGUID=FFDEAA51BD42725F8CC84EA2D1C89D08
+      MaterialExpressionEditorX=976
+      MaterialExpressionEditorY=192
+      MaterialExpressionGuid=597E2E730242687FCBCC548511899CA2
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_1"
+      DefaultValue=1.000000
+      ParameterName="colorPower"
+      ExpressionGUID=BC7B452BA84C30372E90D6BB01FD4817
+      MaterialExpressionEditorX=1120
+      MaterialExpressionEditorY=192
+      MaterialExpressionGuid=D55CE6054647232F8D9175801E120AFD
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_11"
+      DefaultValue=1.000000
+      ParameterName="baseTileU"
+      ExpressionGUID=00F2E3E7014B4A872A44058468040CD6
+      MaterialExpressionEditorX=-1267
+      MaterialExpressionEditorY=-597
+      MaterialExpressionGuid=F1119ACE254E6443C4941C85B874E4A9
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_13"
+      ParameterName="baseSpdX"
+      ExpressionGUID=A293F1DCFA4FEC220BA1E9B8AF5A3B65
+      MaterialExpressionEditorX=-1409
+      MaterialExpressionEditorY=-355
+      MaterialExpressionGuid=F1119ACE254E6443C4941C85B874E4A9
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_14"
+      ParameterName="offsetX"
+      ExpressionGUID=85C873E54E4626356D0A5BBEF8FF3B47
+      MaterialExpressionEditorX=-1265
+      MaterialExpressionEditorY=-499
+      MaterialExpressionGuid=44AB245671433A1CCC33CDAF112F81E4
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_15"
+      DefaultValue=1.000000
+      ParameterName="baseTileV"
+      ExpressionGUID=644950241448D4BB6E5C6B90D4AC3CB1
+      MaterialExpressionEditorX=-1281
+      MaterialExpressionEditorY=-259
+      MaterialExpressionGuid=F1119ACE254E6443C4941C85B874E4A9
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_16"
+      ParameterName="offsetY"
+      ExpressionGUID=0DE963E7A04AA84582A62C8153B6410E
+      MaterialExpressionEditorX=-1279
+      MaterialExpressionEditorY=-81
+      MaterialExpressionGuid=44AB245671433A1CCC33CDAF112F81E4
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_18"
+      DefaultValue=0.500000
+      ParameterName="subTileU"
+      ExpressionGUID=AAB0038E7E47642A92408AB3EEDB3918
+      MaterialExpressionEditorX=-1186
+      MaterialExpressionEditorY=638
+      MaterialExpressionGuid=F1119ACE254E6443C4941C85B874E4A9
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_2"
+      DefaultValue=1.000000
+      ParameterName="texPower"
+      ExpressionGUID=3CEFBE6141210744E4061E96CB783435
+      MaterialExpressionEditorX=466
+      MaterialExpressionEditorY=306
+      MaterialExpressionGuid=B97090694F94EDE96C1FE198EB190867
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_21"
+      DefaultValue=0.500000
+      ParameterName="subTileV"
+      ExpressionGUID=869BFB04014B3D9B6D93D8ACD2D3DEEE
+      MaterialExpressionEditorX=-1218
+      MaterialExpressionEditorY=910
+      MaterialExpressionGuid=F1119ACE254E6443C4941C85B874E4A9
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_24"
+      DefaultValue=0.500000
+      ParameterName="radius"
+      ExpressionGUID=4B9998B3E447D6F819EE079FA2F7EA65
+      MaterialExpressionEditorX=-361
+      MaterialExpressionEditorY=786
+      MaterialExpressionGuid=3DE45AE52C476FC500B10A86091F144B
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_25"
+      DefaultValue=1.000000
+      ParameterName="radiusDensity"
+      ExpressionGUID=1DA31186274C9F1E8F56FD97A04D95F6
+      MaterialExpressionEditorX=-382
+      MaterialExpressionEditorY=896
+      MaterialExpressionGuid=AE65F4554B48C3755F0D4B9D4B28B26D
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_32"
+      DefaultValue=1.000000
+      ParameterName="noiseTileU"
+      ExpressionGUID=9E1818F2DF4A7B23E904028319B2733F
+      MaterialExpressionEditorX=-2176
+      MaterialExpressionEditorY=224
+      MaterialExpressionGuid=F1119ACE254E6443C4941C85B874E4A9
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_33"
+      DefaultValue=1.000000
+      ParameterName="noiseTileV"
+      ExpressionGUID=A80B700A3946CE116D980A8058AF908A
+      MaterialExpressionEditorX=-2192
+      MaterialExpressionEditorY=528
+      MaterialExpressionGuid=F1119ACE254E6443C4941C85B874E4A9
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_34"
+      DefaultValue=1.000000
+      ParameterName="noiseSpdX"
+      ExpressionGUID=A920BCE65645A49B6DD5EDABAD241DEC
+      MaterialExpressionEditorX=-2512
+      MaterialExpressionEditorY=688
+      MaterialExpressionGuid=F1119ACE254E6443C4941C85B874E4A9
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_35"
+      DefaultValue=1.000000
+      ParameterName="noiseSpdY"
+      ExpressionGUID=CC4218C27345FEBE93AFBA8E0B0BD191
+      MaterialExpressionEditorX=-2512
+      MaterialExpressionEditorY=816
+      MaterialExpressionGuid=F1119ACE254E6443C4941C85B874E4A9
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_36"
+      DefaultValue=1.000000
+      ParameterName="noiseDensity"
+      ExpressionGUID=F6CBFDEAD74E0B14EFFAD190138DED01
+      MaterialExpressionEditorX=-1264
+      MaterialExpressionEditorY=336
+      MaterialExpressionGuid=BF38E76D104483EEA3099091121C337F
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_37"
+      DefaultValue=1.000000
+      ParameterName="noisePower"
+      ExpressionGUID=0453A4D4A146A988358DAE9A9D416242
+      MaterialExpressionEditorX=-1120
+      MaterialExpressionEditorY=368
+      MaterialExpressionGuid=BF38E76D104483EEA3099091121C337F
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_57"
+      DefaultValue=1.000000
+      ParameterName="alphaPower"
+      ExpressionGUID=EAE93CD47344BDCEE3EF8DBA71529649
+      MaterialExpressionEditorX=914
+      MaterialExpressionEditorY=466
+      MaterialExpressionGuid=BB0099C8614373BC877363B04A2896F2
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_58"
+      DefaultValue=100.000000
+      ParameterName="depthFade"
+      ExpressionGUID=39A0A60BF346A849A62E0B8D4B1089A3
+      MaterialExpressionEditorX=1074
+      MaterialExpressionEditorY=610
+      MaterialExpressionGuid=A406C2C2A74C2DB94EFCD091A66BC352
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionScalarParameter_7"
+      DefaultValue=1.000000
+      ParameterName="texDensity"
+      ExpressionGUID=6253C31C4B4155037DD0429E8B9606D0
+      MaterialExpressionEditorX=96
+      MaterialExpressionEditorY=224
+      MaterialExpressionGuid=15E3ABFA47550BE30DC48A8ED767B49C
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionTextureCoordinate_10"
+      VTiling=0.000000
+      MaterialExpressionEditorX=-2176
+      MaterialExpressionEditorY=144
+      MaterialExpressionGuid=F96950041D426E0F6215A4B796D6620C
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionTextureCoordinate_11"
+      UTiling=0.000000
+      MaterialExpressionEditorX=-2192
+      MaterialExpressionEditorY=464
+      MaterialExpressionGuid=F96950041D426E0F6215A4B796D6620C
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionTextureCoordinate_4"
+      VTiling=0.000000
+      MaterialExpressionEditorX=-1265
+      MaterialExpressionEditorY=-675
+      MaterialExpressionGuid=F96950041D426E0F6215A4B796D6620C
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionTextureCoordinate_5"
+      UTiling=0.000000
+      MaterialExpressionEditorX=-1281
+      MaterialExpressionEditorY=-323
+      MaterialExpressionGuid=F96950041D426E0F6215A4B796D6620C
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionTextureCoordinate_6"
+      VTiling=0.000000
+      MaterialExpressionEditorX=-1186
+      MaterialExpressionEditorY=574
+      MaterialExpressionGuid=F96950041D426E0F6215A4B796D6620C
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionTextureCoordinate_7"
+      UTiling=0.000000
+      MaterialExpressionEditorX=-1216
+      MaterialExpressionEditorY=832
+      MaterialExpressionGuid=F96950041D426E0F6215A4B796D6620C
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionTextureSampleParameter2D_2"
+      ParameterName="noiseTex"
+      ExpressionGUID=D6706B57F940A9B989EBADB1CA31E3D3
+      Coordinates=(Expression=MaterialExpressionAdd'"M_ky_dynDust:MaterialExpressionAdd_15"')
+      Texture=Texture2D'"/Game/vfx/AdvancedMagicFX12/Textures/T_ky_noise3.T_ky_noise3"'
+      MaterialExpressionEditorX=-1454
+      MaterialExpressionEditorY=226
+      MaterialExpressionGuid=2206A1A54B32D144A603BFB6D74204B8
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionTextureSampleParameter2D_3"
+      ParameterName="subTex"
+      ExpressionGUID=3D60715948AAA63B61D0CE8EC61565A3
+      Coordinates=(Expression=MaterialExpressionAdd'"M_ky_dynDust:MaterialExpressionAdd_7"')
+      Texture=Texture2D'"/Game/vfx/AdvancedMagicFX12/Textures/T_ky_noise3.T_ky_noise3"'
+      MaterialExpressionEditorX=-288
+      MaterialExpressionEditorY=384
+      MaterialExpressionGuid=6AD13F57444CD5145D0B8585EBAB0016
+      Material=Material'"M_ky_dynDust"'
+      Desc="add mask to base texture"
+      bCommentBubbleVisible=True
+   End Object
+   Begin Object Name="MaterialExpressionTextureSampleParameter2D_6"
+      ParameterName="baseTex"
+      ExpressionGUID=D6489810497F8F9DB3D029B3A7519520
+      Coordinates=(Expression=MaterialExpressionAdd'"M_ky_dynDust:MaterialExpressionAdd_9"')
+      Texture=Texture2D'"/Game/vfx/AdvancedMagicFX12/Textures/T_ky_noise3.T_ky_noise3"'
+      MaterialExpressionEditorX=-288
+      MaterialExpressionEditorY=112
+      MaterialExpressionGuid=48AD635D4AF5788CA859F19AC75F77A7
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionTime_0"
+      MaterialExpressionEditorX=-2192
+      MaterialExpressionEditorY=608
+      MaterialExpressionGuid=E91FBE287F4A5041846F4EBD4BEEFD27
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionTime_2"
+      MaterialExpressionEditorX=-1633
+      MaterialExpressionEditorY=-435
+      MaterialExpressionGuid=E91FBE287F4A5041846F4EBD4BEEFD27
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionTime_3"
+      MaterialExpressionEditorX=-1840
+      MaterialExpressionEditorY=816
+      MaterialExpressionGuid=E91FBE287F4A5041846F4EBD4BEEFD27
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="MaterialExpressionTime_5"
+      MaterialExpressionEditorX=-2178
+      MaterialExpressionEditorY=318
+      MaterialExpressionGuid=E91FBE287F4A5041846F4EBD4BEEFD27
+      Material=Material'"M_ky_dynDust"'
+   End Object
+   Begin Object Name="SceneThumbnailInfoWithPrimitive_0"
+   End Object
+   EmissiveColor=(Expression=MaterialExpressionMultiply'"MaterialExpressionMultiply_0"')
+   Opacity=(Expression=MaterialExpressionDepthFade'"MaterialExpressionDepthFade_0"')
+   BlendMode=BLEND_Translucent
+   ShadingModel=MSM_Unlit
+   ShadingModels=(ShadingModelField=1)
+   bUsedWithParticleSprites=True
+   bUsedWithBeamTrails=True
+   bUsedWithMeshParticles=True
+   bUsedWithNiagaraSprites=True
+   EditorX=1440
+   EditorY=96
+   Expressions(0)=MaterialExpressionMultiply'"MaterialExpressionMultiply_1"'
+   Expressions(1)=MaterialExpressionDepthFade'"MaterialExpressionDepthFade_0"'
+   Expressions(2)=MaterialExpressionMultiply'"MaterialExpressionMultiply_11"'
+   Expressions(3)=MaterialExpressionMultiply'"MaterialExpressionMultiply_2"'
+   Expressions(4)=MaterialExpressionParticleColor'"MaterialExpressionParticleColor_0"'
+   Expressions(5)=MaterialExpressionMultiply'"MaterialExpressionMultiply_12"'
+   Expressions(6)=MaterialExpressionMultiply'"MaterialExpressionMultiply_13"'
+   Expressions(7)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_2"'
+   Expressions(8)=MaterialExpressionTextureSampleParameter2D'"MaterialExpressionTextureSampleParameter2D_6"'
+   Expressions(9)=MaterialExpressionTextureSampleParameter2D'"MaterialExpressionTextureSampleParameter2D_3"'
+   Expressions(10)=MaterialExpressionMultiply'"MaterialExpressionMultiply_17"'
+   Expressions(11)=MaterialExpressionMultiply'"MaterialExpressionMultiply_18"'
+   Expressions(12)=MaterialExpressionMultiply'"MaterialExpressionMultiply_19"'
+   Expressions(13)=MaterialExpressionPower'"MaterialExpressionPower_0"'
+   Expressions(14)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_7"'
+   Expressions(15)=MaterialExpressionMultiply'"MaterialExpressionMultiply_5"'
+   Expressions(16)=MaterialExpressionPower'"MaterialExpressionPower_1"'
+   Expressions(17)=MaterialExpressionPanner'"MaterialExpressionPanner_2"'
+   Expressions(18)=MaterialExpressionTextureCoordinate'"MaterialExpressionTextureCoordinate_4"'
+   Expressions(19)=MaterialExpressionPanner'"MaterialExpressionPanner_3"'
+   Expressions(20)=MaterialExpressionTextureCoordinate'"MaterialExpressionTextureCoordinate_5"'
+   Expressions(21)=MaterialExpressionAdd'"MaterialExpressionAdd_4"'
+   Expressions(22)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_11"'
+   Expressions(23)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_15"'
+   Expressions(24)=MaterialExpressionMultiply'"MaterialExpressionMultiply_14"'
+   Expressions(25)=MaterialExpressionMultiply'"MaterialExpressionMultiply_16"'
+   Expressions(26)=MaterialExpressionTime'"MaterialExpressionTime_2"'
+   Expressions(27)=MaterialExpressionMultiply'"MaterialExpressionMultiply_20"'
+   Expressions(28)=MaterialExpressionMultiply'"MaterialExpressionMultiply_24"'
+   Expressions(29)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_13"'
+   Expressions(30)=MaterialExpressionAdd'"MaterialExpressionAdd_5"'
+   Expressions(31)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_14"'
+   Expressions(32)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_16"'
+   Expressions(33)=MaterialExpressionAdd'"MaterialExpressionAdd_6"'
+   Expressions(34)=MaterialExpressionTextureSampleParameter2D'"MaterialExpressionTextureSampleParameter2D_2"'
+   Expressions(35)=MaterialExpressionAdd'"MaterialExpressionAdd_9"'
+   Expressions(36)=MaterialExpressionPanner'"MaterialExpressionPanner_10"'
+   Expressions(37)=MaterialExpressionTextureCoordinate'"MaterialExpressionTextureCoordinate_10"'
+   Expressions(38)=MaterialExpressionPanner'"MaterialExpressionPanner_11"'
+   Expressions(39)=MaterialExpressionTextureCoordinate'"MaterialExpressionTextureCoordinate_11"'
+   Expressions(40)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_32"'
+   Expressions(41)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_33"'
+   Expressions(42)=MaterialExpressionMultiply'"MaterialExpressionMultiply_36"'
+   Expressions(43)=MaterialExpressionMultiply'"MaterialExpressionMultiply_37"'
+   Expressions(44)=MaterialExpressionTime'"MaterialExpressionTime_5"'
+   Expressions(45)=MaterialExpressionMultiply'"MaterialExpressionMultiply_38"'
+   Expressions(46)=MaterialExpressionMultiply'"MaterialExpressionMultiply_39"'
+   Expressions(47)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_34"'
+   Expressions(48)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_35"'
+   Expressions(49)=MaterialExpressionAdd'"MaterialExpressionAdd_15"'
+   Expressions(50)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_36"'
+   Expressions(51)=MaterialExpressionPower'"MaterialExpressionPower_2"'
+   Expressions(52)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_37"'
+   Expressions(53)=MaterialExpressionMultiply'"MaterialExpressionMultiply_40"'
+   Expressions(54)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_57"'
+   Expressions(55)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_58"'
+   Expressions(56)=MaterialExpressionDynamicParameter'"MaterialExpressionDynamicParameter_3"'
+   Expressions(57)=MaterialExpressionDynamicParameter'"MaterialExpressionDynamicParameter_1"'
+   Expressions(58)=MaterialExpressionPanner'"MaterialExpressionPanner_4"'
+   Expressions(59)=MaterialExpressionTextureCoordinate'"MaterialExpressionTextureCoordinate_6"'
+   Expressions(60)=MaterialExpressionPanner'"MaterialExpressionPanner_5"'
+   Expressions(61)=MaterialExpressionTextureCoordinate'"MaterialExpressionTextureCoordinate_7"'
+   Expressions(62)=MaterialExpressionAdd'"MaterialExpressionAdd_7"'
+   Expressions(63)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_18"'
+   Expressions(64)=MaterialExpressionMultiply'"MaterialExpressionMultiply_27"'
+   Expressions(65)=MaterialExpressionMultiply'"MaterialExpressionMultiply_28"'
+   Expressions(66)=MaterialExpressionTime'"MaterialExpressionTime_3"'
+   Expressions(67)=MaterialExpressionMultiply'"MaterialExpressionMultiply_29"'
+   Expressions(68)=MaterialExpressionMultiply'"MaterialExpressionMultiply_30"'
+   Expressions(69)=MaterialExpressionAdd'"MaterialExpressionAdd_8"'
+   Expressions(70)=MaterialExpressionAdd'"MaterialExpressionAdd_11"'
+   Expressions(71)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_21"'
+   Expressions(72)=MaterialExpressionMultiply'"MaterialExpressionMultiply_33"'
+   Expressions(73)=MaterialExpressionMultiply'"MaterialExpressionMultiply_34"'
+   Expressions(74)=MaterialExpressionMaterialFunctionCall'"MaterialExpressionMaterialFunctionCall_0"'
+   Expressions(75)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_24"'
+   Expressions(76)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_25"'
+   Expressions(77)=MaterialExpressionDynamicParameter'"MaterialExpressionDynamicParameter_2"'
+   Expressions(78)=MaterialExpressionTime'"MaterialExpressionTime_0"'
+   Expressions(79)=MaterialExpressionReroute'"MaterialExpressionReroute_2"'
+   Expressions(80)=MaterialExpressionReroute'"MaterialExpressionReroute_3"'
+   Expressions(81)=MaterialExpressionPower'"MaterialExpressionPower_3"'
+   Expressions(82)=MaterialExpressionMultiply'"MaterialExpressionMultiply_0"'
+   Expressions(83)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_0"'
+   Expressions(84)=MaterialExpressionScalarParameter'"MaterialExpressionScalarParameter_1"'
+   EditorComments(0)=MaterialExpressionComment'"MaterialExpressionComment_0"'
+   EditorComments(1)=MaterialExpressionComment'"MaterialExpressionComment_1"'
+   EditorComments(2)=MaterialExpressionComment'"MaterialExpressionComment_32"'
+   EditorComments(3)=MaterialExpressionComment'"MaterialExpressionComment_33"'
+   EditorComments(4)=MaterialExpressionComment'"MaterialExpressionComment_34"'
+   EditorComments(5)=MaterialExpressionComment'"MaterialExpressionComment_6"'
+   EditorComments(6)=MaterialExpressionComment'"MaterialExpressionComment_7"'
+   ParameterGroupData(0)=(GroupName="None")
+   ParameterGroupData(1)=(GroupName="None")
+   ParameterGroupData(2)=(GroupName="None")
+   ParameterGroupData(3)=(GroupName="None")
+   ParameterGroupData(4)=(GroupName="None")
+   ParameterGroupData(5)=(GroupName="None")
+   ParameterGroupData(6)=(GroupName="None")
+   ParameterGroupData(7)=(GroupName="None")
+   ParameterGroupData(8)=(GroupName="None")
+   ParameterGroupData(9)=(GroupName="None")
+   ParameterGroupData(10)=(GroupName="None")
+   ParameterGroupData(11)=(GroupName="None")
+   ParameterGroupData(12)=(GroupName="None")
+   ParameterGroupData(13)=(GroupName="None")
+   ParameterGroupData(14)=(GroupName="None")
+   ParameterGroupData(15)=(GroupName="None")
+   ParameterGroupData(16)=(GroupName="None")
+   ParameterGroupData(17)=(GroupName="None")
+   ParameterGroupData(18)=(GroupName="None")
+   ParameterGroupData(19)=(GroupName="None")
+   ParameterGroupData(20)=(GroupName="None")
+   ParameterGroupData(21)=(GroupName="None")
+   ParameterGroupData(22)=(GroupName="None")
+   ParameterGroupData(23)=(GroupName="None")
+   bCanMaskedBeAssumedOpaque=True
+   StateId=2E58F55F47AA8855115C1F9923C749C5
+   ReferencedTextureGuids(0)=C0F01628384785530AF360ACEE9CB20B
+   ThumbnailInfo=SceneThumbnailInfoWithPrimitive'"SceneThumbnailInfoWithPrimitive_0"'
+   LightingGuid=9F17A893E84F8E3BF26FD5BE5C2899A5
+End Object

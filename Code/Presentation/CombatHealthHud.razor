@@ -1,0 +1,55 @@
+@using Sandbox.UI
+@namespace Shura
+@inherits PanelComponent
+@attribute [Alias( "Shura.PracticeHealthHud" )]
+
+<root>
+	@if ( LocalHealth is { } health )
+	{
+		var charge = JumpCharge;
+		var feedback = health.Components.Get<CombatFeedback>();
+		<div class="health">
+			@if ( feedback.IsValid() && feedback.Notices.Count > 0 )
+			{
+				<div class="combat-notices">
+					@foreach ( var notice in feedback.Notices.Take( 3 ) )
+					{
+						<span class=@($"combat-notice {notice.Kind.ToString().ToLowerInvariant()}")>@notice.Label</span>
+					}
+				</div>
+			}
+			@if ( charge >= 0 )
+			{
+				<div class="jump-charge">
+					<span class="label">Saut chargé</span>
+					<div class="track">
+						<div class="fill jump-fill" style=@($"width: {charge}%;")></div>
+					</div>
+				</div>
+			}
+			<div class="header">
+				<span class="label">Vie</span>
+				<div class="value">
+					<span class="current">@health.CurrentHealth</span>
+					<span class="maximum">/ @CombatHealth.MaxHealth</span>
+				</div>
+			</div>
+			<div class="track">
+				<div class="fill" style=@($"width: {health.CurrentHealth}%;")></div>
+			</div>
+			@if ( health.IsKnockedOut )
+			{
+				<span class="knocked-out">KO · Réapparition…</span>
+			}
+		</div>
+	}
+</root>
+
+@code {
+	private CombatHealth LocalHealth => Scene.GetAllComponents<CombatHealth>().FirstOrDefault( x =>
+		!x.IsProxy && !x.Components.Get<PracticeTrainingBot>().IsValid() );
+	private int JumpCharge => LocalHealth?.Components.Get<PlayerMovement>()?.JumpChargePercent ?? -1;
+
+	protected override int BuildHash() =>
+		System.HashCode.Combine( LocalHealth?.CurrentHealth, JumpCharge, LocalHealth?.Components.Get<CombatFeedback>()?.Revision );
+}

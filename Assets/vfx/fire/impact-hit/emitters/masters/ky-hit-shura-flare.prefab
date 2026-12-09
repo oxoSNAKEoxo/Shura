@@ -1,0 +1,52 @@
+{
+  "RootObject": {
+    "__guid": "af8a4990-b6c5-4c43-8711-0c8163d37963",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "ky-hit-shura-flare",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.AdvancedFireHitEmitter",
+        "__guid": "4e4ec544-bc10-4595-a453-2452f4dd4d55",
+        "__enabled": true,
+        "Flags": 0,
+        "Emitter": null,
+        "FireEmissionIntensity": 218,
+        "Layer": "Flare",
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "ParticleMaterial": {
+          "Id": "7ffd6456-f042-438f-a15f-fa7372757fed",
+          "Path": "vfx/fire/impact-hit/materials/shura-flare.vmat"
+        },
+        "ParticleModel": {
+          "Id": "ae73abd8-0f86-4f96-a71e-a922754fc69a",
+          "Path": "vfx/fire/impact-hit/models/sm_ky_quad_centerrot.vmdl"
+        }
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

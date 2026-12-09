@@ -1,0 +1,50 @@
+{
+  "RootObject": {
+    "__guid": "e5f07ed9-51fc-4ee7-a796-8167e03681c6",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "cascade-shot-fire-dust",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.CascadeFireballEmitter",
+        "__guid": "5e3abb29-2e7c-43d2-8dce-6bad7bbdd786",
+        "__enabled": true,
+        "Flags": 0,
+        "Alpha": 1,
+        "DistancePerParticleCm": 50,
+        "Emitter": null,
+        "Layer": "FireDust",
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "ParticleMaterial": {
+          "Id": "915240d2-14a5-4494-9655-1d6e6844562f",
+          "Path": "vfx/fire/cascade-shot/materials/mi-ky-dyndust01.vmat"
+        },
+        "ParticleModel": null
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

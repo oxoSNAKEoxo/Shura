@@ -1,0 +1,14 @@
+"Layer0"
+{
+	"shader" "shaders/fire_weapon.shader"
+	"TexturePattern" "vfx/lightning/textures/weapon-lightning-tile.png"
+	"TextureUvNoise" "vfx/fire/textures/cloud_blur.png"
+	"F_USE_TEXTURE" "1"
+	"F_USE_SOURCE_COLOR" "1"
+	"F_LIGHTNING_PALETTE" "1"
+	"g_vSourceColor" "[44 5 1]"
+	"g_flEmissionScale" "1"
+	"g_flFresnelExponent" "1"
+	"g_flGain1" "9.921519"
+	"g_vSpeed1" "[2 3]"
+}

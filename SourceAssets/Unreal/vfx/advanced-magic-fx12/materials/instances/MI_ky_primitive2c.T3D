@@ -1,0 +1,18 @@
+Begin Object Class=/Script/Engine.MaterialInstanceConstant Name="MI_ky_primitive2c"
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfoWithPrimitive Name="SceneThumbnailInfoWithPrimitive_0"
+   End Object
+   Begin Object Name="SceneThumbnailInfoWithPrimitive_0"
+   End Object
+   ParameterStateId=E7249907FB4C301B856AC782C021A6A0
+   Parent=Material'"/Game/vfx/AdvancedMagicFX12/Materials/M_ky_primitive.M_ky_primitive"'
+   ScalarParameterValues(0)=(ParameterInfo=(Name="alphaValue"),ParameterValue=1.000000,ExpressionGUID=907621720843F2DDFA19EA943A4E68EA)
+   ScalarParameterValues(1)=(ParameterInfo=(Name="radius"),ParameterValue=0.350000,ExpressionGUID=E310EE72844C7EBA79076CAEF2E7128B)
+   ScalarParameterValues(2)=(ParameterInfo=(Name="radiusDensity"),ParameterValue=5.000000,ExpressionGUID=60ADA73C3F4A2BC58B3171A3DA8831E8)
+   ScalarParameterValues(3)=(ParameterInfo=(Name="texDensity"),ParameterValue=0.500000,ExpressionGUID=5CFD3507BA4A8F1589EF7AA1C0DD5F7B)
+   ScalarParameterValues(4)=(ParameterInfo=(Name="texPower"),ParameterValue=12.000000,ExpressionGUID=E106B4EAA24E7C8FAA0D5DBCCC94F610)
+   ScalarParameterValues(5)=(ParameterInfo=(Name="texUVcorrect"),ParameterValue=1024.000000,ExpressionGUID=DDB07B49FE42AAA8AADCCDA08E114A81)
+   ScalarParameterValues(6)=(ParameterInfo=(Name="RefractionDepthBias"))
+   BasePropertyOverrides=(bOverride_BlendMode=True,BlendMode=BLEND_Translucent,ShadingModel=MSM_Unlit,OpacityMaskClipValue=0.333300)
+   ThumbnailInfo=SceneThumbnailInfoWithPrimitive'"SceneThumbnailInfoWithPrimitive_0"'
+   LightingGuid=18A49B887E4170DFE57AEAA3BAFFD3DA
+End Object

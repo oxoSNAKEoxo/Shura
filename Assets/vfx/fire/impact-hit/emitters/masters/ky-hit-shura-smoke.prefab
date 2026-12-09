@@ -1,0 +1,49 @@
+{
+  "RootObject": {
+    "__guid": "cdb4c3ee-866a-4a6d-9633-b086059b93fa",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "ky-hit-shura-smoke",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.AdvancedFireHitEmitter",
+        "__guid": "1b2de27a-9f29-42c0-b99b-1e0e0ffdbad4",
+        "__enabled": true,
+        "Flags": 0,
+        "Emitter": null,
+        "FireEmissionIntensity": 218,
+        "Layer": "Smoke",
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "ParticleMaterial": {
+          "Id": "90331343-9f59-4ab6-b9a0-d5732684dd70",
+          "Path": "vfx/fire/materials/fireball-smoke.vmat"
+        },
+        "ParticleModel": null
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

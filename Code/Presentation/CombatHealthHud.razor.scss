@@ -1,0 +1,84 @@
+CombatHealthHud {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	pointer-events: none;
+	font-family: Roboto;
+	color: #f0f7fa;
+
+	.health {
+		position: absolute;
+		left: 32px;
+		bottom: 32px;
+		width: 276px;
+		padding: 12px 16px;
+		background-color: #17242cef;
+		border-radius: 8px;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.header {
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.label, .maximum {
+		font-size: 20px;
+		color: #a8bdc6;
+	}
+
+	.value {
+		align-items: center;
+		gap: 6px;
+	}
+
+	.current {
+		font-size: 30px;
+		font-weight: 700;
+	}
+
+	.track {
+		height: 9px;
+		background-color: #364850;
+		border-radius: 4px;
+		overflow: hidden;
+	}
+
+	.fill {
+		height: 100%;
+		background-color: #6ce1d6;
+	}
+
+	.jump-charge {
+		flex-direction: column;
+		gap: 5px;
+	}
+
+	.jump-fill {
+		background-color: #f2c777;
+	}
+
+	.combat-notices {
+		flex-direction: column;
+		gap: 2px;
+	}
+
+	.combat-notice {
+		font-size: 20px;
+		font-weight: 700;
+	}
+
+	.damage { color: #ff7f96; }
+	.heal { color: #82f4ae; }
+	.defense { color: #93d9ff; }
+	.control { color: #f2c777; }
+	.boost { color: #d4c2ff; }
+
+	.knocked-out {
+		color: #ffabbc;
+		font-size: 20px;
+	}
+}

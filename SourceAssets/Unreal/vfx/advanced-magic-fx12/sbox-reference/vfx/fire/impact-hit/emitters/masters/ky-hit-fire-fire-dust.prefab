@@ -1,0 +1,49 @@
+{
+  "RootObject": {
+    "__guid": "c511538e-6b05-48aa-a7e1-daaf32a7b20c",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "ky-hit-fire-fire-dust",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.AdvancedFireHitEmitter",
+        "__guid": "c4b12332-9e2f-4367-a436-92978ff6e9ac",
+        "__enabled": true,
+        "Flags": 0,
+        "Emitter": null,
+        "Layer": "FireDust",
+        "LightIntensityScale": 0.2,
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "ParticleMaterial": {
+          "Id": "f0af4c5c-7eaf-40e9-8025-d078757434da",
+          "Path": "vfx/fire/impact-hit/materials/fire-dust.vmat"
+        },
+        "ParticleModel": null
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

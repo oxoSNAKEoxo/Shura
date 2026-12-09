@@ -1,0 +1,149 @@
+{
+  "RootObject": {
+    "__guid": "545ffc44-edcc-4041-a766-f66f3fec13a8",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "fire-aura",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.VfxCompositeEffect",
+        "__guid": "be1778c2-37d5-47b1-a591-26fe0632f767",
+        "__enabled": true,
+        "Flags": 0,
+        "Emitter": null,
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "99285c08-15ec-4e41-b083-996b8b59f429",
+        "__version": 2,
+        "__Prefab": "vfx/fire/emitters/masters/aura-embers.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "d56f7a6d-99d6-4eeb-87ef-9339deabd880"
+              },
+              "Property": "Name",
+              "Value": "Ember sombre"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "c94dd3b3-eda6-405a-a0af-ddd8ff4b9c59"
+              },
+              "Property": "Emitter",
+              "Value": "ember_Black001_stv"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "d56f7a6d-99d6-4eeb-87ef-9339deabd880": "99285c08-15ec-4e41-b083-996b8b59f429",
+          "c94dd3b3-eda6-405a-a0af-ddd8ff4b9c59": "97d22813-163f-4cf3-84c5-322dda6b1ddf"
+        }
+      },
+      {
+        "__guid": "676a3de0-7421-4967-bd1a-2613ca81bf1b",
+        "__version": 2,
+        "__Prefab": "vfx/fire/emitters/masters/aura-embers.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "d56f7a6d-99d6-4eeb-87ef-9339deabd880"
+              },
+              "Property": "Name",
+              "Value": "Ember lumineux"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "d56f7a6d-99d6-4eeb-87ef-9339deabd880": "676a3de0-7421-4967-bd1a-2613ca81bf1b",
+          "c94dd3b3-eda6-405a-a0af-ddd8ff4b9c59": "42f3fd71-3279-4383-8d5e-34efda29a2c5"
+        }
+      },
+      {
+        "__guid": "7684f9a8-ad93-4e79-8a06-5dcb658756f1",
+        "__version": 2,
+        "__Prefab": "vfx/fire/emitters/masters/aura-fire.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "96ccf432-9916-43fd-9d1f-942427e8ea40"
+              },
+              "Property": "Name",
+              "Value": "Fire"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "96ccf432-9916-43fd-9d1f-942427e8ea40": "7684f9a8-ad93-4e79-8a06-5dcb658756f1",
+          "85ec8872-184e-426f-be70-fbeaf0981340": "c6eb67ce-4458-4ee8-a7cb-74848027f7e5"
+        }
+      }
+    ],
+    "__properties": {
+      "NetworkInterpolation": true,
+      "PhysicsMode": "Physics3D",
+      "TimeScale": 1,
+      "WantsSystemScene": true,
+      "Metadata": {},
+      "NavMesh": {
+        "Enabled": false,
+        "IncludeStaticBodies": true,
+        "IncludeKeyframedBodies": true,
+        "EditorAutoUpdate": false,
+        "AgentHeight": 64,
+        "AgentRadius": 16,
+        "AgentStepSize": 18,
+        "AgentMaxSlope": 40,
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "",
+        "IncludedBodies": "",
+        "DeferGeneration": false,
+        "CustomBounds": false
+      }
+    },
+    "__variables": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

@@ -1,0 +1,19 @@
+Begin Object Class=/Script/Engine.MaterialInstanceConstant Name="MI_ky_aura14_fire"
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfoWithPrimitive Name="SceneThumbnailInfoWithPrimitive_0"
+   End Object
+   Begin Object Name="SceneThumbnailInfoWithPrimitive_0"
+   End Object
+   ParameterStateId=91A6BEB3D74AB511990114B099A72F7C
+   Parent=Material'"/Game/vfx/AdvancedMagicFX12/Materials/M_ky_aura14.M_ky_aura14"'
+   ScalarParameterValues(0)=(ParameterInfo=(Name="dissYpos"),ParameterValue=-1.576769,ExpressionGUID=86355F7BCC4611EB02BC84A4981F0FC0)
+   ScalarParameterValues(1)=(ParameterInfo=(Name="RefractionDepthBias"))
+   VectorParameterValues(0)=(ParameterInfo=(Name="dustColor"),ParameterValue=(R=90.000008,G=54.248959,B=47.050064,A=1.000000),ExpressionGUID=41A5A3E2644BEF34B4EC2C8AFC115B11)
+   VectorParameterValues(1)=(ParameterInfo=(Name="hilightColor"),ParameterValue=(R=5.000000,G=0.745428,B=0.000000,A=1.000000),ExpressionGUID=9A61FB654848A0D261A9B79E3C8B4C7C)
+   BasePropertyOverrides=(TwoSided=True,BlendMode=BLEND_Translucent,ShadingModel=MSM_Unlit,OpacityMaskClipValue=0.333300)
+   ReferencedTextureGuids(0)=05BD612F4D459595D3E88098B2CFBAF7
+   ReferencedTextureGuids(1)=036BEEC6AE43595BFF8F7B8F7426550A
+   ReferencedTextureGuids(2)=2326CB657446C47C7329FA94F230CE6C
+   ReferencedTextureGuids(3)=CBB70BB2804FBB3856F7E49E78D6BCF6
+   ThumbnailInfo=SceneThumbnailInfoWithPrimitive'"SceneThumbnailInfoWithPrimitive_0"'
+   LightingGuid=BF5C7145124156AB7567BDBD1ABB0572
+End Object

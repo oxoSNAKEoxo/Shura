@@ -1,0 +1,23 @@
+// THIS FILE IS AUTO-GENERATED
+
+Layer0
+{
+	shader "shaders/terrain_surface_detail.shader"
+
+	//---- Fog ----
+	g_bFogEnabled "1"
+
+	//---- Macro Variation ----
+	g_flMacroVariationSizeMeters "5.000"
+	g_flMacroVariationStrength "0.300"
+
+	//---- Terrain Layer ----
+	g_flAmbientOcclusionStrength "1.000"
+	g_flParallaxDepthCentimeters "2.500"
+	g_nDetailLayer "1"
+
+	//---- Tile Rotation ----
+	g_flRotationChance "0.750"
+	g_flRotationEdgeBlend "0.040"
+	g_flRotationStepDegrees "90.000"
+}

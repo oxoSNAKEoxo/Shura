@@ -1,0 +1,35 @@
+Begin Object Class=/Script/Engine.MaterialInstanceConstant Name="MI_IncenseBurner" ExportPath="/Script/Engine.MaterialInstanceConstant'/Game/Megascans/3D_Assets/IncenseBurner/MI_IncenseBurner.MI_IncenseBurner'"
+   Begin Object Class=/Script/Engine.MaterialInstanceEditorOnlyData Name="MI_IncenseBurnerEditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/Megascans/3D_Assets/IncenseBurner/MI_IncenseBurner.MI_IncenseBurner:MI_IncenseBurnerEditorOnlyData'"
+   End Object
+   Begin Object Class=/Script/UnrealEd.SceneThumbnailInfoWithPrimitive Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/Megascans/3D_Assets/IncenseBurner/MI_IncenseBurner.MI_IncenseBurner:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   Begin Object Name="MI_IncenseBurnerEditorOnlyData" ExportPath="/Script/Engine.MaterialInstanceEditorOnlyData'/Game/Megascans/3D_Assets/IncenseBurner/MI_IncenseBurner.MI_IncenseBurner:MI_IncenseBurnerEditorOnlyData'"
+   End Object
+   Begin Object Name="SceneThumbnailInfoWithPrimitive_0" ExportPath="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'/Game/Megascans/3D_Assets/IncenseBurner/MI_IncenseBurner.MI_IncenseBurner:SceneThumbnailInfoWithPrimitive_0'"
+   End Object
+   ParameterStateId=FC5368634C2BBCE9EF1B8483EBC3737E
+   Parent="/Script/Engine.Material'/Game/Masters/01_Masters/M_StandardMaster.M_StandardMaster'"
+   ScalarParameterValues(0)=(ParameterInfo=(Name="ALBEDO_Intensity"),ParameterValue=2.000000,ExpressionGUID=83C6F75B4218A62FDE3F469526222A03)
+   ScalarParameterValues(1)=(ParameterInfo=(Name="METALLIC_Strength"),ParameterValue=2.000000,ExpressionGUID=5FF7EFA8435F9BEBEE7F2D93FC19CA62)
+   ScalarParameterValues(2)=(ParameterInfo=(Name="ROUGHNESS_Contrast"),ParameterValue=1.000000,ExpressionGUID=884273CB4A8F33B95982B8A298AC1C93)
+   ScalarParameterValues(3)=(ParameterInfo=(Name="ROUGHNESS_Strength"),ParameterValue=0.600000,ExpressionGUID=D67FBC724BB28C4FC8503880758A53F1)
+   ScalarParameterValues(4)=(ParameterInfo=(Name="SPECULAR_BaseValue"),ParameterValue=3.000000,ExpressionGUID=A33AD2844BA6F6DED677CAB306C71793)
+   ScalarParameterValues(5)=(ParameterInfo=(Name="RefractionDepthBias"))
+   TextureParameterValues(0)=(ParameterInfo=(Name="ALBEDO"),ParameterValue="/Script/Engine.Texture2D'/Game/Megascans/3D_Assets/IncenseBurner/T_IncenseBurner_A.T_IncenseBurner_A'",ExpressionGUID=72474A414C9478929EA61AA70DBFCD08)
+   TextureParameterValues(1)=(ParameterInfo=(Name="METALLIC"),ParameterValue="/Script/Engine.Texture2D'/Engine/EngineMaterials/T_Default_MacroVariation.T_Default_MacroVariation'",ExpressionGUID=5688A8B849450EE59AF48FA04F437516)
+   TextureParameterValues(2)=(ParameterInfo=(Name="NORMAL"),ParameterValue="/Script/Engine.Texture2D'/Game/Megascans/3D_Assets/IncenseBurner/T_IncenseBurner_N.T_IncenseBurner_N'",ExpressionGUID=22A5F31A4915706E9DADBFB171C03A75)
+   TextureParameterValues(3)=(ParameterInfo=(Name="Roughness"),ParameterValue="/Script/Engine.Texture2D'/Game/Megascans/3D_Assets/IncenseBurner/T_IncenseBurner_R.T_IncenseBurner_R'",ExpressionGUID=915F701C44213FB0434BCAA818CDE936)
+   BasePropertyOverrides=(OpacityMaskClipValue=0.333300)
+   ReferencedTextureGuids(0)=EA780B4C43439243C083679F0355B06A
+   ReferencedTextureGuids(1)=24714BD541CD5494BFA623864AE3F53E
+   ReferencedTextureGuids(2)=0EB52412430E80BC56D49B8ADC96F1E1
+   ReferencedTextureGuids(3)=8072C5FD4942BB8A0B49A797F27CE167
+   EditorOnlyData="/Script/Engine.MaterialInstanceEditorOnlyData'MI_IncenseBurnerEditorOnlyData'"
+   TextureStreamingDataVersion=1
+   TextureStreamingData(0)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_Default_MacroVariation",TextureReference="/Engine/EngineMaterials/T_Default_MacroVariation.T_Default_MacroVariation")
+   TextureStreamingData(1)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_IncenseBurner_A",TextureReference="/Game/Megascans/3D_Assets/IncenseBurner/T_IncenseBurner_A.T_IncenseBurner_A")
+   TextureStreamingData(2)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_IncenseBurner_N",TextureReference="/Game/Megascans/3D_Assets/IncenseBurner/T_IncenseBurner_N.T_IncenseBurner_N")
+   TextureStreamingData(3)=(SamplingScale=1.000000,UVChannelIndex=0,TextureName="T_IncenseBurner_R",TextureReference="/Game/Megascans/3D_Assets/IncenseBurner/T_IncenseBurner_R.T_IncenseBurner_R")
+   ThumbnailInfo="/Script/UnrealEd.SceneThumbnailInfoWithPrimitive'SceneThumbnailInfoWithPrimitive_0'"
+   LightingGuid=E5981F8C4AF721BA245FAD8F3198ED3E
+End Object

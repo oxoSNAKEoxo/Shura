@@ -1,0 +1,7 @@
+"Layer0"
+{
+	"shader" "shaders/cascade_fireball_sprite.shader"
+	"g_flMaterialMode" "2"
+	"TextureBase" "vfx/fire/impact-hit/textures/T_ky_smoke2.TGA"
+	"TextureNoise" "vfx/fire/cascade-shot/textures/T_ky_noise6.TGA"
+}

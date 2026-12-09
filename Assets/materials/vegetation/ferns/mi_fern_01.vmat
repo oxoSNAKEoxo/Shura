@@ -1,0 +1,18 @@
+Layer0
+{
+	shader "shaders/wet_foliage.shader"
+	F_ALPHA_TEST "1"
+	F_RENDER_BACKFACES "1"
+	TextureMetalness "textures/materials/vegetation/inputs/non_metallic.png"
+	g_flMinRoughness "0"
+	F_TRANSMISSIVE "1"
+	TextureTransmissiveColor "textures/materials/vegetation/ferns/recovered/mi_fern_01/transmission.png"
+	TextureTranslucency "textures/materials/vegetation/ferns/recovered/shared/t_tropicalfern_fo_2048_opacity.png"
+	TextureColor "textures/materials/vegetation/ferns/recovered/mi_fern_01/color.png"
+	TextureNormal "textures/Trees/t_tropicalfern_fo_n.TGA"
+	TextureRoughness "textures/materials/vegetation/ferns/recovered/mi_fern_01/rough.png"
+	TextureAmbientOcclusion "textures/materials/vegetation/ferns/recovered/mi_fern_01/ao.png"
+	"g_flWetRoughness" "0.160"
+	"g_flWetDarkening" "0.065"
+	"g_flWetNormalSmoothing" "0.045"
+}

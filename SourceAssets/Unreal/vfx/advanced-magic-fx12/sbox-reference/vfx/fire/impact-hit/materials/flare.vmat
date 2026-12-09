@@ -1,0 +1,6 @@
+"Layer0"
+{
+	"shader" "shaders/advanced_fire_hit.shader"
+	"F_HIT_SURFACE" "2"
+	"TextureAtlas" "vfx/fire/impact-hit/textures/T_ky_dust02uni_4x4.TGA"
+}

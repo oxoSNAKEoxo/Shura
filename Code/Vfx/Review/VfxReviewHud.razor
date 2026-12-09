@@ -1,0 +1,287 @@
+@using Sandbox.UI
+@namespace Shura
+@inherits PanelComponent
+
+<root>
+	@if ( _overview is not null )
+	{
+		@foreach ( var label in _overview.Labels )
+		{
+			@if ( label.Effect is not null )
+			{
+				<button class="overview-label @label.Style" style="@LabelPosition( label )"
+					onclick=@(() => SelectEffect( label.Effect ))>@label.Name</button>
+			}
+			else
+			{
+				<label class="overview-label @label.Style" style="@LabelPosition( label )">@label.Name</label>
+			}
+		}
+	}
+	@if ( _element.IsValid() )
+	{
+		<div class="review @(_overview is not null ? "overview-controls" : "")">
+			<div class="header">
+				<div class="elements">
+					@foreach ( var element in Elements.Where( item => item.IsValid() ) )
+					{
+						<button class="@(element == _element ? "selected" : "")"
+							onclick=@(() => SelectElement( element ))>@element.ElementName</button>
+					}
+				</div>
+				<div class="views">
+					<button class="@(_overview is null ? "selected" : "")"
+						onclick=@(() => SelectEffect( _selectedPrefab, _selectedEmitter ))>Effet seul</button>
+					<button class="@(_overview is not null ? "selected" : "")" onclick=@ShowOverview>Vue d’ensemble</button>
+				</div>
+			</div>
+			@if ( _overview is null )
+			{
+				<div class="effects">
+					@foreach ( var prefab in _element.Effects.Where( item => item is not null ) )
+					{
+						<button class="@(prefab.ResourcePath == _selectedPrefab?.ResourcePath ? "selected" : "")"
+							onclick=@(() => SelectEffect( prefab ))>@VfxReviewElement.EffectName( prefab )</button>
+					}
+				</div>
+				@{ var emitters = VfxReviewElement.EmittersFor( _selectedPrefab ); }
+				@if ( emitters.Length > 0 )
+				{
+					<div class="effects emitters">
+						<button class="@(_selectedEmitter is null ? "selected" : "")"
+							onclick=@(() => SelectEffect( _selectedPrefab ))>Système complet</button>
+						@foreach ( var emitter in emitters )
+						{
+							<button class="@(emitter.Index == _selectedEmitter ? "selected" : "")"
+								onclick=@(() => SelectEffect( _selectedPrefab, emitter.Index ))>@emitter.Name</button>
+						}
+					</div>
+				}
+				@if ( CurrentEffect.IsValid() && CurrentEffect.IsPreviewReady )
+				{
+					<div class="header">
+						<label class="effect">@CurrentEffect.GameObject.Name</label>
+						<label class="time">@(TimeLabel( CurrentEffect.PreviewFrame )) / @(TimeLabel( CurrentEffect.PreviewEndFrame ))</label>
+					</div>
+					<SliderControl class="timeline" Min=@(0f) Max=@((float)CurrentEffect.PreviewEndFrame)
+						Step=@(1f) Value=@((float)CurrentEffect.PreviewFrame) OnValueChanged=@Seek
+						ShowRange=@false ShowTextEntry=@false ShowValueTooltip=@false />
+				}
+			}
+			@if ( _overview is not null || CurrentEffect.IsValid() )
+			{
+				<div class="controls">
+					<button class="restart" onclick=@Restart>Rejouer</button>
+					<button class="toggle primary" onclick=@TogglePlayback>@(_playing ? "Pause" : "Lecture")</button>
+					@if ( _overview is null )
+					{
+						<button class="previous" onclick=@(() => Step( -1 ))>−1 image</button>
+						<button class="next" onclick=@(() => Step( 1 ))>+1 image</button>
+					}
+					<div class="speeds">
+						<button class="@(SpeedClass( 0.25f ))" onclick=@(() => SetSpeed( 0.25f ))>×0,25</button>
+						<button class="@(SpeedClass( 0.5f ))" onclick=@(() => SetSpeed( 0.5f ))>×0,5</button>
+						<button class="@(SpeedClass( 1f ))" onclick=@(() => SetSpeed( 1f ))>×1</button>
+					</div>
+				</div>
+			}
+		</div>
+	}
+</root>
+
+@code
+{
+	/// <summary>Point de la scène où les effets sélectionnés apparaissent.</summary>
+	[Property] public GameObject PreviewAnchor { get; set; }
+	/// <summary>Caméra utilisée pour cadrer les effets et la vue d’ensemble.</summary>
+	[Property] public CameraComponent ReviewCamera { get; set; }
+	/// <summary>Éléments disponibles dans le menu de la revue.</summary>
+	[Property] public List<VfxReviewElement> Elements { get; set; } = [];
+
+	private VfxReviewEffect CurrentEffect => _selectedEffect;
+	private VfxReviewEffect _selectedEffect;
+	private PrefabFile _selectedPrefab;
+	private int? _selectedEmitter;
+	private VfxReviewElement _element;
+	private VfxReviewOverview _overview;
+	private bool _playing;
+	private float _speed = 1f;
+	private float _frameRemainder;
+	private MouseVisibility _previousMouseVisibility;
+
+	protected override void OnStart()
+	{
+		_previousMouseVisibility = Mouse.Visibility;
+		Mouse.Visibility = MouseVisibility.Visible;
+		_element = Elements.FirstOrDefault( item => item.IsValid() );
+		SelectEffect( _element?.Effects.FirstOrDefault( item => item is not null ) );
+		CurrentEffect?.SeekPreview( 2 );
+		Pause();
+	}
+
+	protected override void OnDestroy()
+	{
+		_overview?.Delete();
+		DestroySelectedEffect();
+		Mouse.Visibility = _previousMouseVisibility;
+		base.OnDestroy();
+	}
+
+	protected override void OnUpdate()
+	{
+		base.OnUpdate();
+		_overview?.UpdateViewport();
+		_overview?.UpdateMaterials();
+		if ( Input.Keyboard.Pressed( "SPACE" ) )
+			TogglePlayback();
+
+		if ( _playing )
+		{
+			_frameRemainder += Time.Delta * _speed * VfxReviewEffect.PreviewFramesPerSecond;
+			var frames = (int)_frameRemainder;
+			if ( frames > 0 )
+			{
+				_frameRemainder -= frames;
+				if ( _overview is not null )
+					_overview.Advance( frames );
+				else
+					VfxReviewOverview.AdvanceEffect( CurrentEffect, frames );
+			}
+		}
+	}
+
+	private void SelectElement( VfxReviewElement element )
+	{
+		if ( !element.IsValid() || element == _element )
+			return;
+
+		var showOverview = _overview is not null;
+		CloseOverview();
+		DestroySelectedEffect();
+		_element = element;
+		_selectedPrefab = _element.Effects.FirstOrDefault( item => item is not null );
+		_selectedEmitter = null;
+		if ( showOverview )
+			ShowOverview();
+		else
+			SelectEffect( _selectedPrefab );
+	}
+
+	private void ShowOverview()
+	{
+		if ( _overview is not null || !_element.IsValid() || !PreviewAnchor.IsValid() || !ReviewCamera.IsValid() )
+			return;
+
+		DestroySelectedEffect();
+		_overview = new VfxReviewOverview( _element, ReviewCamera, PreviewAnchor );
+		_frameRemainder = 0f;
+		_playing = true;
+	}
+
+	private void CloseOverview()
+	{
+		_overview?.Delete();
+		_overview = null;
+	}
+
+	private void DestroySelectedEffect()
+	{
+		if ( _selectedEffect.IsValid() )
+			_selectedEffect.GameObject.Destroy();
+		_selectedEffect = null;
+	}
+
+	private void SelectEffect( PrefabFile prefab, int? emitter = null )
+	{
+		prefab ??= _element?.Effects.FirstOrDefault( item => item is not null );
+		prefab = VfxReviewElement.ResolvePrefab( prefab );
+		if ( prefab is null || !PreviewAnchor.IsValid() )
+			return;
+
+		var sameSystem = _overview is null && prefab.ResourcePath == _selectedPrefab?.ResourcePath && CurrentEffect.IsValid();
+		if ( sameSystem && prefab == _selectedPrefab && emitter == _selectedEmitter )
+			return;
+
+		var preserveFrame = sameSystem && !_playing;
+		var frame = preserveFrame ? CurrentEffect.PreviewFrame : 0;
+		var anchor = PreviewAnchor;
+		var name = emitter is int index
+			? VfxReviewElement.EmittersFor( prefab ).FirstOrDefault( item => item.Index == index ).Name
+			: null;
+		if ( emitter.HasValue && name is null )
+			return;
+
+		var effect = VfxReviewEffect.Spawn( prefab, anchor.WorldTransform, anchor.Parent, true, emitter, name );
+		if ( !effect.IsValid() )
+			return;
+
+		CloseOverview();
+		DestroySelectedEffect();
+		_selectedEffect = effect;
+		_selectedPrefab = prefab;
+		_selectedEmitter = emitter;
+		_frameRemainder = 0f;
+		_playing = !preserveFrame;
+		if ( preserveFrame )
+			effect.SeekPreview( frame );
+	}
+
+	private void TogglePlayback()
+	{
+		if ( _playing )
+		{
+			Pause();
+			return;
+		}
+
+		if ( CurrentEffect.IsValid() && CurrentEffect.PreviewFrame == CurrentEffect.PreviewEndFrame )
+			CurrentEffect.BeginNextPreviewCycle();
+		_playing = _overview is not null || CurrentEffect.IsValid();
+	}
+
+	private void Restart()
+	{
+		if ( _overview is null && _selectedPrefab != VfxReviewElement.ResolvePrefab( _selectedPrefab ) )
+			SelectEffect( _selectedPrefab, _selectedEmitter );
+		_overview?.Reset();
+		CurrentEffect?.RestartPreview();
+		_frameRemainder = 0f;
+		_playing = true;
+	}
+
+	private void Pause()
+	{
+		_playing = false;
+		_frameRemainder = 0f;
+	}
+
+	private void Step( int delta )
+	{
+		if ( !CurrentEffect.IsValid() )
+			return;
+		Pause();
+		CurrentEffect.SeekPreview( CurrentEffect.PreviewFrame + delta );
+	}
+
+	private void Seek( float value )
+	{
+		var frame = (int)System.MathF.Round( value );
+		if ( !CurrentEffect.IsValid() || frame == CurrentEffect.PreviewFrame )
+			return;
+		Pause();
+		CurrentEffect.SeekPreview( frame );
+	}
+
+	private string LabelPosition( VfxReviewOverview.Label label )
+	{
+		var point = ReviewCamera.PointToScreenNormal( label.Position );
+		return System.FormattableString.Invariant( $"left: {point.x * 100f:F3}%; top: {point.y * 100f:F3}%;" );
+	}
+
+	private void SetSpeed( float speed ) => _speed = speed;
+	private string SpeedClass( float speed ) => _speed == speed ? "selected" : "";
+	private static string TimeLabel( int frame ) => $"{frame / (float)VfxReviewEffect.PreviewFramesPerSecond:0.000} s";
+
+	protected override int BuildHash() => System.HashCode.Combine( _element, _overview, _selectedPrefab, _selectedEmitter,
+		CurrentEffect?.PreviewFrame, _playing, _speed, Screen.Size );
+}

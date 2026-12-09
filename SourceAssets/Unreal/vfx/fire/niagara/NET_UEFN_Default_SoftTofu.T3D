@@ -1,0 +1,4 @@
+Begin Object Class=/Script/Niagara.NiagaraEffectType Name="NET_UEFN_Default_SoftTofu" ExportPath="/Script/Niagara.NiagaraEffectType'/Game/SlashTrail_SoftTofu/Niagara/NET_UEFN_Default_SoftTofu.NET_UEFN_Default_SoftTofu'"
+   UpdateFrequency=Low
+   EmitterScalabilitySettings=(Settings=((Platforms=(QualityLevelMask=-31),bScaleSpawnCount=True,SpawnCountScale=0.300000),(Platforms=(QualityLevelMask=-30),bScaleSpawnCount=True,SpawnCountScale=0.600000),(Platforms=(QualityLevelMask=-28),bScaleSpawnCount=True)))
+End Object

@@ -1,0 +1,10 @@
+{
+  "LowColor": "1,0.99318,0.79535,1",
+  "CoreColor": "0.86047,0.93953,1,1",
+  "BlendStart": 70,
+  "BlendEnd": 90,
+  "SurfaceFaceColor": "1,1,1,1",
+  "SurfaceEdgeColor": "1,1,1,1",
+  "__references": [],
+  "__version": 0
+}

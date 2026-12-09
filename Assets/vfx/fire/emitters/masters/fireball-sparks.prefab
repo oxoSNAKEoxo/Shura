@@ -1,0 +1,53 @@
+{
+  "RootObject": {
+    "__guid": "ea4aff45-441e-443a-aeb3-a911d85fd44d",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "fireball-sparks",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.CascadeFireballEmitter",
+        "__guid": "e2984dc6-d112-4c69-9005-a03e0bcc678d",
+        "__enabled": true,
+        "Flags": 0,
+        "Alpha": 1,
+        "DistancePerParticleCm": 12,
+        "Emitter": null,
+        "FireEmissionIntensity": 9000,
+        "Layer": "DustLine",
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "ParticleMaterial": {
+          "Id": "2255147a-a108-4ef5-a6d3-0ab36cc47ae6",
+          "Path": "vfx/fire/materials/spark.vmat"
+        },
+        "ParticleModel": null,
+        "SmokeInWorldSpace": false,
+        "SpawnRearOffsetCm": 40
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}
