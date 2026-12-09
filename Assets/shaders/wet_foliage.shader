@@ -368,19 +368,6 @@ void ApplyRimLighting( inout Material m, float3 viewDir )
 		}
 	#endif
 
-	// Cluster lights (dynamic + indexed static) — wrap + SSS per light.
-	/*const float3 vReceiverNormalWs = ComputeShadowReceiverNormal( m.WorldPosition );
-	uint lightCount = Light::Count( m.ScreenPosition );
-	[loop]
-	for ( uint li = 0; li < lightCount; li++ )
-	{
-		Light light = Light::From( m.WorldPosition, m.ScreenPosition, li, m.LightmapUV, vReceiverNormalWs );
-		if ( light.Attenuation <= 0.0 )
-			continue;
-
-		ApplyFoliageLighting( m, light.Direction, light.Color, light.Attenuation, light.Visibility, viewDir, transmissiveColor, false );
-	}*/
-
 	if ( closeUp )
 		ApplyRimLighting( m, viewDir );
 
