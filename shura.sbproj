@@ -6,7 +6,7 @@
   "Ident": "shura",
   "Schema": 1,
   "IncludeSourceFiles": false,
-  "Resources": null,
+  "Resources": "scenes/multiplayer-practice.scene\naudio/techniques/fireball/*.sound\nvfx/*.vfxpal\nvfx/fire/cascade-fireball-shura.prefab\nvfx/fire/cascade-shot/models/sm_ky_sphereharf03.vmdl\nvfx/fire/ky-hit-fire-shura.prefab\nvfx/fire/materials/mi-weapon-basic-fire.vmat\nvfx/lightning/emitters/masters/slash-ribbon.prefab\nvfx/lightning/emitters/masters/spark.prefab\nvfx/shared/lights/vfx-light.prefab\nvfx/water/emitters/masters/water-drop.prefab\nvfx/water/emitters/masters/water-splash.prefab\nvfx/water/materials/water-projectile.vmat",
   "PublishUsedAssetsOnly": true,
   "PackageReferences": [],
   "EditorReferences": null,
@@ -28,6 +28,6 @@
     "PerMapRanking": false,
     "LeaderboardType": "None",
     "CsProjName": "",
-    "StartupScene": "scenes/minimal.scene"
+    "StartupScene": "scenes/multiplayer-practice.scene"
   }
 }
