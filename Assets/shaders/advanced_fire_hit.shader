@@ -100,6 +100,9 @@ PS
 	SamplerState g_sWrap < Filter( TRILINEAR ); AddressU( WRAP ); AddressV( WRAP ); >;
 	SamplerState g_sClamp < Filter( TRILINEAR ); AddressU( CLAMP ); AddressV( CLAMP ); >;
 
+	bool g_bHitUsesDrawTextures < Attribute( "HitUsesDrawTextures" ); Default( 0 ); >;
+	Texture2D g_tDrawAtlas < Attribute( "HitAtlas" ); SrgbRead( false ); >;
+	Texture2D g_tDrawShuraPattern < Attribute( "HitShuraPattern" ); SrgbRead( true ); >;
 	float g_flHitTime < Attribute( "HitTime" ); Default( 0 ); >;
 	float g_flHitFrame < Attribute( "HitFrame" ); Default( 0 ); >;
 	float4 g_vHitTint < Attribute( "HitTint" ); Default4( 40, 6.369293, 0, 1 ); >;
@@ -120,10 +123,18 @@ PS
 		float tile = fmod( frame, 16 );
 		float2 cell = float2( fmod( tile, 4 ), floor( tile / 4 ) );
 		uint width, height;
-		g_tAtlas.GetDimensions( width, height );
+		if ( g_bHitUsesDrawTextures )
+			g_tDrawAtlas.GetDimensions( width, height );
+		else
+			g_tAtlas.GetDimensions( width, height );
 		float2 halfTexel = 0.5 / float2( width, height );
 		float2 localUv = clamp( uv * 0.25, halfTexel, 0.25 - halfTexel );
-		float3 sheet = g_tAtlas.SampleGrad( g_sClamp, cell * 0.25 + localUv, ddx( uv ) * 0.25, ddy( uv ) * 0.25 ).rgb;
+		float2 atlasUv = cell * 0.25 + localUv;
+		float2 dx = ddx( uv ) * 0.25;
+		float2 dy = ddy( uv ) * 0.25;
+		float3 sheet = g_bHitUsesDrawTextures
+			? g_tDrawAtlas.SampleGrad( g_sClamp, atlasUv, dx, dy ).rgb
+			: g_tAtlas.SampleGrad( g_sClamp, atlasUv, dx, dy ).rgb;
 		return cursor > 32 ? sheet.b : (cursor > 16 ? sheet.g : sheet.r);
 	}
 
@@ -167,7 +178,9 @@ PS
 			float opacity = tint.a * saturate( pow( uv.y, 4 ) * 10 ) * reveal;
 		#else
 			#if S_SHURA_FIRE
-				float pattern = g_tShuraPattern.Sample( g_sClamp, uv ).r;
+				float pattern = g_bHitUsesDrawTextures
+				? g_tDrawShuraPattern.Sample( g_sClamp, uv ).r
+				: g_tShuraPattern.Sample( g_sClamp, uv ).r;
 				// The source atlas defines the animated footprint of the flare and core.
 				float opacity = pow( saturate( tint.a * AtlasMask( uv, cursor ) ), 3 );
 				pattern = lerp( 0.5, 1, pattern );

@@ -607,6 +607,14 @@ public sealed class AdvancedFireHitEmitter : VfxReviewEffect
 				return;
 			attributes.Set( "CascadeTime", frame.Time );
 			attributes.Set( "HitTime", frame.Time );
+			if ( Layer == LayerKind.Core && ParticleMaterial.GetTexture( "g_tAtlas" ) is { } atlas )
+			{
+				// Borealis needs the atlas and palette mask bound on this immediate draw.
+				attributes.Set( "HitUsesDrawTextures", true );
+				attributes.Set( "HitAtlas", atlas );
+				if ( ParticleMaterial.GetTexture( "g_tShuraPattern" ) is { } pattern )
+					attributes.Set( "HitShuraPattern", pattern );
+			}
 			if ( _usesSharedFireMaterial )
 			{
 				attributes.Set( "ParticleIntensity", FireEmissionIntensity );
