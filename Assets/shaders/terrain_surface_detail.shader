@@ -1,3 +1,9 @@
+// terrain_surface_detail: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth, S_MODE_DEPTH );
 /*
 Copyright (c) 2025 Facepunch Studios Ltd
 
@@ -21,25 +27,11 @@ SOFTWARE.
 */
 
 // Based on the s&box terrain shader. Keeps native terrain geometry, holes and displacement.
-HEADER
-{
-	Description = "Terrain Surface Detail";
-    DebugInfo = false;
-}
+// HEADER: Description = "Terrain Surface Detail";
+// HEADER: DebugInfo = false;
 
-FEATURES
-{
     #include "vr_common_features.fxc"
-}
 
-MODES
-{
-    Forward();
-    Depth( S_MODE_DEPTH );
-}
-
-COMMON
-{
     #define CUSTOM_MATERIAL_INPUTS
 
     #include "common/shared.hlsl"
@@ -57,7 +49,6 @@ COMMON
 
     // Hole-free terrains skip the control-map gather in the vertex shader.
     bool g_bTerrainHasHoles < Attribute( "TerrainHasHoles" ); Default( 1 ); >;
-}
 
 struct VertexInput
 {
@@ -82,11 +73,10 @@ struct PixelInput
     #endif
 };
 
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "terrain/TerrainClipmap.hlsl"
 
-	PixelInput MainVs( VertexInput i )
+	[shader( "vertex" )] PixelInput MainVs( VertexInput i )
 	{
         PixelInput o;
 
@@ -183,12 +173,12 @@ VS
 
 		return o;
 	}
-}
+
+#endif // VS
 
 //=========================================================================================================================
 
-PS
-{
+#if ( PROGRAM == VFX_PROGRAM_PS )
     DynamicCombo( D_GRID, 0..1, Sys( ALL ) );
 
     #include "common/pixel.hlsl"
@@ -199,7 +189,7 @@ PS
 	//
 	// Main
 	//
-	float4 MainPs( PixelInput i ) : SV_Target0
+	[shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
 	{
         float2 uv = Terrain::LocalToUV( i.LocalPosition.xy );
 
@@ -237,4 +227,5 @@ PS
 
 	    return ShadingModelStandard::Shade( p );
 	}
-}
+
+#endif // PS
