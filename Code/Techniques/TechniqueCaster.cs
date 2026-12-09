@@ -45,60 +45,107 @@ public sealed partial class TechniqueCaster : Component
 		{
 			if ( TechniqueLoadout.SlotPressed( slot ) )
 			{
-				TryUseSlot( slot );
-				return;
+				if ( TryRequestTechnique( slot, Loadout.TechniqueAt( slot ) ) )
+					return;
 			}
 		}
+		if ( Input.Pressed( "Attack1" ) && TryRequestTechnique( -1, (int)TechniqueId.Projectile ) )
+			return;
+		if ( Input.Pressed( "Attack2" ) )
+			TryRequestTechnique( -1, (int)TechniqueId.Frontal );
 	}
 
-	private void TryUseSlot( int slot )
+	private bool TryRequestTechnique( int slot, int selection )
 	{
-		var selection = Loadout.TechniqueAt( slot );
-		if ( selection == TechniqueLoadout.EmptySlot || !Scene.Camera.IsValid() )
-			return;
-		var definition = TechniqueCatalog.Find( selection );
-		if ( definition?.CanCastFromSlot != true )
-			return;
+		var projectile = Components.Get<BasicProjectileAttack>();
+		var melee = Components.Get<BasicMeleeAttack>();
+		if ( !SupportsInput( slot, selection, projectile, melee ) || !Loadout.HasEquipped( (TechniqueId)selection ) )
+			return false;
 		if ( ActionLocked )
 		{
 			if ( Health?.IsKnockedOut == false )
 				SetFeedback( "Technique indisponible pendant le sprint ou la ruée" );
-			return;
+			return true;
 		}
 		if ( Cooldown( selection ) > 0f )
 		{
 			SetFeedback( "Technique en recharge" );
-			return;
+			return true;
 		}
 
-		var ray = Scene.Camera.ScreenNormalToRay( new Vector3( 0.5f, 0.5f, 0f ) );
-		var aim = Scene.Trace.Ray( ray.Position, ray.Position + ray.Forward * 2400f )
+		var controller = Components.Get<PlayerController>();
+		if ( !controller.IsValid() )
+			return false;
+		if ( selection == (int)TechniqueId.Frontal )
+		{
+			RequestTechnique( slot, selection, Vector3.Zero, Rotation.FromYaw( controller.EyeAngles.yaw ).Forward, false );
+			return true;
+		}
+
+		var camera = Scene.Camera;
+		if ( !camera.IsValid() )
+			return false;
+		var ray = camera.ScreenNormalToRay( new Vector3( 0.5f, 0.5f, 0f ) );
+		var range = selection == (int)TechniqueId.Projectile
+			? projectile.TravelDistance + (controller.EyeTransform.Position - ray.Position).Length
+			: 2400f;
+		var aim = Scene.Trace.Ray( ray.Position, ray.Position + ray.Forward * range )
 			.IgnoreGameObjectHierarchy( GameObject ).Run();
 		RequestTechnique( slot, selection, aim.EndPosition, ray.Forward, Input.Down( "Walk" ) );
+		return true;
 	}
+
+	private static bool SupportsInput( int slot, int selection, BasicProjectileAttack projectile, BasicMeleeAttack melee ) =>
+		(TechniqueId)selection switch
+		{
+			TechniqueId.Projectile => projectile.IsValid() && projectile.Enabled,
+			TechniqueId.Frontal => melee.IsValid() && melee.Enabled,
+			_ => slot >= 0 && TechniqueCatalog.Find( selection )?.CanCastFromSlot == true
+		};
 
 	[Rpc.Host( NetFlags.OwnerOnly )]
 	private void RequestTechnique( int slot, int selection, Vector3 point, Vector3 cameraForward, bool alternate )
 	{
-		if ( !Loadout.IsValid() || (uint)slot >= TechniqueLoadout.SlotCount || ActionLocked ||
+		if ( !Loadout.IsValid() || slot < -1 || slot >= TechniqueLoadout.SlotCount || ActionLocked ||
 			!float.IsFinite( point.LengthSquared ) || !float.IsFinite( cameraForward.LengthSquared ) ||
 			cameraForward.LengthSquared < 0.5f || cameraForward.LengthSquared > 1.5f )
 			return;
 
-		if ( selection != Loadout.TechniqueAt( slot ) )
+		if ( slot >= 0 && selection != Loadout.TechniqueAt( slot ) )
 			return;
-		var definition = TechniqueCatalog.Find( selection );
-		if ( definition?.CanCastFromSlot != true )
+		var projectile = Components.Get<BasicProjectileAttack>();
+		var melee = Components.Get<BasicMeleeAttack>();
+		var controller = Components.Get<PlayerController>();
+		if ( !SupportsInput( slot, selection, projectile, melee ) || !controller.IsValid() )
 			return;
 		var technique = (TechniqueId)selection;
+		if ( !Loadout.HasEquipped( technique ) )
+			return;
 		if ( !CanUse( technique ) )
 		{
 			ShowFeedback( "Technique en recharge" );
 			return;
 		}
 
+		var definition = TechniqueCatalog.Get( technique );
+		var direction = cameraForward.Normal;
+		if ( technique == TechniqueId.Frontal && direction.WithZ( 0 ).LengthSquared < 0.5f )
+			return;
 		BeginAction();
-		var cast = new TechniqueCast( this, point, cameraForward.Normal, alternate );
+		if ( technique == TechniqueId.Projectile )
+		{
+			projectile.Cast( controller, point, direction );
+			StartCooldown( technique, MathF.Max( definition.Cooldown, projectile.ChargeDuration ) );
+			return;
+		}
+		if ( technique == TechniqueId.Frontal )
+		{
+			melee.Swing( controller, Rotation.LookAt( direction.WithZ( 0 ) ) );
+			StartCooldown( technique, MathF.Max( definition.Cooldown, melee.WindupDuration ) );
+			return;
+		}
+
+		var cast = new TechniqueCast( this, point, direction, alternate );
 		if ( definition.Execute?.Invoke( cast ) ?? cast.LaunchProjectile( technique ) )
 		{
 			if ( definition.Audio.Any( sound => (sound.StartOn & TechniqueAudioEvent.Activation) != 0 ) )

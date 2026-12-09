@@ -49,46 +49,9 @@ public sealed class BasicProjectileAttack : Component
 	[Property, Range( 1, CombatHealth.MaxHealth )]
 	public int Damage { get; set; } = TechniqueDefinitions.DirectDamage;
 
-	protected override void OnUpdate()
+	internal void Cast( PlayerController controller, Vector3 aimPoint, Vector3 direction )
 	{
-		var techniques = Components.Get<TechniqueCaster>();
-		if ( IsProxy || !techniques.IsValid() || techniques.Loadout?.MenuOpen == true || !techniques.CanUse( TechniqueId.Projectile ) ||
-			(!Input.Pressed( "Attack1" ) && !techniques.Loadout.PressedSlotFor( TechniqueId.Projectile )) ||
-			Components.Get<CombatHealth>()?.IsKnockedOut == true ||
-			Components.Get<PlayerMovement>()?.BlocksAttacks == true )
-			return;
-
-		var controller = Components.Get<PlayerController>();
-		var camera = Scene.Camera;
-		if ( !controller.IsValid() || !camera.IsValid() )
-			return;
-
-		var ray = camera.ScreenNormalToRay( new Vector3( 0.5f, 0.5f, 0f ) );
-		var cameraOffset = (controller.EyeTransform.Position - ray.Position).Length;
-		var end = ray.Position + ray.Forward * (TravelDistance + cameraOffset);
-		var hit = Scene.Trace.Ray( ray.Position, end )
-			.IgnoreGameObjectHierarchy( GameObject )
-			.Run();
-		RequestCast( hit.Hit ? hit.EndPosition : end, ray.Forward );
-	}
-
-	[Rpc.Host( NetFlags.OwnerOnly )]
-	private void RequestCast( Vector3 aimPoint, Vector3 cameraForward )
-	{
-		var directionLengthSquared = cameraForward.LengthSquared;
-		var techniques = Components.Get<TechniqueCaster>();
-		if ( Components.Get<CombatHealth>()?.IsKnockedOut == true || Components.Get<PlayerMovement>()?.BlocksAttacks == true ||
-			!techniques.IsValid() || !techniques.CanUse( TechniqueId.Projectile ) || !float.IsFinite( aimPoint.LengthSquared ) ||
-			!float.IsFinite( directionLengthSquared ) || directionLengthSquared < 0.5f || directionLengthSquared > 1.5f )
-			return;
-
-		var controller = Components.Get<PlayerController>();
-		if ( !controller.IsValid() )
-			return;
-
-		techniques.BeginAction();
-		techniques.StartCooldown( TechniqueId.Projectile, MathF.Max( TechniqueDefinitions.ProjectileDirectCooldown, ChargeDuration ) );
-		CombatProjectile.StartCast( controller, aimPoint, cameraForward.Normal, TechniqueId.Projectile,
+		CombatProjectile.StartCast( controller, aimPoint, direction, TechniqueId.Projectile,
 			new ProjectileLaunch( ChargeDuration: ChargeDuration, Speed: TravelSpeed, Range: TravelDistance, Damage: Damage ) );
 	}
 }

@@ -1,5 +1,3 @@
-using System;
-
 namespace Shura;
 
 internal static partial class TechniqueDefinitions
@@ -38,36 +36,8 @@ public sealed class BasicMeleeAttack : Component
 	[Property, Range( 1, CombatHealth.MaxHealth )]
 	public int Damage { get; set; } = TechniqueDefinitions.FrontalDamage;
 
-	protected override void OnUpdate()
+	internal void Swing( PlayerController controller, Rotation facing )
 	{
-		var techniques = Components.Get<TechniqueCaster>();
-		if ( IsProxy || !techniques.IsValid() || techniques.Loadout?.MenuOpen == true || !techniques.CanUse( TechniqueId.Frontal ) ||
-			(!Input.Pressed( "Attack2" ) && !techniques.Loadout.PressedSlotFor( TechniqueId.Frontal )) ||
-			Components.Get<CombatHealth>()?.IsKnockedOut == true ||
-			Components.Get<PlayerMovement>()?.BlocksAttacks == true )
-			return;
-
-		var controller = Components.Get<PlayerController>();
-		if ( controller.IsValid() )
-			RequestSwing( controller.EyeAngles.yaw );
-	}
-
-	[Rpc.Host( NetFlags.OwnerOnly )]
-	private void RequestSwing( float yaw )
-	{
-		var techniques = Components.Get<TechniqueCaster>();
-		if ( !techniques.IsValid() || !techniques.CanUse( TechniqueId.Frontal ) ||
-			!float.IsFinite( yaw ) || Components.Get<CombatHealth>()?.IsKnockedOut == true ||
-			Components.Get<PlayerMovement>()?.BlocksAttacks == true )
-			return;
-
-		var controller = Components.Get<PlayerController>();
-		if ( !controller.IsValid() )
-			return;
-
-		techniques.BeginAction();
-		techniques.StartCooldown( TechniqueId.Frontal, MathF.Max( TechniqueDefinitions.CoupFrontalCooldown, WindupDuration ) );
-		var facing = Rotation.From( new Angles( 0, MathF.IEEERemainder( yaw, 360f ), 0 ) );
 		MeleeSwing.StartSwing( controller, facing, TechniqueDefinitions.CoupFrontalSwing with
 		{
 			Windup = WindupDuration, Reach = Reach, HalfAngle = HalfAngle, Damage = Damage
