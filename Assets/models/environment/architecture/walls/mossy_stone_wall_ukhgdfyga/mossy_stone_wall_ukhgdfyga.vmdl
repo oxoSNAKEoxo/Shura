@@ -12,7 +12,7 @@
                     {
                         _class = "RenderMeshFile"
                         name = "ukhgdfyga_LOD0_TIER2_000"
-                        filename = "meshes/environment/architecture/walls/mossy_stone_wall_ukhgdfyga/mossy_stone_wall_ukhgdfyga.fbx"
+                        filename = "models/environment/architecture/walls/mossy_stone_wall_ukhgdfyga/mossy_stone_wall_ukhgdfyga.fbx"
                         import_scale = 0.393700787
                     },
                 ]

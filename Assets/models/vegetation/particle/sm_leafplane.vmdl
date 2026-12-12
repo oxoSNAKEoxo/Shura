@@ -12,7 +12,7 @@
 					{
 						_class = "RenderMeshFile"
 						name = "SM_LeafPlane"
-						filename = "meshes/vegetation/particle/SM_LeafPlane.FBX"
+						filename = "models/vegetation/particle/sm_leafplane.fbx"
 						import_scale = 0.39370078740157477
 						import_filter =
 						{

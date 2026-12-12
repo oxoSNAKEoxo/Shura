@@ -97,7 +97,7 @@
 						<div class="catalogue">
 							@if ( loadout.MenuSlot < 0 )
 							{
-								<div class="section-title">Builds d’essai</div>
+								<div class="section-title">Builds par élément</div>
 								<div class="hint">Équipe un build complet ou choisis un emplacement pour le modifier.</div>
 								<div class="entries">
 									@for ( var index = 0; index < TechniqueCatalog.BuildPresets.Length; index++ )
@@ -117,7 +117,7 @@
 							}
 							else if ( application is null )
 							{
-								<div class="section-title">Mode d’application</div>
+								<div class="section-title">Choisir un groupe</div>
 								<div class="entries grid">
 									@for ( var index = 0; index < applications.Length; index++ )
 									{
@@ -132,7 +132,7 @@
 							{
 								<div class="catalogue-top">
 									<div class="section-title">@application.Name</div>
-									<div class="menu-command" onclick=@loadout.MenuBack>Applications</div>
+									<div class="menu-command" onclick=@loadout.MenuBack>Groupes</div>
 								</div>
 								@if ( loadout.MenuPageCount > 1 )
 								{

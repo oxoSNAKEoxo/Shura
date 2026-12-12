@@ -10,7 +10,46 @@ Chaque technique associe une **application**, un **déclenchement** et un ou plu
 
 ## Modifier une technique
 
-Chaque technique a son fichier dans [Code/Techniques/Definitions](Code/Techniques/Definitions). Ouvre [Soin.cs](Code/Techniques/Definitions/Soin.cs) pour un effet immédiat, [BouleDeFeu.cs](Code/Techniques/Definitions/BouleDeFeu.cs) pour un projectile avec effets de vol et d’impact, ou [RetourABalise.cs](Code/Techniques/Definitions/RetourABalise.cs) pour une technique à deux activations. Ces fichiers associent les règles de jeu aux retours visuels et sonores. Les ressources d’effets référencées restent dans `Assets/vfx`.
+Pour régler un effet en cours d’édition, ouvre son prefab et clique sur **Aperçu VFX** dans sa vue 3D. L’animation occupe cette vue et tu continues à sélectionner les couches et à modifier leurs réglages dans la hiérarchie et l’inspecteur. Choisis une séquence, mets-la en pause et avance ou recule d’une image. Utilise **Isoler / tout** pour comparer la couche sélectionnée à l’assemblage. Les changements apportés dans l’inspecteur rejouent la séquence au même instant. **Revenir à la vue 3D** rétablit la vue d’édition.
+
+Le Jet d’eau expose sa courbe de charge et son diamètre sur le composant **Présentation de projectile**. Ajoute les traînées sous **Vol et traînée**. Elles suivent le projectile et leurs particules se dissipent après le contact. Pour supprimer une couche dès la fin du vol, ajoute **Fin de la couche VFX** à cette instance et active son option de retrait. Le prefab `water-jet-double.prefab` montre deux traînées liées au même maître, avec des décalages et des durées différents. Pour l’essayer en combat, assigne-le à **Variante visuelle du Jet d’eau** sur le composant `TechniqueCaster` du lanceur. VFX Review le découvre sous Eau après actualisation du catalogue.
+
+Pour régler les visuels des 15 sorts élémentaires, ouvre leur prefab dans l’Asset Browser de s&box. Chaque prefab est rangé dans `Assets/vfx/<élément>/spells/`. Déplie une étape dans la hiérarchie pour voir ses instances liées. Par exemple, **Mur de feu → Rideau de flammes** contient des colonnes hautes et basses issues du même maître, puis un liseré au sol. **Franchissement** contient le prefab d’impact séparé.
+
+| Feu | Foudre | Eau |
+| --- | --- | --- |
+| [Boule de feu](Assets/vfx/fire/spells/fireball.prefab) | [Trait de foudre](Assets/vfx/lightning/spells/lightning-bolt.prefab) | [Jet d’eau](Assets/vfx/water/spells/water-jet.prefab) |
+| [Frappe de braise](Assets/vfx/fire/spells/ember-strike.prefab) | [Garde d’étincelles](Assets/vfx/lightning/spells/lightning-guard.prefab) | [Voile d’eau](Assets/vfx/water/spells/water-veil.prefab) |
+| [Sceau explosif](Assets/vfx/fire/spells/explosive-seal.prefab) | [Percée foudroyante](Assets/vfx/lightning/spells/lightning-thrust.prefab) | [Bulle d’eau](Assets/vfx/water/spells/water-prison.prefab) |
+| [Souffle du dragon](Assets/vfx/fire/spells/dragon-breath.prefab) | [Balayage foudroyant](Assets/vfx/lightning/spells/lightning-sweep.prefab) | [Vague de ressac](Assets/vfx/water/spells/water-surge.prefab) |
+| [Mur de feu](Assets/vfx/fire/spells/fire-wall.prefab) | [Mur de foudre](Assets/vfx/lightning/spells/lightning-wall.prefab) | [Mur d’eau](Assets/vfx/water/spells/water-wall.prefab) |
+
+Pour ajuster uniquement un sort, sélectionne l’instance dans son assemblage et modifie ses propriétés dans l’inspecteur. Pour corriger une brique partout où elle est utilisée, ouvre son prefab maître et modifie la propriété à la source. Une surcharge locale garde sa valeur jusqu’à ce que tu la réinitialises. Les étapes gèrent le passage d’un événement à l’autre, et le composant de présentation positionne les briques mobiles ou trace leur trajectoire.
+
+Pour revoir les ressources enregistrées dans le catalogue, ouvre **VFX Review → Sorts**, puis sélectionne l’étape. **Assemblage** montre toutes les briques de l’étape. Les autres boutons isolent chaque instance et les émetteurs des assemblages imbriqués. Le jeu et la revue chargent les mêmes instances.
+
+## Modifier les règles de jeu
+
+Pour un sort élémentaire, commence dans le fichier qui porte son nom sous `Code/Techniques/Definitions`. La définition contient son temps de recharge, son point d’entrée et le champ `VisualPrefab`. Le jeu et les outils d’aperçu lisent ce même champ. Par exemple, `WaterJet.cs` donne les paramètres de lancement et le chemin de son prefab. Dans ce prefab, les étapes organisent les couches, et **Présentation de projectile** règle le diamètre et la croissance pendant la charge.
+
+Pour changer le comportement d’une couche, suis son composant depuis le prefab jusqu’à `Code/Vfx`. Pour changer la réaction d’un effet aux événements du combat, suis le lecteur sous `Code/Vfx` ou dans le fichier partiel `.Vfx.cs` du composant de gameplay. Les séquences d’aperçu se trouvent dans `VfxReviewCatalog.cs`. La phase affichée pour chaque séquence se lit à côté de sa déclaration.
+
+Les autres techniques partent aussi de leur fichier sous `Code/Techniques/Definitions`. Lis `Execute` pour savoir ce qui se passe au lancement, puis le profil transmis dans cette méthode.
+
+| Si tu veux modifier… | Cherche dans la définition |
+|---|---|
+| Un tir ou un lancer | Le profil de lancement pour la vitesse et les dégâts, puis les couleurs, la taille et la traînée dans son profil visuel. Le Projectile en cloche contient aussi le profil de son impact. |
+| Un trait instantané | Le profil de marqueur passé à `DrawLink`. Il définit la durée, la teinte et l’épaisseur du trait. |
+| Une explosion, une zone ou un piège | `FieldProfile` pour le rayon, le délai et les dégâts. `Appearance` donne le style du marqueur et peut attacher un visuel au lancement. |
+| Un leurre, une nuée ou un objet posé | `ObjectProfile` pour la durée et les paramètres de l’objet. Suis `Model`, `Line` ou `AttachVisuals` pour trouver le modèle, le contour ou le code qui produit son apparence. |
+
+Les lignes, volumes et modèles génériques sont dessinés dans `TechniqueField.Vfx.cs` et `TechniqueObject.Vfx.cs`. Pour les murs et défenses élémentaires, `ElementalZone.Vfx.cs` et `ElementalDefense.Vfx.cs` contiennent les lecteurs. Le profil de chaque sort désigne explicitement la technique dont ils doivent lire le prefab.
+
+Les attaques de mêlée déclarent leur apparence dans `MeleeProfile`. Le Balayage foudroyant indique aussi le visuel employé pour la charge, le croissant et le contact. Les deux Percées ont chacune leur `ThrustProfile` dans leur définition. Le profil y réunit la préparation, la distance, la vitesse, les dégâts et le marqueur. Pour le Souffle du dragon, modifie la portée, le cône et les impulsions dans `DragonBreath.cs`, puis les couches de flammes dans son prefab. `ExplosiveSeal.cs` contient à la fois les paramètres du piège et les réglages du glyphe, de la lueur et de l’impact.
+
+Pour les techniques qui affichent un état ou un message, le profil ou la méthode d’exécution indique le libellé et le type de retour. `CombatFeedback.cs` gère leur rendu partagé. Les raccourcis de Ruée et de Saut chargé portent leurs réglages dans la partie `PlayerMovement` de leur propre fichier.
+
+Chaque technique a son fichier dans [Code/Techniques/Definitions](Code/Techniques/Definitions). Ouvre [Heal.cs](Code/Techniques/Definitions/Heal.cs) pour un effet immédiat, [Fireball.cs](Code/Techniques/Definitions/Fireball.cs) pour un projectile avec effets de vol et d’impact, ou [RecallMark.cs](Code/Techniques/Definitions/RecallMark.cs) pour une technique à deux activations. Ces fichiers associent les règles de jeu aux retours visuels et sonores. Les ressources d’effets référencées restent dans `Assets/vfx`.
 
 Pour ajouter une technique, attribue-lui une nouvelle valeur dans [TechniqueId.cs](Code/Techniques/TechniqueId.cs), écris sa définition puis enregistre-la par identifiant dans [TechniqueCatalog.cs](Code/Techniques/TechniqueCatalog.cs). C’est aussi dans le catalogue que tu choisis sa catégorie dans le menu. Garde les valeurs déjà attribuées, car les emplacements équipés les utilisent sur le réseau.
 
@@ -19,15 +58,15 @@ Pour ajouter une technique, attribue-lui une nouvelle valeur dans [TechniqueId.c
 Une technique qui reprend un projectile existant peut créer son profil avec une expression `with`. Dans cet exemple, le rayon de collision du projectile et le rayon de l’explosion varient indépendamment. Le contour visible à l’impact suit le rayon d’explosion.
 
 ```csharp
-internal static readonly ProjectileProfile BouleDeFeuLarge = BouleDeFeuProjectile with
+internal static readonly ProjectileProfile LargeFireball = FireballProjectile with
 {
 	CollisionRadius = 24f,
 	ImpactLifetime = 0.6f,
-	Explosion = BouleDeFeuProjectile.Explosion with { Radius = 180f }
+	Explosion = FireballProjectile.Explosion with { Radius = 180f }
 };
 ```
 
-Dans la définition de la variante, indique `Projectile: BouleDeFeuLarge`. Le catalogue et le lanceur utilisent son identifiant pour retrouver ce profil. Les réglages de zone, de frappe et d’objet sont réutilisables de la même façon dans les fichiers qui déclarent un `FieldProfile`, un `MeleeProfile` ou un `ObjectProfile`.
+Dans la définition de la variante, indique `Projectile: LargeFireball`. Le catalogue et le lanceur utilisent son identifiant pour retrouver ce profil. Les réglages de zone, de frappe et d’objet sont réutilisables de la même façon dans les fichiers qui déclarent un `FieldProfile`, un `MeleeProfile` ou un `ObjectProfile`.
 
 ## Application
 
@@ -109,12 +148,12 @@ Proposition de travail pour le premier lot. Chaque personnage choisit une nature
 | Rôle | Feu · Pression à distance | Foudre · Engagement au corps à corps | Eau · Contrôle de l'espace |
 |---|---|---|---|
 | **Projectile** | **Boule de feu**. Projectile chargé qui explose au contact. Prototype existant. | **Trait de foudre**. Tir rapide et étroit. Variante du Projectile direct. | **Jet d'eau**. Projectile large et plus lent. Variante du Projectile direct. |
-| **Protection** | **Écran de flammes**. Réduit les dégâts venant de face. Variante de la Garde. | **Garde d'étincelles**. Une plaque électrique apparaît au premier impact et réduit les dégâts. Variante de la Défense réactive. | **Voile d'eau**. Enveloppe le lanceur et absorbe une réserve de dégâts. Variante de la Protection absorbante. |
+| **Protection ou renfort** | **Frappe de braise**. Arme la prochaine frappe de mêlée pendant 4 s. | **Garde d'étincelles**. Une décharge marque le premier coup frontal bloqué. Variante de la Défense réactive. | **Voile d'eau**. Enveloppe le lanceur et absorbe une réserve de dégâts. Variante de la Protection absorbante. |
 | **Signature** | **Sceau explosif**. S'attache au décor et annonce sa détonation pour déloger un joueur à couvert. Prototype existant. | **Percée foudroyante**. Charge puis frappe le premier personnage rencontré pendant la ruée. Variante de la Percée chargée. | **Bulle d'eau**. Retient une cible proche tant que le lanceur maintient le sort. Prototype existant. |
 | **Autre option** | **Tir en cloche**. Passe au-dessus d'un couvert et explose à l'impact. Prototype existant à habiller. | **Balayage foudroyant**. Frappe dans un secteur devant soi. Variante du Balayage. | **Vague de ressac**. Repousse au passage du front. Combine la propagation de l'Onde et l'effet de poussée de l'Explosion de repoussement. |
 | **Mur élémentaire** | **Mur de feu**. Inflige des dégâts. | **Mur de foudre**. Inflige des dégâts. | **Mur d'eau**. Ralentit les personnages. |
 
-Une protection, un projectile et une technique de spécialité suffisent pour composer un premier build d'essai avec deux outils communs. Chaque nature offre aussi un mur pour tenir un passage.
+Une protection ou un renfort, un projectile et une technique de spécialité suffisent pour composer un premier build d'essai avec deux outils communs. Chaque nature offre aussi un mur pour tenir un passage.
 
 ### Description visuelle des quinze sorts
 
@@ -125,7 +164,7 @@ Les dimensions sont des gabarits de travail. Pour les techniques reprises du pro
 | Sort | Apparence et déroulement | Gabarit de départ |
 |---|---|---|
 | Boule de feu | Un noyau incandescent se forme devant la main. En vol, les flammes s'étirent vers l'arrière et laissent des braises et de la fumée. À l'impact, un anneau s'élargit jusqu'au bord de l'explosion. | Noyau d'environ **0,9 m de diamètre**. Explosion d'environ **3,1 m de rayon**. |
-| Écran de flammes | Un éventail de flammes se lève devant le torse et suit l'orientation du lanceur. Chaque coup réduit ouvre une brève trouée lumineuse au point de contact. L'écran retombe en braises à la fin de la garde. | Écran incurvé d'environ **1,5 m de large sur 1,7 m de haut**. |
+| Frappe de braise | Un état signale que le prochain coup de mêlée est chargé. Au premier contact qui inflige des dégâts, une gerbe de flammes et de braises éclate sur la cible. Un coup raté ou paré consomme la charge. | **12 dégâts supplémentaires**. Fenêtre de **4 s** et recharge de **6 s**. |
 | Sceau explosif | Un petit sceau incandescent fuse jusqu'à une surface. Il s'y plaque, pulse de plus en plus vite et dessine le bord de l'explosion à venir. À la détonation, le flash cède la place à des braises courtes. | Sceau d'environ **20 cm**. Explosion d'environ **2,7 m de rayon**. |
 | Tir en cloche | Une braise compacte à queue de comète monte au-dessus du couvert, puis plonge. Une lueur se resserre autour du point de chute avant le choc. L'explosion s'étale à partir de ce point. | Projectile d'environ **30 cm de diamètre**. Sommet de trajectoire environ **4,8 m au-dessus du plus haut des deux points**, départ ou arrivée. Explosion d'environ **2,9 m de rayon**. |
 | Mur de feu | Un ruban chaud annonce le placement. De hautes flammes irrégulières se lèvent, avec une base dense et des braises au-dessus. Une gerbe locale marque chaque touche. | **4,5 m de long × 2,2 m de haut × 0,6 m d'épaisseur.** |
@@ -134,11 +173,11 @@ Les dimensions sont des gabarits de travail. Pour les techniques reprises du pro
 
 | Sort | Apparence et déroulement | Gabarit de départ |
 |---|---|---|
-| Trait de foudre | Un arc se contracte à la main puis part comme une pointe étroite. Un filament brisé s'efface derrière le point de tête. À l'impact, une petite ramification se dessine sur la surface touchée. | Noyau d'environ **25 cm de diamètre**. |
-| Garde d'étincelles | Quelques étincelles près des avant-bras indiquent que la garde est armée. Au premier coup, une plaque d'arcs jointifs apparaît du côté de l'impact et se fragmente vers l'extérieur. | Plaque d'environ **1,2 m de large sur 1,3 m de haut**. |
-| Percée foudroyante | L'électricité s'accumule sur le bras d'attaque avant le départ. Pendant la ruée, une trace tendue suit le corps au ras du sol. Le contact avec une cible provoque une salve à hauteur du coup, tandis qu'un arrêt sur le décor laisse un flash plus court au point d'arrêt. | Déplacement maximal d'environ **9,3 m** dans le prototype. Noyau lumineux de la largeur du bras. |
-| Balayage foudroyant | De petits arcs se resserrent autour du bras pendant la préparation. La frappe dessine un croissant horizontal bref dont le bord extérieur est le plus vif. Une étincelle séparée marque chaque touche. | Secteur d'environ **2,4 m de portée et 150° d'ouverture**. |
-| Mur de foudre | Deux extrémités et une ligne de base annoncent le placement. Un réseau ajouré d'arcs se reforme jusqu'en haut. Au passage, une branche se concentre vers le personnage et marque la décharge. | **4,5 m de long × 2,2 m de haut × 0,6 m d'épaisseur.** |
+| Trait de foudre | Un éclair ramifié relie le lanceur au premier point touché. Un flash bref, des arcs et des étincelles se déploient au contact. | Trajet du rayon de combat. |
+| Garde d'étincelles | De petits arcs suivent les deux poignets. Au premier coup frontal bloqué, la décharge et les étincelles s'ouvrent en éventail depuis le point de contact. | Éventail d'environ **1,2 m de large sur 1,3 m de haut**. |
+| Percée foudroyante | La charge s'accumule dans la main de frappe. Le ruban suit la ruée tandis que les arcs et les étincelles restent brièvement dans son sillage. Un flash concentré marque l'arrêt au contact. | Déplacement maximal d'environ **9,3 m**. |
+| Balayage foudroyant | Un arc se resserre autour du bras pendant la préparation. Le ruban électrique parcourt la portée de frappe. Une courte salve marque chaque touche. | Secteur d'environ **2,4 m de portée et 150° d'ouverture**. |
+| Mur de foudre | Des arcs intermittents délimitent le rideau. Des décharges apparaissent dans le volume et des étincelles jaillissent à sa base. Une salve marque le franchissement. | **4,5 m de long × 2,2 m de haut × 0,6 m d'épaisseur.** |
 
 #### Eau
 

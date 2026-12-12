@@ -12,7 +12,7 @@
                     {
                         _class = "RenderMeshFile"
                         name = "SM_OldJar_LOD0"
-                        filename = "meshes/environment/props/old_jar.fbx"
+                        filename = "models/environment/props/old_jar.fbx"
                         import_scale = 0.39370078740157477
                         import_filter = { exclude_by_default = true exception_list = [ "SM_OldJar_LOD0", ] }
                     },

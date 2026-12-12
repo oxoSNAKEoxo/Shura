@@ -1,0 +1,336 @@
+{
+  "RootObject": {
+    "__guid": "488b58cf-fbd0-40b0-b751-7b01b8c4042c",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "explosive-seal",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [],
+    "Children": [
+      {
+        "__guid": "e476f68b-3b27-44a0-af1b-8add0449aa57",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Armement et sceau armé",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Shura.SpellVfxPart",
+            "__guid": "b5dd5514-d982-42d6-b693-092e98fb2541",
+            "__enabled": true,
+            "Flags": 0,
+            "AssemblyScale": 1,
+            "Composition": "Symbole dessiné au sol et lueur qui pulse pendant l’armement.",
+            "Controls": 0,
+            "Duration": 0.31,
+            "Effect": null,
+            "Light": null,
+            "LightIntensity": 1,
+            "LightRadius": 1,
+            "NormalStrength": 0.49,
+            "OnComponentDestroy": null,
+            "OnComponentDisabled": null,
+            "OnComponentEnabled": null,
+            "OnComponentFixedUpdate": null,
+            "OnComponentStart": null,
+            "OnComponentUpdate": null,
+            "Opacity": 1,
+            "ParticleCount": 1,
+            "ParticleLifetime": 1,
+            "ParticleSize": 1,
+            "ParticleSpeed": 1,
+            "Phase": "Main",
+            "Refraction": 1.13,
+            "Scale": 1,
+            "StrokeTint": "1,1,1,1",
+            "StrokeWidth": 1,
+            "Surface": null,
+            "UsesLayers": true
+          }
+        ],
+        "Children": [
+          {
+            "__guid": "b9796045-baee-4922-aabf-56f8ef6c0fea",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Contour du sceau"
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "b9796045-baee-4922-aabf-56f8ef6c0fea",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "3918d585-2a1d-4a51-a8e4-018844c15021",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "6de721d8-b529-4f41-980e-02da219e1cfb"
+            }
+          },
+          {
+            "__guid": "5ca62194-7e10-4d74-81a5-f0d95ec1b1b2",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Losange"
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "5ca62194-7e10-4d74-81a5-f0d95ec1b1b2",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "4c1e1d47-f839-4f75-8986-06863614a1b8",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "c74f64c0-75ef-429d-99b5-e615a0984d46"
+            }
+          },
+          {
+            "__guid": "1d206a9d-680d-4ce9-a87d-d9f80c9a3bcd",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Inscription"
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "1d206a9d-680d-4ce9-a87d-d9f80c9a3bcd",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "859a02bd-7242-45d7-8dfa-8f0a8c343779",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "d927eab5-158c-4e82-b134-aca8f68e1f9b"
+            }
+          },
+          {
+            "__guid": "749ec659-bcd0-44b3-b348-9adfaa5dede5",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "bdb68ed7-ca8a-4106-9f10-f302315944c5",
+              "Path": "vfx/shared/lights/vfx-light.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "82335529-990c-4830-b49a-db6c86d415c3"
+                  },
+                  "Property": "Name",
+                  "Value": "Lueur"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
+                  },
+                  "Property": "HoldUntilStopped",
+                  "Value": true
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
+                  },
+                  "Property": "Radius",
+                  "Value": 30
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "82335529-990c-4830-b49a-db6c86d415c3": "749ec659-bcd0-44b3-b348-9adfaa5dede5",
+              "f993b4c0-5801-4c7b-ac8a-e09d7b613094": "fe493482-921a-43db-9066-83c03bd42e67"
+            }
+          }
+        ]
+      },
+      {
+        "__guid": "b07cf91e-ba1a-4199-961a-90cee1990293",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Détonation",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Shura.SpellVfxPart",
+            "__guid": "7842de61-df48-45dc-b8e3-6a74703425c4",
+            "__enabled": true,
+            "Flags": 0,
+            "AssemblyScale": 1,
+            "Composition": "Assemblage d’impact de feu et flash projeté au sol.",
+            "Controls": 0,
+            "Duration": 0.31,
+            "Effect": null,
+            "Light": null,
+            "LightIntensity": 1,
+            "LightRadius": 1,
+            "NormalStrength": 0.49,
+            "OnComponentDestroy": null,
+            "OnComponentDisabled": null,
+            "OnComponentEnabled": null,
+            "OnComponentFixedUpdate": null,
+            "OnComponentStart": null,
+            "OnComponentUpdate": null,
+            "Opacity": 1,
+            "ParticleCount": 1,
+            "ParticleLifetime": 1,
+            "ParticleSize": 1,
+            "ParticleSpeed": 1,
+            "Phase": "Contact",
+            "Refraction": 1.13,
+            "Scale": 1,
+            "StrokeTint": "1,1,1,1",
+            "StrokeWidth": 1,
+            "Surface": null,
+            "UsesLayers": true
+          }
+        ],
+        "Children": [
+          {
+            "__guid": "56d004b4-24bd-4e4a-9cc8-32adc259fea6",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "009b01d0-3deb-4ec9-bac7-cad22a7afe32",
+              "Path": "vfx/fire/ky-hit-fire-shura.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "a96efc0b-fd89-40c8-b0b8-a09f1e1d3ab9"
+                  },
+                  "Property": "Name",
+                  "Value": "Explosion"
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "a96efc0b-fd89-40c8-b0b8-a09f1e1d3ab9": "56d004b4-24bd-4e4a-9cc8-32adc259fea6",
+              "6316189b-7a79-4f3f-8a50-5cbb81173834": "8e59410e-07c7-4bb2-8e48-ef4533012472",
+              "5d166b04-d116-4d2f-afac-37fc46f69576": "aa20c300-55db-478b-953f-32c6b3432d6e",
+              "f344650f-7a75-48ee-969e-ed4d311879e9": "c299630b-655b-4bf2-b1da-a3aa1a9d70c6",
+              "7e3ca3b2-5dd1-4582-9a72-17baf8ad4574": "b7d976e0-f209-48a2-8789-9d43ecde51f2",
+              "7b70e93e-81b0-4cfc-a022-31b6cf270fa1": "72b8cb61-6722-4796-aeee-8815aa963fdb",
+              "10765c8d-c9ec-4e72-a639-b515b904225c": "b2ea3cc0-a0f6-464b-a881-55dd4406b42c",
+              "24e57d0b-e1ce-464a-929f-c6de2d251446": "bdda8d30-1388-43f6-84d4-241e85217714",
+              "3e6f9883-c7a3-418c-bff1-6573e297f1fc": "b5c204c2-5f8b-4105-ae7e-e077462002e2",
+              "a6f8bc6f-f0b4-46b9-a332-b6b38b877375": "5434f557-5b87-4f54-969a-bd131b37a310",
+              "39b62b73-29e8-4a59-a135-244c99dbb996": "604ec3fa-ea73-4071-90f0-f8418ad95b0f",
+              "03d03d5f-1975-4a41-b3aa-e87767d2d454": "3290bdd4-3f07-4a53-8712-026eca77a536",
+              "06cb7936-9cc0-49bd-b881-10f3963fefee": "fcadcdb4-835b-4384-8874-fa3e69232734",
+              "f5488b45-2b90-46f7-a7b7-397460e17126": "ddf014ae-9bfb-4f7f-a286-58d40b686809",
+              "554f695f-38f2-4572-8793-0c8513826b1d": "bdde6bbe-1be0-452c-b014-5354e2d2aa25"
+            }
+          },
+          {
+            "__guid": "7b5be61f-07be-4cc6-9484-b08f5d680f33",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "bdb68ed7-ca8a-4106-9f10-f302315944c5",
+              "Path": "vfx/shared/lights/vfx-light.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "82335529-990c-4830-b49a-db6c86d415c3"
+                  },
+                  "Property": "Name",
+                  "Value": "Flash"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
+                  },
+                  "Property": "Radius",
+                  "Value": 151.2
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "82335529-990c-4830-b49a-db6c86d415c3": "7b5be61f-07be-4cc6-9484-b08f5d680f33",
+              "f993b4c0-5801-4c7b-ac8a-e09d7b613094": "0baf919d-7ca2-408f-9893-7e6dca2bf32f"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

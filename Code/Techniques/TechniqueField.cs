@@ -12,11 +12,15 @@ internal sealed record FieldProfile( FieldKind Kind, float Lifetime, float Radiu
 	internal float Delay { get; init; }
 	internal float Period { get; init; } = 0.65f;
 	internal float TrapAfterTrigger { get; init; } = 0.32f;
+	internal TrapContact? TrapContact { get; init; }
 	internal bool? Spherical { get; init; }
 	internal bool AffectsCaster { get; init; } = true;
 	internal Knockback? Push { get; init; }
+	internal float StunDuration { get; init; }
 	internal FieldAppearance Appearance { get; init; } = FieldAppearance.Standard;
 }
+
+internal readonly record struct TrapContact( float Radius, float Height );
 
 internal sealed record FieldAppearance( Color? Tint = null, Color? TriggeredTint = null )
 {
@@ -82,36 +86,13 @@ public sealed partial class TechniqueField : Component
 		field.Height = profile.Height;
 		field.Spherical = profile.Spherical ?? kind == FieldKind.Explosion;
 		field.RayEnd = rayEnd;
-		field.Tint = appearance.Tint ?? (kind == FieldKind.Marker ? new Color( 0.55f, 0.92f, 1f ) : new Color( 1f, 0.71f, 0.18f ));
-		field.TriggeredTint = appearance.TriggeredTint ?? (profile.Push is not null && profile.Damage == 0 ? new Color( 1f, 0.8f, 0.43f ) : new Color( 1f, 0.31f, 0.5f ));
-		field.Width = appearance.Width;
-		field.TriggeredWidth = appearance.TriggeredWidth;
-		field.PulseFlash = appearance.PulseFlash;
 		field._source = source;
 		field._profile = profile;
 		field._expires = profile.Lifetime;
 		field._nextPulse = profile.Delay;
 
-		if ( kind == FieldKind.Wall )
-			field.CreateWall( facing );
-		else if ( appearance.ShowMarker )
-		{
-			var line = obj.Components.Create<LineRenderer>();
-			line.UseVectorPoints = true;
-			line.CastShadows = false;
-			if ( kind == FieldKind.Emitter )
-				field.CreateEmitterMarker();
-		}
-
-		appearance.AttachVisuals?.Invoke( field, facing );
+		field.ConfigurePresentation( profile, appearance, facing );
 		obj.NetworkSpawn( true, null );
-	}
-
-	protected override void OnStart()
-	{
-		_line = Components.Get<LineRenderer>();
-		_thinLine = new Curve( new Curve.Frame( 0.5f, Width ) );
-		_thickLine = new Curve( new Curve.Frame( 0.5f, TriggeredWidth ) );
 	}
 
 	protected override void OnFixedUpdate()
@@ -149,7 +130,7 @@ public sealed partial class TechniqueField : Component
 					Fire();
 				break;
 			case FieldKind.Trap:
-				if ( !Fired && Targets( Radius ).Any() )
+				if ( !Fired && HasTrapContact() )
 				{
 					Fire();
 					_expires = _profile.TrapAfterTrigger;
@@ -160,6 +141,24 @@ public sealed partial class TechniqueField : Component
 				_nextPulse = _profile.Period;
 				break;
 		}
+	}
+
+	private bool HasTrapContact()
+	{
+		if ( _profile.TrapContact is not { } contact )
+			return Targets( Radius ).Any();
+
+		var up = WorldRotation.Up;
+		return Scene.GetAllComponents<PlayerController>().Any( player =>
+		{
+			if ( player.GameObject == _source || player.Components.Get<CombatHealth>()?.IsKnockedOut != false )
+				return false;
+
+			var offset = player.WorldPosition - WorldPosition;
+			var height = Vector3.Dot( offset, up );
+			return MathF.Abs( height ) <= contact.Height &&
+				(offset - up * height).LengthSquared <= contact.Radius * contact.Radius;
+		} );
 	}
 
 	private void Fire()
@@ -185,55 +184,15 @@ public sealed partial class TechniqueField : Component
 					continue;
 			}
 			if ( _profile.Damage > 0 )
-				player.Components.Get<CombatHealth>()?.TakeDamage( _profile.Damage, _source, WorldPosition );
+			{
+				var health = player.Components.Get<CombatHealth>();
+				if ( health?.TakeDamage( _profile.Damage, _source, WorldPosition ) == DamageResult.Damaged &&
+					!health.IsKnockedOut && _profile.StunDuration > 0f )
+					player.Components.Get<CombatStatusEffects>()?.Grant( CombatStatus.Stun, _profile.StunDuration );
+			}
 			if ( _profile.Push is { } push )
 				player.Components.Get<CombatStatusEffects>()?.ApplyDisplacement( player.WorldPosition - WorldPosition, knockback: push );
 		}
 	}
 
-	protected override void OnUpdate()
-	{
-		if ( !_line.IsValid() )
-			return;
-
-		if ( _displayedPulse != PulseCount )
-		{
-			_displayedPulse = PulseCount;
-			_pulseFlash = PulseFlash;
-		}
-
-		var radius = Kind == FieldKind.Wave ? WaveRadius : Radius;
-		var flashing = Kind == FieldKind.Emitter ? _pulseFlash > 0f : Fired;
-		if ( _lastRenderedRadius == radius && _renderedFire == flashing )
-			return;
-
-		_lastRenderedRadius = radius;
-		_renderedFire = flashing;
-		_line.Width = flashing || Kind == FieldKind.Wave ? _thickLine : _thinLine;
-		var color = flashing ? TriggeredTint : Tint;
-		_line.Color = new Gradient( new Gradient.ColorFrame( 0.5f, color ) );
-		_line.VectorPoints = Kind == FieldKind.Marker
-			? [WorldPosition, RayEnd]
-			: Outline( radius );
-	}
-
-	private List<Vector3> Outline( float radius )
-	{
-		const int slices = 36;
-		var center = WorldPosition + Vector3.Up * (Spherical ? 0f : 2f);
-		var points = new List<Vector3>( 2 * (slices + 1) );
-		for ( var i = 0; i <= slices; i++ )
-			points.Add( center + new Angles( 0, i * 360f / slices, 0 ).Forward * radius );
-		if ( Spherical )
-		{
-			for ( var i = 0; i <= slices; i++ )
-				points.Add( center + new Angles( i * 360f / slices, 0, 0 ).Forward * radius );
-		}
-		else if ( Kind == FieldKind.Delayed && Fired )
-		{
-			for ( var i = 0; i <= slices; i++ )
-				points.Add( center + Vector3.Up * Height + new Angles( 0, i * 360f / slices, 0 ).Forward * radius );
-		}
-		return points;
-	}
 }

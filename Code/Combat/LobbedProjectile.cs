@@ -5,11 +5,11 @@ namespace Shura;
 internal sealed record LobProfile( float Range, float Gravity, float ExtraHeight, float CollisionRadius, FieldProfile Impact )
 {
 	internal float FlightGrace { get; init; } = 0.2f;
-	internal string Model { get; init; } = "models/dev/sphere.vmdl";
-	internal float ModelScale { get; init; } = 0.2f;
-	internal Color Tint { get; init; } = new( 1f, 0.51f, 0.17f );
-	internal float TrailDuration { get; init; } = 0.24f;
-	internal float TrailSpacing { get; init; } = 6f;
+	internal required string Model { get; init; }
+	internal required float ModelScale { get; init; }
+	internal required Color Tint { get; init; }
+	internal required float TrailDuration { get; init; }
+	internal required float TrailSpacing { get; init; }
 }
 
 public sealed class LobbedProjectile : Component

@@ -3,7 +3,10 @@ namespace Shura;
 internal static partial class TechniqueDefinitions
 {
 	[SkipHotload]
-	internal static readonly ObjectProfile SubstitutionDecoy = new( Kind: TechniqueObjectKind.Decoy, Lifetime: 1.25f );
+	internal static readonly ObjectProfile SubstitutionDecoy = new( Kind: TechniqueObjectKind.Decoy, Lifetime: 1.25f )
+	{
+		AttachVisuals = ( instance, _, _ ) => instance.CreateDecoyVisual()
+	};
 
 	[SkipHotload]
 	internal static readonly TechniqueDefinition Substitution = new(

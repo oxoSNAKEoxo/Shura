@@ -12,7 +12,7 @@
 					{
 						_class = "RenderMeshFile"
 						name = "SM_Tree_Tropic_02_novines_LOD0"
-						filename = "meshes/vegetation/trees/SM_Tree_Tropic_02_novines.FBX"
+						filename = "models/vegetation/trees/sm_tree_tropic_02_novines.fbx"
 						import_scale = 0.39370078740157477
 						import_filter =
 						{

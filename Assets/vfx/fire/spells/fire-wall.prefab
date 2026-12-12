@@ -1,0 +1,874 @@
+{
+  "RootObject": {
+    "__guid": "443c6976-9892-478b-9741-f2900c7f315b",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "fire-wall",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [],
+    "Children": [
+      {
+        "__guid": "ddf6cafc-41e0-45d4-9416-527db7b1fdef",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Rideau de flammes",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Shura.SpellVfxPart",
+            "__guid": "94a626ec-f919-40b0-8a42-4d12467af7f3",
+            "__enabled": true,
+            "Flags": 0,
+            "AssemblyScale": 1,
+            "Composition": "Colonnes hautes et basses et liseré au sol.",
+            "Controls": 0,
+            "Duration": 0.31,
+            "Effect": null,
+            "Light": null,
+            "LightIntensity": 1,
+            "LightRadius": 1,
+            "NormalStrength": 0.49,
+            "OnComponentDestroy": null,
+            "OnComponentDisabled": null,
+            "OnComponentEnabled": null,
+            "OnComponentFixedUpdate": null,
+            "OnComponentStart": null,
+            "OnComponentUpdate": null,
+            "Opacity": 1,
+            "ParticleCount": 1,
+            "ParticleLifetime": 1,
+            "ParticleSize": 1,
+            "ParticleSpeed": 1,
+            "Phase": "Main",
+            "Refraction": 1.13,
+            "Scale": 1,
+            "StrokeTint": "1,1,1,1",
+            "StrokeWidth": 1,
+            "Surface": null,
+            "UsesLayers": true
+          }
+        ],
+        "Children": [
+          {
+            "__guid": "b2171b1e-b95c-4ab7-a0b9-9013763eab17",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "63e89799-3781-436e-b6e3-751ddabd4412",
+              "Path": "vfx/fire/spells/masters/fire-wall-column.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Name",
+                  "Value": "Colonne 01 - haute"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Position",
+                  "Value": "0,-88.5826797,5"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Rotation",
+                  "Value": "0.707106769,0,0.707106769,0"
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "f98a9d22-6be9-4baf-bb4b-566b1bc60914": "b2171b1e-b95c-4ab7-a0b9-9013763eab17",
+              "7c271f9f-4d14-47b2-a334-3822bfc36ce4": "c7849a2f-487e-444b-8b27-bc2fd5a26178"
+            }
+          },
+          {
+            "__guid": "8097ccaa-3c1f-45d6-abb3-400195fa1432",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "63e89799-3781-436e-b6e3-751ddabd4412",
+              "Path": "vfx/fire/spells/masters/fire-wall-column.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Name",
+                  "Value": "Colonne 02 - basse"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Position",
+                  "Value": "5.10586357,-73.8189011,5"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Rotation",
+                  "Value": "0.707106769,0,0.707106769,0"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "7c271f9f-4d14-47b2-a334-3822bfc36ce4"
+                  },
+                  "Property": "ForwardSpeedRangeCm",
+                  "Value": "205,320"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "7c271f9f-4d14-47b2-a334-3822bfc36ce4"
+                  },
+                  "Property": "LifetimeRangeSeconds",
+                  "Value": "0.25,0.389999986"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "7c271f9f-4d14-47b2-a334-3822bfc36ce4"
+                  },
+                  "Property": "SizeMaxCm",
+                  "Value": "88,112"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "7c271f9f-4d14-47b2-a334-3822bfc36ce4"
+                  },
+                  "Property": "SpawnRate",
+                  "Value": 29
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "f98a9d22-6be9-4baf-bb4b-566b1bc60914": "8097ccaa-3c1f-45d6-abb3-400195fa1432",
+              "7c271f9f-4d14-47b2-a334-3822bfc36ce4": "0c41e53b-1152-4a81-9f47-2f8a93ae3466"
+            }
+          },
+          {
+            "__guid": "76171c13-ac32-4b0d-b735-9c38ee9f0e77",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "63e89799-3781-436e-b6e3-751ddabd4412",
+              "Path": "vfx/fire/spells/masters/fire-wall-column.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Name",
+                  "Value": "Colonne 03 - haute"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Position",
+                  "Value": "-7.53006363,-59.0551147,5"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Rotation",
+                  "Value": "0.707106769,0,0.707106769,0"
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "f98a9d22-6be9-4baf-bb4b-566b1bc60914": "76171c13-ac32-4b0d-b735-9c38ee9f0e77",
+              "7c271f9f-4d14-47b2-a334-3822bfc36ce4": "2547d91a-55fc-41ba-8580-963391319eda"
+            }
+          },
+          {
+            "__guid": "4962c74f-2819-40a8-8321-936ce6a94801",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "63e89799-3781-436e-b6e3-751ddabd4412",
+              "Path": "vfx/fire/spells/masters/fire-wall-column.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Name",
+                  "Value": "Colonne 04 - haute"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Position",
+                  "Value": "5.99938107,-44.2913399,5"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Rotation",
+                  "Value": "0.707106769,0,0.707106769,0"
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "f98a9d22-6be9-4baf-bb4b-566b1bc60914": "4962c74f-2819-40a8-8321-936ce6a94801",
+              "7c271f9f-4d14-47b2-a334-3822bfc36ce4": "3794a71e-02da-41c3-ad14-182fbe784fe5"
+            }
+          },
+          {
+            "__guid": "3a2858b9-26b9-4647-83c9-cb8f49db9c31",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "63e89799-3781-436e-b6e3-751ddabd4412",
+              "Path": "vfx/fire/spells/masters/fire-wall-column.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Name",
+                  "Value": "Colonne 05 - basse"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Position",
+                  "Value": "-1.31774867,-29.5275574,5"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Rotation",
+                  "Value": "0.707106769,0,0.707106769,0"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "7c271f9f-4d14-47b2-a334-3822bfc36ce4"
+                  },
+                  "Property": "ForwardSpeedRangeCm",
+                  "Value": "205,320"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "7c271f9f-4d14-47b2-a334-3822bfc36ce4"
+                  },
+                  "Property": "LifetimeRangeSeconds",
+                  "Value": "0.25,0.389999986"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "7c271f9f-4d14-47b2-a334-3822bfc36ce4"
+                  },
+                  "Property": "SizeMaxCm",
+                  "Value": "88,112"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "7c271f9f-4d14-47b2-a334-3822bfc36ce4"
+                  },
+                  "Property": "SpawnRate",
+                  "Value": 29
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "f98a9d22-6be9-4baf-bb4b-566b1bc60914": "3a2858b9-26b9-4647-83c9-cb8f49db9c31",
+              "7c271f9f-4d14-47b2-a334-3822bfc36ce4": "03129ef2-fa05-4125-815a-1501430f11b0"
+            }
+          },
+          {
+            "__guid": "f03ba90b-2612-4b83-b60d-8259b727706e",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "63e89799-3781-436e-b6e3-751ddabd4412",
+              "Path": "vfx/fire/spells/masters/fire-wall-column.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Name",
+                  "Value": "Colonne 06 - haute"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Position",
+                  "Value": "-4.0559845,-14.7637815,5"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Rotation",
+                  "Value": "0.707106769,0,0.707106769,0"
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "f98a9d22-6be9-4baf-bb4b-566b1bc60914": "f03ba90b-2612-4b83-b60d-8259b727706e",
+              "7c271f9f-4d14-47b2-a334-3822bfc36ce4": "ed4109db-adac-4cde-84cb-0008bba884ac"
+            }
+          },
+          {
+            "__guid": "bce5214b-bddf-4204-ad41-818e5570558f",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "63e89799-3781-436e-b6e3-751ddabd4412",
+              "Path": "vfx/fire/spells/masters/fire-wall-column.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Name",
+                  "Value": "Colonne 07 - haute"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Position",
+                  "Value": "7.29945993,0,5"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Rotation",
+                  "Value": "0.707106769,0,0.707106769,0"
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "f98a9d22-6be9-4baf-bb4b-566b1bc60914": "bce5214b-bddf-4204-ad41-818e5570558f",
+              "7c271f9f-4d14-47b2-a334-3822bfc36ce4": "0507a130-c391-40d5-be30-350d184c3d50"
+            }
+          },
+          {
+            "__guid": "a378b58c-804f-4298-87ee-f7f62f50584a",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "63e89799-3781-436e-b6e3-751ddabd4412",
+              "Path": "vfx/fire/spells/masters/fire-wall-column.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Name",
+                  "Value": "Colonne 08 - basse"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Position",
+                  "Value": "-6.70917273,14.7637768,5"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Rotation",
+                  "Value": "0.707106769,0,0.707106769,0"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "7c271f9f-4d14-47b2-a334-3822bfc36ce4"
+                  },
+                  "Property": "ForwardSpeedRangeCm",
+                  "Value": "205,320"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "7c271f9f-4d14-47b2-a334-3822bfc36ce4"
+                  },
+                  "Property": "LifetimeRangeSeconds",
+                  "Value": "0.25,0.389999986"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "7c271f9f-4d14-47b2-a334-3822bfc36ce4"
+                  },
+                  "Property": "SizeMaxCm",
+                  "Value": "88,112"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "7c271f9f-4d14-47b2-a334-3822bfc36ce4"
+                  },
+                  "Property": "SpawnRate",
+                  "Value": 29
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "f98a9d22-6be9-4baf-bb4b-566b1bc60914": "a378b58c-804f-4298-87ee-f7f62f50584a",
+              "7c271f9f-4d14-47b2-a334-3822bfc36ce4": "ae2ecc50-1429-4503-a94e-08866429fdfa"
+            }
+          },
+          {
+            "__guid": "84ba9d8a-29a9-447d-af73-fbd9fe7ab953",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "63e89799-3781-436e-b6e3-751ddabd4412",
+              "Path": "vfx/fire/spells/masters/fire-wall-column.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Name",
+                  "Value": "Colonne 09 - haute"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Position",
+                  "Value": "2.59514189,29.5275631,5"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Rotation",
+                  "Value": "0.707106769,0,0.707106769,0"
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "f98a9d22-6be9-4baf-bb4b-566b1bc60914": "84ba9d8a-29a9-447d-af73-fbd9fe7ab953",
+              "7c271f9f-4d14-47b2-a334-3822bfc36ce4": "3c990675-2f32-4592-ba12-5951c9b36012"
+            }
+          },
+          {
+            "__guid": "98fb2a62-fcaa-42d6-bcc5-5ec27aecc257",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "63e89799-3781-436e-b6e3-751ddabd4412",
+              "Path": "vfx/fire/spells/masters/fire-wall-column.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Name",
+                  "Value": "Colonne 10 - haute"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Position",
+                  "Value": "2.88189101,44.2913399,5"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Rotation",
+                  "Value": "0.707106769,0,0.707106769,0"
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "f98a9d22-6be9-4baf-bb4b-566b1bc60914": "98fb2a62-fcaa-42d6-bcc5-5ec27aecc257",
+              "7c271f9f-4d14-47b2-a334-3822bfc36ce4": "4900a509-7642-41e4-950e-c51192478c86"
+            }
+          },
+          {
+            "__guid": "e9df2b69-535c-475e-9ac3-b3959b837e4c",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "63e89799-3781-436e-b6e3-751ddabd4412",
+              "Path": "vfx/fire/spells/masters/fire-wall-column.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Name",
+                  "Value": "Colonne 11 - basse"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Position",
+                  "Value": "-6.84531736,59.0551147,5"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Rotation",
+                  "Value": "0.707106769,0,0.707106769,0"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "7c271f9f-4d14-47b2-a334-3822bfc36ce4"
+                  },
+                  "Property": "ForwardSpeedRangeCm",
+                  "Value": "205,320"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "7c271f9f-4d14-47b2-a334-3822bfc36ce4"
+                  },
+                  "Property": "LifetimeRangeSeconds",
+                  "Value": "0.25,0.389999986"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "7c271f9f-4d14-47b2-a334-3822bfc36ce4"
+                  },
+                  "Property": "SizeMaxCm",
+                  "Value": "88,112"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "7c271f9f-4d14-47b2-a334-3822bfc36ce4"
+                  },
+                  "Property": "SpawnRate",
+                  "Value": 29
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "f98a9d22-6be9-4baf-bb4b-566b1bc60914": "e9df2b69-535c-475e-9ac3-b3959b837e4c",
+              "7c271f9f-4d14-47b2-a334-3822bfc36ce4": "61a306c7-f9af-4780-a8fe-b42a08e6d7bb"
+            }
+          },
+          {
+            "__guid": "1ab6085f-e02a-4d01-8ea1-61eddb07c22e",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "63e89799-3781-436e-b6e3-751ddabd4412",
+              "Path": "vfx/fire/spells/masters/fire-wall-column.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Name",
+                  "Value": "Colonne 12 - haute"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Position",
+                  "Value": "7.21349716,73.8189011,5"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Rotation",
+                  "Value": "0.707106769,0,0.707106769,0"
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "f98a9d22-6be9-4baf-bb4b-566b1bc60914": "1ab6085f-e02a-4d01-8ea1-61eddb07c22e",
+              "7c271f9f-4d14-47b2-a334-3822bfc36ce4": "6f2e63cf-289c-4e65-980d-538206552ed4"
+            }
+          },
+          {
+            "__guid": "4433b8a5-81d1-41ea-824d-113ebb4f7cc1",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "63e89799-3781-436e-b6e3-751ddabd4412",
+              "Path": "vfx/fire/spells/masters/fire-wall-column.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Name",
+                  "Value": "Colonne 13 - haute"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Position",
+                  "Value": "-3.79306054,88.5826797,5"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f98a9d22-6be9-4baf-bb4b-566b1bc60914"
+                  },
+                  "Property": "Rotation",
+                  "Value": "0.707106769,0,0.707106769,0"
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "f98a9d22-6be9-4baf-bb4b-566b1bc60914": "4433b8a5-81d1-41ea-824d-113ebb4f7cc1",
+              "7c271f9f-4d14-47b2-a334-3822bfc36ce4": "32661669-e12f-4ea1-83f8-2c3afc5dc580"
+            }
+          }
+        ]
+      },
+      {
+        "__guid": "f4c6cd9a-6b9e-49e5-aaa1-f61b24e650d8",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Franchissement",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Shura.SpellVfxPart",
+            "__guid": "128e48bc-8f16-4034-bf9f-82b44624e7e2",
+            "__enabled": true,
+            "Flags": 0,
+            "AssemblyScale": 0.55,
+            "Composition": "Impact de flammes sur le combattant touché.",
+            "Controls": 0,
+            "Duration": 0.31,
+            "Effect": null,
+            "Light": null,
+            "LightIntensity": 1,
+            "LightRadius": 1,
+            "NormalStrength": 0.49,
+            "OnComponentDestroy": null,
+            "OnComponentDisabled": null,
+            "OnComponentEnabled": null,
+            "OnComponentFixedUpdate": null,
+            "OnComponentStart": null,
+            "OnComponentUpdate": null,
+            "Opacity": 1,
+            "ParticleCount": 1,
+            "ParticleLifetime": 1,
+            "ParticleSize": 1,
+            "ParticleSpeed": 1,
+            "Phase": "Contact",
+            "Refraction": 1.13,
+            "Scale": 1,
+            "StrokeTint": "1,1,1,1",
+            "StrokeWidth": 1,
+            "Surface": null,
+            "UsesLayers": true
+          }
+        ],
+        "Children": [
+          {
+            "__guid": "7dfcf175-2312-4549-a114-af3da82b42f1",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "78ec6c41-4e04-44fc-b797-64877f94e6ec",
+              "Path": "vfx/fire/emitters/masters/impact-flame.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "dd4f3aba-8624-4c31-8426-d464cad6fb5b"
+                  },
+                  "Property": "Name",
+                  "Value": "Impact de flammes"
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "dd4f3aba-8624-4c31-8426-d464cad6fb5b": "7dfcf175-2312-4549-a114-af3da82b42f1",
+              "4377295e-1465-4dac-9092-983ec6456690": "b1c1cf01-9748-4a11-9860-fd617117fb18"
+            }
+          }
+        ]
+      }
+    ],
+    "__properties": {
+      "NetworkInterpolation": true,
+      "PhysicsMode": "Physics3D",
+      "TimeScale": 1,
+      "WantsSystemScene": true,
+      "Metadata": {},
+      "NavMesh": {
+        "Enabled": false,
+        "IncludeStaticBodies": true,
+        "IncludeKeyframedBodies": true,
+        "EditorAutoUpdate": false,
+        "AgentHeight": 64,
+        "AgentRadius": 16,
+        "AgentStepSize": 18,
+        "AgentMaxSlope": 40,
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "nonav",
+        "IncludedBodies": "",
+        "DeferGeneration": false,
+        "CustomBounds": false
+      }
+    },
+    "__variables": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

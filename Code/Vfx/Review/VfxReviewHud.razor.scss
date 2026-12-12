@@ -9,6 +9,19 @@ VfxReviewHud {
 	font-family: Roboto;
 	color: #f3f5f4;
 
+	&.show-spell {
+		padding: 0;
+		background-color: #111918;
+	}
+
+	.spell-viewport {
+		width: 100%;
+		flex-grow: 1;
+		flex-shrink: 1;
+		min-height: 0;
+		pointer-events: none;
+	}
+
 	.review {
 		pointer-events: all;
 		width: 690px;
@@ -22,6 +35,7 @@ VfxReviewHud {
 	}
 
 	.review.overview-controls { width: 590px; }
+	.review.spell-controls { margin: 9px 16px 13px; flex-shrink: 0; }
 
 	.header {
 		justify-content: space-between;
@@ -35,6 +49,8 @@ VfxReviewHud {
 	.elements, .views { align-items: center; flex-wrap: wrap; gap: 6px; }
 	.effects { align-items: center; flex-wrap: wrap; gap: 6px; }
 	.emitters { padding-top: 6px; border-top: 1px solid #53615b; }
+	.spell-layers { flex-wrap: nowrap; overflow-x: scroll; }
+	.spell-layers button { flex-shrink: 0; font-size: 13px; white-space: nowrap; }
 	.controls { align-items: center; flex-wrap: wrap; gap: 6px; }
 	.speeds { margin-left: auto; gap: 4px; }
 

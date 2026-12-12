@@ -12,7 +12,7 @@
                     {
                         _class = "RenderMeshFile"
                         name = "ubnhbetfa_LOD0_TIER2_000"
-                        filename = "meshes/environment/architecture/railings/japanese_bridge_railing_ubnhbetfa/japanese_bridge_railing_ubnhbetfa.fbx"
+                        filename = "models/environment/architecture/railings/japanese_bridge_railing_ubnhbetfa/japanese_bridge_railing_ubnhbetfa.fbx"
                         import_scale = 0.393700787
                     },
                 ]

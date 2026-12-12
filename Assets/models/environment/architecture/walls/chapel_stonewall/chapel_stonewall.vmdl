@@ -12,7 +12,7 @@
                     {
                         _class = "RenderMeshFile"
                         name = "scbcc_LOD0_TIER2_000"
-                        filename = "meshes/environment/architecture/walls/chapel_stonewall/chapel_stonewall.fbx"
+                        filename = "models/environment/architecture/walls/chapel_stonewall/chapel_stonewall.fbx"
                         import_scale = 0.393700787
                     },
                 ]

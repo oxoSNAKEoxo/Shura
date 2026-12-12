@@ -7,12 +7,6 @@ public sealed class TechniqueLoadout : Component
 	internal const int SlotCount = 5;
 	internal const int EmptySlot = -1;
 	internal const int MenuPageSize = 9;
-	private static readonly int[] DefaultLoadout =
-	[
-		(int)TechniqueId.Projectile, (int)TechniqueId.Frontal, (int)TechniqueId.Dash,
-		(int)TechniqueId.Parry, (int)TechniqueId.PushExplosion
-	];
-
 	[Sync( SyncFlags.FromHost )]
 	private NetList<int> Equipped { get; set; } = new();
 
@@ -24,9 +18,9 @@ public sealed class TechniqueLoadout : Component
 
 	internal void InitializeLoadout( int[] previous )
 	{
-		var techniques = previous ?? DefaultLoadout;
 		for ( var slot = 0; slot < SlotCount; slot++ )
-			Equipped.Add( slot < techniques.Length ? techniques[slot] : EmptySlot );
+			Equipped.Add( previous is null ? (int)TechniqueCatalog.BuildPresets[0].Techniques[slot] :
+				slot < previous.Length ? previous[slot] : EmptySlot );
 	}
 
 	internal int TechniqueAt( int slot ) => slot < Equipped.Count ? Equipped[slot] : EmptySlot;

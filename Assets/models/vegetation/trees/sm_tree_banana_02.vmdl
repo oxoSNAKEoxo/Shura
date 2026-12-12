@@ -12,7 +12,7 @@
 					{
 						_class = "RenderMeshFile"
 						name = "SM_Tree_Banana_02_LOD0"
-						filename = "meshes/vegetation/trees/SM_Tree_Banana_02.FBX"
+						filename = "models/vegetation/trees/sm_tree_banana_02.fbx"
 						import_scale = 0.39370078740157477
 						import_filter =
 						{

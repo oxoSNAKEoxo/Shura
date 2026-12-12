@@ -1,0 +1,411 @@
+{
+  "RootObject": {
+    "__guid": "2897b27f-7cef-40ce-8274-9ffd65acee64",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "water-surge",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [],
+    "Children": [
+      {
+        "__guid": "5f0acbad-12fd-4d1d-88b0-57169a329426",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Front et retombée",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Shura.SpellVfxPart",
+            "__guid": "d2885246-c946-49b9-9673-ada40f06e600",
+            "__enabled": true,
+            "Flags": 0,
+            "AssemblyScale": 1,
+            "Composition": "Surface basse, crête et gouttes en tête de vague. La même surface s’aplatit en fin d’effet.",
+            "Controls": 0,
+            "Duration": 0.31,
+            "Effect": null,
+            "Light": null,
+            "LightIntensity": 1,
+            "LightRadius": 1,
+            "NormalStrength": 0.49,
+            "OnComponentDestroy": null,
+            "OnComponentDisabled": null,
+            "OnComponentEnabled": null,
+            "OnComponentFixedUpdate": null,
+            "OnComponentStart": null,
+            "OnComponentUpdate": null,
+            "Opacity": 1,
+            "ParticleCount": 1,
+            "ParticleLifetime": 1,
+            "ParticleSize": 1,
+            "ParticleSpeed": 1,
+            "Phase": "Main",
+            "Refraction": 1.13,
+            "Scale": 1,
+            "StrokeTint": "1,1,1,1",
+            "StrokeWidth": 1,
+            "Surface": null,
+            "UsesLayers": true
+          }
+        ],
+        "Children": [
+          {
+            "__guid": "df65ff60-4610-4df2-a340-086f18cbfdc0",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "598c43d7-dd01-4a49-846d-e13c7d7bedbd",
+              "Path": "vfx/shared/spells/masters/spell-surface.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "1cf138be-b50a-4566-9aa0-59868fcdf034"
+                  },
+                  "Property": "Name",
+                  "Value": "Surface d’eau"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "c153039d-726f-4500-a683-74c101cbb550"
+                  },
+                  "Property": "NormalStrength",
+                  "Value": 0.48
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "c153039d-726f-4500-a683-74c101cbb550"
+                  },
+                  "Property": "Opacity",
+                  "Value": 0.43
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "c153039d-726f-4500-a683-74c101cbb550"
+                  },
+                  "Property": "Refraction",
+                  "Value": 1.09
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "c153039d-726f-4500-a683-74c101cbb550"
+                  },
+                  "Property": "Water",
+                  "Value": true
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "8ce43c40-4e28-403d-99ad-b3592c2e15da"
+                  },
+                  "Property": "MaterialOverride",
+                  "Value": {
+                    "Id": "5b9125a1-3d22-4cc5-8ba8-4851ae8272cd",
+                    "Path": "vfx/water/materials/water-projectile.vmat"
+                  }
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "1cf138be-b50a-4566-9aa0-59868fcdf034": "df65ff60-4610-4df2-a340-086f18cbfdc0",
+              "c153039d-726f-4500-a683-74c101cbb550": "b53574dc-2e79-411b-8c5a-94882e75dab2",
+              "8ce43c40-4e28-403d-99ad-b3592c2e15da": "097e23ff-0581-44ad-a42a-ecc1aecbecbf"
+            }
+          },
+          {
+            "__guid": "991a02a7-67ac-4136-a010-8b3cc145115a",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "0a70f986-040a-4f2b-b7fc-aa33eadb7533",
+              "Path": "vfx/water/emitters/masters/water-drop.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "bfef9182-31a4-4671-8e54-229f89172142"
+                  },
+                  "Property": "Name",
+                  "Value": "Écume et gouttes"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "369647f5-9ae6-43bc-aa7d-d8261925132f"
+                  },
+                  "Property": "BurstCount",
+                  "Value": 0
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "369647f5-9ae6-43bc-aa7d-d8261925132f"
+                  },
+                  "Property": "ConeAngle",
+                  "Value": 110
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "369647f5-9ae6-43bc-aa7d-d8261925132f"
+                  },
+                  "Property": "Continuous",
+                  "Value": true
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "369647f5-9ae6-43bc-aa7d-d8261925132f"
+                  },
+                  "Property": "GravityCm",
+                  "Value": -270
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "369647f5-9ae6-43bc-aa7d-d8261925132f"
+                  },
+                  "Property": "Lifetime",
+                  "Value": 0.27
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "369647f5-9ae6-43bc-aa7d-d8261925132f"
+                  },
+                  "Property": "SizeMaxCm",
+                  "Value": "17,23"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "369647f5-9ae6-43bc-aa7d-d8261925132f"
+                  },
+                  "Property": "SizeMinCm",
+                  "Value": "9,13"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "369647f5-9ae6-43bc-aa7d-d8261925132f"
+                  },
+                  "Property": "SpawnBoxSizeCm",
+                  "Value": "18,300,6"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "369647f5-9ae6-43bc-aa7d-d8261925132f"
+                  },
+                  "Property": "SpawnRate",
+                  "Value": 96
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "369647f5-9ae6-43bc-aa7d-d8261925132f"
+                  },
+                  "Property": "SpeedRangeCm",
+                  "Value": "35,110"
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "bfef9182-31a4-4671-8e54-229f89172142": "991a02a7-67ac-4136-a010-8b3cc145115a",
+              "369647f5-9ae6-43bc-aa7d-d8261925132f": "4d632f05-125e-4bf4-825a-d65b04b86692"
+            }
+          },
+          {
+            "__guid": "6a459e72-3b8e-4a3f-ad39-a8706fcfa849",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Crête"
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "6a459e72-3b8e-4a3f-ad39-a8706fcfa849",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "8846c145-7da5-4aa7-80d8-5eaa1c535fce",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "ccd2ccc7-0912-405c-a6ac-540229c38944"
+            }
+          },
+          {
+            "__guid": "e6b9f0db-4e8e-4ba1-b487-f86306ec0774",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Écume"
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "e6b9f0db-4e8e-4ba1-b487-f86306ec0774",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "ddd41c8f-bcba-4f2f-993d-24d4e77e32cd",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "a7c8e6a6-13f3-48f2-b6c5-f215c90b4531"
+            }
+          }
+        ]
+      },
+      {
+        "__guid": "79ec4ac2-74f1-4020-a481-ac0ced22b3f8",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Éclaboussure de touche",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Shura.SpellVfxPart",
+            "__guid": "616b35c7-4b84-42c0-908c-d16c785f5cd0",
+            "__enabled": true,
+            "Flags": 0,
+            "AssemblyScale": 1,
+            "Composition": "Projection d’eau au contact de la vague.",
+            "Controls": 0,
+            "Duration": 0.31,
+            "Effect": null,
+            "Light": null,
+            "LightIntensity": 1,
+            "LightRadius": 1,
+            "NormalStrength": 0.49,
+            "OnComponentDestroy": null,
+            "OnComponentDisabled": null,
+            "OnComponentEnabled": null,
+            "OnComponentFixedUpdate": null,
+            "OnComponentStart": null,
+            "OnComponentUpdate": null,
+            "Opacity": 1,
+            "ParticleCount": 1,
+            "ParticleLifetime": 1,
+            "ParticleSize": 1,
+            "ParticleSpeed": 1,
+            "Phase": "Contact",
+            "Refraction": 1.13,
+            "Scale": 1,
+            "StrokeTint": "1,1,1,1",
+            "StrokeWidth": 1,
+            "Surface": null,
+            "UsesLayers": true
+          }
+        ],
+        "Children": [
+          {
+            "__guid": "3945930c-b909-4600-b83a-52b5b7fc5eb2",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "30ea945e-4ac9-4683-ab85-9ca35dc24228",
+              "Path": "vfx/water/emitters/masters/water-splash.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "6ae2c069-1d8d-4b52-8cdd-6724941b09b3"
+                  },
+                  "Property": "Name",
+                  "Value": "Éclaboussure"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3e0b2c76-6d88-4ed9-8d93-001c20bb4873"
+                  },
+                  "Property": "CameraOffsetCm",
+                  "Value": 0
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3e0b2c76-6d88-4ed9-8d93-001c20bb4873"
+                  },
+                  "Property": "ConeAngle",
+                  "Value": 120
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "6ae2c069-1d8d-4b52-8cdd-6724941b09b3": "3945930c-b909-4600-b83a-52b5b7fc5eb2",
+              "3e0b2c76-6d88-4ed9-8d93-001c20bb4873": "632c0cd7-4a5d-449a-8287-511c5c3aa75c"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

@@ -9,6 +9,7 @@ public sealed class VfxReviewElement : Component
 	[Property, Hide] public string ElementFolder { get; set; }
 	/// <summary>Prefabs d’effets disponibles dans la revue de cet élément.</summary>
 	[Property] public List<PrefabFile> Effects { get; set; } = [];
+	[Property] public List<PrefabFile> ProjectileVariants { get; set; } = [];
 	/// <summary>Matériaux autonomes présentés sur les sphères de la vue d’ensemble.</summary>
 	[Property] public List<Material> SurfaceMaterials { get; set; } = [];
 

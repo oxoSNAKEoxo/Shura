@@ -19,6 +19,7 @@ public sealed class CombatProjectile : Component
 	[Sync] private float ChargeProgress { get; set; }
 	[Sync] private bool Slows { get; set; }
 	[Sync] private bool Reflected { get; set; }
+	[Sync] private string VisualPrefabPath { get; set; }
 	[Property, Sync] private TechniqueId Technique { get; set; } = TechniqueId.Projectile;
 	private TechniqueDefinition Definition => TechniqueCatalog.Get( Technique );
 	private ProjectileProfile Profile => Definition.Projectile;
@@ -48,6 +49,8 @@ public sealed class CombatProjectile : Component
 		var projectile = obj.Components.Create<CombatProjectile>();
 		projectile._caster = caster;
 		projectile.Technique = technique;
+		if ( technique == TechniqueId.WaterJet )
+			projectile.VisualPrefabPath = caster.Components.Get<TechniqueCaster>()?.WaterJetVisual?.ResourcePath;
 		var profile = projectile.Profile;
 		var launch = launchOverride ?? profile.Launch;
 		projectile._aimPoint = aimPoint;
@@ -99,7 +102,7 @@ public sealed class CombatProjectile : Component
 		_audio?.MoveSource( WorldPosition );
 		if ( HasPhaseEffects )
 		{
-			_vfx ??= new ProjectileVfx( Scene, Profile.Visuals, Profile.Explosion?.Radius ?? 0f );
+			_vfx ??= new ProjectileVfx( Scene, Profile.Visuals, Profile.Explosion?.Radius ?? 0f, VisualPrefabPath );
 			_vfx.Update( Phase, WorldTransform, ChargeProgress, ImpactNormal );
 			return;
 		}
@@ -180,27 +183,29 @@ public sealed class CombatProjectile : Component
 			GameObject.Destroy();
 	}
 
-	private Vector3 MuzzleOrigin()
+	private Vector3 MuzzleOrigin() => MuzzleOrigin( _caster, Profile, _cameraForward, CollisionRadius );
+
+	internal static Vector3 MuzzleOrigin( PlayerController caster, ProjectileProfile profile, Vector3 forward, float collisionRadius )
 	{
-		if ( Profile.Muzzle == ProjectileMuzzle.Chest )
+		if ( profile.Muzzle == ProjectileMuzzle.Chest )
 		{
-			var chest = _caster.WorldPosition.WithZ( _caster.EyePosition.z - Profile.EyeDrop );
-			var forward = _cameraForward.WithZ( 0f ).Normal;
-			if ( forward.LengthSquared < 0.001f )
-				forward = Rotation.FromYaw( _caster.EyeAngles.yaw ).Forward;
-			var destination = chest + forward * Profile.ChestDistance;
-			var clearance = Scene.Trace.Sphere( CollisionRadius, chest, destination )
-				.IgnoreGameObjectHierarchy( _caster.GameObject ).Run();
+			var chest = caster.WorldPosition.WithZ( caster.EyePosition.z - profile.EyeDrop );
+			var flatForward = forward.WithZ( 0f ).Normal;
+			if ( flatForward.LengthSquared < 0.001f )
+				flatForward = Rotation.FromYaw( caster.EyeAngles.yaw ).Forward;
+			var destination = chest + flatForward * profile.ChestDistance;
+			var clearance = caster.Scene.Trace.Sphere( collisionRadius, chest, destination )
+				.IgnoreGameObjectHierarchy( caster.GameObject ).Run();
 			return clearance.StartedSolid ? chest : clearance.EndPosition;
 		}
 
-		if ( Profile.Muzzle == ProjectileMuzzle.Hand && _caster.GameObject.GetComponentsInChildren<SkinnedModelRenderer>()
+		if ( profile.Muzzle == ProjectileMuzzle.Hand && caster.GameObject.GetComponentsInChildren<SkinnedModelRenderer>()
 			.FirstOrDefault( renderer => renderer.Model is not null ) is { } body &&
-			body.TryGetBoneTransform( Profile.HandBone, out var hand ) )
+			body.TryGetBoneTransform( profile.HandBone, out var hand ) )
 		{
-			return hand.Position + _cameraForward * (CollisionRadius + Profile.HandClearance);
+			return hand.Position + forward * (collisionRadius + profile.HandClearance);
 		}
-		return _caster.EyeTransform.Position - Vector3.Up * Profile.EyeDrop;
+		return caster.EyeTransform.Position - Vector3.Up * profile.EyeDrop;
 	}
 
 	private Vector3 AimFrom( Vector3 muzzle )
@@ -302,8 +307,7 @@ public sealed class CombatProjectile : Component
 		if ( Profile.Explosion is { } blast && _caster.IsValid() )
 		{
 			TechniqueField.Spawn( Scene, _caster.GameObject, position,
-				Profile.UseLaunchDamageForExplosion ? blast with { Damage = _damage } : blast,
-				facing: blast.Appearance.AttachVisuals is not null ? ExplosionSurfaceRotation() : default );
+				Profile.UseLaunchDamageForExplosion ? blast with { Damage = _damage } : blast );
 		}
 		ImpactPosition = position;
 		Phase = phase;
@@ -313,15 +317,6 @@ public sealed class CombatProjectile : Component
 		if ( !HasPhaseEffects )
 			WorldScale = new Vector3( Profile.SimpleVisuals.ImpactScale );
 		_phaseEnds = Profile.ImpactLifetime;
-	}
-
-	private Rotation ExplosionSurfaceRotation()
-	{
-		var up = ImpactNormal;
-		var along = Vector3.Up - up * up.z;
-		if ( along.LengthSquared < 0.001f )
-			along = _direction.WithZ( 0f );
-		return Rotation.LookAt( along.LengthSquared > 0.001f ? along.Normal : Vector3.Forward, up );
 	}
 
 	[Rpc.Broadcast( NetFlags.HostOnly )]

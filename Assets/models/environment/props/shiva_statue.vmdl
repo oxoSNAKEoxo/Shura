@@ -12,7 +12,7 @@
                     {
                         _class = "RenderMeshFile"
                         name = "shiva_statue"
-                        filename = "meshes/environment/props/shiva_statue/shiva_statue.fbx"
+                        filename = "models/environment/props/shiva_statue.fbx"
                         import_scale = 0.003937007874015748
                     },
                 ]

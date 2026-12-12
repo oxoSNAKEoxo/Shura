@@ -71,7 +71,7 @@ public abstract class TimedVfxEmitter : VfxReviewEffect
 
 	internal override void RestartPreview()
 	{
-		_seed = Game.Random.Next();
+		_seed = NextPlaybackSeed();
 		ResetTimeline();
 	}
 

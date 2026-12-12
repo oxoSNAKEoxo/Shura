@@ -2,6 +2,16 @@ namespace Shura;
 
 public abstract class VfxReviewEffect : Component
 {
+	private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Scene, System.Random> PreviewRandom = new();
+
+	internal static void SeedPreview( Scene scene )
+	{
+		PreviewRandom.Remove( scene );
+		PreviewRandom.Add( scene, new System.Random( 417 ) );
+	}
+
+	protected int NextPlaybackSeed() => PreviewRandom.TryGetValue( Scene, out var random )
+		? random.Next() : Game.Random.Next();
 	/// <summary>Laisse VFX Review piloter l’horloge de l’effet. Désactiver pour laisser l’effet jouer automatiquement dans la scène.</summary>
 	[Property] public bool ManualPreview { get; set; }
 	/// <summary>Identifiant de la couche utilisée par la composition. Les émetteurs dédiés ont un identifiant par défaut.</summary>

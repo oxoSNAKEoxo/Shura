@@ -197,6 +197,7 @@
               "OnComponentFixedUpdate": null,
               "OnComponentStart": null,
               "OnComponentUpdate": null,
+              "ProjectileVariants": [],
               "SurfaceMaterials": [
                 {
                   "Id": "d632176c-7bae-461e-a1d1-5a1862329ba7",
@@ -262,6 +263,7 @@
               "OnComponentFixedUpdate": null,
               "OnComponentStart": null,
               "OnComponentUpdate": null,
+              "ProjectileVariants": [],
               "SurfaceMaterials": [
                 {
                   "Id": "a5a02b7b-68d5-42ae-9b69-5513a10d2289",
@@ -327,6 +329,9 @@
               "OnComponentFixedUpdate": null,
               "OnComponentStart": null,
               "OnComponentUpdate": null,
+              "ProjectileVariants": [
+                "vfx/water/spells/water-jet-double.prefab"
+              ],
               "SurfaceMaterials": [
                 {
                   "Id": "2d3ad0aa-a28a-450f-9805-58677efa69a8",
@@ -19909,14 +19914,14 @@
         "7e3ca3b2-5dd1-4582-9a72-17baf8ad4574": "4a03b03a-b3b0-4986-9ee1-faefaa010efc",
         "7b70e93e-81b0-4cfc-a022-31b6cf270fa1": "97e8fb35-0707-41ae-8cbe-9a8ac25dec54",
         "10765c8d-c9ec-4e72-a639-b515b904225c": "c5866405-4119-4fc2-a803-f204cb1e0a87",
-        "f5488b45-2b90-46f7-a7b7-397460e17126": "bb4b4a51-503e-4357-8fa9-e549eec9212a",
-        "554f695f-38f2-4572-8793-0c8513826b1d": "19ef2bb5-d3db-420a-bb8b-1776fda512c1",
         "24e57d0b-e1ce-464a-929f-c6de2d251446": "7a4931e3-4af1-483d-bdef-cfb247c930c8",
         "3e6f9883-c7a3-418c-bff1-6573e297f1fc": "dae97477-e42c-4c5e-a536-8c82efeae374",
         "a6f8bc6f-f0b4-46b9-a332-b6b38b877375": "aa3cb052-eeeb-462f-9031-34d504f0986f",
         "39b62b73-29e8-4a59-a135-244c99dbb996": "84712545-85e8-4327-8000-acf86b001164",
         "03d03d5f-1975-4a41-b3aa-e87767d2d454": "7665a922-672f-427c-814b-ece904b67beb",
-        "06cb7936-9cc0-49bd-b881-10f3963fefee": "088a66d9-b73a-42f3-abdf-5172d6981d22"
+        "06cb7936-9cc0-49bd-b881-10f3963fefee": "088a66d9-b73a-42f3-abdf-5172d6981d22",
+        "f5488b45-2b90-46f7-a7b7-397460e17126": "bb4b4a51-503e-4357-8fa9-e549eec9212a",
+        "554f695f-38f2-4572-8793-0c8513826b1d": "19ef2bb5-d3db-420a-bb8b-1776fda512c1"
       }
     }
   ],
@@ -19947,7 +19952,7 @@
     "GameObjectSystems": {
       "Sandbox.Clutter.ClutterGridSystem": {
         "Storage": {
-          "$blob": "64db792e-5935-8fbc-8cfa-050cd49fa7fd",
+          "$blob": "91eee243-c65c-8086-a4bb-6778a76b101e",
           "$refs": []
         }
       },

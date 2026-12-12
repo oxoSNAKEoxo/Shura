@@ -12,7 +12,7 @@
                     {
                         _class = "RenderMeshFile"
                         name = "sbuvk_LOD0_TIER2_000"
-                        filename = "meshes/environment/architecture/structures/chapel_structure/chapel_structure.fbx"
+                        filename = "models/environment/architecture/structures/chapel_structure/chapel_structure.fbx"
                         import_scale = 0.393700787
                     },
                 ]

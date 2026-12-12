@@ -18,6 +18,7 @@ public sealed partial class TechniqueActions : Component
 
 	private const float ChannelTolerance = 15f;
 	private Vector3 _channelOrigin;
+	private DragonBreath _dragonBreath;
 
 	internal bool CanReactivate( TechniqueId technique ) => (Recast & TechniqueCatalog.Get( technique ).Recast) != 0;
 
@@ -50,10 +51,13 @@ public sealed partial class TechniqueActions : Component
 
 	internal bool Interrupt()
 	{
-		var interrupted = _healUntil > 0f || _prisoner.IsValid() || _charge.IsValid();
+		var interrupted = _healUntil > 0f || _prisoner.IsValid() || _charge.IsValid() || _dragonBreath.IsValid();
 		_healUntil = 0f;
 		StopPrison();
 		CancelCharge();
+		if ( _dragonBreath.IsValid() )
+			_dragonBreath.GameObject.Destroy();
+		_dragonBreath = null;
 		return interrupted;
 	}
 
@@ -70,13 +74,14 @@ public sealed partial class TechniqueActions : Component
 		if ( Health.IsKnockedOut )
 		{
 			OnDamaged();
+			EndElementalDefense();
 			return;
 		}
 
 		TickDisguise();
 		var movedWhileChanneling = _channelOrigin.DistanceSquared( WorldPosition ) > ChannelTolerance * ChannelTolerance;
 		TickHealing( movedWhileChanneling );
-		TickPrison( movedWhileChanneling );
+		TickPrison();
 		TickCharge();
 		ExpirePlaced( _wireAnchor, TechniqueId.Tripwire );
 		ExpirePlaced( _mark, TechniqueId.RecallMark );
@@ -87,7 +92,10 @@ public sealed partial class TechniqueActions : Component
 	protected override void OnDestroy()
 	{
 		if ( Networking.IsHost )
-			StopPrison();
+		{
+			StopPrison( showRelease: false );
+			EndElementalDefense();
+		}
 	}
 
 	private void Report( string text, CombatFeedbackKind kind ) => Feedback?.Report( text, kind );

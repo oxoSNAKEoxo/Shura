@@ -12,7 +12,7 @@
                     {
                         _class = "RenderMeshFile"
                         name = "vfoifek_LOD2_TIER2"
-                        filename = "meshes/environment/props/urban_japanese_park_log_wood_weathered/urban_japanese_park_log_wood_weathered.fbx"
+                        filename = "models/environment/props/urban_japanese_park_log_wood_weathered/urban_japanese_park_log_wood_weathered.fbx"
                         import_scale = 0.393700787
                     },
                 ]

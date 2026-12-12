@@ -266,7 +266,7 @@ public sealed class CascadeFireballEmitter : VfxReviewEffect
 
 	internal override void RestartPreview()
 	{
-		_seed = Game.Random.Next();
+		_seed = NextPlaybackSeed();
 		_previewMaterialStart = Time.Now;
 		ResetTimeline();
 	}

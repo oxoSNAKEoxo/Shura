@@ -1,0 +1,316 @@
+{
+  "RootObject": {
+    "__guid": "82c972c6-ff4b-4fd6-a374-83c0cd3acc40",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "water-prison",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [],
+    "Children": [
+      {
+        "__guid": "ba720268-f51d-4c14-8e41-64696dd4fc5d",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Fermeture et maintien",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Shura.SpellVfxPart",
+            "__guid": "c18590fc-0828-48a3-9baa-021eaeefea8c",
+            "__enabled": true,
+            "Flags": 0,
+            "AssemblyScale": 1,
+            "Composition": "Surface sphérique, anneau de fermeture et courants animés.",
+            "Controls": 0,
+            "Duration": 0.31,
+            "Effect": null,
+            "Light": null,
+            "LightIntensity": 1,
+            "LightRadius": 1,
+            "NormalStrength": 0.49,
+            "OnComponentDestroy": null,
+            "OnComponentDisabled": null,
+            "OnComponentEnabled": null,
+            "OnComponentFixedUpdate": null,
+            "OnComponentStart": null,
+            "OnComponentUpdate": null,
+            "Opacity": 1,
+            "ParticleCount": 1,
+            "ParticleLifetime": 1,
+            "ParticleSize": 1,
+            "ParticleSpeed": 1,
+            "Phase": "Main",
+            "Refraction": 1.13,
+            "Scale": 1,
+            "StrokeTint": "1,1,1,1",
+            "StrokeWidth": 1,
+            "Surface": null,
+            "UsesLayers": true
+          }
+        ],
+        "Children": [
+          {
+            "__guid": "b0b11cad-d539-4a2a-86be-99469c3813ea",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "598c43d7-dd01-4a49-846d-e13c7d7bedbd",
+              "Path": "vfx/shared/spells/masters/spell-surface.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "1cf138be-b50a-4566-9aa0-59868fcdf034"
+                  },
+                  "Property": "Name",
+                  "Value": "Surface d’eau"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "c153039d-726f-4500-a683-74c101cbb550"
+                  },
+                  "Property": "Opacity",
+                  "Value": 0.48
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "c153039d-726f-4500-a683-74c101cbb550"
+                  },
+                  "Property": "Water",
+                  "Value": true
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "8ce43c40-4e28-403d-99ad-b3592c2e15da"
+                  },
+                  "Property": "MaterialOverride",
+                  "Value": {
+                    "Id": "2d3ad0aa-a28a-450f-9805-58677efa69a8",
+                    "Path": "vfx/water/materials/water.vmat"
+                  }
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "1cf138be-b50a-4566-9aa0-59868fcdf034": "b0b11cad-d539-4a2a-86be-99469c3813ea",
+              "c153039d-726f-4500-a683-74c101cbb550": "7387a639-4133-4c5f-a171-965ac8e0a7e8",
+              "8ce43c40-4e28-403d-99ad-b3592c2e15da": "db420499-28cf-4da7-bcf6-5f96a284830b"
+            }
+          },
+          {
+            "__guid": "2df000b7-39cf-4a73-aa53-ee54f945347b",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Courant inférieur"
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "2df000b7-39cf-4a73-aa53-ee54f945347b",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "4bde8e42-3937-4ce3-b3e0-0594b3314424",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "7bbefcb2-ecaf-4206-9894-6e205bde2f6d"
+            }
+          },
+          {
+            "__guid": "76ff4e19-3421-4c50-9a95-1b4ac9d5088f",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Courant médian"
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "76ff4e19-3421-4c50-9a95-1b4ac9d5088f",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "47688807-c34e-4637-8e16-ddc2e1e6440e",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "9aeaa5fa-4f71-4e4a-b719-12427d929151"
+            }
+          },
+          {
+            "__guid": "182dbecb-e1d4-4708-88b7-ff60ec7ce83f",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Courant supérieur"
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "182dbecb-e1d4-4708-88b7-ff60ec7ce83f",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "5e4e0b62-6736-464a-8d2f-f24a9ae33a59",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "d4966bf7-5525-4768-ade5-17d7217ce398"
+            }
+          }
+        ]
+      },
+      {
+        "__guid": "16cc5f89-d615-435c-b309-5ff0d37ce64d",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Libération",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Shura.SpellVfxPart",
+            "__guid": "8c0b4058-77b4-4962-b7f8-b8257e478ee3",
+            "__enabled": true,
+            "Flags": 0,
+            "AssemblyScale": 1,
+            "Composition": "Éclaboussure au pied de la cible au relâchement.",
+            "Controls": 0,
+            "Duration": 0.31,
+            "Effect": null,
+            "Light": null,
+            "LightIntensity": 1,
+            "LightRadius": 1,
+            "NormalStrength": 0.49,
+            "OnComponentDestroy": null,
+            "OnComponentDisabled": null,
+            "OnComponentEnabled": null,
+            "OnComponentFixedUpdate": null,
+            "OnComponentStart": null,
+            "OnComponentUpdate": null,
+            "Opacity": 1,
+            "ParticleCount": 1,
+            "ParticleLifetime": 1,
+            "ParticleSize": 1,
+            "ParticleSpeed": 1,
+            "Phase": "Release",
+            "Refraction": 1.13,
+            "Scale": 1,
+            "StrokeTint": "1,1,1,1",
+            "StrokeWidth": 1,
+            "Surface": null,
+            "UsesLayers": true
+          }
+        ],
+        "Children": [
+          {
+            "__guid": "e379235e-9457-4234-8b3c-47764e86bae1",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "30ea945e-4ac9-4683-ab85-9ca35dc24228",
+              "Path": "vfx/water/emitters/masters/water-splash.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "6ae2c069-1d8d-4b52-8cdd-6724941b09b3"
+                  },
+                  "Property": "Name",
+                  "Value": "Éclaboussure"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3e0b2c76-6d88-4ed9-8d93-001c20bb4873"
+                  },
+                  "Property": "CameraOffsetCm",
+                  "Value": 0
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3e0b2c76-6d88-4ed9-8d93-001c20bb4873"
+                  },
+                  "Property": "ConeAngle",
+                  "Value": 120
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "6ae2c069-1d8d-4b52-8cdd-6724941b09b3": "e379235e-9457-4234-8b3c-47764e86bae1",
+              "3e0b2c76-6d88-4ed9-8d93-001c20bb4873": "953906f3-9c47-4680-bbd8-292d08db338b"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

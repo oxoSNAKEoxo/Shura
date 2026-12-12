@@ -1,0 +1,28 @@
+namespace Shura;
+
+internal static partial class TechniqueDefinitions
+{
+	[SkipHotload] internal static readonly ElementalZoneProfile WaterSurgeZone = new( TechniqueId.WaterSurge, SpellElement.Water, new Vector3( 48f, 300f, 80f ), 0.85f, Damage: 12 )
+	{
+		Speed = 315f,
+		Push = new Knockback( 370f, 55f )
+	};
+
+	[SkipHotload]
+	internal static readonly TechniqueDefinition WaterSurge = new(
+		"Vague de ressac", "Lame basse qui avance et repousse les cibles", "Devant le lanceur", 5f,
+		cast =>
+		{
+			var start = cast.Position + cast.FlatForward * 36f;
+			var obstacle = cast.Caster.TraceTerrain( cast.Position + Vector3.Up * 12f, start + Vector3.Up * 12f );
+			var floor = cast.Caster.TraceTerrain( start + Vector3.Up * 26f, start - Vector3.Up * 34f );
+			if ( obstacle.Hit || obstacle.StartedSolid || !floor.Hit || floor.Normal.z < GroundTargeting.Standard.MinimumNormalZ )
+				return false;
+
+			ElementalZone.Place( cast.Caster, floor.EndPosition, cast.AimFacing, WaterSurgeZone );
+			return true;
+		} )
+	{
+		VisualPrefab = "vfx/water/spells/water-surge.prefab"
+	};
+}

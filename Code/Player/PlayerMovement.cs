@@ -72,6 +72,15 @@ public sealed partial class PlayerMovement : Component, PlayerController.IEvents
 	{
 		if ( IsProxy )
 			return;
+		if ( Components.Get<CombatStatusEffects>()?.IsStunned == true )
+		{
+			CancelDash();
+			if ( _travelSpeed > 0f )
+				EndTravel( false );
+			_controller.WishVelocity = Vector3.Zero;
+			_controller.Body.Velocity = Vector3.Up * _controller.Body.Velocity.z;
+			return;
+		}
 		if ( _travelSpeed > 0f )
 		{
 			AdvanceTechniqueTravel();

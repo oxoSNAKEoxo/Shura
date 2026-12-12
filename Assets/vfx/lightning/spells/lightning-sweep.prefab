@@ -1,0 +1,563 @@
+{
+  "RootObject": {
+    "__guid": "144d61e8-110f-46f2-8719-4c43b3729cef",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "lightning-sweep",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [],
+    "Children": [
+      {
+        "__guid": "676284e9-5520-4c47-ad58-83efdd6afb27",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Charge du bras",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Shura.SpellVfxPart",
+            "__guid": "ea0d6ca8-07a4-4049-b461-2257a56f5342",
+            "__enabled": true,
+            "Flags": 0,
+            "AssemblyScale": 1,
+            "Composition": "Arc qui s’enroule et se resserre autour du bras.",
+            "Controls": 0,
+            "Duration": 0.31,
+            "Effect": null,
+            "Light": null,
+            "LightIntensity": 1,
+            "LightRadius": 1,
+            "NormalStrength": 0.49,
+            "OnComponentDestroy": null,
+            "OnComponentDisabled": null,
+            "OnComponentEnabled": null,
+            "OnComponentFixedUpdate": null,
+            "OnComponentStart": null,
+            "OnComponentUpdate": null,
+            "Opacity": 1,
+            "ParticleCount": 1,
+            "ParticleLifetime": 1,
+            "ParticleSize": 1,
+            "ParticleSpeed": 1,
+            "Phase": "Charge",
+            "Refraction": 1.13,
+            "Scale": 1,
+            "StrokeTint": "1,1,1,1",
+            "StrokeWidth": 1,
+            "Surface": null,
+            "UsesLayers": true
+          }
+        ],
+        "Children": [
+          {
+            "__guid": "9da6db50-bd83-4a50-bc1a-2ae82693a2c0",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Arc du bras"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "WidthScale",
+                  "Value": 0.7
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Opaque",
+                  "Value": false
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Additive",
+                  "Value": false
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "9da6db50-bd83-4a50-bc1a-2ae82693a2c0",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "d8e19448-e497-4bce-aab8-bf8b8a021b25",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "6f87e21b-4afd-425d-896d-eba69aca30c6"
+            }
+          }
+        ]
+      },
+      {
+        "__guid": "1e175bc6-8226-421e-99e1-46eb9b27dc6a",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Croissant",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Shura.SpellVfxPart",
+            "__guid": "48d44bff-e958-4439-9131-52ded9a1d27d",
+            "__enabled": true,
+            "Flags": 0,
+            "AssemblyScale": 1,
+            "Composition": "Ruban Lightning entraîné le long de la portée de frappe, souligné par un filament fin.",
+            "Controls": 0,
+            "Duration": 0.31,
+            "Effect": null,
+            "Light": null,
+            "LightIntensity": 1,
+            "LightRadius": 1,
+            "NormalStrength": 0.49,
+            "OnComponentDestroy": null,
+            "OnComponentDisabled": null,
+            "OnComponentEnabled": null,
+            "OnComponentFixedUpdate": null,
+            "OnComponentStart": null,
+            "OnComponentUpdate": null,
+            "Opacity": 1,
+            "ParticleCount": 1,
+            "ParticleLifetime": 1,
+            "ParticleSize": 1,
+            "ParticleSpeed": 1,
+            "Phase": "Main",
+            "Refraction": 1.13,
+            "Scale": 1,
+            "StrokeTint": "1,1,1,1",
+            "StrokeWidth": 1,
+            "Surface": null,
+            "UsesLayers": true
+          }
+        ],
+        "Children": [
+          {
+            "__guid": "1f049614-b37a-4c74-b101-ad2dbca0004c",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Croissant"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "WidthScale",
+                  "Value": 0.42
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Opaque",
+                  "Value": false
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Additive",
+                  "Value": false
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "1f049614-b37a-4c74-b101-ad2dbca0004c",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "7448f3de-9ebc-4b0c-846b-2e69f5f3c277",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "a018deb8-9e03-48bd-a7b0-6ec7769f9e29"
+            }
+          },
+          {
+            "__guid": "da0af914-9008-499b-8a34-dc0297c819d6",
+            "__version": 2,
+            "__Prefab": "vfx/lightning/emitters/masters/slash-ribbon.prefab",
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "71c9e736-3fb8-4526-9126-3b56cd229554"
+                  },
+                  "Property": "Name",
+                  "Value": "Ruban du balayage"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cc8e1564-8637-4797-8324-bc919510ba66"
+                  },
+                  "Property": "Brightness",
+                  "Value": 3.4
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cc8e1564-8637-4797-8324-bc919510ba66"
+                  },
+                  "Property": "Continuous",
+                  "Value": false
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cc8e1564-8637-4797-8324-bc919510ba66"
+                  },
+                  "Property": "EmissionDuration",
+                  "Value": 0.16
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cc8e1564-8637-4797-8324-bc919510ba66"
+                  },
+                  "Property": "EndpointCm",
+                  "Value": "0,0,0"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cc8e1564-8637-4797-8324-bc919510ba66"
+                  },
+                  "Property": "Lifetime",
+                  "Value": 0.155
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cc8e1564-8637-4797-8324-bc919510ba66"
+                  },
+                  "Property": "SpawnRate",
+                  "Value": 135
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cc8e1564-8637-4797-8324-bc919510ba66"
+                  },
+                  "Property": "WidthCm",
+                  "Value": 46
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "71c9e736-3fb8-4526-9126-3b56cd229554": "da0af914-9008-499b-8a34-dc0297c819d6",
+              "cc8e1564-8637-4797-8324-bc919510ba66": "e2e1ae2c-c99c-4530-9b5a-72e9a8a4d09e"
+            }
+          }
+        ]
+      },
+      {
+        "__guid": "71c8665d-a56b-4adc-8a78-017396748126",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Étincelle de touche",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Shura.SpellVfxPart",
+            "__guid": "ef589305-7dad-4e15-b15a-87c38d4732c1",
+            "__enabled": true,
+            "Flags": 0,
+            "AssemblyScale": 1,
+            "Composition": "Petits arcs et étincelles rapides au contact, en complément du ruban.",
+            "Controls": 0,
+            "Duration": 0.31,
+            "Effect": null,
+            "Light": null,
+            "LightIntensity": 1,
+            "LightRadius": 1,
+            "NormalStrength": 0.49,
+            "OnComponentDestroy": null,
+            "OnComponentDisabled": null,
+            "OnComponentEnabled": null,
+            "OnComponentFixedUpdate": null,
+            "OnComponentStart": null,
+            "OnComponentUpdate": null,
+            "Opacity": 1,
+            "ParticleCount": 1,
+            "ParticleLifetime": 1,
+            "ParticleSize": 1,
+            "ParticleSpeed": 1,
+            "Phase": "Contact",
+            "Refraction": 1.13,
+            "Scale": 1,
+            "StrokeTint": "1,1,1,1",
+            "StrokeWidth": 1,
+            "Surface": null,
+            "UsesLayers": true
+          }
+        ],
+        "Children": [
+          {
+            "__guid": "a565419d-207b-4338-9ef5-1a383a100f09",
+            "__version": 2,
+            "__Prefab": "vfx/lightning/emitters/masters/bolt.prefab",
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "c1519c53-449f-41a2-833f-26bbcc60eb77"
+                  },
+                  "Property": "Name",
+                  "Value": "Petits arcs de frappe"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "Alpha",
+                  "Value": 6
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "Brightness",
+                  "Value": 2.5
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "BurstCount",
+                  "Value": 3
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "CameraOffsetCm",
+                  "Value": 5
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "Lifetime",
+                  "Value": "0.10,0.22"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "LocalSpace",
+                  "Value": false
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "RadiusCm",
+                  "Value": 22
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "SizeMaxCm",
+                  "Value": "74,74"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "SizeMinCm",
+                  "Value": "42,42"
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "c1519c53-449f-41a2-833f-26bbcc60eb77": "a565419d-207b-4338-9ef5-1a383a100f09",
+              "dd5c4161-44db-47cb-82dc-25f9a197477e": "617c81ac-3182-47a9-83af-3508757446a6"
+            }
+          },
+          {
+            "__guid": "ae5f2555-f833-4874-92e4-caf44fcd4662",
+            "__version": 2,
+            "__Prefab": "vfx/lightning/emitters/masters/spark.prefab",
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "69b18380-4ab5-4068-a792-5813ca4b260b"
+                  },
+                  "Property": "Name",
+                  "Value": "Étincelles de frappe"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "Alpha",
+                  "Value": 1
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "Brightness",
+                  "Value": 470
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "BurstCount",
+                  "Value": 15
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "Lifetime",
+                  "Value": "0.16,0.36"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "LocalSpace",
+                  "Value": false
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "RadiusCm",
+                  "Value": 9
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "SizeMaxCm",
+                  "Value": "2.2,2.2"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "SizeMinCm",
+                  "Value": "1.1,1.1"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "SpeedCm",
+                  "Value": 530
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "69b18380-4ab5-4068-a792-5813ca4b260b": "ae5f2555-f833-4874-92e4-caf44fcd4662",
+              "cb4e4aef-1973-49d6-b403-4cff7434e3fe": "c27df07f-5d9c-47db-93c1-5f5a770a3e54"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

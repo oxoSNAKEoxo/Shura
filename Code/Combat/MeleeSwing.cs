@@ -21,10 +21,11 @@ internal sealed record MeleeProfile( float Windup, float Reach, float HalfAngle,
 	internal bool HitsMultipleTargets { get; init; }
 	internal float RootDuration { get; init; }
 	internal bool PlayFrontalGesture { get; init; }
+	internal TechniqueId? LightningVisualTechnique { get; init; }
 	internal MeleeAppearance Appearance { get; init; } = MeleeAppearance.Standard;
 }
 
-public sealed class MeleeSwing : Component
+public sealed partial class MeleeSwing : Component
 {
 	private enum SwingPhase
 	{
@@ -46,6 +47,7 @@ public sealed class MeleeSwing : Component
 	[Property] private GameObject GestureActor { get; set; }
 	[Property] private float GestureWindup { get; set; }
 	[Property] private float GestureRecovery { get; set; }
+	[Property] private TechniqueId? LightningVisualTechnique { get; set; }
 
 	private PlayerController _attacker;
 	private MeleeProfile _profile;
@@ -56,8 +58,25 @@ public sealed class MeleeSwing : Component
 	private Vector3[] _localArc;
 	private SwingPhase? _renderedPhase;
 	private FrontalGesture _gesture;
+	private TimeSince _visualPhaseAge;
+	private (Color Outer, Color Inner) _lightningColors;
 
 	internal static void StartSwing( PlayerController attacker, Rotation facing, MeleeProfile profile )
+	{
+		var swing = Create( attacker, facing, profile );
+		swing._profile = profile;
+		swing.GameObject.NetworkSpawn( true, null );
+	}
+
+	internal static void Preview( PlayerController attacker, Rotation facing, MeleeProfile profile, bool striking )
+	{
+		var swing = Create( attacker, facing, profile );
+		if ( striking )
+			swing.Phase = SwingPhase.Missed;
+		ElementalSpellVfx.Activate( swing.GameObject, preview: true );
+	}
+
+	private static MeleeSwing Create( PlayerController attacker, Rotation facing, MeleeProfile profile )
 	{
 		var obj = attacker.Scene.CreateObject( false );
 		obj.Name = "Coup de mêlée d’essai";
@@ -66,9 +85,9 @@ public sealed class MeleeSwing : Component
 
 		var swing = obj.Components.Create<MeleeSwing>();
 		swing._attacker = attacker;
-		swing._profile = profile;
 		swing.Reach = profile.Reach;
 		swing.HalfAngle = profile.HalfAngle;
+		swing.LightningVisualTechnique = profile.LightningVisualTechnique;
 		swing._phaseEnds = profile.Windup;
 		var appearance = profile.Appearance;
 		swing.WindupWidth = appearance.WindupWidth;
@@ -87,40 +106,7 @@ public sealed class MeleeSwing : Component
 		var arc = obj.Components.Create<LineRenderer>();
 		arc.UseVectorPoints = true;
 		arc.CastShadows = false;
-		obj.NetworkSpawn( true, null );
-	}
-
-	protected override void OnStart()
-	{
-		_arc = Components.Get<LineRenderer>();
-		_localArc = MakeArc( Reach, HalfAngle );
-		if ( !_arc.IsValid() )
-			return;
-		_windupWidth = CreateWidth( WindupWidth );
-		_strikeWidth = CreateWidth( StrikeWidth );
-		_arc.VectorPoints = _localArc.ToList();
-		UpdateArcPoints();
-		RefreshArc();
-	}
-
-	protected override void OnUpdate()
-	{
-		if ( !Application.IsDedicatedServer && GestureActor.IsValid() )
-		{
-			_gesture ??= new FrontalGesture( GestureActor, GestureWindup, GestureRecovery );
-			_gesture.Update( Phase == SwingPhase.Windup );
-		}
-		if ( !_arc.IsValid() )
-			return;
-		UpdateArcPoints();
-		if ( _renderedPhase != Phase )
-			RefreshArc();
-	}
-
-	protected override void OnDisabled()
-	{
-		_gesture?.Stop();
-		_gesture = null;
+		return swing;
 	}
 
 	protected override void OnFixedUpdate()
@@ -147,6 +133,7 @@ public sealed class MeleeSwing : Component
 		if ( _phaseEnds > 0f )
 			return;
 
+		var emberStrike = _attacker.Components.Get<CombatStatusEffects>()?.ConsumeEmberStrike() == true;
 		var targets = Scene.GetAllComponents<PlayerController>().Where( CanHit )
 			.OrderBy( player => player.WorldPosition.DistanceSquared( WorldPosition ) ).ToArray();
 		var nearest = targets.FirstOrDefault();
@@ -156,6 +143,7 @@ public sealed class MeleeSwing : Component
 		if ( decoy.IsValid() && (!nearest.IsValid() || decoy.WorldPosition.DistanceSquared( WorldPosition ) < nearest.WorldPosition.DistanceSquared( WorldPosition )) )
 		{
 			decoy.Dissolve();
+			emberStrike = false;
 			Phase = SwingPhase.Hit;
 			if ( !_profile.HitsMultipleTargets )
 				return;
@@ -164,7 +152,15 @@ public sealed class MeleeSwing : Component
 		foreach ( var target in targets )
 		{
 			var health = target.Components.Get<CombatHealth>();
-			var result = health?.TakeDamage( _profile.Damage, _attacker.GameObject, WorldPosition );
+			var damage = _profile.Damage + (emberStrike ? TechniqueDefinitions.EmberStrikeBonusDamage : 0);
+			var result = health?.TakeDamage( damage, _attacker.GameObject, WorldPosition );
+			if ( emberStrike && result == DamageResult.Damaged )
+			{
+				var center = SweepOrigin( target, _profile.OriginHeight );
+				var normal = (WorldPosition - center).WithZ( 0f ).Normal;
+				TechniqueDefinitions.ShowEmberStrikeImpact( Scene, center + normal * 12f, normal );
+			}
+			emberStrike = false;
 			if ( result is DamageResult.Parried or DamageResult.Substituted )
 			{
 				if ( Phase != SwingPhase.Hit )
@@ -173,6 +169,9 @@ public sealed class MeleeSwing : Component
 			else
 			{
 				Phase = SwingPhase.Hit;
+				if ( _profile.LightningVisualTechnique is { } technique )
+					ElementalSpellImpact.Emit( Scene, SpellElement.Lightning, SpellImpactKind.Contact,
+						SweepOrigin( target, _profile.OriginHeight ), -WorldRotation.Forward, spell: technique );
 				if ( _profile.RootDuration > 0f && result == DamageResult.Damaged && health.IsKnockedOut == false )
 					target.Components.Get<CombatStatusEffects>()?.Grant( CombatStatus.Root, _profile.RootDuration );
 			}
@@ -229,32 +228,7 @@ public sealed class MeleeSwing : Component
 		return trace.Hit && trace.GameObject?.Components.GetInAncestorsOrSelf<PlayerController>() == target;
 	}
 
-	private void RefreshArc()
-	{
-		var color = Phase switch
-		{
-			SwingPhase.Windup => WindupTint,
-			SwingPhase.Hit => HitTint,
-			SwingPhase.Parried => ParryTint,
-			_ => MissTint
-		};
-		_arc.Color = new Gradient( new Gradient.ColorFrame( 0.5f, color ) );
-		_arc.Width = Phase == SwingPhase.Windup ? _windupWidth : _strikeWidth;
-		_renderedPhase = Phase;
-	}
-
 	private static Vector3 SweepOrigin( PlayerController player, float height ) => player.WorldPosition + Vector3.Up * height;
-
-	private static Curve CreateWidth( float center ) =>
-		new( new Curve.Frame( 0f, 0.5f ), new Curve.Frame( 0.5f, center ), new Curve.Frame( 1f, 0.5f ) );
-
-	private void UpdateArcPoints()
-	{
-		var origin = WorldPosition;
-		var rotation = WorldRotation;
-		for ( var index = 0; index < _localArc.Length; index++ )
-			_arc.VectorPoints[index] = origin + rotation * _localArc[index];
-	}
 
 	private static Vector3[] MakeArc( float reach, float halfAngle )
 	{

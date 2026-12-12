@@ -1,0 +1,859 @@
+{
+  "RootObject": {
+    "__guid": "c82199e8-2b58-4f95-8add-4c458c14d527",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "dragon-breath",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [],
+    "Children": [
+      {
+        "__guid": "b7219f1b-8c6f-429f-9958-c3d1c1b2067f",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Souffle",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Shura.SpellVfxPart",
+            "__guid": "4d0086cf-ba49-4119-83f2-51dfbc9f0bc1",
+            "__enabled": true,
+            "Flags": 0,
+            "AssemblyScale": 1,
+            "Composition": "Émetteur de flammes répété en éventail depuis la bouche.",
+            "Controls": 0,
+            "Duration": 0.31,
+            "Effect": null,
+            "Light": null,
+            "LightIntensity": 1,
+            "LightRadius": 1,
+            "NormalStrength": 0.49,
+            "OnComponentDestroy": null,
+            "OnComponentDisabled": null,
+            "OnComponentEnabled": null,
+            "OnComponentFixedUpdate": null,
+            "OnComponentStart": null,
+            "OnComponentUpdate": null,
+            "Opacity": 1,
+            "ParticleCount": 1,
+            "ParticleLifetime": 1,
+            "ParticleSize": 1,
+            "ParticleSpeed": 1,
+            "Phase": "Main",
+            "Refraction": 1.13,
+            "Scale": 1,
+            "StrokeTint": "1,1,1,1",
+            "StrokeWidth": 1,
+            "Surface": null,
+            "UsesLayers": true
+          }
+        ],
+        "Children": [
+          {
+            "__guid": "df1a3bea-5c58-4231-a6aa-2ec66de601ec",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "263bf5db-92bf-40c2-b3f4-bfa180c9a5e5",
+              "Path": "vfx/fire/emitters/masters/fireball-embers.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "2a959b56-eb1f-4452-8442-b161ba9875a5"
+                  },
+                  "Property": "Name",
+                  "Value": "Jet central"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "DistancePerParticleCm",
+                  "Value": 0
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "EmissionDuration",
+                  "Value": 1.15
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "FireDustAxialSpawnRangeCm",
+                  "Value": "0,6"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "FireEmissionIntensity",
+                  "Value": 220
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "ForwardSpeedRangeCm",
+                  "Value": "1361.28125,1944.6875"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "LifetimeRangeSeconds",
+                  "Value": "0.227199987,0.319999993"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "MinimumFireDustSpawnRadiusCm",
+                  "Value": 0
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "RadialSpeedFactor",
+                  "Value": 0.85
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "SizeMaxCm",
+                  "Value": "82,105"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "SizeMinCm",
+                  "Value": "25,34"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "SpawnRadiusCm",
+                  "Value": 8
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "SpawnRate",
+                  "Value": 112
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "2a959b56-eb1f-4452-8442-b161ba9875a5": "df1a3bea-5c58-4231-a6aa-2ec66de601ec",
+              "3bd8c9df-4f78-48e6-8537-dc870d123cb2": "9d20b9e2-5503-4762-b51d-387ad9c607c7"
+            }
+          },
+          {
+            "__guid": "374779f9-a339-45d6-856c-dc9103b68cb4",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "263bf5db-92bf-40c2-b3f4-bfa180c9a5e5",
+              "Path": "vfx/fire/emitters/masters/fireball-embers.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "2a959b56-eb1f-4452-8442-b161ba9875a5"
+                  },
+                  "Property": "Name",
+                  "Value": "Jet latéral 1"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "2a959b56-eb1f-4452-8442-b161ba9875a5"
+                  },
+                  "Property": "Rotation",
+                  "Value": "-0.00260855537,-0.0197693072,-0.130789846,0.991209626"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "DistancePerParticleCm",
+                  "Value": 0
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "EmissionDuration",
+                  "Value": 1.15
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "FireDustAxialSpawnRangeCm",
+                  "Value": "0,6"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "FireEmissionIntensity",
+                  "Value": 145
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "ForwardSpeedRangeCm",
+                  "Value": "920.226196,1769.66577"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "LifetimeRangeSeconds",
+                  "Value": "0.227199987,0.319999993"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "MinimumFireDustSpawnRadiusCm",
+                  "Value": 0
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "RadialSpeedFactor",
+                  "Value": 0.85
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "SizeMaxCm",
+                  "Value": "95,115"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "SizeMinCm",
+                  "Value": "33,40"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "SpawnRadiusCm",
+                  "Value": 15
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "SpawnRate",
+                  "Value": 56
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "2a959b56-eb1f-4452-8442-b161ba9875a5": "374779f9-a339-45d6-856c-dc9103b68cb4",
+              "3bd8c9df-4f78-48e6-8537-dc870d123cb2": "73874087-89df-4d67-8cf1-a8a6503b7e6f"
+            }
+          },
+          {
+            "__guid": "d9dd36b3-89b7-4af7-ad57-622f724d1f24",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "263bf5db-92bf-40c2-b3f4-bfa180c9a5e5",
+              "Path": "vfx/fire/emitters/masters/fireball-embers.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "2a959b56-eb1f-4452-8442-b161ba9875a5"
+                  },
+                  "Property": "Name",
+                  "Value": "Jet latéral 2"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "2a959b56-eb1f-4452-8442-b161ba9875a5"
+                  },
+                  "Property": "Rotation",
+                  "Value": "0.00260855537,-0.0197693072,0.130789846,0.991209626"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "DistancePerParticleCm",
+                  "Value": 0
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "EmissionDuration",
+                  "Value": 1.15
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "FireDustAxialSpawnRangeCm",
+                  "Value": "0,6"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "FireEmissionIntensity",
+                  "Value": 145
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "ForwardSpeedRangeCm",
+                  "Value": "920.226196,1769.66577"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "LifetimeRangeSeconds",
+                  "Value": "0.227199987,0.319999993"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "MinimumFireDustSpawnRadiusCm",
+                  "Value": 0
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "RadialSpeedFactor",
+                  "Value": 0.85
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "SizeMaxCm",
+                  "Value": "95,115"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "SizeMinCm",
+                  "Value": "33,40"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "SpawnRadiusCm",
+                  "Value": 15
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "SpawnRate",
+                  "Value": 56
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "2a959b56-eb1f-4452-8442-b161ba9875a5": "d9dd36b3-89b7-4af7-ad57-622f724d1f24",
+              "3bd8c9df-4f78-48e6-8537-dc870d123cb2": "8aa6bdc9-5abd-4b0a-9d26-ad19c7c8d4c6"
+            }
+          },
+          {
+            "__guid": "261f07e1-b1ea-4b27-8102-bfbb37f2b908",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "263bf5db-92bf-40c2-b3f4-bfa180c9a5e5",
+              "Path": "vfx/fire/emitters/masters/fireball-embers.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "2a959b56-eb1f-4452-8442-b161ba9875a5"
+                  },
+                  "Property": "Name",
+                  "Value": "Jet latéral 3"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "2a959b56-eb1f-4452-8442-b161ba9875a5"
+                  },
+                  "Property": "Rotation",
+                  "Value": "0.00625463016,0.0890479386,-0.0697865635,0.993559837"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "DistancePerParticleCm",
+                  "Value": 0
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "EmissionDuration",
+                  "Value": 1.15
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "FireDustAxialSpawnRangeCm",
+                  "Value": "0,6"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "FireEmissionIntensity",
+                  "Value": 145
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "ForwardSpeedRangeCm",
+                  "Value": "920.226196,1769.66577"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "LifetimeRangeSeconds",
+                  "Value": "0.227199987,0.319999993"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "MinimumFireDustSpawnRadiusCm",
+                  "Value": 0
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "RadialSpeedFactor",
+                  "Value": 0.85
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "SizeMaxCm",
+                  "Value": "95,115"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "SizeMinCm",
+                  "Value": "33,40"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "SpawnRadiusCm",
+                  "Value": 15
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "SpawnRate",
+                  "Value": 56
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "2a959b56-eb1f-4452-8442-b161ba9875a5": "261f07e1-b1ea-4b27-8102-bfbb37f2b908",
+              "3bd8c9df-4f78-48e6-8537-dc870d123cb2": "5b832808-34f5-433e-9349-5216a129072d"
+            }
+          },
+          {
+            "__guid": "8a15af4e-8e5c-417d-b833-510bb9d6ee89",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "263bf5db-92bf-40c2-b3f4-bfa180c9a5e5",
+              "Path": "vfx/fire/emitters/masters/fireball-embers.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "2a959b56-eb1f-4452-8442-b161ba9875a5"
+                  },
+                  "Property": "Name",
+                  "Value": "Jet latéral 4"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "2a959b56-eb1f-4452-8442-b161ba9875a5"
+                  },
+                  "Property": "Rotation",
+                  "Value": "-0.00625463016,0.0890479386,0.0697865635,0.993559837"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "DistancePerParticleCm",
+                  "Value": 0
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "EmissionDuration",
+                  "Value": 1.15
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "FireDustAxialSpawnRangeCm",
+                  "Value": "0,6"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "FireEmissionIntensity",
+                  "Value": 145
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "ForwardSpeedRangeCm",
+                  "Value": "920.226196,1769.66577"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "LifetimeRangeSeconds",
+                  "Value": "0.227199987,0.319999993"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "MinimumFireDustSpawnRadiusCm",
+                  "Value": 0
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "RadialSpeedFactor",
+                  "Value": 0.85
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "SizeMaxCm",
+                  "Value": "95,115"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "SizeMinCm",
+                  "Value": "33,40"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "SpawnRadiusCm",
+                  "Value": 15
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "SpawnRate",
+                  "Value": 56
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "2a959b56-eb1f-4452-8442-b161ba9875a5": "8a15af4e-8e5c-417d-b833-510bb9d6ee89",
+              "3bd8c9df-4f78-48e6-8537-dc870d123cb2": "a15dee29-b962-4dba-8cb7-c61f03b06695"
+            }
+          },
+          {
+            "__guid": "3a18b879-d628-43d8-a0f3-99ec8fa33c76",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "263bf5db-92bf-40c2-b3f4-bfa180c9a5e5",
+              "Path": "vfx/fire/emitters/masters/fireball-embers.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "2a959b56-eb1f-4452-8442-b161ba9875a5"
+                  },
+                  "Property": "Name",
+                  "Value": "Jet latéral 5"
+                },
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "2a959b56-eb1f-4452-8442-b161ba9875a5"
+                  },
+                  "Property": "Rotation",
+                  "Value": "-0,-0.104969196,0,0.994475484"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "DistancePerParticleCm",
+                  "Value": 0
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "EmissionDuration",
+                  "Value": 1.15
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "FireDustAxialSpawnRangeCm",
+                  "Value": "0,6"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "FireEmissionIntensity",
+                  "Value": 145
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "ForwardSpeedRangeCm",
+                  "Value": "920.226196,1769.66577"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "LifetimeRangeSeconds",
+                  "Value": "0.227199987,0.319999993"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "MinimumFireDustSpawnRadiusCm",
+                  "Value": 0
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "RadialSpeedFactor",
+                  "Value": 0.85
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "SizeMaxCm",
+                  "Value": "95,115"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "SizeMinCm",
+                  "Value": "33,40"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "SpawnRadiusCm",
+                  "Value": 15
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "3bd8c9df-4f78-48e6-8537-dc870d123cb2"
+                  },
+                  "Property": "SpawnRate",
+                  "Value": 56
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "2a959b56-eb1f-4452-8442-b161ba9875a5": "3a18b879-d628-43d8-a0f3-99ec8fa33c76",
+              "3bd8c9df-4f78-48e6-8537-dc870d123cb2": "1498a340-4ef0-4204-9590-533dbd2df8ca"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

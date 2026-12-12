@@ -1,44 +1,31 @@
 namespace Shura;
 
 internal sealed record TechniqueApplication( string Name, TechniqueId[] Techniques );
-internal sealed record TechniqueLoadoutPreset( string Name, string Description, TechniqueId[] Techniques );
+internal sealed record TechniqueLoadoutPreset( string Name, string Folder, string Description, TechniqueId[] Techniques );
 
 internal static class TechniqueCatalog
 {
 	[SkipHotload]
 	internal static readonly TechniqueLoadoutPreset[] BuildPresets =
 	[
-		new( "Courte portée", "Ruée pour entrer au contact, parade et balayage pour y rester.", [
-			TechniqueId.Projectile, TechniqueId.Frontal, TechniqueId.Dash,
-			TechniqueId.Parry, TechniqueId.Sweep
+		new( "Feu", "fire", "Boule de feu, Frappe de braise, Sceau explosif, Souffle du dragon, Mur de feu", [
+			TechniqueId.Fireball, TechniqueId.EmberStrike, TechniqueId.ExplosiveSeal, TechniqueId.DragonBreath, TechniqueId.FireWall
 		] ),
-		new( "Longue portée", "Entrave à distance, renforcement et explosion pour recréer de l’espace.", [
-			TechniqueId.Projectile, TechniqueId.Frontal, TechniqueId.Snare,
-			TechniqueId.Resistance, TechniqueId.PushExplosion
+		new( "Foudre", "lightning", "Trait, Garde, Percée, Balayage et Mur de foudre", [
+			TechniqueId.LightningBolt, TechniqueId.LightningGuard, TechniqueId.LightningThrust, TechniqueId.LightningSweep, TechniqueId.LightningWall
+		] ),
+		new( "Eau", "water", "Jet d’eau, Voile d’eau, Bulle d’eau, Vague de ressac, Mur d’eau", [
+			TechniqueId.WaterJet, TechniqueId.WaterVeil, TechniqueId.WaterPrison, TechniqueId.WaterSurge, TechniqueId.WaterWall
 		] )
 	];
 
 	[SkipHotload]
 
 	internal static readonly TechniqueApplication[] ApplicationGroups =
-	[
-		new( "Zone d’effet", [
-			TechniqueId.Explosion, TechniqueId.GroundZone, TechniqueId.Wave,
-			TechniqueId.PushExplosion, TechniqueId.DamagingPushExplosion,
-			TechniqueId.Mist, TechniqueId.WindGust, TechniqueId.SoundWave, TechniqueId.GroundBind, TechniqueId.Swarm
-		] ),
-		new( "Projectile", [TechniqueId.Projectile, TechniqueId.Fireball, TechniqueId.LightningBolt, TechniqueId.WaterJet,
-			TechniqueId.Lob, TechniqueId.QuickThrow, TechniqueId.ExplosiveSeal] ),
-		new( "Mêlée", [TechniqueId.Frontal, TechniqueId.Sweep, TechniqueId.Combo, TechniqueId.LowSweep, TechniqueId.WaterPrison, TechniqueId.ChargedThrust] ),
-		new( "Sur soi", [
-			TechniqueId.Jump, TechniqueId.Dash, TechniqueId.Speed,
-			TechniqueId.Guard, TechniqueId.Parry, TechniqueId.Shield,
-			TechniqueId.Heal, TechniqueId.Resistance, TechniqueId.Cleanse,
-			TechniqueId.Substitution, TechniqueId.Disguise, TechniqueId.WallRun, TechniqueId.ChannelHeal, TechniqueId.ReactiveDefense, TechniqueId.Deflect
-		] ),
-		new( "Rayon ciblé", [TechniqueId.Ray, TechniqueId.Force, TechniqueId.Snare, TechniqueId.Interrupt, TechniqueId.Swap] ),
-		new( "Placement dans le décor", [TechniqueId.Wall, TechniqueId.Trap, TechniqueId.Emitter, TechniqueId.Decoy, TechniqueId.Tripwire, TechniqueId.Puppet, TechniqueId.RecallMark] )
-	];
+		BuildPresets.Select( preset => new TechniqueApplication( preset.Name, preset.Techniques ) )
+			.Append( new TechniqueApplication( "Anciennes techniques",
+				System.Enum.GetValues<TechniqueId>().Except( BuildPresets.SelectMany( preset => preset.Techniques ) ).ToArray() ) )
+			.ToArray();
 
 	[SkipHotload]
 
@@ -46,58 +33,80 @@ internal static class TechniqueCatalog
 		new Dictionary<TechniqueId, TechniqueDefinition>
 		{
 			[TechniqueId.Explosion] = TechniqueDefinitions.Explosion,
-			[TechniqueId.GroundZone] = TechniqueDefinitions.ZonePosee,
-			[TechniqueId.Wave] = TechniqueDefinitions.Onde,
-			[TechniqueId.Ray] = TechniqueDefinitions.TirInstantane,
-			[TechniqueId.Projectile] = TechniqueDefinitions.ProjectileDirect,
-			[TechniqueId.Lob] = TechniqueDefinitions.ProjectileEnCloche,
-			[TechniqueId.Frontal] = TechniqueDefinitions.CoupFrontal,
-			[TechniqueId.Sweep] = TechniqueDefinitions.Balayage,
-			[TechniqueId.Combo] = TechniqueDefinitions.Enchainement,
-			[TechniqueId.Jump] = TechniqueDefinitions.SautCharge,
-			[TechniqueId.Dash] = TechniqueDefinitions.Ruee,
-			[TechniqueId.Speed] = TechniqueDefinitions.BoostDeVitesse,
-			[TechniqueId.Guard] = TechniqueDefinitions.Garde,
-			[TechniqueId.Parry] = TechniqueDefinitions.Parade,
-			[TechniqueId.Shield] = TechniqueDefinitions.ProtectionAbsorbante,
-			[TechniqueId.Force] = TechniqueDefinitions.DeplacementForce,
-			[TechniqueId.Snare] = TechniqueDefinitions.Entrave,
-			[TechniqueId.Interrupt] = TechniqueDefinitions.Interruption,
-			[TechniqueId.Heal] = TechniqueDefinitions.Soin,
-			[TechniqueId.Resistance] = TechniqueDefinitions.Renforcement,
-			[TechniqueId.Cleanse] = TechniqueDefinitions.Dissipation,
-			[TechniqueId.Wall] = TechniqueDefinitions.ObstacleTemporaire,
-			[TechniqueId.Trap] = TechniqueDefinitions.Piege,
-			[TechniqueId.Emitter] = TechniqueDefinitions.ObjetActif,
-			[TechniqueId.PushExplosion] = TechniqueDefinitions.ExplosionDeRepoussement,
-			[TechniqueId.DamagingPushExplosion] = TechniqueDefinitions.ExplosionRepoussementEtDegats,
-			[TechniqueId.Decoy] = TechniqueDefinitions.LeurreIllusoire,
+			[TechniqueId.GroundZone] = TechniqueDefinitions.GroundZone,
+			[TechniqueId.Wave] = TechniqueDefinitions.Wave,
+			[TechniqueId.Ray] = TechniqueDefinitions.Ray,
+			[TechniqueId.Projectile] = TechniqueDefinitions.Projectile,
+			[TechniqueId.Lob] = TechniqueDefinitions.Lob,
+			[TechniqueId.Frontal] = TechniqueDefinitions.Frontal,
+			[TechniqueId.Sweep] = TechniqueDefinitions.Sweep,
+			[TechniqueId.Combo] = TechniqueDefinitions.Combo,
+			[TechniqueId.Jump] = TechniqueDefinitions.Jump,
+			[TechniqueId.Dash] = TechniqueDefinitions.Dash,
+			[TechniqueId.Speed] = TechniqueDefinitions.Speed,
+			[TechniqueId.Guard] = TechniqueDefinitions.Guard,
+			[TechniqueId.Parry] = TechniqueDefinitions.Parry,
+			[TechniqueId.Shield] = TechniqueDefinitions.Shield,
+			[TechniqueId.Force] = TechniqueDefinitions.Force,
+			[TechniqueId.Snare] = TechniqueDefinitions.Snare,
+			[TechniqueId.Interrupt] = TechniqueDefinitions.Interrupt,
+			[TechniqueId.Heal] = TechniqueDefinitions.Heal,
+			[TechniqueId.Resistance] = TechniqueDefinitions.Resistance,
+			[TechniqueId.Cleanse] = TechniqueDefinitions.Cleanse,
+			[TechniqueId.Wall] = TechniqueDefinitions.Wall,
+			[TechniqueId.Trap] = TechniqueDefinitions.Trap,
+			[TechniqueId.Emitter] = TechniqueDefinitions.Emitter,
+			[TechniqueId.PushExplosion] = TechniqueDefinitions.PushExplosion,
+			[TechniqueId.DamagingPushExplosion] = TechniqueDefinitions.DamagingPushExplosion,
+			[TechniqueId.Decoy] = TechniqueDefinitions.Decoy,
 			[TechniqueId.Substitution] = TechniqueDefinitions.Substitution,
-			[TechniqueId.Fireball] = TechniqueDefinitions.BouleDeFeu,
-			[TechniqueId.Disguise] = TechniqueDefinitions.Camouflage,
-			[TechniqueId.WallRun] = TechniqueDefinitions.CourseSurParoi,
-			[TechniqueId.QuickThrow] = TechniqueDefinitions.LancerRapide,
-			[TechniqueId.Tripwire] = TechniqueDefinitions.FilDEntrave,
-			[TechniqueId.ExplosiveSeal] = TechniqueDefinitions.SceauExplosif,
-			[TechniqueId.Mist] = TechniqueDefinitions.EcranDeBrume,
-			[TechniqueId.WindGust] = TechniqueDefinitions.RafaleDeVent,
-			[TechniqueId.LowSweep] = TechniqueDefinitions.BalayageBas,
-			[TechniqueId.WaterPrison] = TechniqueDefinitions.BulleDEau,
-			[TechniqueId.SoundWave] = TechniqueDefinitions.OndeSonore,
-			[TechniqueId.ChannelHeal] = TechniqueDefinitions.SoinCanalise,
-			[TechniqueId.Puppet] = TechniqueDefinitions.MarionnetteDeCombat,
-			[TechniqueId.ChargedThrust] = TechniqueDefinitions.PerceeChargee,
-			[TechniqueId.RecallMark] = TechniqueDefinitions.RetourABalise,
-			[TechniqueId.GroundBind] = TechniqueDefinitions.EntraveAuSol,
-			[TechniqueId.ReactiveDefense] = TechniqueDefinitions.DefenseReactive,
-			[TechniqueId.Swarm] = TechniqueDefinitions.NueeDirigee,
-			[TechniqueId.Swap] = TechniqueDefinitions.Permutation,
-			[TechniqueId.Deflect] = TechniqueDefinitions.DeviationDeProjectile,
-			[TechniqueId.LightningBolt] = TechniqueDefinitions.TraitDeFoudre,
-			[TechniqueId.WaterJet] = TechniqueDefinitions.JetDEau,
+			[TechniqueId.Fireball] = TechniqueDefinitions.Fireball,
+			[TechniqueId.Disguise] = TechniqueDefinitions.Disguise,
+			[TechniqueId.WallRun] = TechniqueDefinitions.WallRun,
+			[TechniqueId.QuickThrow] = TechniqueDefinitions.QuickThrow,
+			[TechniqueId.Tripwire] = TechniqueDefinitions.Tripwire,
+			[TechniqueId.ExplosiveSeal] = TechniqueDefinitions.ExplosiveSeal,
+			[TechniqueId.Mist] = TechniqueDefinitions.Mist,
+			[TechniqueId.WindGust] = TechniqueDefinitions.WindGust,
+			[TechniqueId.LowSweep] = TechniqueDefinitions.LowSweep,
+			[TechniqueId.WaterPrison] = TechniqueDefinitions.WaterPrison,
+			[TechniqueId.SoundWave] = TechniqueDefinitions.SoundWave,
+			[TechniqueId.ChannelHeal] = TechniqueDefinitions.ChannelHeal,
+			[TechniqueId.Puppet] = TechniqueDefinitions.Puppet,
+			[TechniqueId.ChargedThrust] = TechniqueDefinitions.ChargedThrust,
+			[TechniqueId.RecallMark] = TechniqueDefinitions.RecallMark,
+			[TechniqueId.GroundBind] = TechniqueDefinitions.GroundBind,
+			[TechniqueId.ReactiveDefense] = TechniqueDefinitions.ReactiveDefense,
+			[TechniqueId.Swarm] = TechniqueDefinitions.Swarm,
+			[TechniqueId.Swap] = TechniqueDefinitions.Swap,
+			[TechniqueId.Deflect] = TechniqueDefinitions.Deflect,
+			[TechniqueId.LightningBolt] = TechniqueDefinitions.LightningBolt,
+			[TechniqueId.WaterJet] = TechniqueDefinitions.WaterJet,
+			[TechniqueId.EmberStrike] = TechniqueDefinitions.EmberStrike,
+			[TechniqueId.DragonBreath] = TechniqueDefinitions.DragonBreath,
+			[TechniqueId.FireWall] = TechniqueDefinitions.FireWall,
+			[TechniqueId.LightningGuard] = TechniqueDefinitions.LightningGuard,
+			[TechniqueId.LightningThrust] = TechniqueDefinitions.LightningThrust,
+			[TechniqueId.LightningSweep] = TechniqueDefinitions.LightningSweep,
+			[TechniqueId.LightningWall] = TechniqueDefinitions.LightningWall,
+			[TechniqueId.WaterVeil] = TechniqueDefinitions.WaterVeil,
+			[TechniqueId.WaterSurge] = TechniqueDefinitions.WaterSurge,
+			[TechniqueId.WaterWall] = TechniqueDefinitions.WaterWall,
 		};
 
 	internal static TechniqueDefinition Get( TechniqueId id ) => Definitions[id];
+
+	internal static string VisualPrefab( TechniqueId id ) => Definitions.GetValueOrDefault( id )?.VisualPrefab;
+
+	internal static TechniqueId? FindByVisualPrefab( string path )
+	{
+		if ( string.IsNullOrEmpty( path ) )
+			return null;
+		foreach ( var (id, definition) in Definitions )
+			if ( string.Equals( definition.VisualPrefab, path, System.StringComparison.OrdinalIgnoreCase ) )
+				return id;
+		return null;
+	}
 
 	internal static TechniqueDefinition Find( int id ) =>
 		Definitions.TryGetValue( (TechniqueId)id, out var definition ) ? definition : null;

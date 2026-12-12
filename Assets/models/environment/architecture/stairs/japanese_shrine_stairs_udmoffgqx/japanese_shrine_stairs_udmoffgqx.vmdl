@@ -12,7 +12,7 @@
                     {
                         _class = "RenderMeshFile"
                         name = "udmoffgqx_LOD0_TIER2_000"
-                        filename = "meshes/environment/architecture/stairs/japanese_shrine_stairs_udmoffgqx/japanese_shrine_stairs_udmoffgqx.fbx"
+                        filename = "models/environment/architecture/stairs/japanese_shrine_stairs_udmoffgqx/japanese_shrine_stairs_udmoffgqx.fbx"
                         import_scale = 0.393700787
                     },
                 ]

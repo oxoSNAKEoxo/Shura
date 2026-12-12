@@ -36,8 +36,8 @@ internal readonly record struct TechniqueCast( TechniqueCaster Caster, Vector3 P
 	internal static PlayerController FindPlayer( SceneTraceResult trace ) =>
 		trace.GameObject?.Components.GetInAncestorsOrSelf<PlayerController>();
 
-	internal void DrawLink( Vector3 start, Vector3 end, float duration = 0.26f, FieldAppearance appearance = null ) =>
-		TechniqueField.SpawnMarker( Scene, Source, start, end, duration, appearance );
+	internal void DrawLink( Vector3 start, Vector3 end, FieldProfile marker ) =>
+		TechniqueField.Spawn( Scene, Source, start, marker, rayEnd: end );
 
 	internal bool TryGround( float range, out Vector3 position, bool requireLineOfSight = true, GroundTargeting targeting = null ) =>
 		Caster.TryGround( Point, range, Origin, out position, requireLineOfSight, targeting ?? GroundTargeting.Standard );

@@ -12,7 +12,7 @@
                     {
                         _class = "RenderMeshFile"
                         name = "japanese_stone_lantern"
-                        filename = "meshes/environment/props/japanese_stone_lantern/japanese_stone_lantern.fbx"
+                        filename = "models/environment/props/japanese_stone_lantern.fbx"
                         import_scale = 0.39370078740157477
                     },
                 ]

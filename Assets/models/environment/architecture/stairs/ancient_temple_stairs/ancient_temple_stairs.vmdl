@@ -12,7 +12,7 @@
                     {
                         _class = "RenderMeshFile"
                         name = "tj1qafrfa_LOD0_TIER2_000"
-                        filename = "meshes/environment/architecture/stairs/ancient_temple_stairs/ancient_temple_stairs.fbx"
+                        filename = "models/environment/architecture/stairs/ancient_temple_stairs/ancient_temple_stairs.fbx"
                         import_scale = 0.393700787
                     },
                 ]

@@ -1,0 +1,144 @@
+using System;
+
+namespace Shura;
+
+public sealed partial class MeleeSwing
+{
+	private LightningRibbonEmitter _lightningSweepTrail;
+	private bool _sweepTrailStarted;
+
+	protected override void OnStart()
+	{
+		_arc = Components.Get<LineRenderer>();
+		if ( LightningVisualTechnique.HasValue && !Application.IsDedicatedServer )
+			_lightningColors = ElementalSpellVfx.Colors( SpellElement.Lightning );
+		_localArc = MakeArc( Reach, HalfAngle );
+		if ( !_arc.IsValid() )
+			return;
+		_windupWidth = CreateWidth( WindupWidth );
+		_strikeWidth = CreateWidth( StrikeWidth );
+		_arc.VectorPoints = _localArc.ToList();
+		UpdateArcPoints();
+		RefreshArc();
+	}
+
+	protected override void OnUpdate()
+	{
+		if ( !Application.IsDedicatedServer && GestureActor.IsValid() )
+		{
+			_gesture ??= new FrontalGesture( GestureActor, GestureWindup, GestureRecovery );
+			_gesture.Update( Phase == SwingPhase.Windup );
+		}
+		if ( !_arc.IsValid() )
+			return;
+		if ( _renderedPhase != Phase )
+			RefreshArc();
+		if ( LightningVisualTechnique.HasValue )
+			UpdateLightningArc();
+		else
+			UpdateArcPoints();
+	}
+
+	protected override void OnDisabled()
+	{
+		_gesture?.Stop();
+		_gesture = null;
+		ElementalSpellVfx.Stop( _lightningSweepTrail );
+	}
+
+	private void RefreshArc()
+	{
+		_visualPhaseAge = 0f;
+		var color = Phase switch
+		{
+			SwingPhase.Windup => WindupTint,
+			SwingPhase.Hit => HitTint,
+			SwingPhase.Parried => ParryTint,
+			_ => MissTint
+		};
+		_arc.Color = new Gradient( new Gradient.ColorFrame( 0.5f, color ) );
+		_arc.Width = Phase == SwingPhase.Windup ? _windupWidth : _strikeWidth;
+		if ( LightningVisualTechnique is { } technique )
+		{
+			var part = SpellVfx.Part( technique, Phase == SwingPhase.Windup ? SpellVfxPhase.Charge : SpellVfxPhase.Main, Scene );
+			var amount = part?.StrokeWidth ?? 1f;
+			var width = (Phase == SwingPhase.Windup ? WindupWidth : StrikeWidth) * amount;
+			if ( part?.UsesLayers == true )
+			{
+				var old = _arc;
+				_arc = ElementalSpellVfx.Stroke( Scene, GameObject, Phase == SwingPhase.Windup ? "Charge" : "Croissant", width, part );
+				if ( old.GameObject == GameObject )
+					old.Enabled = false;
+				else
+					old.GameObject.Destroy();
+			}
+			else
+			{
+				_arc.Enabled = amount > 0f;
+				_arc.Width = CreateWidth( width );
+			}
+			_lightningColors = part.Tint( SpellElement.Lightning );
+		}
+		_renderedPhase = Phase;
+	}
+
+	private void UpdateLightningArc()
+	{
+		if ( Application.IsDedicatedServer )
+			return;
+		var age = (float)_visualPhaseAge;
+		var facing = WorldRotation;
+		if ( Phase == SwingPhase.Windup )
+		{
+			var hand = WorldPosition + facing.Forward * 12f - facing.Left * 13f;
+			var body = GestureActor?.Components.Get<PlayerController>()?.Renderer;
+			if ( body.IsValid() && body.TryGetBoneTransform( "hand_R", out var bone ) )
+				hand = bone.Position;
+			var radius = 7f - 3.5f * Math.Clamp( age / MathF.Max( GestureWindup, 0.01f ), 0f, 1f );
+			_arc.VectorPoints = Enumerable.Range( 0, 15 ).Select( step =>
+			{
+				var phase = step * 0.68f - age * 28f;
+				return hand + facing.Forward * ((step - 9f) * 1.05f) +
+					(facing.Left * MathF.Sin( phase ) + Vector3.Up * MathF.Cos( phase )) * radius;
+			} ).ToList();
+			ElementalSpellVfx.SetColor( _arc, _lightningColors, 0.78f );
+			return;
+		}
+
+		var count = Math.Clamp( (int)(_localArc.Length * (0.18f + age / 0.16f)), 2, _localArc.Length );
+		_arc.VectorPoints = _localArc.Take( count ).Select( ( point, index ) =>
+			WorldPosition + facing * point + Vector3.Up * (MathF.Sin( index * 3.1f + age * 76f ) * 2f) ).ToList();
+		ElementalSpellVfx.SetColor( _arc, _lightningColors, Math.Clamp( 0.88f - age / 0.22f, 0f, 1f ) );
+		if ( Phase is SwingPhase.Hit or SwingPhase.Missed )
+			UpdateLightningSweepTrail( facing, age );
+	}
+
+	private void UpdateLightningSweepTrail( Rotation facing, float age )
+	{
+		var cursor = Math.Clamp( age / 0.16f, 0f, 1f ) * (_localArc.Length - 1);
+		var segment = Math.Min( (int)cursor, _localArc.Length - 2 );
+		var from = _localArc[segment];
+		var to = _localArc[segment + 1];
+		var position = WorldPosition + facing * Vector3.Lerp( from, to, cursor - segment );
+		var pose = new Transform( position, Rotation.LookAt( facing * (to - from) ) );
+		if ( !_sweepTrailStarted )
+		{
+			_sweepTrailStarted = true;
+			var part = SpellVfx.Part( LightningVisualTechnique.Value, SpellVfxPhase.Main, Scene );
+			_lightningSweepTrail = part.SpawnLayer<LightningRibbonEmitter>( Scene, null, pose );
+		}
+		if ( _lightningSweepTrail.IsValid() )
+			_lightningSweepTrail.WorldTransform = pose;
+	}
+
+	private static Curve CreateWidth( float center ) =>
+		new( new Curve.Frame( 0f, 0.5f ), new Curve.Frame( 0.5f, center ), new Curve.Frame( 1f, 0.5f ) );
+
+	private void UpdateArcPoints()
+	{
+		var origin = WorldPosition;
+		var rotation = WorldRotation;
+		for ( var index = 0; index < _localArc.Length; index++ )
+			_arc.VectorPoints[index] = origin + rotation * _localArc[index];
+	}
+}

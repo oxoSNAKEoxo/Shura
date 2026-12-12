@@ -1,0 +1,71 @@
+{
+  "RootObject": {
+    "__guid": "1cf138be-b50a-4566-9aa0-59868fcdf034",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "Surface VFX",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.SpellSurfaceLayer",
+        "__guid": "c153039d-726f-4500-a683-74c101cbb550",
+        "__enabled": true,
+        "Flags": 0,
+        "NormalStrength": 0.49,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "Opacity": 1,
+        "Refraction": 1.13,
+        "Scale": 1,
+        "Water": false
+      },
+      {
+        "__type": "Sandbox.ModelRenderer",
+        "__guid": "8ce43c40-4e28-403d-99ad-b3592c2e15da",
+        "__enabled": true,
+        "Flags": 0,
+        "BodyGroups": 18446744073709551615,
+        "CreateAttachments": false,
+        "LightmapOffset": null,
+        "LodOverride": null,
+        "MaterialGroup": null,
+        "MaterialOverride": null,
+        "Materials": null,
+        "Model": {
+          "Id": "00000000-0000-0000-f09f-a6f0fe7f0000",
+          "Path": "models/dev/sphere.vmdl"
+        },
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "RenderOptions": {
+          "GameLayer": true,
+          "OverlayLayer": false,
+          "BloomLayer": false,
+          "AfterUILayer": false
+        },
+        "RenderType": "Off",
+        "Tint": "1,1,1,1"
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__version": 2
+}

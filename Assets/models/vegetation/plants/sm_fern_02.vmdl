@@ -12,7 +12,7 @@
 					{
 						_class = "RenderMeshFile"
 						name = "SM_Fern_02_LOD0"
-						filename = "meshes/vegetation/plants/SM_Fern_02.FBX"
+						filename = "models/vegetation/plants/sm_fern_02.fbx"
 						import_scale = 0.39370078740157477
 						import_filter =
 						{

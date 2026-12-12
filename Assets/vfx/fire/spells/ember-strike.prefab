@@ -1,0 +1,148 @@
+{
+  "RootObject": {
+    "__guid": "f0570841-4b60-4558-b2fc-05bdbc37e75a",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "ember-strike",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [],
+    "Children": [
+      {
+        "__guid": "ca4fe6e4-bc3d-47a5-9b14-94bdb16d4797",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Impact de braise",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Shura.SpellVfxPart",
+            "__guid": "5c32b5bd-69cf-4a3c-941c-6740e6645138",
+            "__enabled": true,
+            "Flags": 0,
+            "AssemblyScale": 0.8,
+            "Composition": "Gerbe brève de flammes et de braises au contact de la cible.",
+            "Controls": 0,
+            "Duration": 0.31,
+            "Effect": null,
+            "Light": null,
+            "LightIntensity": 1,
+            "LightRadius": 1,
+            "NormalStrength": 0.49,
+            "OnComponentDestroy": null,
+            "OnComponentDisabled": null,
+            "OnComponentEnabled": null,
+            "OnComponentFixedUpdate": null,
+            "OnComponentStart": null,
+            "OnComponentUpdate": null,
+            "Opacity": 1,
+            "ParticleCount": 1,
+            "ParticleLifetime": 1,
+            "ParticleSize": 1,
+            "ParticleSpeed": 1,
+            "Phase": "Contact",
+            "Refraction": 1.13,
+            "Scale": 1,
+            "StrokeTint": "1,1,1,1",
+            "StrokeWidth": 1,
+            "Surface": null,
+            "UsesLayers": true
+          }
+        ],
+        "Children": [
+          {
+            "__guid": "61774b74-420f-47d7-9ba0-eafeda889679",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "e28791e3-34dc-4f94-b733-2cb8c8ad7861",
+              "Path": "vfx/fire/fire-hit.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "4661b5a5-1b38-47a6-824d-8badb1bedaed"
+                  },
+                  "Property": "Name",
+                  "Value": "Impact feu"
+                },
+                {
+                  "Property": "FlareSize",
+                  "Value": "6,90",
+                  "Target": {
+                    "IdValue": "6f11f455-fc35-4119-8494-7b5561033598",
+                    "Type": "Component"
+                  }
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "4661b5a5-1b38-47a6-824d-8badb1bedaed": "61774b74-420f-47d7-9ba0-eafeda889679",
+              "b56cc131-49a0-4d53-9be0-b55a218a6d29": "8ee617e0-76a0-4fa1-8290-0e0cbe0317d2",
+              "a396bed6-93da-4e31-84b0-7ff7dce58749": "65ce1e9c-f039-46a6-9736-6945445e608a",
+              "5a87cbe5-ae05-42ea-8654-b84a18ca321d": "d0003ed6-cbc0-43a2-89cb-f645c9990593",
+              "12d1fb95-d78e-4795-93c3-6f98d8fc88dd": "e407fac2-1e19-4409-ae54-e30ac123d372",
+              "62dd8087-f1af-4155-b594-818645871bf7": "98292f01-48e7-4cff-8e2d-ae9e2185716a",
+              "6f11f455-fc35-4119-8494-7b5561033598": "b4ae2de5-8dc4-4e04-8a8d-b2e0b2beb6de",
+              "4407dfa0-f4a0-4c05-8133-cb7905aee4fc": "ba9291b3-0ef1-4250-aee7-502dbdf63ab8"
+            }
+          }
+        ]
+      }
+    ],
+    "__properties": {
+      "NetworkInterpolation": true,
+      "PhysicsMode": "Physics3D",
+      "TimeScale": 1,
+      "WantsSystemScene": true,
+      "Metadata": {},
+      "NavMesh": {
+        "Enabled": false,
+        "IncludeStaticBodies": true,
+        "IncludeKeyframedBodies": true,
+        "EditorAutoUpdate": false,
+        "AgentHeight": 64,
+        "AgentRadius": 16,
+        "AgentStepSize": 18,
+        "AgentMaxSlope": 40,
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "nonav",
+        "IncludedBodies": "",
+        "DeferGeneration": false,
+        "CustomBounds": false
+      }
+    },
+    "__variables": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

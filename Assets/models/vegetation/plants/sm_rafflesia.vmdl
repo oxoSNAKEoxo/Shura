@@ -12,7 +12,7 @@
 					{
 						_class = "RenderMeshFile"
 						name = "SM_Rafflesia_LOD0"
-						filename = "meshes/vegetation/plants/SM_Rafflesia.FBX"
+						filename = "models/vegetation/plants/sm_rafflesia.fbx"
 						import_scale = 0.39370078740157477
 						import_filter =
 						{
@@ -49,7 +49,7 @@
 					{
 						_class = "PhysicsHullFile"
 						name = "UCX_SM_Rafflesia_LOD0"
-						filename = "meshes/vegetation/plants/SM_Rafflesia.FBX"
+						filename = "models/vegetation/plants/sm_rafflesia.fbx"
 						import_scale = 0.39370078740157477
 						import_mode = "SingleHull"
 						surface_prop = "default"

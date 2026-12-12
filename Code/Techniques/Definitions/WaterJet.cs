@@ -1,0 +1,38 @@
+namespace Shura;
+
+internal static partial class TechniqueDefinitions
+{
+	[SkipHotload]
+	internal static readonly ProjectileVisuals WaterJetVisuals = new(
+		Technique: TechniqueId.WaterJet,
+		DiameterCm: 60f,
+		Palette: "vfx/water/water-palette.vfxpal",
+		HeadMaterial: "vfx/water/materials/water-projectile.vmat",
+		BeginFlight: ( visuals, pose ) => visuals.BeginWaterFlight( pose ),
+		Impact: ( visuals, pose, _ ) => visuals.ShowWaterImpact( pose ) );
+
+	[SkipHotload]
+	internal static readonly ProjectileProfile WaterJetProjectile = new( Launch: new(
+		ChargeDuration: 0.3f,
+		Speed: 850f,
+		Range: 950f,
+		Damage: 20 ) )
+	{
+		Muzzle = ProjectileMuzzle.Hand,
+		ChargeAtMuzzle = true,
+		TraceSurface = true,
+		UseSurfaceContact = true,
+		Visuals = WaterJetVisuals
+	};
+
+	[SkipHotload]
+	internal static readonly TechniqueDefinition WaterJet = new(
+		Name: "Jet d’eau",
+		Effect: "Masse d’eau projetée en ligne droite",
+		Trigger: "Après préparation",
+		Cooldown: 2.5f,
+		Projectile: WaterJetProjectile )
+	{
+		VisualPrefab = "vfx/water/spells/water-jet.prefab"
+	};
+}

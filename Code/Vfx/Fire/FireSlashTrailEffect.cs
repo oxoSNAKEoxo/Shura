@@ -252,7 +252,7 @@ public class FireSlashTrailEffect : VfxReviewEffect
 
 	internal override void RestartPreview()
 	{
-		_seed = Game.Random.Next();
+		_seed = NextPlaybackSeed();
 		_startTime = Time.Now;
 		ResetSimulation();
 	}

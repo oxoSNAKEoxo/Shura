@@ -6,14 +6,14 @@ namespace Shura;
 internal enum CombatStatus
 {
 	None = 0, Speed = 1, Guard = 2, Parry = 4, Shield = 8,
-	Resistance = 16, Slow = 32, Root = 64, Prison = 128
+	Resistance = 16, Slow = 32, Root = 64, Prison = 128, Stun = 256, EmberStrike = 512
 }
 
 internal sealed record StatusApplication( CombatStatus Status, float Duration )
 {
 	internal float? Multiplier { get; init; }
 	internal float? GuardFacingDot { get; init; }
-	internal int ShieldPoints { get; init; } = TechniqueDefinitions.ShieldAbsorption;
+	internal int ShieldPoints { get; init; } = 35;
 	internal string Feedback { get; init; }
 }
 
@@ -40,7 +40,8 @@ public sealed class CombatStatusEffects : Component
 		( CombatStatus.Speed, "Vitesse +" ), ( CombatStatus.Guard, "Garde" ),
 		( CombatStatus.Parry, "Parade active" ), ( CombatStatus.Resistance, "Résistance" ),
 		( CombatStatus.Slow, "Ralenti" ), ( CombatStatus.Root, "Immobilisé" ),
-		( CombatStatus.Prison, "Retenu par la bulle" )
+		( CombatStatus.Prison, "Retenu par la bulle" ), ( CombatStatus.Stun, "Étourdi" ),
+		( CombatStatus.EmberStrike, "Frappe de braise prête" )
 	];
 
 	private CombatFeedback Feedback => Components.Get<CombatFeedback>();
@@ -48,7 +49,8 @@ public sealed class CombatStatusEffects : Component
 	private int _describedShield;
 	private string _description;
 
-	internal float SpeedScale => (ActiveStatuses & (CombatStatus.Root | CombatStatus.Prison)) != 0 ? 0f :
+	internal bool IsStunned => ActiveStatuses.HasFlag( CombatStatus.Stun );
+	internal float SpeedScale => (ActiveStatuses & (CombatStatus.Root | CombatStatus.Prison | CombatStatus.Stun)) != 0 ? 0f :
 		(ActiveStatuses.HasFlag( CombatStatus.Slow ) ? SlowScale : 1f) * (ActiveStatuses.HasFlag( CombatStatus.Speed ) ? BoostScale : 1f);
 
 	internal string Describe()
@@ -69,7 +71,7 @@ public sealed class CombatStatusEffects : Component
 	internal void Grant( CombatStatus status, float duration ) =>
 		Grant( new StatusApplication( status, duration ) );
 
-	internal void Grant( StatusApplication application )
+	internal void Grant( StatusApplication application, bool report = true )
 	{
 		var status = application.Status;
 		_expires[status] = Time.Now + application.Duration;
@@ -77,43 +79,47 @@ public sealed class CombatStatusEffects : Component
 		switch ( status )
 		{
 			case CombatStatus.Slow:
-				SlowScale = application.Multiplier ?? TechniqueDefinitions.SlowMultiplier;
+				SlowScale = application.Multiplier ?? 0.55f;
 				break;
 			case CombatStatus.Speed:
-				BoostScale = application.Multiplier ?? TechniqueDefinitions.SpeedMultiplier;
+				BoostScale = application.Multiplier ?? 1.3f;
 				break;
 			case CombatStatus.Guard:
-				_guardScale = application.Multiplier ?? TechniqueDefinitions.GuardDamageScale;
-				_guardFacingDot = application.GuardFacingDot ?? TechniqueDefinitions.GuardFacingDot;
+				_guardScale = application.Multiplier ?? 0.45f;
+				_guardFacingDot = application.GuardFacingDot ?? 0.5f;
 				break;
 			case CombatStatus.Resistance:
-				_resistanceScale = application.Multiplier ?? TechniqueDefinitions.ResistanceDamageScale;
+				_resistanceScale = application.Multiplier ?? 0.65f;
 				break;
 			case CombatStatus.Shield:
 				ShieldPoints = application.ShieldPoints;
 				break;
 		}
 		ActiveStatuses |= status;
+		if ( status == CombatStatus.Stun )
+			Components.Get<TechniqueCaster>()?.InterruptPreparation();
+		if ( !report )
+			return;
 
 		var label = application.Feedback ?? (status == CombatStatus.Shield ? $"Protection +{ShieldPoints}" :
 			StatusLabels.FirstOrDefault( entry => entry.Status == status ).Label);
 		var kind = status switch
 		{
-			CombatStatus.Slow or CombatStatus.Root or CombatStatus.Prison => CombatFeedbackKind.Control,
+			CombatStatus.Slow or CombatStatus.Root or CombatStatus.Prison or CombatStatus.Stun => CombatFeedbackKind.Control,
 			CombatStatus.Speed => CombatFeedbackKind.Boost,
 			_ => CombatFeedbackKind.Defense
 		};
 		Feedback?.Report( label, kind );
 	}
 
-	internal bool Cleanse( CombatStatus removes )
+	internal bool Cleanse( CombatStatus removes, string feedback )
 	{
 		if ( (ActiveStatuses & removes) == CombatStatus.None )
 			return false;
 
 		foreach ( var status in _expires.Keys.Where( status => (status & removes) != 0 ).ToArray() )
 			Remove( status );
-		Feedback?.Report( "Dissipation", CombatFeedbackKind.Boost );
+		Feedback?.Report( feedback, CombatFeedbackKind.Boost );
 		return true;
 	}
 
@@ -157,6 +163,15 @@ public sealed class CombatStatusEffects : Component
 		return true;
 	}
 
+	internal bool ConsumeEmberStrike()
+	{
+		if ( !_expires.TryGetValue( CombatStatus.EmberStrike, out var expires ) || expires <= Time.Now )
+			return false;
+
+		Remove( CombatStatus.EmberStrike );
+		return true;
+	}
+
 	internal int AbsorbDamage( int amount, Vector3 origin )
 	{
 		var facing = new Angles( 0, Components.Get<PlayerController>().EyeAngles.yaw, 0 ).Forward;
@@ -171,6 +186,7 @@ public sealed class CombatStatusEffects : Component
 			amount = (int)MathF.Ceiling( amount * _resistanceScale );
 			Feedback?.Report( "Résistance · dégâts réduits", CombatFeedbackKind.Defense );
 		}
+		amount = Components.Get<TechniqueActions>()?.AbsorbWithElementalDefense( amount, origin ) ?? amount;
 		if ( ShieldPoints > 0 )
 		{
 			var absorbed = Math.Min( amount, ShieldPoints );

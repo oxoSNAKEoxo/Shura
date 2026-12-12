@@ -12,7 +12,7 @@
 					{
 						_class = "RenderMeshFile"
 						name = "SM_FallenTree_LOD0"
-						filename = "meshes/vegetation/trees/SM_FallenTree.FBX"
+						filename = "models/vegetation/trees/sm_fallentree.fbx"
 						import_scale = 0.39370078740157477
 						import_filter =
 						{

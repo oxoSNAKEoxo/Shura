@@ -12,7 +12,7 @@
                     {
                         _class = "RenderMeshFile"
                         name = "raijin_statue"
-                        filename = "meshes/environment/props/raijin_statue/raijin_statue.fbx"
+                        filename = "models/environment/props/raijin_statue.fbx"
                         import_scale = 0.39370078740157477
                     },
                 ]

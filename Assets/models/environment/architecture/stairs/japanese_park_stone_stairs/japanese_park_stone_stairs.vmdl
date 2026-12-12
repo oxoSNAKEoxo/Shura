@@ -12,7 +12,7 @@
                     {
                         _class = "RenderMeshFile"
                         name = "ve2fbbb_LOD0_TIER2_000"
-                        filename = "meshes/environment/architecture/stairs/japanese_park_stone_stairs/japanese_park_stone_stairs.fbx"
+                        filename = "models/environment/architecture/stairs/japanese_park_stone_stairs/japanese_park_stone_stairs.fbx"
                         import_scale = 0.393700787
                     },
                 ]

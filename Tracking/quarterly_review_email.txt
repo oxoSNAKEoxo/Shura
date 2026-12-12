@@ -1,0 +1,19 @@
+Objet : Bilan du trimestre
+
+Bonjour [Nom du manager],
+
+Je me permets de vous transmettre le bilan de mon activité pour le trimestre écoulé.
+
+Projets terminés :
+1. [Nom du projet 1] — livré le [date], [résultat principal / impact].
+2. [Nom du projet 2] — livré le [date], [résultat principal / impact].
+3. [Nom du projet 3] — livré le [date], [résultat principal / impact].
+
+Projets en cours :
+1. [Nom du projet 4] — avancement estimé à [X] %, prochaine étape : [délai / jalon].
+2. [Nom du projet 5] — avancement estimé à [X] %, prochaine étape : [délai / jalon].
+
+Je reste disponible pour en échanger de vive voix lors d'un point si vous le souhaitez.
+
+Cordialement,
+[Votre nom]

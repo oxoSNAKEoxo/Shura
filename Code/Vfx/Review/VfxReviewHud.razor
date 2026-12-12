@@ -2,7 +2,11 @@
 @namespace Shura
 @inherits PanelComponent
 
-<root>
+<root class="@(_spellPreview is not null ? "show-spell" : "")">
+	@if ( _spellPreview is not null )
+	{
+		<ScenePanel class="spell-viewport" @ref="_spellViewport" />
+	}
 	@if ( _overview is not null )
 	{
 		@foreach ( var label in _overview.Labels )
@@ -20,7 +24,7 @@
 	}
 	@if ( _element.IsValid() )
 	{
-		<div class="review @(_overview is not null ? "overview-controls" : "")">
+		<div class="review @(_overview is not null ? "overview-controls" : "") @(_spellPreview is not null ? "spell-controls" : "")">
 			<div class="header">
 				<div class="elements">
 					@foreach ( var element in Elements.Where( item => item.IsValid() ) )
@@ -30,12 +34,44 @@
 					}
 				</div>
 				<div class="views">
-					<button class="@(_overview is null ? "selected" : "")"
+					<button class="@(_overview is null && _spellPreview is null ? "selected" : "")"
 						onclick=@(() => SelectEffect( _selectedPrefab, _selectedEmitter ))>Effet seul</button>
 					<button class="@(_overview is not null ? "selected" : "")" onclick=@ShowOverview>Vue d’ensemble</button>
+					@if ( _spellOptions.Length > 0 )
+					{
+						<button class="@(_spellPreview is not null ? "selected" : "")" onclick=@ShowSpells>Sorts</button>
+					}
 				</div>
 			</div>
-			@if ( _overview is null )
+			@if ( _spellPreview is not null )
+			{
+				<div class="effects">
+					@foreach ( var spell in _spellOptions )
+					{
+						<button class="@(spell == _spell ? "selected" : "")"
+							onclick=@(() => SelectSpell( spell ))>@spell.Name</button>
+					}
+				</div>
+				<div class="effects emitters">
+					@foreach ( var stage in _spell.Stages )
+					{
+						<button class="@(stage == _spellStage ? "selected" : "")"
+							onclick=@(() => SelectStage( stage ))>@stage.Name</button>
+					}
+				</div>
+				@if ( _spellLayers.Length > 0 )
+				{
+					<div class="effects spell-layers">
+						<button class="@(_spellLayer is null ? "selected" : "")" onclick=@(() => SelectSpellLayer( null ))>Assemblage</button>
+						@foreach ( var layer in _spellLayers )
+						{
+							<button class="@(layer.Selection == _spellLayer ? "selected" : "")"
+								onclick=@(() => SelectSpellLayer( layer.Selection ))>@layer.Name</button>
+						}
+					</div>
+				}
+			}
+			else if ( _overview is null )
 			{
 				<div class="effects">
 					@foreach ( var prefab in _element.Effects.Where( item => item is not null ) )
@@ -56,18 +92,18 @@
 						}
 					</div>
 				}
-				@if ( CurrentEffect.IsValid() && CurrentEffect.IsPreviewReady )
-				{
-					<div class="header">
-						<label class="effect">@CurrentEffect.GameObject.Name</label>
-						<label class="time">@(TimeLabel( CurrentEffect.PreviewFrame )) / @(TimeLabel( CurrentEffect.PreviewEndFrame ))</label>
-					</div>
-					<SliderControl class="timeline" Min=@(0f) Max=@((float)CurrentEffect.PreviewEndFrame)
-						Step=@(1f) Value=@((float)CurrentEffect.PreviewFrame) OnValueChanged=@Seek
-						ShowRange=@false ShowTextEntry=@false ShowValueTooltip=@false />
-				}
 			}
-			@if ( _overview is not null || CurrentEffect.IsValid() )
+			@if ( HasTimeline )
+			{
+				<div class="header">
+					<label class="effect">@(_spellPreview is not null ? _spellStage.Name : CurrentEffect.GameObject.Name)</label>
+					<label class="time">@(TimeLabel( Frame )) / @(TimeLabel( EndFrame ))</label>
+				</div>
+				<SliderControl class="timeline" Min=@(0f) Max=@((float)EndFrame)
+					Step=@(1f) Value=@((float)Frame) OnValueChanged=@Seek
+					ShowRange=@false ShowTextEntry=@false ShowValueTooltip=@false />
+			}
+			@if ( _overview is not null || HasTimeline )
 			{
 				<div class="controls">
 					<button class="restart" onclick=@Restart>Rejouer</button>
@@ -103,6 +139,16 @@
 	private int? _selectedEmitter;
 	private VfxReviewElement _element;
 	private VfxReviewOverview _overview;
+	private VfxReviewPreview _spellPreview;
+	private ScenePanel _spellViewport;
+	private VfxReviewSpell[] _spellOptions = [];
+	private VfxReviewSpell _spell;
+	private VfxReviewStage _spellStage;
+	private SpellVfxSelection _spellLayer;
+	private (string Name, SpellVfxSelection Selection)[] _spellLayers = [];
+	private bool HasTimeline => _spellPreview is not null || (CurrentEffect.IsValid() && CurrentEffect.IsPreviewReady);
+	private int Frame => _spellPreview?.Frame ?? CurrentEffect?.PreviewFrame ?? 0;
+	private int EndFrame => _spellPreview?.EndFrame ?? CurrentEffect?.PreviewEndFrame ?? 0;
 	private bool _playing;
 	private float _speed = 1f;
 	private float _frameRemainder;
@@ -113,6 +159,7 @@
 		_previousMouseVisibility = Mouse.Visibility;
 		Mouse.Visibility = MouseVisibility.Visible;
 		_element = Elements.FirstOrDefault( item => item.IsValid() );
+		_spellOptions = VfxReviewCatalog.For( _element );
 		SelectEffect( _element?.Effects.FirstOrDefault( item => item is not null ) );
 		CurrentEffect?.SeekPreview( 2 );
 		Pause();
@@ -121,6 +168,7 @@
 	protected override void OnDestroy()
 	{
 		_overview?.Delete();
+		CloseSpells();
 		DestroySelectedEffect();
 		Mouse.Visibility = _previousMouseVisibility;
 		base.OnDestroy();
@@ -129,6 +177,8 @@
 	protected override void OnUpdate()
 	{
 		base.OnUpdate();
+		if ( _spellViewport is { IsDeleting: false } )
+			_spellPreview?.SetViewport( _spellViewport );
 		_overview?.UpdateViewport();
 		_overview?.UpdateMaterials();
 		if ( Input.Keyboard.Pressed( "SPACE" ) )
@@ -143,6 +193,8 @@
 				_frameRemainder -= frames;
 				if ( _overview is not null )
 					_overview.Advance( frames );
+				else if ( _spellPreview is not null )
+					_spellPreview.Advance( frames );
 				else
 					VfxReviewOverview.AdvanceEffect( CurrentEffect, frames );
 			}
@@ -155,15 +207,22 @@
 			return;
 
 		var showOverview = _overview is not null;
+		var showSpells = _spellPreview is not null;
 		CloseOverview();
 		DestroySelectedEffect();
 		_element = element;
+		_spellOptions = VfxReviewCatalog.For( _element );
 		_selectedPrefab = _element.Effects.FirstOrDefault( item => item is not null );
 		_selectedEmitter = null;
 		if ( showOverview )
 			ShowOverview();
+		else if ( showSpells && _spellOptions.Length > 0 )
+			SelectSpell( _spellOptions[0] );
 		else
+		{
+			CloseSpells();
 			SelectEffect( _selectedPrefab );
+		}
 	}
 
 	private void ShowOverview()
@@ -172,6 +231,7 @@
 			return;
 
 		DestroySelectedEffect();
+		CloseSpells();
 		_overview = new VfxReviewOverview( _element, ReviewCamera, PreviewAnchor );
 		_frameRemainder = 0f;
 		_playing = true;
@@ -181,6 +241,55 @@
 	{
 		_overview?.Delete();
 		_overview = null;
+	}
+
+	private void ShowSpells()
+	{
+		if ( _spellPreview is not null || _spellOptions.Length == 0 || !ReviewCamera.IsValid() || !PreviewAnchor.IsValid() )
+			return;
+		CloseOverview();
+		DestroySelectedEffect();
+		_spellPreview = new VfxReviewPreview( Scene, ReviewCamera, PreviewAnchor.WorldPosition );
+		SelectSpell( _spellOptions[0] );
+	}
+
+	private void SelectSpell( VfxReviewSpell spell )
+	{
+		_spell = spell;
+		var variant = VfxReviewElement.ResolvePrefab( spell.Variant );
+		SpellVfx.UseDocument( _spellPreview.Scene, spell.Id, variant is null ? null : SceneUtility.GetPrefabScene( variant ) );
+		SelectStage( spell.Stages[0] );
+	}
+
+	private void SelectStage( VfxReviewStage stage )
+	{
+		_spellStage = stage;
+		var part = SpellVfx.Part( _spell.Id, stage.LayerPhase, _spellPreview.Scene );
+		_spellLayers = part?.GameObject.Children.Where( child => child.Enabled ).SelectMany( LayersFor ).ToArray() ?? [];
+		SelectSpellLayer( null );
+	}
+
+	private static IEnumerable<(string Name, SpellVfxSelection Selection)> LayersFor( GameObject child )
+	{
+		yield return (child.Name, new SpellVfxSelection( child.Id ));
+		if ( !child.Components.Get<VfxCompositeEffect>( FindMode.EverythingInSelf ).IsValid() )
+			yield break;
+		foreach ( var layer in child.Children.Where( layer => layer.Enabled ) )
+			yield return ($"{child.Name} · {layer.Name}", new SpellVfxSelection( child.Id, layer.Id ));
+	}
+
+	private void SelectSpellLayer( SpellVfxSelection selection )
+	{
+		_spellLayer = selection;
+		_spellPreview.Select( _spellStage, selection );
+		_frameRemainder = 0f;
+		_playing = true;
+	}
+
+	private void CloseSpells()
+	{
+		_spellPreview?.Dispose();
+		_spellPreview = null;
 	}
 
 	private void DestroySelectedEffect()
@@ -215,6 +324,7 @@
 			return;
 
 		CloseOverview();
+		CloseSpells();
 		DestroySelectedEffect();
 		_selectedEffect = effect;
 		_selectedPrefab = prefab;
@@ -233,14 +343,21 @@
 			return;
 		}
 
-		if ( CurrentEffect.IsValid() && CurrentEffect.PreviewFrame == CurrentEffect.PreviewEndFrame )
-			CurrentEffect.BeginNextPreviewCycle();
-		_playing = _overview is not null || CurrentEffect.IsValid();
+		if ( HasTimeline && Frame == EndFrame )
+		{
+			if ( _spellPreview is not null )
+				_spellPreview.Reset();
+			else
+				CurrentEffect.BeginNextPreviewCycle();
+		}
+		_playing = _overview is not null || HasTimeline;
 	}
 
 	private void Restart()
 	{
-		if ( _overview is null && _selectedPrefab != VfxReviewElement.ResolvePrefab( _selectedPrefab ) )
+		if ( _spellPreview is not null )
+			_spellPreview.Reset();
+		else if ( _overview is null && _selectedPrefab != VfxReviewElement.ResolvePrefab( _selectedPrefab ) )
 			SelectEffect( _selectedPrefab, _selectedEmitter );
 		_overview?.Reset();
 		CurrentEffect?.RestartPreview();
@@ -256,19 +373,27 @@
 
 	private void Step( int delta )
 	{
-		if ( !CurrentEffect.IsValid() )
+		if ( !HasTimeline )
 			return;
 		Pause();
-		CurrentEffect.SeekPreview( CurrentEffect.PreviewFrame + delta );
+		SeekFrame( Frame + delta );
 	}
 
 	private void Seek( float value )
 	{
 		var frame = (int)System.MathF.Round( value );
-		if ( !CurrentEffect.IsValid() || frame == CurrentEffect.PreviewFrame )
+		if ( !HasTimeline || frame == Frame )
 			return;
 		Pause();
-		CurrentEffect.SeekPreview( frame );
+		SeekFrame( frame );
+	}
+
+	private void SeekFrame( int frame )
+	{
+		if ( _spellPreview is not null )
+			_spellPreview.Seek( frame );
+		else
+			CurrentEffect.SeekPreview( frame );
 	}
 
 	private string LabelPosition( VfxReviewOverview.Label label )
@@ -281,6 +406,7 @@
 	private string SpeedClass( float speed ) => _speed == speed ? "selected" : "";
 	private static string TimeLabel( int frame ) => $"{frame / (float)VfxReviewEffect.PreviewFramesPerSecond:0.000} s";
 
-	protected override int BuildHash() => System.HashCode.Combine( _element, _overview, _selectedPrefab, _selectedEmitter,
-		CurrentEffect?.PreviewFrame, _playing, _speed, Screen.Size );
+	protected override int BuildHash() => System.HashCode.Combine(
+		System.HashCode.Combine( _element, _overview, _selectedPrefab, _selectedEmitter, _spellPreview, _spellStage, _spellLayer ),
+		Frame, _playing, _speed, Screen.Size );
 }

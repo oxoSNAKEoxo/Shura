@@ -1,0 +1,41 @@
+{
+  "RootObject": {
+    "__guid": "99af482c-37c3-4a26-867a-1b5843871de1",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "Liser\u00E9 de flammes au sol",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.FireWallGroundLayer",
+        "__guid": "bc233d12-fcb4-4421-999f-0976522ada53",
+        "__enabled": true,
+        "Flags": 0,
+        "Duration": 5,
+        "HeightCm": 5.08,
+        "LengthCm": 450,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "Opacity": 0.65,
+        "RippleCm": 3.81,
+        "WidthCm": 5.588
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__version": 2
+}

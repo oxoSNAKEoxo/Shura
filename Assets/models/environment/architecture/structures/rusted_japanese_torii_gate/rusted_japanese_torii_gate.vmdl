@@ -12,7 +12,7 @@
                     {
                         _class = "RenderMeshFile"
                         name = "rusted_japanese_torii_gate"
-                        filename = "meshes/environment/architecture/structures/rusted_japanese_torii_gate/rusted_japanese_torii_gate.fbx"
+                        filename = "models/environment/architecture/structures/rusted_japanese_torii_gate/rusted_japanese_torii_gate.fbx"
                         import_scale = 0.39370078740157477
                     },
                 ]

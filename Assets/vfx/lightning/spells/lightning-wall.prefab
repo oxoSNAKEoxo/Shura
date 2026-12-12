@@ -1,0 +1,1302 @@
+{
+  "RootObject": {
+    "__guid": "65f83d72-cca8-4f2e-969f-584704f1c30b",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "lightning-wall",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [],
+    "Children": [
+      {
+        "__guid": "4bed4868-80aa-46ff-8a22-7bf1c825db5c",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Réseau d’arcs",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Shura.SpellVfxPart",
+            "__guid": "5acf93f3-1b43-4203-9f40-63cea9f863c4",
+            "__enabled": true,
+            "Flags": 0,
+            "AssemblyScale": 1,
+            "Composition": "Arcs de bordure, décharges dans le volume du mur et étincelles au niveau du sol.",
+            "Controls": 0,
+            "Duration": 0.31,
+            "Effect": null,
+            "Light": null,
+            "LightIntensity": 1,
+            "LightRadius": 1,
+            "NormalStrength": 0.49,
+            "OnComponentDestroy": null,
+            "OnComponentDisabled": null,
+            "OnComponentEnabled": null,
+            "OnComponentFixedUpdate": null,
+            "OnComponentStart": null,
+            "OnComponentUpdate": null,
+            "Opacity": 1,
+            "ParticleCount": 1,
+            "ParticleLifetime": 1,
+            "ParticleSize": 1,
+            "ParticleSpeed": 1,
+            "Phase": "Main",
+            "Refraction": 1.13,
+            "Scale": 1,
+            "StrokeTint": "1,1,1,1",
+            "StrokeWidth": 1,
+            "Surface": null,
+            "UsesLayers": true
+          }
+        ],
+        "Children": [
+          {
+            "__guid": "1bad97da-9887-457d-a278-811eb2164b45",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Branche verticale 1"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "WidthScale",
+                  "Value": 0.72
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Opaque",
+                  "Value": false
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Additive",
+                  "Value": false
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "1bad97da-9887-457d-a278-811eb2164b45",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "4a84486d-e7a5-4ef2-b915-fb9e721640c9",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "0ce13561-d893-46fe-94e4-aab95d6019fb"
+            }
+          },
+          {
+            "__guid": "7a90dc4e-4f5d-4529-9ba7-65e242f7f225",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Branche verticale 2"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "WidthScale",
+                  "Value": 0.49
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Opaque",
+                  "Value": false
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Additive",
+                  "Value": false
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "7a90dc4e-4f5d-4529-9ba7-65e242f7f225",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "3e9f6833-6a59-45c3-b441-fc5888e8ab8d",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "07cbf92b-299b-4222-bf3c-444cb7b1fbff"
+            }
+          },
+          {
+            "__guid": "a64526f8-51e5-47ae-8391-8c22aad81cb8",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Branche verticale 3"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "WidthScale",
+                  "Value": 0.49
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Opaque",
+                  "Value": false
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Additive",
+                  "Value": false
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "a64526f8-51e5-47ae-8391-8c22aad81cb8",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "e923e784-8919-4a55-84aa-743092ec531c",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "7696e419-f3a6-4cbd-8b57-da24e3e658d0"
+            }
+          },
+          {
+            "__guid": "b5d696fc-8fbc-43a8-a56f-0233c030526d",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Branche verticale 4"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "WidthScale",
+                  "Value": 0.49
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Opaque",
+                  "Value": false
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Additive",
+                  "Value": false
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "b5d696fc-8fbc-43a8-a56f-0233c030526d",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "b0408218-c5c7-4aec-92a6-d0076b2f67b2",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "d5ff3e90-975c-49f6-b292-c5a3625307ef"
+            }
+          },
+          {
+            "__guid": "c5f1aad0-dd72-4ff6-82cc-f59cf5a87fa1",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Branche verticale 5"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "WidthScale",
+                  "Value": 0.49
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Opaque",
+                  "Value": false
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Additive",
+                  "Value": false
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "c5f1aad0-dd72-4ff6-82cc-f59cf5a87fa1",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "00637aa3-eba4-4821-9979-85d8ab40a17f",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "6292a543-6bb8-4669-a749-12843077b1ef"
+            }
+          },
+          {
+            "__guid": "43736f72-1d04-4e90-8e06-bdf238d32c72",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Branche verticale 6"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "WidthScale",
+                  "Value": 0.49
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Opaque",
+                  "Value": false
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Additive",
+                  "Value": false
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "43736f72-1d04-4e90-8e06-bdf238d32c72",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "08d7451e-9cae-4399-82b2-d1f6f8ca0eb7",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "eef233cd-e3f0-44ae-8f26-503af7325e5d"
+            }
+          },
+          {
+            "__guid": "9c5183d3-660f-4e1d-9c80-1d2f5f0946f5",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Branche verticale 7"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "WidthScale",
+                  "Value": 0.49
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Opaque",
+                  "Value": false
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Additive",
+                  "Value": false
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "9c5183d3-660f-4e1d-9c80-1d2f5f0946f5",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "f5f84447-4322-4d9a-b19b-9afb504306ea",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "0873374a-b5ab-4d34-9ea7-9b6b9dfafe56"
+            }
+          },
+          {
+            "__guid": "d027358e-1e18-4bdf-a58f-9de44ef641ef",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Branche verticale 8"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "WidthScale",
+                  "Value": 0.49
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Opaque",
+                  "Value": false
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Additive",
+                  "Value": false
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "d027358e-1e18-4bdf-a58f-9de44ef641ef",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "8214a1a1-b16b-4024-8400-c136cf8bb9bd",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "c4b428ee-4b14-4e9d-8510-4bef24a9463c"
+            }
+          },
+          {
+            "__guid": "4dd08459-a1c2-490f-992f-048ac63871c1",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Branche verticale 9"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "WidthScale",
+                  "Value": 0.49
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Opaque",
+                  "Value": false
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Additive",
+                  "Value": false
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "4dd08459-a1c2-490f-992f-048ac63871c1",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "383c6d7c-3ce4-46a0-841a-febc8bc560ce",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "54af5262-cbcc-4eee-b00f-0f1c33fdc496"
+            }
+          },
+          {
+            "__guid": "43c1ab47-ae2d-40df-af1b-c3dd570109bc",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Branche verticale 10"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "WidthScale",
+                  "Value": 0.72
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Opaque",
+                  "Value": false
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Additive",
+                  "Value": false
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "43c1ab47-ae2d-40df-af1b-c3dd570109bc",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "5d2966eb-8a1c-4e0c-8f64-db1879df5786",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "35dc48f5-6410-466d-8c02-3510f437191f"
+            }
+          },
+          {
+            "__guid": "54ad0c9d-3f66-40fb-8ccb-2203c8a21c00",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Liaison 1"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "WidthScale",
+                  "Value": 0.72
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Opaque",
+                  "Value": false
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Additive",
+                  "Value": false
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "54ad0c9d-3f66-40fb-8ccb-2203c8a21c00",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "b603927b-da17-4d9b-886a-484416a3e5f1",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "5b0d1351-84cf-4e9a-8693-2c50d0f67c08"
+            }
+          },
+          {
+            "__guid": "3dc36713-f5bf-4b0c-ba34-054389ab98f1",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Liaison 2"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "WidthScale",
+                  "Value": 0.82
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Opaque",
+                  "Value": false
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Additive",
+                  "Value": false
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "3dc36713-f5bf-4b0c-ba34-054389ab98f1",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "3d877b5e-1add-4a06-9df5-1ebe8ad3d650",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "96a01758-b19c-4fa0-8acc-51577fec9c04"
+            }
+          },
+          {
+            "__guid": "16dcc274-60d2-49e6-8326-dd45a79d9bf2",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Liaison 3"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "WidthScale",
+                  "Value": 0.82
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Opaque",
+                  "Value": false
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Additive",
+                  "Value": false
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "16dcc274-60d2-49e6-8326-dd45a79d9bf2",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "393ec3e5-306b-4fa9-a84d-02ee9086dbc8",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "2cb57116-f938-49a0-9140-1319bc2a75b6"
+            }
+          },
+          {
+            "__guid": "8accfc2f-8eaf-4eb5-9714-4c08743abef6",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Liaison 4"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "WidthScale",
+                  "Value": 0.72
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Opaque",
+                  "Value": false
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Additive",
+                  "Value": false
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "8accfc2f-8eaf-4eb5-9714-4c08743abef6",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "50a4a4bf-813b-4fdf-a9b8-de5621ed6713",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "f11e672f-a767-4e8e-be6f-91b6e9b4a3d4"
+            }
+          },
+          {
+            "__guid": "19872b17-700d-4100-9afa-9a58c53b6e05",
+            "__version": 2,
+            "__Prefab": "vfx/lightning/emitters/masters/bolt.prefab",
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "c1519c53-449f-41a2-833f-26bbcc60eb77"
+                  },
+                  "Property": "Name",
+                  "Value": "Décharges dans le rideau"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "Alpha",
+                  "Value": 6
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "Brightness",
+                  "Value": 3.4
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "BurstCount",
+                  "Value": 6
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "Continuous",
+                  "Value": true
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "Lifetime",
+                  "Value": "0.12,0.24"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "LocalSpace",
+                  "Value": false
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "OffsetCm",
+                  "Value": "0,0,110"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "RadiusCm",
+                  "Value": 0
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "SizeMaxCm",
+                  "Value": "69,107"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "SizeMinCm",
+                  "Value": "42,59"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "SpawnBoxSizeCm",
+                  "Value": "14,410,178"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "SpawnRate",
+                  "Value": 52
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "c1519c53-449f-41a2-833f-26bbcc60eb77": "19872b17-700d-4100-9afa-9a58c53b6e05",
+              "dd5c4161-44db-47cb-82dc-25f9a197477e": "5c9a4b6f-bf76-412a-a6b9-6d8103e6e0c9"
+            }
+          },
+          {
+            "__guid": "86679f46-c939-4d28-ad34-0ee74d15e6f4",
+            "__version": 2,
+            "__Prefab": "vfx/lightning/emitters/masters/spark.prefab",
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "69b18380-4ab5-4068-a792-5813ca4b260b"
+                  },
+                  "Property": "Name",
+                  "Value": "Étincelles au pied du mur"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "Brightness",
+                  "Value": 610
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "BurstCount",
+                  "Value": 5
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "Continuous",
+                  "Value": true
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "InitialVelocityCm",
+                  "Value": "0,0,120"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "Lifetime",
+                  "Value": "0.17,0.42"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "LocalSpace",
+                  "Value": false
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "OffsetCm",
+                  "Value": "0,0,9"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "RadiusCm",
+                  "Value": 0
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "SizeMaxCm",
+                  "Value": "2.8,2.8"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "SizeMinCm",
+                  "Value": "1.2,1.2"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "SpawnBoxSizeCm",
+                  "Value": "18,433,8"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "SpawnRate",
+                  "Value": 57
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "SpeedCm",
+                  "Value": 170
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "69b18380-4ab5-4068-a792-5813ca4b260b": "86679f46-c939-4d28-ad34-0ee74d15e6f4",
+              "cb4e4aef-1973-49d6-b403-4cff7434e3fe": "2da969a1-be2b-455e-86d5-82de1808faec"
+            }
+          }
+        ]
+      },
+      {
+        "__guid": "51efbb59-3708-4c22-bea2-00544d78f593",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Franchissement",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Shura.SpellVfxPart",
+            "__guid": "93ed90f7-e02d-4607-a051-ad9e27e1c3b7",
+            "__enabled": true,
+            "Flags": 0,
+            "AssemblyScale": 1,
+            "Composition": "Décharge brève à la traversée du mur.",
+            "Controls": 0,
+            "Duration": 0.31,
+            "Effect": null,
+            "Light": null,
+            "LightIntensity": 1,
+            "LightRadius": 1,
+            "NormalStrength": 0.49,
+            "OnComponentDestroy": null,
+            "OnComponentDisabled": null,
+            "OnComponentEnabled": null,
+            "OnComponentFixedUpdate": null,
+            "OnComponentStart": null,
+            "OnComponentUpdate": null,
+            "Opacity": 1,
+            "ParticleCount": 1,
+            "ParticleLifetime": 1,
+            "ParticleSize": 1,
+            "ParticleSpeed": 1,
+            "Phase": "Contact",
+            "Refraction": 1.13,
+            "Scale": 1,
+            "StrokeTint": "1,1,1,1",
+            "StrokeWidth": 1,
+            "Surface": null,
+            "UsesLayers": true
+          }
+        ],
+        "Children": [
+          {
+            "__guid": "d0cf47eb-33b5-4a76-8daf-48a0cd404f87",
+            "__version": 2,
+            "__Prefab": "vfx/lightning/emitters/masters/bolt.prefab",
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "c1519c53-449f-41a2-833f-26bbcc60eb77"
+                  },
+                  "Property": "Name",
+                  "Value": "Décharge au franchissement"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "Alpha",
+                  "Value": 6
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "Brightness",
+                  "Value": 3.2
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "BurstCount",
+                  "Value": 5
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "CameraOffsetCm",
+                  "Value": 5
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "Lifetime",
+                  "Value": "0.12,0.25"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "LocalSpace",
+                  "Value": false
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "RadiusCm",
+                  "Value": 27
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "SizeMaxCm",
+                  "Value": "88,88"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "SizeMinCm",
+                  "Value": "52,52"
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "c1519c53-449f-41a2-833f-26bbcc60eb77": "d0cf47eb-33b5-4a76-8daf-48a0cd404f87",
+              "dd5c4161-44db-47cb-82dc-25f9a197477e": "c6d066a1-9cce-4089-9d3c-0599b932fd2d"
+            }
+          },
+          {
+            "__guid": "93ffd66b-78fa-4b24-a4a3-2b34a0f9a98f",
+            "__version": 2,
+            "__Prefab": "vfx/lightning/emitters/masters/spark.prefab",
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "69b18380-4ab5-4068-a792-5813ca4b260b"
+                  },
+                  "Property": "Name",
+                  "Value": "Étincelles au franchissement"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "Alpha",
+                  "Value": 1
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "Brightness",
+                  "Value": 490
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "BurstCount",
+                  "Value": 24
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "Lifetime",
+                  "Value": "0.16,0.36"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "LocalSpace",
+                  "Value": false
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "RadiusCm",
+                  "Value": 11
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "SizeMaxCm",
+                  "Value": "2.2,2.2"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "SizeMinCm",
+                  "Value": "1.1,1.1"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+                  },
+                  "Property": "SpeedCm",
+                  "Value": 345
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "69b18380-4ab5-4068-a792-5813ca4b260b": "93ffd66b-78fa-4b24-a4a3-2b34a0f9a98f",
+              "cb4e4aef-1973-49d6-b403-4cff7434e3fe": "bf5269c9-88e3-4407-b664-79dab8059890"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

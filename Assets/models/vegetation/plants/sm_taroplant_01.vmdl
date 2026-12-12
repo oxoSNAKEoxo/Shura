@@ -12,7 +12,7 @@
 					{
 						_class = "RenderMeshFile"
 						name = "SM_TaroPlant_01_LOD0"
-						filename = "meshes/vegetation/plants/SM_TaroPlant_01.FBX"
+						filename = "models/vegetation/plants/sm_taroplant_01.fbx"
 						import_scale = 0.39370078740157477
 						import_filter =
 						{

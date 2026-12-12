@@ -12,7 +12,7 @@
 					{
 						_class = "RenderMeshFile"
 						name = "SM_Rock_cliff_01_LOD0"
-						filename = "meshes/vegetation/rocks/SM_rock_cliff_01.FBX"
+						filename = "models/vegetation/rocks/sm_rock_cliff_01.fbx"
 						import_scale = 0.39370078740157477
 						import_filter =
 						{
@@ -49,7 +49,7 @@
 					{
 						_class = "PhysicsHullFile"
 						name = "UCX_SM_Rock_cliff_01_LOD0"
-						filename = "meshes/vegetation/rocks/SM_rock_cliff_01.FBX"
+						filename = "models/vegetation/rocks/sm_rock_cliff_01.fbx"
 						import_scale = 0.39370078740157477
 						import_mode = "SingleHull"
 						surface_prop = "default"

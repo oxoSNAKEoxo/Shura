@@ -5,6 +5,9 @@ namespace Shura;
 [Alias( "Shura.PracticeTechniqueUser" )]
 public sealed partial class TechniqueCaster : Component
 {
+	[Property, Title( "Variante visuelle du Jet d’eau" )]
+	public PrefabFile WaterJetVisual { get; set; }
+
 	internal string Feedback { get; private set; }
 
 	private readonly Dictionary<TechniqueId, TimeUntil> _cooldowns = new();
@@ -12,7 +15,8 @@ public sealed partial class TechniqueCaster : Component
 	internal TechniqueLoadout Loadout => Components.Get<TechniqueLoadout>();
 	private CombatHealth Health => Components.Get<CombatHealth>();
 	private TechniqueActions Actions => Components.Get<TechniqueActions>();
-	private bool ActionLocked => Health?.IsKnockedOut != false || Components.Get<PlayerMovement>()?.BlocksAttacks == true;
+	private bool ActionLocked => Health?.IsKnockedOut != false ||
+		Components.Get<CombatStatusEffects>()?.IsStunned == true || Components.Get<PlayerMovement>()?.BlocksAttacks == true;
 
 	internal TimeUntil Cooldown( int technique ) => technique == (int)TechniqueId.Dash
 		? Components.Get<PlayerMovement>().DashRecharge : _cooldowns.GetValueOrDefault( (TechniqueId)technique );
@@ -64,7 +68,8 @@ public sealed partial class TechniqueCaster : Component
 		if ( ActionLocked )
 		{
 			if ( Health?.IsKnockedOut == false )
-				SetFeedback( "Technique indisponible pendant le sprint ou la ruée" );
+				SetFeedback( Components.Get<CombatStatusEffects>()?.IsStunned == true
+					? "Impossible d’agir pendant l’étourdissement" : "Technique indisponible pendant le sprint ou la ruée" );
 			return true;
 		}
 		if ( Cooldown( selection ) > 0f )

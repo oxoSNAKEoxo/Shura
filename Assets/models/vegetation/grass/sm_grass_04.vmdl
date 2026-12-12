@@ -12,7 +12,7 @@
 					{
 						_class = "RenderMeshFile"
 						name = "SM_Grass_04_LOD0"
-						filename = "meshes/vegetation/grass/SM_Grass_04.FBX"
+						filename = "models/vegetation/grass/sm_grass_04.fbx"
 						import_scale = 0.39370078740157477
 						import_filter =
 						{

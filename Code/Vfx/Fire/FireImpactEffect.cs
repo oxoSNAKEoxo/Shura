@@ -279,7 +279,7 @@ public class FireImpactEffect : VfxReviewEffect
 		if ( !IsPreviewReady )
 			return;
 
-		_previewSeed = Game.Random.Next();
+		_previewSeed = NextPlaybackSeed();
 		_curlStartTime = Time.Now;
 		Burst();
 	}
@@ -297,7 +297,7 @@ public class FireImpactEffect : VfxReviewEffect
 			_sparks?.ResetPreview();
 		}
 
-		var burstRandom = new Random( ManualPreview ? _previewSeed : Game.Random.Next() );
+		var burstRandom = new Random( ManualPreview ? _previewSeed : NextPlaybackSeed() );
 		var fireRandom = new Random( burstRandom.Next() );
 		var flareRandom = new Random( burstRandom.Next() );
 		var sparkRandom = new Random( burstRandom.Next() );

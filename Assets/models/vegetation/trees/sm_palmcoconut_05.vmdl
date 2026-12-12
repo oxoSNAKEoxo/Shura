@@ -12,7 +12,7 @@
 					{
 						_class = "RenderMeshFile"
 						name = "SM_PalmCoconut_05_LOD0"
-						filename = "meshes/vegetation/trees/SM_PalmCoconut_05.FBX"
+						filename = "models/vegetation/trees/sm_palmcoconut_05.fbx"
 						import_scale = 0.39370078740157477
 						import_filter =
 						{

@@ -12,7 +12,7 @@
 					{
 						_class = "RenderMeshFile"
 						name = "SM_Clover_02_LOD0"
-						filename = "meshes/vegetation/groundCover/SM_Clover_02.FBX"
+						filename = "models/vegetation/groundCover/sm_clover_02.fbx"
 						import_scale = 0.39370078740157477
 						import_filter =
 						{
