@@ -6,13 +6,22 @@ internal static class FireImpactCurlField
 {
 	private const string DataPath = "resources/vfx/fire/tiling-curl32.bin";
 	private const int Resolution = 32;
-	private static readonly Vector3[] Field = LoadField();
+	private static Vector3[] Field = [];
+	private static float _lastLoadAttempt = float.NegativeInfinity;
+	private static bool _missingFieldReported;
 
 	internal static Vector3 Sample( Vector3 localPositionCm, Vector3 seedOffset, float engineTime )
 		=> Sample( localPositionCm, seedOffset, 22f, Vector3.Forward, engineTime );
 
 	internal static Vector3 Sample( Vector3 positionCm, Vector3 seedOffset, float frequency, Vector3 scroll, float engineTime )
 	{
+		// A joining client can load game code before network files are mounted.
+		// Retry on demand so an early miss does not disable turbulence for the session.
+		if ( Field.Length == 0 && (Time.Now < _lastLoadAttempt || Time.Now - _lastLoadAttempt >= 1f) )
+		{
+			_lastLoadAttempt = Time.Now;
+			Field = LoadField();
+		}
 		if ( Field.Length == 0 )
 			return Vector3.Zero;
 
@@ -49,7 +58,11 @@ internal static class FireImpactCurlField
 		const int cellCount = Resolution * Resolution * Resolution;
 		if ( data.Length != cellCount * bytesPerVector )
 		{
-			Log.Warning( $"Missing or invalid Niagara vector field: {DataPath}" );
+			if ( !_missingFieldReported )
+			{
+				Log.Warning( $"Missing or invalid Niagara vector field: {DataPath}" );
+				_missingFieldReported = true;
+			}
 			return [];
 		}
 
