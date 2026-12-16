@@ -9,7 +9,7 @@ Layer0
 	TextureTransmissiveColor "textures/materials/vegetation/ferns/recovered/mi_fern_02/transmission.png"
 	TextureTranslucency "textures/materials/vegetation/ferns/recovered/shared/t_tropicalfern_fo_2048_opacity.png"
 	TextureColor "textures/materials/vegetation/ferns/recovered/mi_fern_02/color.png"
-	TextureNormal "textures/Trees/t_tropicalfern_fo_n.TGA"
+	TextureNormal "textures/Trees/t_tropicalfern_fo_n.png"
 	TextureRoughness "textures/materials/vegetation/ferns/recovered/mi_fern_02/rough.png"
 	TextureAmbientOcclusion "textures/materials/vegetation/ferns/recovered/mi_fern_02/ao.png"
 	"g_flWetRoughness" "0.160"

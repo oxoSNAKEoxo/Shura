@@ -6,6 +6,6 @@
 	"g_flMetalness"		"0"
 	"TextureTranslucency"		"textures/materials/particles/recovered/shared/t_leafsingle_256_opacity.png"
 	"TextureColor"		"textures/materials/particles/recovered/m_leaffallen/color.png"
-	"TextureNormal"		"textures/Particle/T_LeafSingle_N.TGA"
+	"TextureNormal"		"textures/Particle/T_LeafSingle_N.png"
 	"TextureRoughness"		"textures/materials/vegetation/inputs/roughness_217.png"
 }

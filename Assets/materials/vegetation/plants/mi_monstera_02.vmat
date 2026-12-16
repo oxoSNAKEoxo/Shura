@@ -9,7 +9,7 @@ Layer0
 	TextureTransmissiveColor "textures/materials/vegetation/plants/recovered/mi_monstera_02/transmission.png"
 	TextureTranslucency "textures/materials/vegetation/plants/recovered/shared/t_monstera_fo_2048_opacity.png"
 	TextureColor "textures/materials/vegetation/plants/recovered/mi_monstera_02/color.png"
-	TextureNormal "textures/Trees/t_monstera_fo_n.TGA"
+	TextureNormal "textures/Trees/t_monstera_fo_n.png"
 	TextureRoughness "textures/materials/vegetation/plants/recovered/mi_monstera_02/rough.png"
 	TextureAmbientOcclusion "textures/materials/vegetation/plants/recovered/mi_monstera_02/ao.png"
 	"g_flWetRoughness" "0.200"

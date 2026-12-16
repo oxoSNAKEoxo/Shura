@@ -14,9 +14,9 @@ Layer0
 
 	//---- Textures ----
 	g_flFirePatternZoom "1.25"
-	TextureBase "vfx/fire/cascade-shot/textures/t_ky_noise16.tga"
-	TextureDissolve "vfx/fire/cascade-shot/textures/t_ky_noise6.tga"
+	TextureBase "vfx/fire/cascade-shot/textures/t_ky_noise16.png"
+	TextureDissolve "vfx/fire/cascade-shot/textures/t_ky_noise6.png"
 	TextureFireNoise "vfx/fire/textures/cloud_blur.png"
 	TextureFirePattern "vfx/fire/textures/weapon_fire_tile.png"
-	TextureUvNoise "vfx/fire/cascade-shot/textures/t_ky_noise4.tga"
+	TextureUvNoise "vfx/fire/cascade-shot/textures/t_ky_noise4.png"
 }

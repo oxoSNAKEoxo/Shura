@@ -2,7 +2,7 @@
 {
 	"shader" "shaders/fire_particle.shader"
 	"F_FLIPBOOK" "1"
-	"TextureFlipbook" "vfx/fire/textures/grdbasefire2.TGA"
+	"TextureFlipbook" "vfx/fire/textures/grdbasefire2.png"
 	"g_vFlipbookGrid" "[8 8]"
 	"g_flFlipbookRate" "30"
 	"g_flEmissionScale" "0.09"

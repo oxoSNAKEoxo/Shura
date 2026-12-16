@@ -7,7 +7,7 @@ Layer0
 	g_flMinRoughness "0"
 	TextureTranslucency "textures/materials/vegetation/trees/recovered/shared/t_treepalmcoconut01_fo_2048_opacity.png"
 	TextureColor "textures/materials/vegetation/trees/recovered/mi_tree_palm_fruit/color.png"
-	TextureNormal "textures/Trees/T_TreePalmCoconut01_FO_N.TGA"
+	TextureNormal "textures/Trees/T_TreePalmCoconut01_FO_N.png"
 	TextureRoughness "textures/materials/vegetation/trees/recovered/mi_tree_palm_fruit/rough.png"
 	TextureAmbientOcclusion "textures/materials/vegetation/trees/recovered/mi_tree_palm_fruit/ao.png"
 	"g_flWetRoughness" "0.200"

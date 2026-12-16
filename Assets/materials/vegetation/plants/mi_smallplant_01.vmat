@@ -9,7 +9,7 @@ Layer0
 	TextureTransmissiveColor "textures/materials/vegetation/plants/recovered/mi_smallplant_01/transmission.png"
 	TextureTranslucency "textures/materials/vegetation/plants/recovered/shared/t_vines_01_2048_opacity.png"
 	TextureColor "textures/materials/vegetation/plants/recovered/mi_smallplant_01/color.png"
-	TextureNormal "textures/Trees/t_vines_01_n.TGA"
+	TextureNormal "textures/Trees/t_vines_01_n.png"
 	TextureRoughness "textures/materials/vegetation/plants/recovered/mi_smallplant_01/rough.png"
 	TextureAmbientOcclusion "textures/materials/vegetation/plants/recovered/mi_smallplant_01/ao.png"
 	"g_flWetRoughness" "0.200"

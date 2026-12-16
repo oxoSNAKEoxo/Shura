@@ -9,7 +9,7 @@ Layer0
 	TextureTransmissiveColor "textures/materials/vegetation/trees/recovered/mi_tree_medium_fo/transmission.png"
 	TextureTranslucency "textures/materials/vegetation/trees/recovered/shared/t_tree_tropic_02_fo_2048_opacity.png"
 	TextureColor "textures/materials/vegetation/trees/recovered/mi_tree_medium_fo/color.png"
-	TextureNormal "textures/Trees/T_Tree_Tropic_02_FO_N.TGA"
+	TextureNormal "textures/Trees/T_Tree_Tropic_02_FO_N.png"
 	TextureRoughness "textures/materials/vegetation/trees/recovered/mi_tree_medium_fo/rough.png"
 	"g_flWetRoughness" "0.200"
 	"g_flWetDarkening" "0.070"
