@@ -55,12 +55,17 @@ internal static class SpellVfx
 
 	internal static PrefabFile ResolveLight( this SpellVfxPart part ) => part is null ? PrefabFile.Load( VfxLightEffect.PrefabPath ) : part.Light;
 
+	// legacy ne configure que le chemin de repli. configure s'exécute avant le premier pas dans les deux chemins.
 	internal static T SpawnLayer<T>( this SpellVfxPart part, Scene scene, string fallback, Transform pose,
-		Action<T> legacy = null, int index = 0, bool applyLocalPose = true ) where T : VfxReviewEffect
+		Action<T> legacy = null, int index = 0, bool applyLocalPose = true, Action<T> configure = null ) where T : VfxReviewEffect
 	{
 		using var scope = scene.Push();
 		if ( part?.UsesLayers != true )
-			return VfxReviewEffect.Spawn( part.ResolveEffect( fallback ), pose, null, legacy );
+			return VfxReviewEffect.Spawn<T>( part.ResolveEffect( fallback ), pose, null, effect =>
+			{
+				legacy?.Invoke( effect );
+				configure?.Invoke( effect );
+			} );
 
 		var layer = part.Layers<T>().ElementAtOrDefault( index );
 		var template = layer?.GameObject;
@@ -84,6 +89,7 @@ internal static class SpellVfx
 			: pose;
 		var effect = clone.Components.Get<T>( FindMode.EverythingInSelf );
 		effect.ConfigurePlayback( false, null );
+		configure?.Invoke( effect );
 		clone.Enabled = true;
 		return effect;
 	}

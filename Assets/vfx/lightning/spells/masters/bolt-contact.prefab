@@ -1,0 +1,142 @@
+{
+  "RootObject": {
+    "__guid": "ddf3cd3d-476a-4200-98ca-43d07b221011",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "bolt-contact",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.VfxEffectPlayer",
+        "__guid": "9d78f533-4b34-4010-bb69-395cc8649d78",
+        "__enabled": true,
+        "Flags": 0,
+        "Emitter": null,
+        "EndOfLifeCurve": [
+          {
+            "x": 0,
+            "y": 1,
+            "in": 0,
+            "out": 0,
+            "mode": "Mirrored"
+          },
+          {
+            "x": 0.75,
+            "y": 1,
+            "in": 0,
+            "out": 0,
+            "mode": "Mirrored"
+          },
+          {
+            "x": 1,
+            "y": 0,
+            "in": 0,
+            "out": 0,
+            "mode": "Mirrored"
+          }
+        ],
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "OneShot": true,
+        "PreviewDuration": 2,
+        "PreviewEventId": null
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "6e33fdc4-db68-4e80-bbf1-36be5ad730f5",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Composition",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Shura.VfxEventLayer",
+            "__guid": "248312bd-32a3-4dee-bd59-09f1d88e2a90",
+            "__enabled": true,
+            "Flags": 0,
+            "AllowRetrigger": true,
+            "Attachment": "ContactPoint",
+            "AttachmentName": null,
+            "Delay": 0,
+            "Duration": 0,
+            "Effect": {
+              "Id": "69bcc466-043b-4492-bc11-ba5148098e10",
+              "Path": "vfx/lightning/presets/impact-bolt-modules.prefab"
+            },
+            "EventId": "contact",
+            "FollowAttachment": false,
+            "OffsetCm": "0,0,0",
+            "OnComponentDestroy": null,
+            "OnComponentDisabled": null,
+            "OnComponentEnabled": null,
+            "OnComponentFixedUpdate": null,
+            "OnComponentStart": null,
+            "OnComponentUpdate": null,
+            "RotationOffset": "0,0,0,1",
+            "Scale": 1,
+            "ScaleSource": "One",
+            "StopEventId": null
+          }
+        ],
+        "Children": []
+      }
+    ],
+    "__properties": {
+      "NetworkInterpolation": true,
+      "PhysicsMode": "Physics3D",
+      "TimeScale": 1,
+      "WantsSystemScene": true,
+      "Metadata": {},
+      "NavMesh": {
+        "Enabled": false,
+        "IncludeStaticBodies": true,
+        "IncludeKeyframedBodies": true,
+        "EditorAutoUpdate": false,
+        "AgentHeight": 64,
+        "AgentRadius": 16,
+        "AgentStepSize": 18,
+        "AgentMaxSlope": 40,
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "nonav",
+        "IncludedBodies": "",
+        "DeferGeneration": false,
+        "CustomBounds": false
+      }
+    },
+    "__variables": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

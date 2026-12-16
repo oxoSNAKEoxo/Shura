@@ -21,6 +21,8 @@ public abstract class LightningSpriteEmitter : LightningEmitter
 	[Property] public Vector2 SizeMinCm { get; set; } = new( 60f, 60f );
 	/// <summary>Seconde borne de largeur et de hauteur au tirage de la taille des sprites, en cm.</summary>
 	[Property] public Vector2 SizeMaxCm { get; set; } = new( 100f, 100f );
+	/// <summary>Conserve le tirage carré des références Niagara. Désactiver pour utiliser séparément les deux axes.</summary>
+	[Property, Group( "Appearance" ), ShowIf( nameof( SupportsUniformSize ), true )] public bool UniformSize { get; set; } = true;
 	/// <summary>Nombre de particules émises d’un coup, à l’activation ou à chaque répétition du burst.</summary>
 	[Property] public int BurstCount { get; set; }
 	/// <summary>Temps entre deux bursts, en secondes. 0 garde le burst initial.</summary>
@@ -47,6 +49,7 @@ public abstract class LightningSpriteEmitter : LightningEmitter
 	[Property, ShowIf( nameof( IsBolt ), true )] public bool UseSlashEmissionCurve { get; set; }
 
 	public bool IsBolt => Layer == SpriteLayer.Bolt;
+	public bool SupportsUniformSize => Layer is SpriteLayer.Bolt or SpriteLayer.AuraBolt or SpriteLayer.Spark;
 
 	/// <summary>Borne haute de variation de vitesse par rapport à Speed Cm, avant la dérive commune.</summary>
 	[Property, Group( "Motion" )] public float SpeedMaximumScale { get; set; } = 1.5f;
@@ -132,6 +135,11 @@ public abstract class LightningSpriteEmitter : LightningEmitter
 	public bool UsesTurbulence => IsSpark || IsAuraSpark;
 
 	protected override float TailDuration => Math.Max( 0.01f, Math.Max( Lifetime.x, Lifetime.y ) );
+	protected override float ConfiguredEmissionDuration => _emissionModules.Length > 0 && EmissionDuration <= 0f
+		? _emissionModules.Max( module => module.EndTime )
+		: EmissionDuration;
+	protected override bool IsContinuous => Continuous ||
+		(EmissionDuration <= 0f && _emissionModules.Any( module => module.IsIndefinite ));
 
 	private const string LifetimeKey = "lightning-life";
 	private const string SizeKey = "lightning-size";
@@ -142,6 +150,7 @@ public abstract class LightningSpriteEmitter : LightningEmitter
 	private FireParticleBatch _batch;
 	private Transform _pose;
 	private Vector3 _curlOffset;
+	private VfxEmissionModule[] _emissionModules = [];
 	private int _emitted;
 	private int _bursts;
 
@@ -150,10 +159,13 @@ public abstract class LightningSpriteEmitter : LightningEmitter
 		if ( SpriteMaterial is null )
 			return false;
 
+		_emissionModules = VfxEmissionModule.Resolve( GameObject );
 		var gameObject = new GameObject( GameObject, false, "Sprite simulation" );
 		var effect = gameObject.Components.Create<ParticleEffect>();
-		var particles = Math.Max( 0, BurstCount ) + Math.Ceiling( Math.Max( 0, SpawnRate ) * (TailDuration + StepDuration * 2f) );
-		if ( BurstInterval > 0 )
+		var particles = _emissionModules.Length > 0
+			? _emissionModules.Sum( module => module.EstimateMaxParticles( TailDuration, StepDuration ) )
+			: Math.Max( 0, BurstCount ) + Math.Ceiling( Math.Max( 0, SpawnRate ) * (TailDuration + StepDuration * 2f) );
+		if ( _emissionModules.Length == 0 && BurstInterval > 0 )
 			particles += BurstCount * Math.Ceiling( TailDuration / BurstInterval );
 		effect.MaxParticles = (int)Math.Clamp( particles, 1, 8192 );
 		effect.Lifetime = new ParticleFloat( TailDuration, TailDuration );
@@ -184,7 +196,14 @@ public abstract class LightningSpriteEmitter : LightningEmitter
 		_curlOffset = new Vector3( 0.65f, 0.125f, 0.37f ) * Sample( 0f, 4096f );
 		_emitted = 0;
 		_bursts = 1;
-		EmitBurst( pose );
+		if ( _emissionModules.Length > 0 )
+		{
+			foreach ( var module in _emissionModules )
+				module.ResetEmission();
+			AdvanceModules( pose, pose, 0f, 0f );
+		}
+		else
+			EmitBurst( pose );
 	}
 
 	protected override void AdvanceEmitter( Transform previous, Transform current, float previousTime )
@@ -192,6 +211,11 @@ public abstract class LightningSpriteEmitter : LightningEmitter
 		SetPose( current );
 		_batch.AdvancePreview( 1, StepDuration );
 		var until = Math.Min( Elapsed, EmissionEnd );
+		if ( _emissionModules.Length > 0 )
+		{
+			AdvanceModules( previous, current, Math.Min( previousTime, until ), until );
+			return;
+		}
 		if ( BurstInterval > 0f && BurstCount > 0 )
 		{
 			while ( _bursts * BurstInterval <= until )
@@ -205,6 +229,17 @@ public abstract class LightningSpriteEmitter : LightningEmitter
 			var expected = (int)(until * SpawnRate);
 			while ( _emitted < expected )
 				Emit( BirthPose( previous, current, ++_emitted / SpawnRate, previousTime ) );
+		}
+	}
+
+	private void AdvanceModules( Transform previous, Transform current, float previousTime, float currentTime )
+	{
+		foreach ( var module in _emissionModules )
+		{
+			module.Advance( previousTime, currentTime,
+				time => Emit( BirthPose( previous, current, time, previousTime ) ) );
+			module.AdvanceMotion( previous, current, previousTime, currentTime,
+				( pose, _ ) => Emit( pose ) );
 		}
 	}
 
@@ -249,9 +284,8 @@ public abstract class LightningSpriteEmitter : LightningEmitter
 		if ( SpeedCm > 0 )
 			particle.Velocity += Direction() * (Sample( SpeedCm, SpeedCm * SpeedMaximumScale ) * InchesPerCentimeter);
 
-		var uniform = Layer is SpriteLayer.Bolt or SpriteLayer.AuraBolt or SpriteLayer.Spark;
 		var size = new Vector2( Sample( SizeMinCm.x, SizeMaxCm.x ), Sample( SizeMinCm.y, SizeMaxCm.y ) );
-		if ( uniform )
+		if ( SupportsUniformSize && UniformSize )
 			size.y = size.x;
 		particle.Set( SizeKey, size * InchesPerCentimeter );
 		particle.Set( LifetimeKey, Math.Max( 0.01f, Sample( Lifetime.x, Lifetime.y ) ) );

@@ -196,6 +196,8 @@ public sealed class ElementalSpellImpact : Component
 	private (Color Outer, Color Inner) _colors;
 	private Rotation _plane;
 	private bool _preview;
+	private VfxEffectPlayer _player;
+	private bool _modular;
 
 	internal static void Emit( Scene scene, SpellElement element, SpellImpactKind kind, Vector3 position, Vector3 normal,
 		bool preview = false, TechniqueId? spell = null )
@@ -239,15 +241,18 @@ public sealed class ElementalSpellImpact : Component
 				part.PlayBurst<VfxReviewEffect>( Scene, path, pose.WithScale( 0.55f * scale ) );
 				break;
 			case SpellElement.Lightning:
-				if ( part?.UsesLayers == true )
-					part.PlayBurst<VfxReviewEffect>( Scene, null, pose.WithScale( part.AssemblyScale ) );
-				else
-					part.PlayBurst<LightningSparkEmitter>( Scene, "vfx/lightning/emitters/masters/spark.prefab",
-						pose, sparks =>
-						{
-							sparks.BurstCount = Kind == SpellImpactKind.Guard ? 26 : 13;
-							part?.Apply( sparks );
-						} );
+				if ( !TryPlayModular( part, pose ) )
+				{
+					if ( part?.UsesLayers == true )
+						part.PlayBurst<VfxReviewEffect>( Scene, null, pose.WithScale( part.AssemblyScale ) );
+					else
+						part.PlayBurst<LightningSparkEmitter>( Scene, "vfx/lightning/emitters/masters/spark.prefab",
+							pose, sparks =>
+							{
+								sparks.BurstCount = Kind == SpellImpactKind.Guard ? 26 : 13;
+								part?.Apply( sparks );
+							} );
+				}
 				var lines = part?.UsesLayers == true
 					? part.Layers<SpellStrokeLayer>().Count()
 					: Kind == SpellImpactKind.Guard ? 11 : 3;
@@ -266,6 +271,28 @@ public sealed class ElementalSpellImpact : Component
 					_marks = CreateMarks( 2, 1.2f * width, part );
 				break;
 		}
+	}
+
+	private bool TryPlayModular( SpellVfxPart part, Transform pose )
+	{
+		if ( part?.UsesLayers != true )
+			return false;
+		var player = part.SpawnLayer<VfxEffectPlayer>( Scene, null, pose );
+		if ( !player.IsValid() )
+			return false;
+
+		_player = player;
+		_modular = true;
+		player.Dispatch( Kind == SpellImpactKind.WallContact ? VfxEvents.Crossing : VfxEvents.Contact,
+			new VfxPlaybackContext
+			{
+				Scene = Scene,
+				Origin = WorldPosition,
+				Direction = _plane.Forward,
+				ContactPoint = WorldPosition,
+				ContactNormal = Normal.LengthSquared > 0.01f ? Normal.Normal : Vector3.Up
+			} );
+		return true;
 	}
 
 	private LineRenderer[] CreateMarks( int count, float width, SpellVfxPart part ) => Enumerable.Range( 0, width > 0f ? count : 0 )
@@ -328,6 +355,12 @@ public sealed class ElementalSpellImpact : Component
 
 	protected override void OnFixedUpdate()
 	{
+		if ( _modular )
+		{
+			if ( (_preview || Networking.IsHost) && !_player.IsValid() )
+				GameObject.Destroy();
+			return;
+		}
 		if ( (_preview || Networking.IsHost) && _age >= 0.6f )
 			GameObject.Destroy();
 	}

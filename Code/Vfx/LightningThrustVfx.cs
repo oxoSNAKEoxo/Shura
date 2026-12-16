@@ -9,9 +9,8 @@ public sealed class LightningThrustVfx : Component
 	[Sync( SyncFlags.FromHost )] internal bool Traveling { get; set; }
 
 	private LineRenderer _arm;
-	private LightningRibbonEmitter _trail;
+	private VfxReviewEffect _trail;
 	private LightningAuraBoltEmitter _chargeBolts;
-	private LightningSpriteEmitter[] _wake = [];
 	private bool _travelStarted;
 	private (Color Outer, Color Inner) _colors;
 	private TimeSince _age;
@@ -54,25 +53,24 @@ public sealed class LightningThrustVfx : Component
 		{
 			_travelStarted = true;
 			ElementalSpellVfx.Stop( _chargeBolts );
-			_trail = _flight.SpawnLayer<LightningRibbonEmitter>( Scene, ElementalSpellVfx.LightningRibbon, pose, ribbon =>
-			{
-				ribbon.EndpointCm = Vector3.Zero;
-				ribbon.WidthCm = 26f;
-				ribbon.Lifetime = 0.28f;
-				ribbon.SpawnRate = 110f;
-				ribbon.Continuous = true;
-				_flight?.Apply( ribbon );
-			} );
-			var count = _flight?.Layers<LightningSpriteEmitter>().Count() ?? 0;
-			_wake = Enumerable.Range( 0, count ).Select( index =>
-				_flight.SpawnLayer<LightningSpriteEmitter>( Scene, null, pose, index: index ) ).ToArray();
+			_trail = _flight.SpawnLayer<VfxReviewEffect>( Scene, ElementalSpellVfx.LightningRibbon, pose );
+			if ( _trail is VfxEffectPlayer player )
+				player.Dispatch( VfxEvents.Flight, Context( pose ) );
 		}
-		if ( _trail.IsValid() )
+		if ( _trail is VfxEffectPlayer activePlayer )
+			activePlayer.Context = Context( pose );
+		else if ( _trail.IsValid() )
 			_trail.WorldTransform = pose;
-		foreach ( var emitter in _wake )
-			if ( emitter.IsValid() )
-				emitter.WorldTransform = pose;
 	}
+
+	private VfxPlaybackContext Context( Transform pose ) => new()
+	{
+		Scene = Scene,
+		Caster = Actor,
+		Origin = pose.Position,
+		Direction = Direction,
+		ContactNormal = pose.Rotation.Up
+	};
 
 	private void UpdateArmCharge( Rotation facing )
 	{
@@ -96,7 +94,5 @@ public sealed class LightningThrustVfx : Component
 	{
 		ElementalSpellVfx.Stop( _chargeBolts );
 		ElementalSpellVfx.Stop( _trail );
-		foreach ( var emitter in _wake )
-			ElementalSpellVfx.Stop( emitter );
 	}
 }

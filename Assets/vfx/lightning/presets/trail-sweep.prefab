@@ -1,0 +1,115 @@
+{
+  "RootObject": {
+    "__guid": "10a33883-e650-4262-af72-e6676c35dca0",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "trail-sweep",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.VfxEffectPlayer",
+        "__guid": "e46ed54e-14a6-42ec-b13d-c81c1145627e",
+        "__enabled": true,
+        "Flags": 0,
+        "Emitter": null,
+        "EndOfLifeCurve": [
+          {
+            "x": 0,
+            "y": 1,
+            "in": 0,
+            "out": 0,
+            "mode": "Mirrored"
+          },
+          {
+            "x": 0.75,
+            "y": 1,
+            "in": 0,
+            "out": 0,
+            "mode": "Mirrored"
+          },
+          {
+            "x": 1,
+            "y": 0,
+            "in": 0,
+            "out": 0,
+            "mode": "Mirrored"
+          }
+        ],
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "OneShot": true,
+        "PreviewDuration": 2
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "5d53119a-8feb-45bf-89c0-e432858ce6d8",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Composition",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Shura.VfxEventLayer",
+            "__guid": "1e6d826a-4bef-4da1-8d75-e1723b1d8b6d",
+            "__enabled": true,
+            "Flags": 0,
+            "AllowRetrigger": true,
+            "Attachment": "Origin",
+            "AttachmentName": null,
+            "Delay": 0,
+            "Duration": 0,
+            "Effect": {
+              "Id": "2c5b7b15-c10e-4cb6-9a3a-1616d57e9a37",
+              "Path": "vfx/lightning/lightning-slash-trail.prefab"
+            },
+            "EventId": "flight",
+            "FollowAttachment": true,
+            "OffsetCm": "0,0,0",
+            "OnComponentDestroy": null,
+            "OnComponentDisabled": null,
+            "OnComponentEnabled": null,
+            "OnComponentFixedUpdate": null,
+            "OnComponentStart": null,
+            "OnComponentUpdate": null,
+            "RotationOffset": "0,0,0,1",
+            "Scale": 1,
+            "ScaleSource": "One",
+            "StopEventId": null
+          }
+        ],
+        "Children": []
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

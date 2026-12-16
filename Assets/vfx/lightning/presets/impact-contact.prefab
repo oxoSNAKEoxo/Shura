@@ -1,0 +1,115 @@
+{
+  "RootObject": {
+    "__guid": "0686e1dc-d1f2-422d-9c72-681b26ce4aa5",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "impact-contact",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.VfxEffectPlayer",
+        "__guid": "92a08ec2-8358-4e6a-997b-f75fd90a659a",
+        "__enabled": true,
+        "Flags": 0,
+        "Emitter": null,
+        "EndOfLifeCurve": [
+          {
+            "x": 0,
+            "y": 1,
+            "in": 0,
+            "out": 0,
+            "mode": "Mirrored"
+          },
+          {
+            "x": 0.75,
+            "y": 1,
+            "in": 0,
+            "out": 0,
+            "mode": "Mirrored"
+          },
+          {
+            "x": 1,
+            "y": 0,
+            "in": 0,
+            "out": 0,
+            "mode": "Mirrored"
+          }
+        ],
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "OneShot": true,
+        "PreviewDuration": 2
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "9621e06d-1d27-4b08-a1ac-1941d36afb30",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Composition",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Shura.VfxEventLayer",
+            "__guid": "02dd8c33-240d-49c5-9dba-61de9568a967",
+            "__enabled": true,
+            "Flags": 0,
+            "AllowRetrigger": true,
+            "Attachment": "ContactPoint",
+            "AttachmentName": null,
+            "Delay": 0,
+            "Duration": 0,
+            "Effect": {
+              "Id": "f1299c4c-7712-451a-aafd-10504a7f3853",
+              "Path": "vfx/lightning/lightning-impact.prefab"
+            },
+            "EventId": "contact",
+            "FollowAttachment": false,
+            "OffsetCm": "0,0,0",
+            "OnComponentDestroy": null,
+            "OnComponentDisabled": null,
+            "OnComponentEnabled": null,
+            "OnComponentFixedUpdate": null,
+            "OnComponentStart": null,
+            "OnComponentUpdate": null,
+            "RotationOffset": "0,0,0,1",
+            "Scale": 1,
+            "ScaleSource": "One",
+            "StopEventId": null
+          }
+        ],
+        "Children": []
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

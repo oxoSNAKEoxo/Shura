@@ -109,13 +109,14 @@ public sealed partial class ElementalZone : Component
 
 	private void BeginBreak()
 	{
-		if ( !IsWave )
+		if ( !IsWave && Element != SpellElement.Lightning )
 		{
 			GameObject.Destroy();
 			return;
 		}
 		Breaking = true;
-		_breakEnds = 0.28f;
+		// Les sprites Lightning actuels vivent au plus 0,42 s après l'arrêt ; conserver leur parent jusqu'à leur extinction.
+		_breakEnds = IsWave ? 0.28f : 0.6f;
 	}
 
 	private void CheckContacts()

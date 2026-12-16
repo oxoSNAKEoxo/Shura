@@ -1,0 +1,40 @@
+MatchHud {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	font-family: Roboto;
+	color: #f0f7fa;
+
+	.match-header {
+		position: absolute;
+		top: 24px;
+		left: 0;
+		right: 0;
+		align-items: center;
+		flex-direction: column;
+	}
+	.teams {
+		align-items: center;
+		justify-content: center;
+		gap: 16px;
+		background-color: #17242cf5;
+		border: 1px solid #49656a;
+		border-radius: 6px;
+		padding: 8px 16px;
+	}
+	.team { align-items: center; gap: 12px; font-size: 16px; font-weight: 700; }
+	.team-a { color: #8fdbed; }
+	.team-b { color: #f2bf8b; }
+	.score { color: #ffffff; font-size: 25px; }
+	.round { font-size: 14px; color: #c5d8dd; }
+	.status, .objective, .capture-label {
+		background-color: #17242cf5;
+		padding: 4px 10px;
+		font-weight: 700;
+	}
+	.status { font-size: 19px; }
+	.objective { margin-top: 6px; font-size: 15px; color: #d7e8e8; }
+	.capture-track { width: 240px; height: 6px; background-color: #3b4c54; }
+	.capture-fill { height: 100%; background-color: #86dfd1; }
+	.capture-label { font-size: 13px; color: #b7ebe1; }
+}

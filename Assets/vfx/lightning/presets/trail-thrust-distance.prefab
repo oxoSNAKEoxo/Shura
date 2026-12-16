@@ -1,0 +1,473 @@
+{
+  "RootObject": {
+    "__guid": "753bb628-0e65-41c1-b996-ed42dd85614e",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "trail-thrust-distance",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.VfxCompositeEffect",
+        "__guid": "dbda319c-52c6-4d56-864d-18b485bd5bd4",
+        "__enabled": true,
+        "Flags": 0,
+        "Emitter": null,
+        "EndOfLifeCurve": [
+          {
+            "x": 0,
+            "y": 1,
+            "in": 0,
+            "out": 0,
+            "mode": "Mirrored"
+          },
+          {
+            "x": 0.75,
+            "y": 1,
+            "in": 0,
+            "out": 0,
+            "mode": "Mirrored"
+          },
+          {
+            "x": 1,
+            "y": 0,
+            "in": 0,
+            "out": 0,
+            "mode": "Mirrored"
+          }
+        ],
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null
+      },
+      {
+        "__type": "Shura.VfxDistanceEmission",
+        "__guid": "47250e45-68db-422c-a1fd-05d3a60a5f2b",
+        "__enabled": true,
+        "Flags": 0,
+        "Duration": 0,
+        "MaximumBirthsPerStep": 512,
+        "MaximumStepDistanceCm": 5000,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "SpacingCm": 20,
+        "StartDelay": 0,
+        "TargetEmitter": "Lightning"
+      },
+      {
+        "__type": "Shura.VfxDistanceEmission",
+        "__guid": "a130b971-fad2-4df9-b53d-5645f015afa2",
+        "__enabled": true,
+        "Flags": 0,
+        "Duration": 0,
+        "MaximumBirthsPerStep": 512,
+        "MaximumStepDistanceCm": 5000,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "SpacingCm": 20,
+        "StartDelay": 0,
+        "TargetEmitter": "Spark"
+      },
+      {
+        "__type": "Shura.VfxBurstEmission",
+        "__guid": "88c3fb19-cdb7-4a64-b5d4-09bcc3385fbe",
+        "__enabled": true,
+        "Flags": 0,
+        "Duration": 0,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "Count": 2,
+        "StartDelay": 0,
+        "TargetEmitter": "Lightning"
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "0e8accbd-a26c-428f-9f2e-005db9d4ea28",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "7b533575-855b-4e9d-99dc-b44da6308082",
+          "Path": "vfx/lightning/emitters/masters/slash-ribbon.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "71c9e736-3fb8-4526-9126-3b56cd229554"
+              },
+              "Property": "Name",
+              "Value": "Empty003"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cc8e1564-8637-4797-8324-bc919510ba66"
+              },
+              "Property": "Brightness",
+              "Value": 2.7
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cc8e1564-8637-4797-8324-bc919510ba66"
+              },
+              "Property": "Continuous",
+              "Value": true
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cc8e1564-8637-4797-8324-bc919510ba66"
+              },
+              "Property": "EmissionDuration",
+              "Value": 0
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cc8e1564-8637-4797-8324-bc919510ba66"
+              },
+              "Property": "EndpointCm",
+              "Value": "0,0,36"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cc8e1564-8637-4797-8324-bc919510ba66"
+              },
+              "Property": "Lifetime",
+              "Value": 0.24
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cc8e1564-8637-4797-8324-bc919510ba66"
+              },
+              "Property": "Motion",
+              "Value": "Static"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cc8e1564-8637-4797-8324-bc919510ba66"
+              },
+              "Property": "SpawnRate",
+              "Value": 142
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cc8e1564-8637-4797-8324-bc919510ba66"
+              },
+              "Property": "WidthCm",
+              "Value": 56
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "71c9e736-3fb8-4526-9126-3b56cd229554": "0e8accbd-a26c-428f-9f2e-005db9d4ea28",
+          "cc8e1564-8637-4797-8324-bc919510ba66": "99db2bd0-4080-452f-b10b-6cbf1886e035"
+        }
+      },
+      {
+        "__guid": "ab7c34ae-2b07-4252-b351-6f9dd9090af8",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "1301f3e8-398e-44c6-a538-021fc4207345",
+          "Path": "vfx/lightning/emitters/masters/bolt.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "c1519c53-449f-41a2-833f-26bbcc60eb77"
+              },
+              "Property": "Name",
+              "Value": "Lightning"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+              },
+              "Property": "Alpha",
+              "Value": 6
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+              },
+              "Property": "Brightness",
+              "Value": 2.4
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+              },
+              "Property": "BurstCount",
+              "Value": 2
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+              },
+              "Property": "Continuous",
+              "Value": true
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+              },
+              "Property": "Lifetime",
+              "Value": "0.119999997,0.230000004"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+              },
+              "Property": "Motion",
+              "Value": "Spin"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+              },
+              "Property": "OffsetCm",
+              "Value": "0,0,26"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+              },
+              "Property": "RadiusCm",
+              "Value": 25
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+              },
+              "Property": "SizeMaxCm",
+              "Value": "64,84"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+              },
+              "Property": "SizeMinCm",
+              "Value": "44,54"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+              },
+              "Property": "UniformSize",
+              "Value": false
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "c1519c53-449f-41a2-833f-26bbcc60eb77": "ab7c34ae-2b07-4252-b351-6f9dd9090af8",
+          "dd5c4161-44db-47cb-82dc-25f9a197477e": "8f9dd12b-e26f-4940-9c0c-d2ac933c8035"
+        }
+      },
+      {
+        "__guid": "029867e6-3e5a-4a2a-8621-aa7f48a73973",
+        "__version": 2,
+        "__Prefab": {
+          "Id": "9f3fcfe6-0ce5-4ae1-80b2-a13c42df1b4b",
+          "Path": "vfx/lightning/emitters/masters/spark.prefab"
+        },
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "69b18380-4ab5-4068-a792-5813ca4b260b"
+              },
+              "Property": "Name",
+              "Value": "Spark"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+              },
+              "Property": "Brightness",
+              "Value": 590
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+              },
+              "Property": "BurstCount",
+              "Value": 0
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+              },
+              "Property": "Continuous",
+              "Value": true
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+              },
+              "Property": "InitialVelocityCm",
+              "Value": "-90,0,40"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+              },
+              "Property": "Lifetime",
+              "Value": "0.129999995,0.25999999"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+              },
+              "Property": "LocalSpace",
+              "Value": false
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+              },
+              "Property": "Motion",
+              "Value": "Spin"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+              },
+              "Property": "OffsetCm",
+              "Value": "0,0,16"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+              },
+              "Property": "RadiusCm",
+              "Value": 23
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+              },
+              "Property": "SizeMaxCm",
+              "Value": "3,3"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+              },
+              "Property": "SizeMinCm",
+              "Value": "1.39999998,1.39999998"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+              },
+              "Property": "SpeedCm",
+              "Value": 200
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "69b18380-4ab5-4068-a792-5813ca4b260b": "029867e6-3e5a-4a2a-8621-aa7f48a73973",
+          "cb4e4aef-1973-49d6-b403-4cff7434e3fe": "7b657503-ddd6-4c43-8dc5-fe6130b93577"
+        }
+      }
+    ],
+    "__properties": {
+      "NetworkInterpolation": true,
+      "PhysicsMode": "Physics3D",
+      "TimeScale": 1,
+      "WantsSystemScene": true,
+      "Metadata": {},
+      "NavMesh": {
+        "Enabled": false,
+        "IncludeStaticBodies": true,
+        "IncludeKeyframedBodies": true,
+        "EditorAutoUpdate": false,
+        "AgentHeight": 64,
+        "AgentRadius": 16,
+        "AgentStepSize": 18,
+        "AgentMaxSlope": 40,
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "nonav",
+        "IncludedBodies": "",
+        "DeferGeneration": false,
+        "CustomBounds": false
+      }
+    },
+    "__variables": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

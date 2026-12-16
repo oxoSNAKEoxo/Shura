@@ -101,14 +101,6 @@
                   },
                   "Property": "Opaque",
                   "Value": false
-                },
-                {
-                  "Target": {
-                    "Type": "Component",
-                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
-                  },
-                  "Property": "Additive",
-                  "Value": false
                 }
               ],
               "MovedObjects": []
@@ -152,14 +144,6 @@
                     "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
                   },
                   "Property": "Opaque",
-                  "Value": false
-                },
-                {
-                  "Target": {
-                    "Type": "Component",
-                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
-                  },
-                  "Property": "Additive",
                   "Value": false
                 }
               ],
@@ -205,14 +189,6 @@
                   },
                   "Property": "Opaque",
                   "Value": false
-                },
-                {
-                  "Target": {
-                    "Type": "Component",
-                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
-                  },
-                  "Property": "Additive",
-                  "Value": false
                 }
               ],
               "MovedObjects": []
@@ -256,14 +232,6 @@
                     "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
                   },
                   "Property": "Opaque",
-                  "Value": false
-                },
-                {
-                  "Target": {
-                    "Type": "Component",
-                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
-                  },
-                  "Property": "Additive",
                   "Value": false
                 }
               ],
@@ -309,14 +277,6 @@
                   },
                   "Property": "Opaque",
                   "Value": false
-                },
-                {
-                  "Target": {
-                    "Type": "Component",
-                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
-                  },
-                  "Property": "Additive",
-                  "Value": false
                 }
               ],
               "MovedObjects": []
@@ -360,14 +320,6 @@
                     "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
                   },
                   "Property": "Opaque",
-                  "Value": false
-                },
-                {
-                  "Target": {
-                    "Type": "Component",
-                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
-                  },
-                  "Property": "Additive",
                   "Value": false
                 }
               ],
@@ -413,14 +365,6 @@
                   },
                   "Property": "Opaque",
                   "Value": false
-                },
-                {
-                  "Target": {
-                    "Type": "Component",
-                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
-                  },
-                  "Property": "Additive",
-                  "Value": false
                 }
               ],
               "MovedObjects": []
@@ -464,14 +408,6 @@
                     "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
                   },
                   "Property": "Opaque",
-                  "Value": false
-                },
-                {
-                  "Target": {
-                    "Type": "Component",
-                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
-                  },
-                  "Property": "Additive",
                   "Value": false
                 }
               ],
@@ -517,14 +453,6 @@
                   },
                   "Property": "Opaque",
                   "Value": false
-                },
-                {
-                  "Target": {
-                    "Type": "Component",
-                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
-                  },
-                  "Property": "Additive",
-                  "Value": false
                 }
               ],
               "MovedObjects": []
@@ -568,14 +496,6 @@
                     "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
                   },
                   "Property": "Opaque",
-                  "Value": false
-                },
-                {
-                  "Target": {
-                    "Type": "Component",
-                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
-                  },
-                  "Property": "Additive",
                   "Value": false
                 }
               ],
@@ -621,14 +541,6 @@
                   },
                   "Property": "Opaque",
                   "Value": false
-                },
-                {
-                  "Target": {
-                    "Type": "Component",
-                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
-                  },
-                  "Property": "Additive",
-                  "Value": false
                 }
               ],
               "MovedObjects": []
@@ -672,14 +584,6 @@
                     "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
                   },
                   "Property": "Opaque",
-                  "Value": false
-                },
-                {
-                  "Target": {
-                    "Type": "Component",
-                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
-                  },
-                  "Property": "Additive",
                   "Value": false
                 }
               ],
@@ -725,14 +629,6 @@
                   },
                   "Property": "Opaque",
                   "Value": false
-                },
-                {
-                  "Target": {
-                    "Type": "Component",
-                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
-                  },
-                  "Property": "Additive",
-                  "Value": false
                 }
               ],
               "MovedObjects": []
@@ -777,14 +673,6 @@
                   },
                   "Property": "Opaque",
                   "Value": false
-                },
-                {
-                  "Target": {
-                    "Type": "Component",
-                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
-                  },
-                  "Property": "Additive",
-                  "Value": false
                 }
               ],
               "MovedObjects": []
@@ -798,7 +686,10 @@
           {
             "__guid": "19872b17-700d-4100-9afa-9a58c53b6e05",
             "__version": 2,
-            "__Prefab": "vfx/lightning/emitters/masters/bolt.prefab",
+            "__Prefab": {
+              "Id": "1301f3e8-398e-44c6-a538-021fc4207345",
+              "Path": "vfx/lightning/emitters/masters/bolt.prefab"
+            },
             "__PrefabInstancePatch": {
               "AddedObjects": [],
               "RemovedObjects": [],
@@ -849,15 +740,7 @@
                     "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
                   },
                   "Property": "Lifetime",
-                  "Value": "0.12,0.24"
-                },
-                {
-                  "Target": {
-                    "Type": "Component",
-                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
-                  },
-                  "Property": "LocalSpace",
-                  "Value": false
+                  "Value": "0.119999997,0.239999995"
                 },
                 {
                   "Target": {
@@ -906,6 +789,14 @@
                   },
                   "Property": "SpawnRate",
                   "Value": 52
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+                  },
+                  "Property": "UniformSize",
+                  "Value": false
                 }
               ],
               "MovedObjects": []
@@ -918,7 +809,10 @@
           {
             "__guid": "86679f46-c939-4d28-ad34-0ee74d15e6f4",
             "__version": 2,
-            "__Prefab": "vfx/lightning/emitters/masters/spark.prefab",
+            "__Prefab": {
+              "Id": "9f3fcfe6-0ce5-4ae1-80b2-a13c42df1b4b",
+              "Path": "vfx/lightning/emitters/masters/spark.prefab"
+            },
             "__PrefabInstancePatch": {
               "AddedObjects": [],
               "RemovedObjects": [],
@@ -969,7 +863,7 @@
                     "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
                   },
                   "Property": "Lifetime",
-                  "Value": "0.17,0.42"
+                  "Value": "0.170000002,0.419999987"
                 },
                 {
                   "Target": {
@@ -992,16 +886,8 @@
                     "Type": "Component",
                     "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
                   },
-                  "Property": "RadiusCm",
-                  "Value": 0
-                },
-                {
-                  "Target": {
-                    "Type": "Component",
-                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
-                  },
                   "Property": "SizeMaxCm",
-                  "Value": "2.8,2.8"
+                  "Value": "2.79999995,2.79999995"
                 },
                 {
                   "Target": {
@@ -1009,7 +895,7 @@
                     "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
                   },
                   "Property": "SizeMinCm",
-                  "Value": "1.2,1.2"
+                  "Value": "1.20000005,1.20000005"
                 },
                 {
                   "Target": {
@@ -1099,7 +985,10 @@
           {
             "__guid": "d0cf47eb-33b5-4a76-8daf-48a0cd404f87",
             "__version": 2,
-            "__Prefab": "vfx/lightning/emitters/masters/bolt.prefab",
+            "__Prefab": {
+              "Id": "1301f3e8-398e-44c6-a538-021fc4207345",
+              "Path": "vfx/lightning/emitters/masters/bolt.prefab"
+            },
             "__PrefabInstancePatch": {
               "AddedObjects": [],
               "RemovedObjects": [],
@@ -1150,15 +1039,7 @@
                     "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
                   },
                   "Property": "Lifetime",
-                  "Value": "0.12,0.25"
-                },
-                {
-                  "Target": {
-                    "Type": "Component",
-                    "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
-                  },
-                  "Property": "LocalSpace",
-                  "Value": false
+                  "Value": "0.119999997,0.25"
                 },
                 {
                   "Target": {
@@ -1195,7 +1076,10 @@
           {
             "__guid": "93ffd66b-78fa-4b24-a4a3-2b34a0f9a98f",
             "__version": 2,
-            "__Prefab": "vfx/lightning/emitters/masters/spark.prefab",
+            "__Prefab": {
+              "Id": "9f3fcfe6-0ce5-4ae1-80b2-a13c42df1b4b",
+              "Path": "vfx/lightning/emitters/masters/spark.prefab"
+            },
             "__PrefabInstancePatch": {
               "AddedObjects": [],
               "RemovedObjects": [],
@@ -1207,14 +1091,6 @@
                   },
                   "Property": "Name",
                   "Value": "Étincelles au franchissement"
-                },
-                {
-                  "Target": {
-                    "Type": "Component",
-                    "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
-                  },
-                  "Property": "Alpha",
-                  "Value": 1
                 },
                 {
                   "Target": {
@@ -1238,7 +1114,7 @@
                     "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
                   },
                   "Property": "Lifetime",
-                  "Value": "0.16,0.36"
+                  "Value": "0.159999996,0.360000014"
                 },
                 {
                   "Target": {
@@ -1262,7 +1138,7 @@
                     "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
                   },
                   "Property": "SizeMaxCm",
-                  "Value": "2.2,2.2"
+                  "Value": "2.20000005,2.20000005"
                 },
                 {
                   "Target": {
@@ -1270,7 +1146,7 @@
                     "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
                   },
                   "Property": "SizeMinCm",
-                  "Value": "1.1,1.1"
+                  "Value": "1.10000002,1.10000002"
                 },
                 {
                   "Target": {
@@ -1290,7 +1166,33 @@
           }
         ]
       }
-    ]
+    ],
+    "__properties": {
+      "NetworkInterpolation": true,
+      "PhysicsMode": "Physics3D",
+      "TimeScale": 1,
+      "WantsSystemScene": true,
+      "Metadata": {},
+      "NavMesh": {
+        "Enabled": false,
+        "IncludeStaticBodies": true,
+        "IncludeKeyframedBodies": true,
+        "EditorAutoUpdate": false,
+        "AgentHeight": 64,
+        "AgentRadius": 16,
+        "AgentStepSize": 18,
+        "AgentMaxSlope": 40,
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "nonav",
+        "IncludedBodies": "",
+        "DeferGeneration": false,
+        "CustomBounds": false
+      }
+    },
+    "__variables": []
   },
   "ResourceVersion": 2,
   "ShowInMenu": false,

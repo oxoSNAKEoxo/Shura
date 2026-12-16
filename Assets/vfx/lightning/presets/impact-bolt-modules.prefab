@@ -1,0 +1,459 @@
+{
+  "RootObject": {
+    "__guid": "92280914-341f-40f5-a447-da6e2fe101a1",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "impact-bolt-modules",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.VfxCompositeEffect",
+        "__guid": "905bf5c0-d36c-41fd-8e9e-1bcf4c436bc9",
+        "__enabled": true,
+        "Flags": 0,
+        "Emitter": null,
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null
+      },
+      {
+        "__type": "Shura.VfxBurstEmission",
+        "__guid": "33e5e9be-f316-48fa-b03a-98beabff97f6",
+        "__enabled": true,
+        "Flags": 0,
+        "Duration": 0,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "Count": 5,
+        "StartDelay": 0,
+        "TargetEmitter": "Lightning"
+      },
+      {
+        "__type": "Shura.VfxBurstEmission",
+        "__guid": "0b5a029d-31f8-45d2-bd72-9d0f23e83118",
+        "__enabled": true,
+        "Flags": 0,
+        "Duration": 0,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "Count": 1,
+        "StartDelay": 0,
+        "TargetEmitter": "Flare"
+      },
+      {
+        "__type": "Shura.VfxBurstEmission",
+        "__guid": "06d128f9-9d82-44d4-bd02-b82f858a8385",
+        "__enabled": true,
+        "Flags": 0,
+        "Duration": 0,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "Count": 26,
+        "StartDelay": 0,
+        "TargetEmitter": "Spark"
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "5382afe5-696f-4043-bb1a-52c4b8b43935",
+        "__version": 2,
+        "__Prefab": "vfx/lightning/emitters/masters/bolt.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "c1519c53-449f-41a2-833f-26bbcc60eb77"
+              },
+              "Property": "Name",
+              "Value": "Lightning"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+              },
+              "Property": "Alpha",
+              "Value": 6
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+              },
+              "Property": "Brightness",
+              "Value": 3.2
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+              },
+              "Property": "CameraOffsetCm",
+              "Value": 5
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+              },
+              "Property": "Lifetime",
+              "Value": "0.13,0.27"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+              },
+              "Property": "LocalSpace",
+              "Value": false
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+              },
+              "Property": "RadiusCm",
+              "Value": 31
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+              },
+              "Property": "SizeMinCm",
+              "Value": "64,64"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+              },
+              "Property": "SizeMaxCm",
+              "Value": "105,105"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+              },
+              "Property": "BurstCount",
+              "Value": 0
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+              },
+              "Property": "BurstInterval",
+              "Value": 0
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+              },
+              "Property": "SpawnRate",
+              "Value": 0
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+              },
+              "Property": "Continuous",
+              "Value": false
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "dd5c4161-44db-47cb-82dc-25f9a197477e"
+              },
+              "Property": "EmissionDuration",
+              "Value": 0
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "c1519c53-449f-41a2-833f-26bbcc60eb77": "5382afe5-696f-4043-bb1a-52c4b8b43935",
+          "dd5c4161-44db-47cb-82dc-25f9a197477e": "45e1c55c-51b6-475c-8215-49d47eb9602d"
+        }
+      },
+      {
+        "__guid": "e47a89e0-1da6-4916-b9ab-a783d18494e4",
+        "__version": 2,
+        "__Prefab": "vfx/lightning/emitters/masters/flare.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "de352592-f95b-4903-92e8-92096839e0e4"
+              },
+              "Property": "Name",
+              "Value": "Flare"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "04cbf05a-44b6-47fa-92f8-624d467b4034"
+              },
+              "Property": "Alpha",
+              "Value": 3
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "04cbf05a-44b6-47fa-92f8-624d467b4034"
+              },
+              "Property": "Brightness",
+              "Value": 180
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "04cbf05a-44b6-47fa-92f8-624d467b4034"
+              },
+              "Property": "CameraOffsetCm",
+              "Value": 7
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "04cbf05a-44b6-47fa-92f8-624d467b4034"
+              },
+              "Property": "Lifetime",
+              "Value": "0.095,0.12"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "04cbf05a-44b6-47fa-92f8-624d467b4034"
+              },
+              "Property": "SizeMinCm",
+              "Value": "13,104"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "04cbf05a-44b6-47fa-92f8-624d467b4034"
+              },
+              "Property": "SizeMaxCm",
+              "Value": "18,135"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "04cbf05a-44b6-47fa-92f8-624d467b4034"
+              },
+              "Property": "BurstCount",
+              "Value": 0
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "04cbf05a-44b6-47fa-92f8-624d467b4034"
+              },
+              "Property": "BurstInterval",
+              "Value": 0
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "04cbf05a-44b6-47fa-92f8-624d467b4034"
+              },
+              "Property": "SpawnRate",
+              "Value": 0
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "04cbf05a-44b6-47fa-92f8-624d467b4034"
+              },
+              "Property": "Continuous",
+              "Value": false
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "04cbf05a-44b6-47fa-92f8-624d467b4034"
+              },
+              "Property": "EmissionDuration",
+              "Value": 0
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "de352592-f95b-4903-92e8-92096839e0e4": "e47a89e0-1da6-4916-b9ab-a783d18494e4",
+          "04cbf05a-44b6-47fa-92f8-624d467b4034": "8a5fa67a-c26c-42e5-ab2c-3bb0869397e4"
+        }
+      },
+      {
+        "__guid": "92e950c4-4bad-47ad-ab90-2a56c6978d10",
+        "__version": 2,
+        "__Prefab": "vfx/lightning/emitters/masters/spark.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "69b18380-4ab5-4068-a792-5813ca4b260b"
+              },
+              "Property": "Name",
+              "Value": "Spark"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+              },
+              "Property": "Alpha",
+              "Value": 1
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+              },
+              "Property": "Brightness",
+              "Value": 520
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+              },
+              "Property": "Lifetime",
+              "Value": "0.16,0.36"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+              },
+              "Property": "LocalSpace",
+              "Value": false
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+              },
+              "Property": "RadiusCm",
+              "Value": 6
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+              },
+              "Property": "SizeMinCm",
+              "Value": "1.1,1.1"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+              },
+              "Property": "SizeMaxCm",
+              "Value": "2.2,2.2"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+              },
+              "Property": "SpeedCm",
+              "Value": 380
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+              },
+              "Property": "BurstCount",
+              "Value": 0
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+              },
+              "Property": "BurstInterval",
+              "Value": 0
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+              },
+              "Property": "SpawnRate",
+              "Value": 0
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+              },
+              "Property": "Continuous",
+              "Value": false
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "cb4e4aef-1973-49d6-b403-4cff7434e3fe"
+              },
+              "Property": "EmissionDuration",
+              "Value": 0
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "69b18380-4ab5-4068-a792-5813ca4b260b": "92e950c4-4bad-47ad-ab90-2a56c6978d10",
+          "cb4e4aef-1973-49d6-b403-4cff7434e3fe": "00590ff2-7d7c-4626-8b56-f3ad3ab4ddbf"
+        }
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

@@ -66,20 +66,28 @@ public sealed class LightningStrikeVfx : Component
 		var up = MathF.Abs( direction.z ) > 0.95f ? Vector3.Left : Vector3.Up;
 		var side = Vector3.Cross( direction, up ).Normal;
 		var jitter = (side * 0.55f + up).Normal;
-		var amplitude = Math.Clamp( _arcs[0].Amplitude, 0f, length * 0.13f );
-		var path = ElementalSpellVfx.LightningArc( start, segment, side, up, amplitude, age );
-		foreach ( var arc in _arcs )
+		var primaryIndex = _arcs.FindIndex( arc => arc.Branch == 0f );
+		var primaryAmplitude = primaryIndex >= 0
+			? Math.Clamp( _arcs[primaryIndex].Amplitude, 0f, length * 0.13f )
+			: 0f;
+		var primaryPath = ElementalSpellVfx.LightningArc( start, segment, side, up, primaryAmplitude, age, primaryIndex * 17 );
+		for ( var index = 0; index < _arcs.Count; index++ )
 		{
+			var arc = _arcs[index];
 			if ( !arc.Line.IsValid() || !arc.Line.Enabled )
 				continue;
 
 			var fade = Math.Clamp( 1f - (age - 0.03f) / MathF.Max( arc.Duration - 0.03f, 0.01f ), 0f, 1f );
 			if ( arc.Branch == 0f )
-				arc.Line.VectorPoints = path;
+			{
+				var amplitude = Math.Clamp( arc.Amplitude, 0f, length * 0.13f );
+				arc.Line.VectorPoints = index == primaryIndex ? primaryPath
+					: ElementalSpellVfx.LightningArc( start, segment, side, up, amplitude, age, index * 17 );
+			}
 			else
 			{
 				var upper = arc.Branch > 0f;
-				var from = path[upper ? 2 : 4];
+				var from = primaryPath[upper ? 2 : 4];
 				var spread = MathF.Min( length * 0.24f, 54f ) * arc.Branch;
 				var to = start + segment * (upper ? 0.62f : 0.89f) + (up + side * 0.5f) * spread;
 				arc.Line.VectorPoints = ElementalSpellVfx.Arc( from, to, jitter,

@@ -1,0 +1,142 @@
+{
+  "RootObject": {
+    "__guid": "bdb3bab4-7967-4643-8e56-a82fd762c904",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "thrust-flight",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Shura.VfxEffectPlayer",
+        "__guid": "6cdc6793-6b5d-427b-aeef-f635637668d9",
+        "__enabled": true,
+        "Flags": 0,
+        "Emitter": null,
+        "EndOfLifeCurve": [
+          {
+            "x": 0,
+            "y": 1,
+            "in": 0,
+            "out": 0,
+            "mode": "Mirrored"
+          },
+          {
+            "x": 0.75,
+            "y": 1,
+            "in": 0,
+            "out": 0,
+            "mode": "Mirrored"
+          },
+          {
+            "x": 1,
+            "y": 0,
+            "in": 0,
+            "out": 0,
+            "mode": "Mirrored"
+          }
+        ],
+        "ManualPreview": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "OneShot": false,
+        "PreviewDuration": 2,
+        "PreviewEventId": null
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "739eaabf-67fb-4c0b-bd18-0890e114300d",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Composition",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Shura.VfxEventLayer",
+            "__guid": "3548c1ef-c498-42bc-8d55-251ee9ea8ebb",
+            "__enabled": true,
+            "Flags": 0,
+            "AllowRetrigger": false,
+            "Attachment": "Origin",
+            "AttachmentName": null,
+            "Delay": 0,
+            "Duration": 0,
+            "Effect": {
+              "Id": "e6e9e396-3e60-4df9-86f6-dda1a01aba26",
+              "Path": "vfx/lightning/presets/trail-thrust-modules.prefab"
+            },
+            "EventId": "flight",
+            "FollowAttachment": true,
+            "OffsetCm": "0,0,0",
+            "OnComponentDestroy": null,
+            "OnComponentDisabled": null,
+            "OnComponentEnabled": null,
+            "OnComponentFixedUpdate": null,
+            "OnComponentStart": null,
+            "OnComponentUpdate": null,
+            "RotationOffset": "0,0,0,1",
+            "Scale": 1,
+            "ScaleSource": "One",
+            "StopEventId": null
+          }
+        ],
+        "Children": []
+      }
+    ],
+    "__properties": {
+      "NetworkInterpolation": true,
+      "PhysicsMode": "Physics3D",
+      "TimeScale": 1,
+      "WantsSystemScene": true,
+      "Metadata": {},
+      "NavMesh": {
+        "Enabled": false,
+        "IncludeStaticBodies": true,
+        "IncludeKeyframedBodies": true,
+        "EditorAutoUpdate": false,
+        "AgentHeight": 64,
+        "AgentRadius": 16,
+        "AgentStepSize": 18,
+        "AgentMaxSlope": 40,
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "nonav",
+        "IncludedBodies": "",
+        "DeferGeneration": false,
+        "CustomBounds": false
+      }
+    },
+    "__variables": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

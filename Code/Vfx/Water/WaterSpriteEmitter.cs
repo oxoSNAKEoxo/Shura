@@ -107,6 +107,11 @@ public abstract class WaterSpriteEmitter : NiagaraTimedEmitter
 	public override bool UsesEndOfLifeCurve => true;
 
 	protected override float TailDuration => Math.Max( StepDuration, Lifetime );
+	protected override float ConfiguredEmissionDuration => _emissionModules.Length > 0 && EmissionDuration <= 0f
+		? _emissionModules.Max( module => module.EndTime )
+		: EmissionDuration;
+	protected override bool IsContinuous => Continuous ||
+		(EmissionDuration <= 0f && _emissionModules.Any( module => module.IsIndefinite ));
 	private const string SizeKey = "water-size";
 	private const string AgeKey = "water-age";
 	private const string OriginKey = "water-origin";
@@ -119,6 +124,7 @@ public abstract class WaterSpriteEmitter : NiagaraTimedEmitter
 	private Random _fragmentRandom;
 	private Transform _pose;
 	private Vector3 _noiseSeed;
+	private VfxEmissionModule[] _emissionModules = [];
 	private int _emitted;
 	private int _cycles;
 	private float _distanceRemainder;
@@ -128,10 +134,13 @@ public abstract class WaterSpriteEmitter : NiagaraTimedEmitter
 		if ( SpriteMaterial is null || Lifetime <= 0f )
 			return false;
 
+		_emissionModules = VfxEmissionModule.Resolve( GameObject );
 		var child = new GameObject( GameObject, false, "Water sprite simulation" );
 		var effect = child.Components.Create<ParticleEffect>();
 		var burstsInTail = BurstInterval > 0 ? Math.Ceiling( Lifetime / BurstInterval ) + 1 : 1;
-		var capacity = SpawnSpacingCm > 0f ? 512 : Math.Ceiling( SpawnRate * Lifetime ) + BurstCount * burstsInTail + 2;
+		var capacity = _emissionModules.Length > 0
+			? _emissionModules.Sum( module => module.EstimateMaxParticles( TailDuration, StepDuration ) )
+			: SpawnSpacingCm > 0f ? 512 : Math.Ceiling( SpawnRate * Lifetime ) + BurstCount * burstsInTail + 2;
 		effect.MaxParticles = (int)Math.Clamp( capacity, 1, 8192 );
 		effect.Lifetime = new ParticleFloat( Lifetime, Lifetime );
 		effect.ApplyShape = false;
@@ -169,7 +178,14 @@ public abstract class WaterSpriteEmitter : NiagaraTimedEmitter
 		_cycles = 1;
 		_emitted = 0;
 		_distanceRemainder = 0f;
-		Burst( pose );
+		if ( _emissionModules.Length > 0 )
+		{
+			foreach ( var module in _emissionModules )
+				module.ResetEmission();
+			AdvanceModules( pose, pose, 0f, 0f );
+		}
+		else
+			Burst( pose );
 	}
 
 	protected override void AdvanceEmitter( Transform previous, Transform current, float previousTime )
@@ -177,6 +193,11 @@ public abstract class WaterSpriteEmitter : NiagaraTimedEmitter
 		SetPose( current );
 		_batch.AdvancePreview( 1, StepDuration );
 		var until = Math.Min( Elapsed, EmissionEnd );
+		if ( _emissionModules.Length > 0 )
+		{
+			AdvanceModules( previous, current, Math.Min( previousTime, until ), until );
+			return;
+		}
 		while ( BurstCount > 0 && BurstInterval > 0 && _cycles * BurstInterval <= until && _cycles * BurstInterval < EmissionEnd )
 			Burst( BirthPose( previous, current, _cycles++ * BurstInterval, previousTime ) );
 
@@ -186,6 +207,17 @@ public abstract class WaterSpriteEmitter : NiagaraTimedEmitter
 
 		if ( SpawnSpacingCm > 0f && until > previousTime )
 			EmitAlongMotion( previous, current, (until - previousTime) / StepDuration );
+	}
+
+	private void AdvanceModules( Transform previous, Transform current, float previousTime, float currentTime )
+	{
+		foreach ( var module in _emissionModules )
+		{
+			module.Advance( previousTime, currentTime,
+				time => Emit( BirthPose( previous, current, time, previousTime ) ) );
+			module.AdvanceMotion( previous, current, previousTime, currentTime,
+				( pose, _ ) => Emit( pose ) );
+		}
 	}
 
 	private void EmitAlongMotion( Transform previous, Transform current, float fraction )

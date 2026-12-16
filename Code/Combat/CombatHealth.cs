@@ -93,6 +93,12 @@ public sealed class CombatHealth : Component
 			CurrentHealth = MaxHealth;
 		}
 		else
-			Scene.GetAllComponents<PracticeLobby>().FirstOrDefault()?.Respawn( GameObject );
+		{
+			var match = Scene.GetAllComponents<CaptureMatch>().FirstOrDefault();
+			if ( match.IsValid() )
+				match.Respawn( GameObject );
+			else
+				Scene.GetAllComponents<PracticeLobby>().FirstOrDefault()?.Respawn( GameObject );
+		}
 	}
 }

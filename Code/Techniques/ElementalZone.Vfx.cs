@@ -20,7 +20,12 @@ public sealed partial class ElementalZone
 				CreateStrokes( 14, 1.4f );
 				var layers = _part?.Layers<LightningSpriteEmitter>().Count() ?? 0;
 				for ( var i = 0; i < layers; i++ )
-					_emitters.Add( _part.SpawnLayer<LightningSpriteEmitter>( Scene, null, WorldTransform, index: i ) );
+				{
+					var emitter = _part.SpawnLayer<LightningSpriteEmitter>( Scene, null, WorldTransform,
+						index: i, configure: ConfigureLightningWallEmitter );
+					if ( emitter.IsValid() )
+						_emitters.Add( emitter );
+				}
 				break;
 			case SpellElement.Water:
 				_sheet = ElementalSpellVfx.Mesh( Scene, GameObject, IsWave ? "Lame d’eau" : "Nappe d’eau",
@@ -36,6 +41,27 @@ public sealed partial class ElementalZone
 				break;
 		}
 	}
+
+	private void ConfigureLightningWallEmitter( LightningSpriteEmitter emitter )
+	{
+		var referenceCm = TechniqueDefinitions.LightningWallZone.SizeCm;
+		var sizeCm = VisualSize * 2.54f;
+		var scale = new Vector3(
+			sizeCm.x / referenceCm.x,
+			sizeCm.y / referenceCm.y,
+			sizeCm.z / referenceCm.z );
+		emitter.SpawnBoxSizeCm = ScaleAxes( emitter.SpawnBoxSizeCm, scale );
+		emitter.OffsetCm = ScaleAxes( emitter.OffsetCm, scale );
+
+		// L'échelle de l'assemblage agit aussi sur chaque sprite ; la taille gameplay redistribue les naissances.
+		var assemblyScale = _part?.VisualScale ?? 1f;
+		emitter.SizeMinCm *= assemblyScale;
+		emitter.SizeMaxCm *= assemblyScale;
+		emitter.CameraOffsetCm *= assemblyScale;
+	}
+
+	private static Vector3 ScaleAxes( Vector3 value, Vector3 scale ) =>
+		new( value.x * scale.x, value.y * scale.y, value.z * scale.z );
 
 	private void AddSpray()
 	{

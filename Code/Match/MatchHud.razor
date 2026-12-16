@@ -1,0 +1,61 @@
+@using Sandbox.UI
+@namespace Shura
+@inherits PanelComponent
+
+<root>
+	@if ( Match is { } match )
+	{
+		<div class="match-header">
+			<div class="teams">
+				<div class="team team-a">ÉQUIPE A <span class="score">@match.TeamAScore</span></div>
+				<div class="round">MANCHE @match.RoundNumber / 8</div>
+				<div class="team team-b"><span class="score">@match.TeamBScore</span> ÉQUIPE B</div>
+			</div>
+			<div class="status">@Status( match )</div>
+			@if ( match.Phase == MatchPhase.Playing )
+			{
+				<div class="objective">@Objective( match )</div>
+				<div class="capture-track"><div class="capture-fill" style=@($"width: {System.Math.Clamp( match.CapturePercent, 0, 100 )}%")></div></div>
+				<div class="capture-label">CAPTURE · @match.CapturePercent %</div>
+			}
+		</div>
+	}
+</root>
+
+@code {
+	private CaptureMatch Match => Scene.GetAllComponents<CaptureMatch>().FirstOrDefault();
+	private MatchTeam LocalTeam => Scene.GetAllComponents<MatchTeam>().FirstOrDefault( x => !x.IsProxy );
+
+	private string Status( CaptureMatch match ) => match.Phase switch
+	{
+		MatchPhase.Waiting => "EN ATTENTE DES JOUEURS",
+		MatchPhase.Intermission => "FIN DE MANCHE · CHANGEMENT DE RÔLES",
+		MatchPhase.Finished => match.WinningTeam < 0 ? "MATCH TERMINÉ · ÉGALITÉ" : $"MATCH TERMINÉ · VICTOIRE ÉQUIPE {(match.WinningTeam == 0 ? "A" : "B")}",
+		_ => $"{System.Math.Max( 0, match.SecondsRemaining ) / 60:00}:{System.Math.Max( 0, match.SecondsRemaining ) % 60:00}"
+	};
+
+	private string Objective( CaptureMatch match )
+	{
+		var team = LocalTeam;
+		if ( !team.IsValid() )
+			return $"ÉQUIPE {(match.AttackingTeam == 0 ? "A" : "B")} EN ATTAQUE";
+		return team.Team == match.AttackingTeam ? "ATTAQUE · CAPTUREZ LA BASE ADVERSE" : "DÉFENSE · PROTÉGEZ VOTRE BASE";
+	}
+
+	protected override int BuildHash()
+	{
+		var match = Match;
+		if ( !match.IsValid() ) return 0;
+		var hash = new System.HashCode();
+		hash.Add( match.RoundNumber );
+		hash.Add( match.TeamAScore );
+		hash.Add( match.TeamBScore );
+		hash.Add( match.AttackingTeam );
+		hash.Add( match.SecondsRemaining );
+		hash.Add( match.CapturePercent );
+		hash.Add( match.Phase );
+		hash.Add( match.WinningTeam );
+		hash.Add( LocalTeam?.Team );
+		return hash.ToHashCode();
+	}
+}
