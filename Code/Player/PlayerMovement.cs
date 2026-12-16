@@ -11,6 +11,7 @@ public sealed partial class PlayerMovement : Component, PlayerController.IEvents
 	[Sync] private bool IsDashing { get; set; }
 
 	private PlayerController _controller;
+	private bool _controllerInitialized;
 	private string _duckButton;
 	private bool _enablePressing;
 	private bool _localSprint;
@@ -28,20 +29,35 @@ public sealed partial class PlayerMovement : Component, PlayerController.IEvents
 
 	protected override void OnStart()
 	{
-		_controller = Components.Get<PlayerController>();
-		_duckButton = _controller.DuckButton;
-		_enablePressing = _controller.EnablePressing;
-		_normalJumpSpeed = _controller.JumpSpeed;
-		_normalRun = _controller.WalkSpeed;
-		_normalSprint = _controller.RunSpeed;
-		_normalCrouch = _controller.DuckedSpeed;
-		// The movement component resolves Space once, before either jump can fire.
-		_controller.JumpSpeed = 0f;
+		EnsureController();
+	}
+
+	private bool EnsureController()
+	{
+		if ( !_controller.IsValid() )
+			_controller = Components.Get<PlayerController>();
+		if ( !_controller.IsValid() )
+			return false;
+
+		if ( !_controllerInitialized )
+		{
+			_controllerInitialized = true;
+			_duckButton = _controller.DuckButton;
+			_enablePressing = _controller.EnablePressing;
+			_normalJumpSpeed = _controller.JumpSpeed;
+			_normalRun = _controller.WalkSpeed;
+			_normalSprint = _controller.RunSpeed;
+			_normalCrouch = _controller.DuckedSpeed;
+			// The movement component resolves Space once, before either jump can fire.
+			_controller.JumpSpeed = 0f;
+		}
+
+		return true;
 	}
 
 	void PlayerController.IEvents.PreInput()
 	{
-		if ( !_controller.IsValid() )
+		if ( !EnsureController() )
 			return;
 
 		var speed = Components.Get<CombatStatusEffects>()?.SpeedScale ?? 1f;
@@ -70,7 +86,7 @@ public sealed partial class PlayerMovement : Component, PlayerController.IEvents
 
 	protected override void OnFixedUpdate()
 	{
-		if ( IsProxy )
+		if ( IsProxy || !EnsureController() )
 			return;
 		if ( Components.Get<CombatStatusEffects>()?.IsStunned == true )
 		{

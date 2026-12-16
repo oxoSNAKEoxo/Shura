@@ -44,7 +44,7 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 
 	protected override Task OnLoad()
 	{
-		if ( !Networking.IsActive )
+		if ( !Scene.IsEditor && !Networking.IsActive )
 			Networking.CreateLobby( new LobbyConfig
 			{
 				Name = "Shura - Attaque et défense",

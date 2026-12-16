@@ -14,7 +14,7 @@ public sealed class PracticeLobby : Component, Component.INetworkListener
 
 	protected override Task OnLoad()
 	{
-		if ( !Networking.IsActive )
+		if ( !Scene.IsEditor && !Networking.IsActive )
 		{
 			Networking.CreateLobby( new LobbyConfig
 			{
