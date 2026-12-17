@@ -200,7 +200,7 @@ public sealed class CombatProjectile : Component
 		}
 
 		if ( profile.Muzzle == ProjectileMuzzle.Hand && caster.GameObject.GetComponentsInChildren<SkinnedModelRenderer>()
-			.FirstOrDefault( renderer => renderer.Model is not null ) is { } body &&
+			.FirstOrDefault( renderer => renderer.Model is not null && renderer.BoneMergeTarget is null ) is { } body &&
 			body.TryGetBoneTransform( profile.HandBone, out var hand ) )
 		{
 			return hand.Position + forward * (collisionRadius + profile.HandClearance);

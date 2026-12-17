@@ -4,27 +4,27 @@
 #include "sbox/pass.slangh"
 
 Mode( Forward );
-#include "common/features.hlsl"
+#include "sbox/common_features.slangh"
 Feature( F_SHURA_FIRE, 0..1, "Rendering" );
 
-#include "common/shared.hlsl"
+#include "sbox/shared.slangh"
 StaticCombo( S_SHURA_FIRE, F_SHURA_FIRE, Sys( ALL ) );
 
 struct VertexInput
 {
-	#include "common/vertexinput.hlsl"
+	#include "sbox/common_vertex_input.slangh"
 };
 
 struct PixelInput
 {
-	#include "common/pixelinput.hlsl"
+	#include "sbox/common_pixel_input.slangh"
 	#if ( PROGRAM == VFX_PROGRAM_PS )
 		bool FrontFace : SV_IsFrontFace;
 	#endif
 };
 
 #if ( PROGRAM == VFX_PROGRAM_VS )
-#include "common/vertex.hlsl"
+#include "sbox/vertex.slangh"
 [shader( "vertex" )] PixelInput MainVs( VertexInput input )
 {
 	return FinalizeVertex( ProcessVertex( input ) );
@@ -33,8 +33,8 @@ struct PixelInput
 #endif // VS
 
 #if ( PROGRAM == VFX_PROGRAM_PS )
-#include "common/pixel.hlsl"
-#include "common/classes/Depth.hlsl"
+#include "sbox/pixel.slangh"
+#include "sbox/classes/depth.slangh"
 #include "fire_palette.hlsl"
 
 BoolAttribute( translucent, true );

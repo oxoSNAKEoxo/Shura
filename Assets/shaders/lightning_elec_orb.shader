@@ -4,9 +4,9 @@
 #include "sbox/pass.slangh"
 
 Mode( Forward );
-#include "common/features.hlsl"
+#include "sbox/common_features.slangh"
 
-#include "common/shared.hlsl"
+#include "sbox/shared.slangh"
 
 float g_flOrbTime < Attribute( "OrbTime" ); Default( -1 ); >;
 float g_flOrbRandom < Attribute( "OrbRandom" ); Default( 0 ); >;
@@ -20,16 +20,16 @@ SamplerState g_sWrap < Filter( TRILINEAR ); AddressU( WRAP ); AddressV( WRAP ); 
 
 struct VertexInput
 {
-	#include "common/vertexinput.hlsl"
+	#include "sbox/common_vertex_input.slangh"
 };
 
 struct PixelInput
 {
-	#include "common/pixelinput.hlsl"
+	#include "sbox/common_pixel_input.slangh"
 };
 
 #if ( PROGRAM == VFX_PROGRAM_VS )
-#include "common/vertex.hlsl"
+#include "sbox/vertex.slangh"
 
 CreateInputTexture2D( TextureVertexNoise, Srgb, 8, "", "_vertex_noise", "Vertex Noise,20/10", Default( 1 ) );
 Texture2D g_tVertexNoise < Channel( R, Box( TextureVertexNoise ), Srgb ); OutputFormat( BC7 ); SrgbRead( true ); >;
@@ -51,7 +51,7 @@ float g_flOrbDisplacement < Attribute( "OrbDisplacement" ); Default( 0 ); >;
 #endif // VS
 
 #if ( PROGRAM == VFX_PROGRAM_PS )
-#include "common/pixel.hlsl"
+#include "sbox/pixel.slangh"
 #include "lightning_palette.hlsl"
 
 BoolAttribute( translucent, true );

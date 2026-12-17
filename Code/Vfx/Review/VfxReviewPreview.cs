@@ -41,12 +41,7 @@ internal sealed class VfxReviewPreview : IDisposable
 	{
 		Scene = new Scene();
 		using var scope = Scene.Push();
-		var environment = source.Children.FirstOrDefault( obj =>
-			obj.PrefabInstanceSource == "prefabs/visual-study-environment.prefab" );
-		if ( environment.IsValid() )
-			environment.Clone( environment.WorldTransform, Scene, true );
-		else
-			GameObject.Clone( PrefabFile.Load( "prefabs/visual-study-environment.prefab" ), Transform.Zero, Scene, true );
+		Scene.Load( MapLoader.CreateLoadOptions( source ) );
 
 		_camera = Scene.CreateObject().Components.Create<CameraComponent>();
 		_camera.BackgroundColor = reviewCamera?.BackgroundColor ?? Color.Gray;

@@ -1,12 +1,12 @@
 {
   "Title": "Shura",
   "Type": "game",
-  "Org": "local",
+  "Org": "oxosnakeoxo",
   "OrgTitle": null,
   "Ident": "shura",
   "Schema": 1,
   "IncludeSourceFiles": false,
-  "Resources": "scenes/capture-match.scene\nscenes/multiplayer-practice.scene\naudio/techniques/fireball/*.sound\nvfx/fire/cascade-fireball-shura.prefab\nvfx/fire/cascade-shot/models/sm_ky_sphereharf03.vmdl\nvfx/fire/ky-hit-fire-shura.prefab\nvfx/fire/materials/mi-weapon-basic-fire.vmat\nvfx/lightning/emitters/masters/slash-ribbon.prefab\nvfx/lightning/emitters/masters/spark.prefab\nvfx/shared/lights/vfx-light.prefab\nvfx/water/emitters/masters/water-drop.prefab\nvfx/water/emitters/masters/water-splash.prefab\nvfx/water/materials/water-projectile.vmat\nvfx/water/materials/water.vmat\nvfx/fire/fire-hit.prefab\nvfx/fire/emitters/masters/impact-flame.prefab\nvfx/fire/spells/dragon-breath.prefab\nvfx/fire/spells/ember-strike.prefab\nvfx/fire/spells/explosive-seal.prefab\nvfx/fire/spells/fireball.prefab\nvfx/fire/spells/fire-wall.prefab\nvfx/lightning/spells/lightning-bolt.prefab\nvfx/lightning/spells/lightning-guard.prefab\nvfx/lightning/spells/lightning-sweep.prefab\nvfx/lightning/spells/lightning-thrust.prefab\nvfx/lightning/spells/lightning-wall.prefab\nvfx/water/spells/water-jet.prefab\nvfx/water/spells/water-prison.prefab\nvfx/water/spells/water-surge.prefab\nvfx/water/spells/water-veil.prefab\nvfx/water/spells/water-wall.prefab\nvfx/fire/fire-palette.vfxpal\nvfx/water/water-palette.vfxpal\nvfx/lightning/lightning-palette.vfxpal",
+  "Resources": "scenes/capture-match.scene\nscenes/multiplayer-practice.scene\naudio/techniques/fireball/*.sound\nvfx/fire/cascade-fireball-shura.prefab\nvfx/fire/cascade-shot/models/sm_ky_sphereharf03.vmdl\nvfx/fire/ky-hit-fire-shura.prefab\nvfx/fire/materials/mi-weapon-basic-fire.vmat\nvfx/lightning/emitters/masters/slash-ribbon.prefab\nvfx/lightning/emitters/masters/spark.prefab\nvfx/shared/lights/vfx-light.prefab\nvfx/water/emitters/masters/water-drop.prefab\nvfx/water/emitters/masters/water-splash.prefab\nvfx/water/materials/water-projectile.vmat\nvfx/water/materials/water.vmat\nvfx/fire/fire-hit.prefab\nvfx/fire/emitters/masters/impact-flame.prefab\nvfx/fire/spells/dragon-breath.prefab\nvfx/fire/spells/ember-strike.prefab\nvfx/fire/spells/explosive-seal.prefab\nvfx/fire/spells/fireball.prefab\nvfx/fire/spells/fire-wall.prefab\nvfx/lightning/spells/lightning-bolt.prefab\nvfx/lightning/spells/lightning-guard.prefab\nvfx/lightning/spells/lightning-sweep.prefab\nvfx/lightning/spells/lightning-thrust.prefab\nvfx/lightning/spells/lightning-wall.prefab\nvfx/water/spells/water-jet.prefab\nvfx/water/spells/water-prison.prefab\nvfx/water/spells/water-surge.prefab\nvfx/water/spells/water-veil.prefab\nvfx/water/spells/water-wall.prefab\nvfx/fire/fire-palette.vfxpal\nvfx/water/water-palette.vfxpal\nvfx/lightning/lightning-palette.vfxpal\n*.exr\n*.ies\n*.jpeg\n*.jpg\n*.pfm\n*.png\n*.svg\n*.tga\n*.webp\n*.vmat\n*.vtex\n*.vmdl\n*.scene\n*.prefab\n*.flac\n*.mp3\n*.ogg\n*.opus\n*.vsnd\n*.wav\n*.legacy\n*.hlsl\n*.sprite\n*.fbx\n!scenes/minimal.scene\n!scenes/multiplayer-practice.scene\n!scenes/vfx-review.scene\n!scenes/visual-study.scene",
   "PublishUsedAssetsOnly": true,
   "PackageReferences": [],
   "EditorReferences": null,
@@ -28,6 +28,14 @@
     "PerMapRanking": false,
     "LeaderboardType": "None",
     "CsProjName": "",
-    "StartupScene": "scenes/capture-match.scene"
+    "StartupScene": "scenes/capture-match.scene",
+    "RecommendedMinPlayers": 0,
+    "RecommendedMaxPlayers": 0,
+    "Coop": false,
+    "Versus": true,
+    "WorkshopTags": [
+      "Action"
+    ],
+    "WorkshopId": 3857093679
   }
 }

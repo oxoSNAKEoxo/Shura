@@ -1,7 +1,6 @@
 "Layer0"
 {
 	"shader"		"shaders/wet_foliage.shader"
-	"g_flMetalness"		"0"
 	"TextureColor"		"textures/materials/vegetation/trees/recovered/mi_deadtrunk/color.png"
 	"TextureNormal"		"textures/materials/vegetation/trees/recovered/mi_deadtrunk/normal.png"
 	"TextureRoughness"		"textures/materials/vegetation/trees/recovered/mi_deadtrunk/rough.png"

@@ -14,15 +14,24 @@ public enum MatchPhase
 	Finished
 }
 
-/// <summary>Host-authoritative, eight-round attack and defence match.</summary>
+public enum RoundEndReason
+{
+	None,
+	Knockout,
+	Capture,
+	TimeExpired
+}
+
+/// <summary>Host-authoritative, best-of-nine (first to 5) 1v1 attack and defence duel.</summary>
 public sealed class CaptureMatch : Component, Component.INetworkListener
 {
-	public const int TotalRounds = 8;
+	public const int RoundsToWin = 5;
+	public const int MaxDuelPlayers = 2;
 
 	[Property] public GameObject PlayerPrefab { get; set; }
 	[Property] public GameObject WestSpawn { get; set; }
 	[Property] public GameObject EastSpawn { get; set; }
-	[Property] public float RoundDurationSeconds { get; set; } = 180f;
+	[Property] public float RoundDurationSeconds { get; set; } = 75f;
 	[Property] public float CaptureDurationSeconds { get; set; } = 10f;
 	[Property] public float CaptureRadius { get; set; } = 160f;
 	[Property] public float IntermissionSeconds { get; set; } = 5f;
@@ -35,6 +44,11 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 	[Sync( SyncFlags.FromHost )] public int SecondsRemaining { get; private set; }
 	[Sync( SyncFlags.FromHost )] public int CapturePercent { get; private set; }
 	[Sync( SyncFlags.FromHost )] public int WinningTeam { get; private set; } = -1;
+	[Sync( SyncFlags.FromHost )] public int PlayerCount { get; private set; }
+	[Sync( SyncFlags.FromHost )] public RoundEndReason LastRoundReason { get; private set; }
+	[Sync( SyncFlags.FromHost )] public int LastRoundWinner { get; private set; } = -1;
+	[Sync( SyncFlags.FromHost )] public bool IsOvertime { get; private set; }
+	[Sync( SyncFlags.FromHost )] public bool IsContested { get; private set; }
 
 	private readonly Dictionary<Connection, int> _teams = new();
 	private float _timeRemaining;
@@ -47,10 +61,10 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 		if ( !Scene.IsEditor && !Networking.IsActive )
 			Networking.CreateLobby( new LobbyConfig
 			{
-				Name = "Shura - Attaque et défense",
-				Privacy = LobbyPrivacy.Private,
-				Hidden = true,
-				MaxPlayers = 8,
+				Name = "Shura · Duel 1v1",
+				Privacy = LobbyPrivacy.Public,
+				Hidden = false,
+				MaxPlayers = MaxDuelPlayers,
 				DestroyWhenHostLeaves = true
 			} );
 		return Task.CompletedTask;
@@ -58,11 +72,11 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 
 	void Component.INetworkListener.OnActive( Connection connection )
 	{
-		if ( !Networking.IsHost || Phase == MatchPhase.Finished || _teams.ContainsKey( connection ) ) return;
+		if ( !Networking.IsHost || _teams.ContainsKey( connection ) ) return;
 		RemoveDisconnected();
-		var a = _teams.Values.Count( team => team == 0 );
-		var b = _teams.Values.Count( team => team == 1 );
-		_teams[connection] = a <= b ? 0 : 1;
+		if ( _teams.Count >= MaxDuelPlayers || Phase == MatchPhase.Finished ) return;
+		_teams[connection] = _teams.Values.Contains( 0 ) ? 1 : 0;
+		PlayerCount = _teams.Count;
 		Spawn( connection );
 	}
 
@@ -85,8 +99,11 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 		var slot = _teams.Where( entry => entry.Value == team ).Select( entry => entry.Key ).ToList().IndexOf( connection );
 		player.WorldPosition += Vector3.Left * (slot * 70f);
 		player.Components.Create<TechniqueActions>();
-		player.Components.Create<TechniqueLoadout>().InitializeLoadout( loadout );
+		var loadoutComponent = player.Components.Create<TechniqueLoadout>();
+		loadoutComponent.SetInGameEditing( false );
+		loadoutComponent.InitializeLoadout( loadout );
 		player.Components.Create<MatchTeam>().Assign( team );
+		PlayerAvatar.ApplyToPlayer( player );
 		player.NetworkSpawn( connection );
 	}
 
@@ -106,6 +123,10 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 				_captureTime = 0;
 				CapturePercent = 0;
 				SecondsRemaining = 0;
+				IsOvertime = false;
+				IsContested = false;
+				LastRoundReason = RoundEndReason.None;
+				LastRoundWinner = -1;
 			}
 			return;
 		}
@@ -128,28 +149,70 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 			return;
 		}
 
+		var members = Scene.GetAllComponents<MatchTeam>().ToArray();
+		var knockedOutTeams = members
+			.Where( m => m.Components.Get<CombatHealth>()?.IsKnockedOut == true )
+			.Select( m => m.Team )
+			.Distinct()
+			.ToArray();
+		if ( knockedOutTeams.Length > 0 )
+		{
+			var winner = knockedOutTeams.Length == 1 ? 1 - knockedOutTeams[0] : 1 - AttackingTeam;
+			EndRound( winner, RoundEndReason.Knockout );
+			return;
+		}
+
 		var objective = Objective;
+		var attackers = 0;
+		var defenders = 0;
 		if ( objective.IsValid() )
 		{
-			var attackers = 0;
-			var defenders = 0;
-			foreach ( var member in Scene.GetAllComponents<MatchTeam>() )
+			foreach ( var member in members )
 			{
-				if ( member.Components.Get<CombatHealth>()?.IsKnockedOut == true ) continue;
 				var offset = member.WorldPosition - objective.WorldPosition;
 				if ( offset.WithZ( 0 ).LengthSquared > CaptureRadius * CaptureRadius || Math.Abs( offset.z ) > 160f ) continue;
 				if ( member.Team == AttackingTeam ) attackers++; else defenders++;
 			}
+			IsContested = attackers > 0 && defenders > 0;
 			if ( attackers > 0 && defenders == 0 )
 				_captureTime += Time.Delta;
+			else if ( attackers == 0 )
+				_captureTime = Math.Max( 0f, _captureTime - Time.Delta );
+
 			CapturePercent = Math.Clamp( (int)(100f * _captureTime / Math.Max( 0.1f, CaptureDurationSeconds )), 0, 100 );
 			if ( CapturePercent >= 100 )
 			{
-				EndRound( AttackingTeam );
+				EndRound( AttackingTeam, RoundEndReason.Capture );
 				return;
 			}
 		}
-		if ( _timeRemaining <= 0f ) EndRound( 1 - AttackingTeam );
+		else
+		{
+			IsContested = false;
+		}
+
+		if ( _timeRemaining <= 0f )
+		{
+			if ( attackers > 0 )
+			{
+				IsOvertime = true;
+				return;
+			}
+			IsOvertime = false;
+			EndRound( 1 - AttackingTeam, RoundEndReason.TimeExpired );
+		}
+		else
+		{
+			IsOvertime = false;
+		}
+	}
+
+	internal void OnPlayerKnockedOut( GameObject player )
+	{
+		if ( !Networking.IsHost || Phase != MatchPhase.Playing || !player.IsValid() ) return;
+		var member = player.Components.Get<MatchTeam>();
+		if ( !member.IsValid() ) return;
+		EndRound( 1 - member.Team, RoundEndReason.Knockout );
 	}
 
 	private void StartRound()
@@ -157,6 +220,10 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 		AttackingTeam = (RoundNumber - 1) % 2;
 		_captureTime = 0;
 		CapturePercent = 0;
+		IsOvertime = false;
+		IsContested = false;
+		LastRoundReason = RoundEndReason.None;
+		LastRoundWinner = -1;
 		_timeRemaining = Math.Max( 1f, RoundDurationSeconds );
 		SecondsRemaining = (int)Math.Ceiling( _timeRemaining );
 		Phase = MatchPhase.Playing;
@@ -165,12 +232,16 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 			Respawn( member.GameObject );
 	}
 
-	private void EndRound( int winner )
+	private void EndRound( int winner, RoundEndReason reason )
 	{
 		if ( winner == 0 ) TeamAScore++; else TeamBScore++;
-		if ( RoundNumber >= TotalRounds )
+		LastRoundWinner = winner;
+		LastRoundReason = reason;
+		IsOvertime = false;
+		IsContested = false;
+		if ( TeamAScore >= RoundsToWin || TeamBScore >= RoundsToWin )
 		{
-			WinningTeam = TeamAScore == TeamBScore ? -1 : TeamAScore > TeamBScore ? 0 : 1;
+			WinningTeam = TeamAScore >= RoundsToWin ? 0 : 1;
 			Phase = MatchPhase.Finished;
 			SecondsRemaining = 0;
 			return;
@@ -180,10 +251,35 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 		SecondsRemaining = (int)Math.Ceiling( _timeRemaining );
 	}
 
+	[Rpc.Host]
+	public void RequestRematch()
+	{
+		if ( Phase != MatchPhase.Finished ) return;
+		RoundNumber = 1;
+		TeamAScore = 0;
+		TeamBScore = 0;
+		WinningTeam = -1;
+		_captureTime = 0f;
+		CapturePercent = 0;
+		SecondsRemaining = 0;
+		IsOvertime = false;
+		IsContested = false;
+		LastRoundReason = RoundEndReason.None;
+		LastRoundWinner = -1;
+		Phase = MatchPhase.Waiting;
+	}
+
+	public void ReturnToMenu()
+	{
+		Networking.Disconnect();
+		Scene.Load( MainMenuController.MenuScene );
+	}
+
 	private void RemoveDisconnected()
 	{
 		foreach ( var connection in _teams.Keys.Where( connection => !connection.IsActive ).ToArray() )
 			_teams.Remove( connection );
+		PlayerCount = _teams.Count;
 	}
 }
 

@@ -1,0 +1,35 @@
+{
+  "Maps": {
+    "$blob": "3e2a96f9-7adf-8a0f-9ddd-98b9252c86c5"
+  },
+  "Resolution": 512,
+  "TerrainSize": 20000,
+  "TerrainHeight": 10000,
+  "Materials": [
+    {
+      "Id": "f3b9c45c-a1f6-4f29-a089-f3260014a70f",
+      "Path": "materials/terrain/mossy_grass.tmat"
+    },
+    {
+      "Id": "6e6ba883-f9af-4475-9343-0107b4b8b765",
+      "Path": "materials/terrain/stone/worn_pavement.tmat"
+    }
+  ],
+  "MaterialSettings": {
+    "HeightBlendEnabled": true,
+    "HeightBlendSharpness": 0.87,
+    "Sampler": {
+      "Filter": "Anisotropic",
+      "AddressModeU": "Wrap",
+      "AddressModeV": "Wrap",
+      "AddressModeW": "Wrap",
+      "MipLodBias": 0,
+      "MaxAnisotropy": 8,
+      "BorderColor": "0,0,0,0",
+      "Index": 2
+    }
+  },
+  "ResourceVersion": 3,
+  "__references": [],
+  "__version": 3
+}

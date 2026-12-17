@@ -6,23 +6,23 @@
 Mode( Forward );
 
 #define CUSTOM_MATERIAL_INPUTS
-#include "common/shared.hlsl"
+#include "sbox/shared.slangh"
 
 float g_flFloorTime < Attribute( "FloorTime" ); Default( 0 ); >;
 SamplerState g_sWrap < Filter( TRILINEAR ); AddressU( WRAP ); AddressV( WRAP ); >;
 
 struct VertexInput
 {
-	#include "common/vertexinput.hlsl"
+	#include "sbox/common_vertex_input.slangh"
 };
 
 struct PixelInput
 {
-	#include "common/pixelinput.hlsl"
+	#include "sbox/common_pixel_input.slangh"
 };
 
 #if ( PROGRAM == VFX_PROGRAM_VS )
-#include "common/vertex.hlsl"
+#include "sbox/vertex.slangh"
 
 CreateInputTexture2D( TextureVertexNoise, Srgb, 8, "", "_vertex_noise", "Textures,10/30", Default( 0 ) );
 Texture2D g_tVertexNoise < Channel( R, Box( TextureVertexNoise ), Srgb ); OutputFormat( BC7 ); SrgbRead( true ); >;
@@ -40,7 +40,7 @@ float g_flFloorDisplacement < Default( 12.992126 ); UiGroup( "Water,20/10" ); >;
 #endif // VS
 
 #if ( PROGRAM == VFX_PROGRAM_PS )
-#include "common/pixel.hlsl"
+#include "sbox/pixel.slangh"
 #include "water_palette.hlsl"
 
 BoolAttribute( translucent, true );

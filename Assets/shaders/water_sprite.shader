@@ -7,7 +7,7 @@ Mode( Forward );
 Feature( F_SPLASH_BREAKUP, 0..1, "Water" );
 
 #define CUSTOM_MATERIAL_INPUTS
-#include "common/shared.hlsl"
+#include "sbox/shared.slangh"
 StaticCombo( S_SPLASH_BREAKUP, F_SPLASH_BREAKUP, Sys( ALL ) );
 
 struct VertexInput
@@ -37,7 +37,7 @@ struct PixelInput
 #endif // VS
 
 #if ( PROGRAM == VFX_PROGRAM_PS )
-#include "common/classes/Depth.hlsl"
+#include "sbox/classes/depth.slangh"
 #include "water_palette.hlsl"
 
 BoolAttribute( translucent, true );

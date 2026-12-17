@@ -5,27 +5,27 @@
 
 Mode( Forward );
 Mode( Depth );
-#include "common/features.hlsl"
+#include "sbox/common_features.slangh"
 Feature( F_USE_TEXTURE, 0..1, "Emission" );
 Feature( F_ADD_TEXTURES, 0..1, "Emission" );
 Feature( F_USE_FLICKER, 0..1, "Emission" );
 Feature( F_USE_SOURCE_COLOR, 0..1, "Emission" );
 Feature( F_LIGHTNING_PALETTE, 0..1, "Emission" );
 
-#include "common/shared.hlsl"
+#include "sbox/shared.slangh"
 
 struct VertexInput
 {
-	#include "common/vertexinput.hlsl"
+	#include "sbox/common_vertex_input.slangh"
 };
 
 struct PixelInput
 {
-	#include "common/pixelinput.hlsl"
+	#include "sbox/common_pixel_input.slangh"
 };
 
 #if ( PROGRAM == VFX_PROGRAM_VS )
-#include "common/vertex.hlsl"
+#include "sbox/vertex.slangh"
 
 [shader( "vertex" )] PixelInput MainVs( VertexInput input )
 {
@@ -35,7 +35,7 @@ struct PixelInput
 #endif // VS
 
 #if ( PROGRAM == VFX_PROGRAM_PS )
-#include "common/pixel.hlsl"
+#include "sbox/pixel.slangh"
 #include "fire_palette.hlsl"
 #include "lightning_palette.hlsl"
 

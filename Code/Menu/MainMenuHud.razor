@@ -1,0 +1,242 @@
+@using Sandbox.Network
+@using Sandbox.UI
+@namespace Shura
+@inherits PanelComponent
+
+<root>
+	@if ( Controller is { } ctrl )
+	{
+		var activePresetIndex = TechniqueCatalog.FindPresetIndexForBuild( _build );
+		var activePreset = TechniqueCatalog.BuildPresets[activePresetIndex];
+		var activeEmblem = TechniqueCatalog.ElementEmblemPath( activePreset.Folder );
+
+		<div class="ink-scrim">
+			<div class="left-column">
+				<div class="brand">
+					<div class="brand-title">SHURA</div>
+					<div class="brand-divider"></div>
+					<div class="brand-sub">DUEL 1V1</div>
+				</div>
+
+				<div class="nav">
+					<div class="nav-item @(_tab == MenuTab.Play ? "active" : "")" onclick=@(() => _tab = MenuTab.Play)>
+						<span class="nav-label">Jouer</span>
+					</div>
+					<div class="nav-item @(_tab == MenuTab.Element ? "active" : "")" onclick=@(() => _tab = MenuTab.Element)>
+						<span class="nav-label">Élément</span>
+					</div>
+					<div class="nav-item @(_tab == MenuTab.Training ? "active" : "")" onclick=@(() => _tab = MenuTab.Training)>
+						<span class="nav-label">Entraînement</span>
+					</div>
+					<div class="nav-item @(_tab == MenuTab.Options ? "active" : "")" onclick=@(() => _tab = MenuTab.Options)>
+						<span class="nav-label">Commandes</span>
+					</div>
+				</div>
+
+				<div class="left-footer">
+					<div class="active-element @activePreset.Folder" onclick=@(() => _tab = MenuTab.Element)>
+						@if ( activeEmblem is not null )
+						{
+							<div class="element-crest" style=@($"background-image: url({activeEmblem});")></div>
+						}
+						<div class="element-meta">
+							<span class="element-kicker">Voie active</span>
+							<span class="element-name">@activePreset.Name</span>
+						</div>
+					</div>
+					<div class="quit-btn" onclick=@ctrl.QuitGame>Quitter</div>
+				</div>
+			</div>
+
+			<div class="stage">
+				@if ( !string.IsNullOrEmpty( ctrl.StatusMessage ) )
+				{
+					<div class="status-banner">@ctrl.StatusMessage</div>
+				}
+
+				@if ( _tab == MenuTab.Play )
+				{
+					<div class="stage-section play-stage">
+						<div class="stage-header">
+							<div class="stage-title">Entrer en duel</div>
+							<div class="stage-sub">BO9 (premier à 5) · KO, Capture ou Chrono · Build verrouillé en match</div>
+						</div>
+
+						<div class="play-primary">
+							<div class="brush-cta @(ctrl.IsJoining ? "disabled" : "")" onclick=@(() => _ = ctrl.QuickPlayAsync())>
+								<span class="brush-cta-title">Partie rapide</span>
+								<span class="brush-cta-sub">Rejoindre un duel 1v1 ou ouvrir une arène</span>
+							</div>
+						</div>
+
+						<div class="play-secondary">
+							<div class="text-action @(ctrl.IsJoining ? "disabled" : "")" onclick=@(() => ctrl.CreateMatchLobby( LobbyPrivacy.Public, false ))>
+								Créer un duel public
+							</div>
+							<span class="action-sep">·</span>
+							<div class="text-action @(ctrl.IsJoining ? "disabled" : "")" onclick=@(() => ctrl.CreateMatchLobby( LobbyPrivacy.Private, false ))>
+								Créer un duel privé
+							</div>
+						</div>
+
+						<div class="ink-rule"></div>
+
+						<div class="lobby-section">
+							<div class="lobby-header">
+								<span class="section-label">Arènes ouvertes</span>
+								<div class="quiet-btn" onclick=@(() => _ = ctrl.RefreshLobbiesAsync())>
+									@(ctrl.IsLoadingLobbies ? "Actualisation…" : "Actualiser")
+								</div>
+							</div>
+
+							<div class="lobby-list">
+								@if ( ctrl.Lobbies.Count == 0 )
+								{
+									<div class="empty-state">
+										@(ctrl.IsLoadingLobbies ? "Recherche des arènes en cours…" : "Aucune arène ouverte pour le moment.")
+									</div>
+								}
+								@foreach ( var lobby in ctrl.Lobbies )
+								{
+									var entry = lobby;
+									<div class="lobby-row">
+										<div class="lobby-info">
+											<span class="lobby-name">@entry.Name</span>
+											<span class="lobby-meta">@entry.Members / @entry.MaxMembers combattants · @(entry.Ping >= 0 ? $"{entry.Ping} ms" : "Ping inconnu")</span>
+										</div>
+										@if ( entry.IsFull )
+										{
+											<div class="quiet-btn disabled">Complet</div>
+										}
+										else
+										{
+											<div class="join-btn" onclick=@(() => ctrl.JoinLobby( entry ))>Rejoindre</div>
+										}
+									</div>
+								}
+							</div>
+						</div>
+					</div>
+				}
+				else if ( _tab == MenuTab.Element )
+				{
+					<div class="stage-section element-stage">
+						<div class="stage-header">
+							<div class="stage-title">Voie élémentaire</div>
+							<div class="stage-sub">Choisis ton élément pour le duel · 5 techniques par voie</div>
+						</div>
+
+						<div class="element-choices">
+							@for ( var index = 0; index < TechniqueCatalog.BuildPresets.Length; index++ )
+							{
+								var entry = index;
+								var preset = TechniqueCatalog.BuildPresets[index];
+								var emblem = TechniqueCatalog.ElementEmblemPath( preset.Folder );
+								var isSelected = index == activePresetIndex;
+								<div class="element-choice @preset.Folder @(isSelected ? "selected" : "")" onclick=@(() => ApplyPreset( entry ))>
+									@if ( emblem is not null )
+									{
+										<div class="choice-crest" style=@($"background-image: url({emblem});")></div>
+									}
+									<div class="choice-info">
+										<span class="choice-name">@preset.Name</span>
+										<span class="choice-state">@(isSelected ? "Voie équipée" : "Choisir")</span>
+									</div>
+								</div>
+							}
+						</div>
+
+						<div class="ink-rule"></div>
+
+						<div class="technique-list">
+							<div class="section-label">Techniques de la voie · @activePreset.Name</div>
+							@for ( var slot = 0; slot < activePreset.Techniques.Length; slot++ )
+							{
+								var option = TechniqueCatalog.Get( activePreset.Techniques[slot] );
+								<div class="technique-row @activePreset.Folder">
+									<span class="technique-index">@(slot + 1)</span>
+									<div class="technique-details">
+										<span class="technique-name">@option.Name</span>
+										<span class="technique-effect">@option.Effect</span>
+									</div>
+									<span class="technique-trigger">@option.Trigger</span>
+								</div>
+							}
+						</div>
+					</div>
+				}
+				else if ( _tab == MenuTab.Training )
+				{
+					<div class="stage-section training-stage">
+						<div class="stage-header">
+							<div class="stage-title">Dojo d’entraînement</div>
+							<div class="stage-sub">Session solo libre face aux mannequins d’entraînement</div>
+						</div>
+
+						<div class="training-notes">
+							<div class="note-line"><span class="key-pill">B</span><span>Ouvre l’atelier en direct pour tester librement chaque technique ou emplacement.</span></div>
+							<div class="note-line"><span class="key-pill">1 – 5</span><span>Déclenche tes 5 techniques sans restriction de match.</span></div>
+							<div class="note-line"><span class="key-pill">Solo</span><span>Session privée hors matchmaking pour affiner tes enchaînements.</span></div>
+						</div>
+
+						<div class="brush-cta @(ctrl.IsJoining ? "disabled" : "")" onclick=@ctrl.StartTraining>
+							<span class="brush-cta-title">Lancer l’entraînement</span>
+							<span class="brush-cta-sub">Entrer dans le dojo avec la voie @activePreset.Name</span>
+						</div>
+					</div>
+				}
+				else if ( _tab == MenuTab.Options )
+				{
+					<div class="stage-section options-stage">
+						<div class="stage-header">
+							<div class="stage-title">Commandes &amp; Repères</div>
+							<div class="stage-sub">Mouvements, garde et techniques en duel</div>
+						</div>
+
+						<div class="controls-list">
+							<div class="control-row"><span class="key-pill">Z Q S D</span><span class="control-desc">Déplacement</span></div>
+							<div class="control-row"><span class="key-pill">Espace</span><span class="control-desc">Saut · Maintenir pour charger un saut</span></div>
+							<div class="control-row"><span class="key-pill">Shift</span><span class="control-desc">Sprint · Double-appui ou en l’air pour Dash</span></div>
+							<div class="control-row"><span class="key-pill">Clic gauche</span><span class="control-desc">Attaque au corps à corps</span></div>
+							<div class="control-row"><span class="key-pill">Clic droit</span><span class="control-desc">Lancer rapide / Projectile</span></div>
+							<div class="control-row"><span class="key-pill">1 – 5</span><span class="control-desc">Activer les techniques de la voie</span></div>
+							<div class="control-row"><span class="key-pill">B</span><span class="control-desc">Atelier de techniques (Entraînement uniquement)</span></div>
+						</div>
+					</div>
+				}
+			</div>
+		</div>
+	}
+</root>
+
+@code {
+	private enum MenuTab { Play, Element, Training, Options }
+
+	private MenuTab _tab = MenuTab.Play;
+	private int[] _build = PlayerBuildStorage.Load();
+
+	private MainMenuController Controller => Scene.GetAllComponents<MainMenuController>().FirstOrDefault();
+
+	private void ApplyPreset( int index )
+	{
+		_build = PlayerBuildStorage.ApplyPreset( index );
+	}
+
+	protected override int BuildHash()
+	{
+		var ctrl = Controller;
+		var hash = new System.HashCode();
+		hash.Add( _tab );
+		if ( ctrl.IsValid() )
+		{
+			hash.Add( ctrl.Revision );
+			hash.Add( ctrl.IsLoadingLobbies );
+			hash.Add( ctrl.IsJoining );
+			hash.Add( ctrl.StatusMessage );
+			hash.Add( ctrl.Lobbies.Count );
+		}
+		for ( var i = 0; i < _build.Length; i++ )
+			hash.Add( _build[i] );
+		return hash.ToHashCode();
+	}
+}

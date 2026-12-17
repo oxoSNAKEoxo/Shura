@@ -110,4 +110,45 @@ internal static class TechniqueCatalog
 
 	internal static TechniqueDefinition Find( int id ) =>
 		Definitions.TryGetValue( (TechniqueId)id, out var definition ) ? definition : null;
+
+	internal static int FindPresetIndexForBuild( int[] slots )
+	{
+		if ( slots is null || slots.Length == 0 )
+			return 0;
+
+		for ( var i = 0; i < BuildPresets.Length; i++ )
+		{
+			var preset = BuildPresets[i].Techniques;
+			var matched = 0;
+			for ( var s = 0; s < slots.Length; s++ )
+			{
+				if ( slots[s] == TechniqueLoadout.EmptySlot )
+					continue;
+				if ( System.Array.IndexOf( preset, (TechniqueId)slots[s] ) >= 0 )
+					matched++;
+			}
+			if ( matched > 0 )
+				return i;
+		}
+		return 0;
+	}
+
+	internal static string ElementKeyForTechnique( int techniqueId )
+	{
+		var id = (TechniqueId)techniqueId;
+		for ( var i = 0; i < BuildPresets.Length; i++ )
+		{
+			if ( System.Array.IndexOf( BuildPresets[i].Techniques, id ) >= 0 )
+				return BuildPresets[i].Folder;
+		}
+		return "neutral";
+	}
+
+	internal static string ElementEmblemPath( string folder ) => folder switch
+	{
+		"fire" => "ui/emblem-fire.png",
+		"lightning" => "ui/emblem-lightning.png",
+		"water" => "ui/emblem-water.png",
+		_ => null
+	};
 }

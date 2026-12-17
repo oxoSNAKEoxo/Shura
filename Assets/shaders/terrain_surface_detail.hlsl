@@ -1,4 +1,5 @@
 #include "surface_detail.hlsl"
+#include "ground_wetness.hlsl"
 
 int g_nDetailLayer < Default( 1 ); Range( 0, 63 ); UiGroup( "Terrain Layer,10/10" ); >;
 float g_flAmbientOcclusionStrength < Default( 1.0 ); Range( 0.0, 1.0 ); UiGroup( "Terrain Layer,10/20" ); >;
@@ -107,7 +108,7 @@ Material SampleTerrainSurfaceLayer( uint index, TerrainSurfaceContext context, o
 	result.Normal = normalize( float3( sample.NormalXY * layer.normalstrength, max( normalZ, 0.001 ) ) );
 	result.AmbientOcclusion = lerp( 1.0, sample.AO, g_flAmbientOcclusionStrength );
 	result.Metalness = layer.metalness;
-	ApplySurfaceWetness( result.Albedo, result.Roughness, result.Normal, float3( 0.0, 0.0, 1.0 ), context.Wetness );
+	ApplyGroundWetnessFromField( result.Albedo, result.Roughness, result.Normal, float3( 0.0, 0.0, 1.0 ), context.Wetness, 1.0, sample.Height );
 	height = sample.Height * layer.heightstrength;
 	return result;
 }
@@ -181,7 +182,7 @@ Material SampleTerrainSurface( float3 localPosition, float3 worldPosition, uint4
 	}
 
 	// Evaluate once for the painted detail layer, before the terrain layers blend.
-	context.Wetness = GroundWetnessAt( worldPosition, 1.0 );
+	context.Wetness = SampleGroundWetnessField( worldPosition );
 	context.MacroVariation = 0.0;
 	if ( g_flMacroVariationStrength > 0.0 )
 		context.MacroVariation = SurfaceMacroNoise( worldPosition / 39.3700787, g_flMacroVariationSizeMeters ) * g_flMacroVariationStrength;

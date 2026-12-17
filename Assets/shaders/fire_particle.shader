@@ -10,7 +10,7 @@ Feature( F_EMBER, 0..1, "Rendering" );
 Feature( F_FLIPBOOK, 0..1, "Rendering" );
 
 #define CUSTOM_MATERIAL_INPUTS
-#include "common/shared.hlsl"
+#include "sbox/shared.slangh"
 StaticCombo( S_ELECTRIC, F_ELECTRIC, Sys( ALL ) );
 StaticCombo( S_SPARK_DISSOLVE, F_SPARK_DISSOLVE, Sys( ALL ) );
 StaticCombo( S_EMBER, F_EMBER, Sys( ALL ) );

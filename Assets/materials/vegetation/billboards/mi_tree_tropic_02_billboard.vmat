@@ -1,7 +1,7 @@
 Layer0
 {
 	shader "shaders/wet_foliage.shader"
-	F_ALPHA_TEST "1"
+	F_USE_ALPHA_TEST "1"
 	F_RENDER_BACKFACES "1"
 	TextureMetalness "textures/materials/vegetation/inputs/non_metallic.png"
 	g_flMinRoughness "0"

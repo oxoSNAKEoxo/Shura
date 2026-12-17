@@ -55,7 +55,10 @@ public sealed class PracticeLobby : Component, Component.INetworkListener
 
 		var player = PlayerPrefab.Clone( spawn.WorldTransform.WithScale( 1 ), name: $"Player - {connection.Name}" );
 		player.Components.Create<TechniqueActions>();
-		player.Components.Create<TechniqueLoadout>().InitializeLoadout( loadout );
+		var loadoutComponent = player.Components.Create<TechniqueLoadout>();
+		loadoutComponent.SetInGameEditing( true );
+		loadoutComponent.InitializeLoadout( loadout );
+		PlayerAvatar.ApplyToPlayer( player );
 		player.NetworkSpawn( connection );
 	}
 }

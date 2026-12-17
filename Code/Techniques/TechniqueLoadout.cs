@@ -9,6 +9,10 @@ public sealed class TechniqueLoadout : Component
 	internal const int MenuPageSize = 9;
 	[Sync( SyncFlags.FromHost )]
 	private NetList<int> Equipped { get; set; } = new();
+	[Sync( SyncFlags.FromHost )]
+	public bool AllowInGameEditing { get; private set; } = true;
+
+	private bool _submittedInitialBuild;
 
 	internal bool MenuOpen { get; private set; }
 	internal int MenuSlot { get; private set; } = -1;
@@ -16,11 +20,34 @@ public sealed class TechniqueLoadout : Component
 	internal int MenuPage { get; private set; }
 	internal int[] CopyLoadout() => Equipped.ToArray();
 
+	internal void SetInGameEditing( bool allowed ) => AllowInGameEditing = allowed;
+
 	internal void InitializeLoadout( int[] previous )
 	{
+		if ( previous is not null )
+			_submittedInitialBuild = true;
+
 		for ( var slot = 0; slot < SlotCount; slot++ )
 			Equipped.Add( previous is null ? (int)TechniqueCatalog.BuildPresets[0].Techniques[slot] :
 				slot < previous.Length ? previous[slot] : EmptySlot );
+	}
+
+	protected override void OnStart()
+	{
+		if ( !IsProxy && !Components.Get<PracticeTrainingBot>().IsValid() )
+			SubmitInitialBuild( PlayerBuildStorage.Load() );
+	}
+
+	[Rpc.Host( NetFlags.OwnerOnly )]
+	private void SubmitInitialBuild( int[] slots )
+	{
+		if ( _submittedInitialBuild || Equipped.Count != SlotCount || slots is null )
+			return;
+
+		_submittedInitialBuild = true;
+		var normalized = PlayerBuildStorage.Normalize( slots );
+		for ( var slot = 0; slot < Equipped.Count; slot++ )
+			Equipped[slot] = normalized[slot];
 	}
 
 	internal int TechniqueAt( int slot ) => slot < Equipped.Count ? Equipped[slot] : EmptySlot;
@@ -37,6 +64,12 @@ public sealed class TechniqueLoadout : Component
 
 	internal bool HandleMenuInput()
 	{
+		if ( !AllowInGameEditing )
+		{
+			MenuOpen = false;
+			return false;
+		}
+
 		if ( Input.Pressed( "TechniqueMenu" ) )
 		{
 			ToggleMenu();
@@ -52,6 +85,12 @@ public sealed class TechniqueLoadout : Component
 
 	internal void ToggleMenu()
 	{
+		if ( !AllowInGameEditing )
+		{
+			MenuOpen = false;
+			return;
+		}
+
 		MenuOpen = !MenuOpen;
 		MenuSlot = -1;
 		MenuApplication = -1;
@@ -60,6 +99,8 @@ public sealed class TechniqueLoadout : Component
 
 	internal void ChooseMenuEntry( int index )
 	{
+		if ( !AllowInGameEditing )
+			return;
 		if ( MenuSlot < 0 )
 		{
 			SelectMenuSlot( index );
@@ -75,6 +116,8 @@ public sealed class TechniqueLoadout : Component
 		if ( !TechniqueCatalog.Get( technique ).CanEquip )
 			return;
 
+		if ( !IsProxy )
+			PlayerBuildStorage.Equip( CopyLoadout(), MenuSlot, (int)technique );
 		RequestEquip( MenuSlot, (int)technique );
 		MenuSlot = -1;
 		MenuApplication = -1;
@@ -104,8 +147,10 @@ public sealed class TechniqueLoadout : Component
 
 	internal void ClearMenuSlot()
 	{
-		if ( MenuSlot < 0 )
+		if ( !AllowInGameEditing || MenuSlot < 0 )
 			return;
+		if ( !IsProxy )
+			PlayerBuildStorage.Equip( CopyLoadout(), MenuSlot, EmptySlot );
 		RequestEquip( MenuSlot, EmptySlot );
 		MenuSlot = -1;
 		MenuApplication = -1;
@@ -142,12 +187,19 @@ public sealed class TechniqueLoadout : Component
 		}
 	}
 
-	internal void ApplyPreset( int index ) => RequestPreset( index );
+	internal void ApplyPreset( int index )
+	{
+		if ( !AllowInGameEditing )
+			return;
+		if ( !IsProxy )
+			PlayerBuildStorage.ApplyPreset( index );
+		RequestPreset( index );
+	}
 
 	[Rpc.Host( NetFlags.OwnerOnly )]
 	private void RequestPreset( int index )
 	{
-		if ( (uint)index >= (uint)TechniqueCatalog.BuildPresets.Length || Equipped.Count != SlotCount )
+		if ( !AllowInGameEditing || (uint)index >= (uint)TechniqueCatalog.BuildPresets.Length || Equipped.Count != SlotCount )
 			return;
 
 		var techniques = TechniqueCatalog.BuildPresets[index].Techniques;
@@ -158,7 +210,7 @@ public sealed class TechniqueLoadout : Component
 	[Rpc.Host( NetFlags.OwnerOnly )]
 	private void RequestEquip( int slot, int technique )
 	{
-		if ( (uint)slot >= (uint)Equipped.Count || technique < EmptySlot ||
+		if ( !AllowInGameEditing || (uint)slot >= (uint)Equipped.Count || technique < EmptySlot ||
 			(technique != EmptySlot && TechniqueCatalog.Find( technique )?.CanEquip != true) )
 			return;
 

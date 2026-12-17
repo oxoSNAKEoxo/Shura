@@ -1,7 +1,6 @@
 "Layer0"
 {
 	"shader"		"shaders/wet_foliage.shader"
-	"g_flMetalness"		"0"
 	"TextureColor"		"textures/materials/vegetation/plants/recovered/mi_rafflesia_01/color.png"
 	"TextureNormal"		"textures/Trees/T_Rafflesia_n.png"
 	"TextureRoughness"		"textures/materials/vegetation/plants/recovered/mi_rafflesia_01/rough.png"

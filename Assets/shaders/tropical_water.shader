@@ -4,26 +4,26 @@
 #include "sbox/pass.slangh"
 
 Mode( Forward );
-#include "common/features.hlsl"
+#include "sbox/common_features.slangh"
 
 #define S_SPECULAR 1
 #define S_TRANSLUCENT 1
 #define DEPTH_STATE_ALREADY_SET 1
 #define BLEND_MODE_ALREADY_SET 1
-#include "common/shared.hlsl"
+#include "sbox/shared.slangh"
 
 struct VertexInput
 {
-	#include "common/vertexinput.hlsl"
+	#include "sbox/common_vertex_input.slangh"
 };
 
 struct PixelInput
 {
-	#include "common/pixelinput.hlsl"
+	#include "sbox/common_pixel_input.slangh"
 };
 
 #if ( PROGRAM == VFX_PROGRAM_VS )
-#include "common/vertex.hlsl"
+#include "sbox/vertex.slangh"
 
 [shader( "vertex" )] PixelInput MainVs( VertexInput input )
 {
@@ -33,10 +33,10 @@ struct PixelInput
 #endif // VS
 
 #if ( PROGRAM == VFX_PROGRAM_PS )
-#include "common/pixel.hlsl"
+#include "sbox/pixel.slangh"
 #include "water_palette.hlsl"
-#include "common/classes/Depth.hlsl"
-#include "common/utils/normal.hlsl"
+#include "sbox/classes/depth.slangh"
+#include "sbox/utils/normal.slangh"
 
 BoolAttribute( DoNotCastShadows, true );
 BoolAttribute( bWantsFBCopyTexture, true );

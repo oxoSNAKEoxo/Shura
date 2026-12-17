@@ -1,7 +1,6 @@
 "Layer0"
 {
 	"shader"		"shaders/wet_foliage.shader"
-	"g_flMetalness"		"0"
 	"TextureColor"		"textures/materials/vegetation/trees/recovered/mi_tree_fern01_tr/color.png"
 	"TextureNormal"		"textures/materials/vegetation/trees/recovered/shared/t_fern_01_tr_1024_normal.png"
 	"TextureRoughness"		"textures/materials/vegetation/inputs/roughness_255.png"

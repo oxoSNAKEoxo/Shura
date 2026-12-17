@@ -7,7 +7,7 @@ Mode( Forward );
 Feature( F_WATER_PALETTE, 0..1, "Emission" );
 
 #define CUSTOM_MATERIAL_INPUTS
-#include "common/shared.hlsl"
+#include "sbox/shared.slangh"
 StaticCombo( S_WATER_PALETTE, F_WATER_PALETTE, Sys( ALL ) );
 
 struct VertexInput

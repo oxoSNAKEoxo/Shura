@@ -5,22 +5,22 @@
 
 Mode( Forward );
 Mode( Depth, S_MODE_DEPTH );
-#include "common/features.hlsl"
+#include "sbox/common_features.slangh"
 
-#include "common/shared.hlsl"
+#include "sbox/shared.slangh"
 
 struct VertexInput
 {
-	#include "common/vertexinput.hlsl"
+	#include "sbox/common_vertex_input.slangh"
 };
 
 struct PixelInput
 {
-	#include "common/pixelinput.hlsl"
+	#include "sbox/common_pixel_input.slangh"
 };
 
 #if ( PROGRAM == VFX_PROGRAM_VS )
-#include "common/vertex.hlsl"
+#include "sbox/vertex.slangh"
 
 [shader( "vertex" )] PixelInput MainVs( VertexInput input )
 {
@@ -30,9 +30,10 @@ struct PixelInput
 #endif // VS
 
 #if ( PROGRAM == VFX_PROGRAM_PS )
-#include "common/pixel.hlsl"
-#include "common/utils/normal.hlsl"
+#include "sbox/pixel.slangh"
+#include "sbox/utils/normal.slangh"
 #include "surface_detail.hlsl"
+#include "ground_wetness.hlsl"
 
 CreateInputTexture2D( TextureColor, Srgb, 8, "", "_color", "Surface,10/10", Default3( 1.0, 1.0, 1.0 ) );
 CreateInputTexture2D( TextureNormal, Linear, 8, "NormalizeNormals", "_normal", "Surface,10/20", Default3( 0.5, 0.5, 1.0 ) );
@@ -71,7 +72,7 @@ float g_flMacroVariationSizeMeters < Default( 3.0 ); Range( 0.5, 20.0 ); UiGroup
 struct ProjectionSample
 {
 	float3 Color;
-	float2 Response;
+	float3 Response;
 	float2 Detail;
 	float2 UV;
 };
@@ -83,7 +84,7 @@ ProjectionSample SampleProjection( float2 uv, float2 du, float2 dv, float3 view,
 
 	ProjectionSample result;
 	result.Color = g_tColor.SampleGrad( g_sSurface, uv, du, dv ).rgb;
-	result.Response = g_tSurface.SampleGrad( g_sSurface, uv, du, dv ).rg;
+	result.Response = g_tSurface.SampleGrad( g_sSurface, uv, du, dv ).rgb;
 	float3 normal = DecodeNormal( g_tNormal.SampleGrad( g_sSurface, uv, du, dv ).rgb );
 	result.Detail = float2( normal.x, -normal.y );
 	result.UV = uv;
@@ -167,7 +168,7 @@ ProjectionSample SampleTiledProjection( float2 uv, float2 du, float2 dv, float3 
 	ProjectionSample sampleZ = SampleTiledProjection( position.xy, du.xy, dv.xy, view.xyz, depthInRepeats, weights.z );
 
 	surface.Albedo = input.vVertexColor.rgb * g_flColorScaleFactor * ( sampleX.Color * weights.x + sampleY.Color * weights.y + sampleZ.Color * weights.z );
-	float2 response = sampleX.Response * weights.x + sampleY.Response * weights.y + sampleZ.Response * weights.z;
+	float3 response = sampleX.Response * weights.x + sampleY.Response * weights.y + sampleZ.Response * weights.z;
 	// Match Complex: an exponent above one lowers roughness between zero and one.
 	surface.Roughness = g_flRoughnessScaleFactor > 0.0 ? pow( saturate( response.r ), g_flRoughnessScaleFactor ) : 1.0;
 	surface.AmbientOcclusion = saturate( lerp( 1.0, response.g, g_flAmbientOcclusionScaleFactor ) );
@@ -188,8 +189,10 @@ ProjectionSample SampleTiledProjection( float2 uv, float2 du, float2 dv, float3 
 		float3( sampleZ.Detail.x, sampleZ.Detail.y, 0.0 ) * weights.z;
 	detail -= normal * dot( normal, detail );
 	surface.Normal = normalize( normal + detail * g_flNormalMapScaleFactor );
-	float wetness = g_bWetGroundPatches ? GroundWetnessAt( surface.WorldPosition, normal.z ) : SurfaceWetnessAmount();
-	ApplySurfaceWetness( surface.Albedo, surface.Roughness, surface.Normal, normal, wetness );
+	if ( g_bWetGroundPatches )
+		ApplyGroundWetness( surface.Albedo, surface.Roughness, surface.Normal, normal, surface.WorldPosition, normal.z, saturate( response.b ) );
+	else
+		ApplySurfaceWetness( surface.Albedo, surface.Roughness, surface.Normal, normal, SurfaceWetnessAmount() );
 	surface.TextureCoords = sampleZ.UV;
 
 	return ShadingModelStandard::Shade( input, surface );

@@ -30,13 +30,12 @@ SOFTWARE.
 // HEADER: Description = "Terrain Surface Detail";
 // HEADER: DebugInfo = false;
 
-    #include "vr_common_features.fxc"
+    #include "sbox/features.slangh"
 
     #define CUSTOM_MATERIAL_INPUTS
 
-    #include "common/shared.hlsl"
-    #include "common/Bindless.hlsl"
-    #include "terrain/TerrainCommon.hlsl"
+    #include "sbox/shared.slangh"
+    #include "sbox/terrain/common.slangh"
 
     int g_nDebugView < Attribute( "DebugView" ); >;
     int g_nPreviewLayer < Attribute( "PreviewLayer" ); >;
@@ -74,7 +73,7 @@ struct PixelInput
 };
 
 #if ( PROGRAM == VFX_PROGRAM_VS )
-    #include "terrain/TerrainClipmap.hlsl"
+    #include "sbox/terrain/clipmap.slangh"
 
 	[shader( "vertex" )] PixelInput MainVs( VertexInput i )
 	{
@@ -181,9 +180,9 @@ struct PixelInput
 #if ( PROGRAM == VFX_PROGRAM_PS )
     DynamicCombo( D_GRID, 0..1, Sys( ALL ) );
 
-    #include "common/pixel.hlsl"
-    #include "common/material.hlsl"
-    #include "common/shadingmodel.hlsl"
+    #include "sbox/pixel.slangh"
+    #include "sbox/pixel_material.slangh"
+    #include "sbox/shading_model.slangh"
     #include "terrain_surface_detail.hlsl"
 
 	//

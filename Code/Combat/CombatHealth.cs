@@ -53,6 +53,7 @@ public sealed class CombatHealth : Component
 		{
 			_respawnIn = RespawnDelay;
 			feedback?.Report( "KO", CombatFeedbackKind.Control );
+			Scene.GetAllComponents<CaptureMatch>().FirstOrDefault()?.OnPlayerKnockedOut( GameObject );
 		}
 
 		return DamageResult.Damaged;
@@ -96,9 +97,14 @@ public sealed class CombatHealth : Component
 		{
 			var match = Scene.GetAllComponents<CaptureMatch>().FirstOrDefault();
 			if ( match.IsValid() )
-				match.Respawn( GameObject );
+			{
+				if ( match.Phase == MatchPhase.Waiting )
+					match.Respawn( GameObject );
+			}
 			else
+			{
 				Scene.GetAllComponents<PracticeLobby>().FirstOrDefault()?.Respawn( GameObject );
+			}
 		}
 	}
 }

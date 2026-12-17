@@ -7,7 +7,7 @@ Mode( Forward );
 Feature( F_SMOKE_FLIPBOOK, 0..1, "Rendering" );
 
 #define CUSTOM_MATERIAL_INPUTS
-#include "common/shared.hlsl"
+#include "sbox/shared.slangh"
 StaticCombo( S_SMOKE_FLIPBOOK, F_SMOKE_FLIPBOOK, Sys( ALL ) );
 
 struct VertexInput
@@ -40,7 +40,7 @@ struct PixelInput
 #endif // VS
 
 #if ( PROGRAM == VFX_PROGRAM_PS )
-#include "common/classes/Depth.hlsl"
+#include "sbox/classes/depth.slangh"
 
 BoolAttribute( translucent, true );
 BoolAttribute( DoNotCastShadows, true );

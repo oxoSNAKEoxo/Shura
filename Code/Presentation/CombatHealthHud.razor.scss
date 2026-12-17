@@ -1,84 +1,131 @@
+@import "../UI/ShuraTheme.scss";
+
 CombatHealthHud {
 	position: absolute;
-	top: 0;
-	right: 0;
-	bottom: 0;
-	left: 0;
+	inset: 0;
 	pointer-events: none;
-	font-family: Roboto;
-	color: #f0f7fa;
+	font-family: $font-body;
+	color: $ivory;
 
 	.health {
 		position: absolute;
-		left: 32px;
+		left: 38px;
 		bottom: 32px;
-		width: 276px;
-		padding: 12px 16px;
-		background-color: #17242cef;
-		border-radius: 8px;
+		width: 288px;
 		flex-direction: column;
 		gap: 8px;
 	}
 
+	.combat-notices {
+		flex-direction: column;
+		gap: 3px;
+		padding-left: 8px;
+	}
+
+	.combat-notice {
+		font-size: 18px;
+		font-weight: 700;
+		text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+	}
+
+	.damage { color: #ff808e; }
+	.heal { color: #95e8b0; }
+	.defense { color: #9cd4f5; }
+	.control { color: #f2cf88; }
+	.boost { color: #d7c7ff; }
+
+	.jump-charge {
+		flex-direction: column;
+		gap: 4px;
+		padding: 0 10px;
+	}
+
+	.jump-label {
+		font-size: 13px;
+		font-weight: 600;
+		letter-spacing: 2px;
+		text-transform: uppercase;
+		color: #f2cf88;
+		text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+	}
+
+	.jump-track {
+		height: 4px;
+		background-color: rgba(12, 11, 10, 0.78);
+		overflow: hidden;
+	}
+
+	.jump-fill {
+		height: 100%;
+		background-color: #f2cf88;
+	}
+
+	.vitality-brush {
+		flex-direction: column;
+		gap: 6px;
+		padding: 14px 22px 16px 22px;
+		background-image: url(ui/brush-stroke-bar.png);
+		background-size: 100% 100%;
+		background-repeat: no-repeat;
+		background-tint: #0e0c0bf0;
+	}
+
 	.header {
-		align-items: center;
+		align-items: baseline;
 		justify-content: space-between;
 	}
 
-	.label, .maximum {
-		font-size: 20px;
-		color: #a8bdc6;
+	.label {
+		font-family: $font-display;
+		font-size: 14px;
+		font-weight: 700;
+		letter-spacing: 3px;
+		color: $parchment;
 	}
 
 	.value {
-		align-items: center;
-		gap: 6px;
+		align-items: baseline;
+		gap: 5px;
 	}
 
 	.current {
-		font-size: 30px;
+		font-family: $font-display;
+		font-size: 28px;
 		font-weight: 700;
+		color: $ivory;
+	}
+
+	.current.low {
+		color: $vermilion-bright;
+	}
+
+	.maximum {
+		font-size: 15px;
+		color: $ash;
 	}
 
 	.track {
-		height: 9px;
-		background-color: #364850;
-		border-radius: 4px;
+		height: 7px;
+		background-color: rgba(239, 233, 220, 0.14);
 		overflow: hidden;
 	}
 
 	.fill {
 		height: 100%;
-		background-color: #6ce1d6;
+		background: linear-gradient(90deg, $vermilion 0%, #e07b4f 75%, $ivory 100%);
 	}
 
-	.jump-charge {
-		flex-direction: column;
-		gap: 5px;
+	.fill.low {
+		background: linear-gradient(90deg, #8e1c14 0%, $vermilion-bright 100%);
 	}
-
-	.jump-fill {
-		background-color: #f2c777;
-	}
-
-	.combat-notices {
-		flex-direction: column;
-		gap: 2px;
-	}
-
-	.combat-notice {
-		font-size: 20px;
-		font-weight: 700;
-	}
-
-	.damage { color: #ff7f96; }
-	.heal { color: #82f4ae; }
-	.defense { color: #93d9ff; }
-	.control { color: #f2c777; }
-	.boost { color: #d4c2ff; }
 
 	.knocked-out {
-		color: #ffabbc;
-		font-size: 20px;
+		padding-left: 10px;
+		font-family: $font-display;
+		font-size: 17px;
+		font-weight: 700;
+		letter-spacing: 2px;
+		color: $vermilion-bright;
+		text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
 	}
 }

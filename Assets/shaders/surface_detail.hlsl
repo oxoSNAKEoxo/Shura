@@ -1,7 +1,7 @@
 #ifndef SHURA_SURFACE_DETAIL_H
 #define SHURA_SURFACE_DETAIL_H
 
-#include "procedural.hlsl"
+#include "sbox/procedural.slangh"
 
 float2 RotateSurfaceUV( float2 uv, float2 rotation )
 {
@@ -92,16 +92,21 @@ float GroundWetnessAt( float3 worldPosition, float upwardFacing )
 	return amount * coverage * lerp( 0.35, 1.0, saturate( upwardFacing ) );
 }
 
-void ApplySurfaceWetness( inout float3 albedo, inout float roughness, inout float3 normal, float3 baseNormal, float wetness )
+void ApplySurfaceWetnessParams( inout float3 albedo, inout float roughness, inout float3 normal, float3 baseNormal, float wetness, float wetRoughness, float wetDarkening, float wetNormalSmoothing )
 {
 	if ( wetness <= 0.0 )
 		return;
 
-	albedo *= 1.0 - g_flWetDarkening * wetness;
+	albedo *= 1.0 - wetDarkening * wetness;
 	// A continuous water film develops after the surface starts to darken.
 	float waterFilm = smoothstep( 0.20, 0.68, wetness );
-	roughness = lerp( roughness, min( roughness, g_flWetRoughness ), waterFilm );
-	normal = normalize( lerp( normal, baseNormal, wetness * g_flWetNormalSmoothing ) );
+	roughness = lerp( roughness, min( roughness, wetRoughness ), waterFilm );
+	normal = normalize( lerp( normal, baseNormal, wetness * wetNormalSmoothing ) );
+}
+
+void ApplySurfaceWetness( inout float3 albedo, inout float roughness, inout float3 normal, float3 baseNormal, float wetness )
+{
+	ApplySurfaceWetnessParams( albedo, roughness, normal, baseNormal, wetness, g_flWetRoughness, g_flWetDarkening, g_flWetNormalSmoothing );
 }
 
 

@@ -8,14 +8,14 @@ Feature( F_HIT_SURFACE, 0..3( 0 = "Atlas Sprite", 1 = "Square Dust", 2 = "Atlas 
 Feature( F_SHURA_FIRE, 0..1, "Rendering" );
 
 #define CUSTOM_MATERIAL_INPUTS
-#include "common/shared.hlsl"
+#include "sbox/shared.slangh"
 StaticCombo( S_HIT_SURFACE, F_HIT_SURFACE, Sys( ALL ) );
 StaticCombo( S_SHURA_FIRE, F_SHURA_FIRE, Sys( ALL ) );
 
 struct VertexInput
 {
 	#if S_HIT_SURFACE >= 2
-		#include "common/vertexinput.hlsl"
+		#include "sbox/common_vertex_input.slangh"
 	#else
 		float3 Position : POSITION < Semantic( PosXyz ); >;
 		float4 UvAlphaGain : TEXCOORD0 < Semantic( LowPrecisionUv ); >;
@@ -27,7 +27,7 @@ struct VertexInput
 struct PixelInput
 {
 	#if S_HIT_SURFACE >= 2
-		#include "common/pixelinput.hlsl"
+		#include "sbox/common_pixel_input.slangh"
 	#else
 		float4 UvAlphaGain : TEXCOORD0;
 		float4 Dynamics : TEXCOORD1;
@@ -38,7 +38,7 @@ struct PixelInput
 
 #if ( PROGRAM == VFX_PROGRAM_VS )
 #if S_HIT_SURFACE >= 2
-	#include "common/vertex.hlsl"
+	#include "sbox/vertex.slangh"
 #endif
 
 [shader( "vertex" )] PixelInput MainVs( VertexInput input )
@@ -58,7 +58,7 @@ struct PixelInput
 #endif // VS
 
 #if ( PROGRAM == VFX_PROGRAM_PS )
-#include "common/classes/Depth.hlsl"
+#include "sbox/classes/depth.slangh"
 #include "fire_palette.hlsl"
 
 BoolAttribute( translucent, true );
