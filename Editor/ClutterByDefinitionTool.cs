@@ -181,7 +181,7 @@ public sealed class ClutterByDefinitionTool : EditorTool
 			}
 			else
 			{
-				layer.Storage.AddInstance( placement.Entry.Model.ResourcePath, transform.Position, transform.Rotation, transform.Scale.x );
+				layer.Storage.AddInstance( placement.Entry.Model.ResourcePath, transform.Position, transform.Rotation, transform.Scale.x, placement.Entry.EnablePhysics );
 			}
 		}
 		RefreshLayer( layer );
@@ -212,6 +212,7 @@ public sealed class ClutterByDefinitionTool : EditorTool
 		layer.Clutter = definition;
 		layer.Mode = ClutterComponent.ClutterMode.Volume;
 		layer.Enabled = true;
+		root.Components.GetOrCreate<Shura.ClutterRenderSettings>();
 		return layer;
 	}
 
@@ -260,6 +261,7 @@ public sealed class ClutterByDefinitionTool : EditorTool
 	internal static void RefreshLayer( ClutterComponent layer )
 	{
 		RebuildVolumeLayer?.Invoke( layer, null );
+		layer.Components.GetOrCreate<Shura.ClutterRenderSettings>().ApplyNow();
 	}
 
 	internal static int Erase( Scene scene, ClutterDefinition definition, HashSet<string> exclusiveModels, ClutterEditHistory edit, Vector3? center = null, float radius = 0 )

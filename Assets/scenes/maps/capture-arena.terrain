@@ -1,8 +1,8 @@
 {
   "Maps": {
-    "$blob": "3e2a96f9-7adf-8a0f-9ddd-98b9252c86c5"
+    "$blob": "a9f7681d-7d3c-8720-9966-67a0c5c0073f"
   },
-  "Resolution": 512,
+  "Resolution": 1024,
   "TerrainSize": 20000,
   "TerrainHeight": 10000,
   "Materials": [
