@@ -29,6 +29,21 @@
                     },
                 ]
             },
+            {
+                _class = "PhysicsShapeList"
+                children =
+                [
+                    {
+                        _class = "PhysicsMeshFile"
+                        name = "SM_VintageOilLamp_LOD0_phys"
+                        filename = "models/environment/props/vintage_oil_lamp.fbx"
+                        import_scale = 0.39370078740157477
+                        surface_prop = "default"
+                        collision_prop = "default"
+                        import_filter = { exclude_by_default = true exception_list = [ "SM_VintageOilLamp_LOD0", ] }
+                    },
+                ]
+            },
         ]
         model_archetype = ""
         primary_associated_entity = ""

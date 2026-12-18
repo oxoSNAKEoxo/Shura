@@ -29,6 +29,20 @@
                     },
                 ]
             },
+            {
+                _class = "PhysicsShapeList"
+                children =
+                [
+                    {
+                        _class = "PhysicsMeshFile"
+                        name = "shiva_statue_phys"
+                        filename = "models/environment/props/shiva_statue.fbx"
+                        import_scale = 0.003937007874015748
+                        surface_prop = "default"
+                        collision_prop = "default"
+                    },
+                ]
+            },
         ]
         model_archetype = ""
         primary_associated_entity = ""

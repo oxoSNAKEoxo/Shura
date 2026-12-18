@@ -30,6 +30,22 @@
                     },
                 ]
             },
+            {
+                _class = "PhysicsShapeList"
+                children =
+                [
+                    {
+                        _class = "PhysicsMeshFile"
+                        name = "SM_IncenseBurner_LOD0_phys"
+                        filename = "models/environment/props/incense_burner.fbx"
+                        import_scale = 0.39370078740157477
+                        offset_angles = [ -90.0, 0.0, 0.0 ]
+                        surface_prop = "default"
+                        collision_prop = "default"
+                        import_filter = { exclude_by_default = true exception_list = [ "SM_IncenseBurner_LOD0", ] }
+                    },
+                ]
+            },
         ]
         model_archetype = ""
         primary_associated_entity = ""

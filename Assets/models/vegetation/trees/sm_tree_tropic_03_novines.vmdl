@@ -57,6 +57,28 @@
 					},
 				]
 			},
+			{
+				_class = "PhysicsShapeList"
+				children =
+				[
+					{
+						_class = "PhysicsMeshFile"
+						name = "UCX_SM_Tree_Tropic_03_novines_LOD0"
+						filename = "models/vegetation/trees/sm_tree_tropic_03_novines.fbx"
+						import_scale = 0.393701
+						surface_prop = "wood"
+						collision_prop = "default"
+						import_filter =
+						{
+							exclude_by_default = true
+							exception_list =
+							[
+								"UCX_SM_Tree_Tropic_03_novines_LOD0",
+							]
+						}
+					},
+				]
+			},
 		]
 		model_archetype = "static_prop_model"
 		primary_associated_entity = ""

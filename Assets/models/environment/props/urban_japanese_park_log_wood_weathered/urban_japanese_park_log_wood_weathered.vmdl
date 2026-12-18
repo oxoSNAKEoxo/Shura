@@ -28,6 +28,20 @@
                     },
                 ]
             },
+            {
+                _class = "PhysicsShapeList"
+                children =
+                [
+                    {
+                        _class = "PhysicsMeshFile"
+                        name = "vfoifek_LOD2_TIER2_phys"
+                        filename = "models/environment/props/urban_japanese_park_log_wood_weathered/urban_japanese_park_log_wood_weathered.fbx"
+                        import_scale = 0.393700787
+                        surface_prop = "default"
+                        collision_prop = "default"
+                    },
+                ]
+            },
         ]
         model_archetype = ""
         primary_associated_entity = ""

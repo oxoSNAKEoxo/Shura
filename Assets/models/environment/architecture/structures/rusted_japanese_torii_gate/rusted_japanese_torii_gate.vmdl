@@ -32,6 +32,20 @@
                     },
                 ]
             },
+            {
+                _class = "PhysicsShapeList"
+                children =
+                [
+                    {
+                        _class = "PhysicsMeshFile"
+                        name = "rusted_japanese_torii_gate_phys"
+                        filename = "models/environment/architecture/structures/rusted_japanese_torii_gate/rusted_japanese_torii_gate.fbx"
+                        import_scale = 0.39370078740157477
+                        surface_prop = "default"
+                        collision_prop = "default"
+                    },
+                ]
+            },
         ]
         model_archetype = ""
         primary_associated_entity = ""

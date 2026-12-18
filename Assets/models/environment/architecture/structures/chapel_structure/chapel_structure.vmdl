@@ -28,6 +28,20 @@
                     },
                 ]
             },
+            {
+                _class = "PhysicsShapeList"
+                children =
+                [
+                    {
+                        _class = "PhysicsMeshFile"
+                        name = "sbuvk_LOD0_TIER2_000_phys"
+                        filename = "models/environment/architecture/structures/chapel_structure/chapel_structure.fbx"
+                        import_scale = 0.393700787
+                        surface_prop = "default"
+                        collision_prop = "default"
+                    },
+                ]
+            },
         ]
         model_archetype = ""
         primary_associated_entity = ""

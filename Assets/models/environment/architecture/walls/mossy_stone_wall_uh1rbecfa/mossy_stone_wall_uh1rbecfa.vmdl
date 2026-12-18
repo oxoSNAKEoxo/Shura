@@ -28,6 +28,20 @@
                     },
                 ]
             },
+            {
+                _class = "PhysicsShapeList"
+                children =
+                [
+                    {
+                        _class = "PhysicsMeshFile"
+                        name = "uh1rbecfa_LOD0_TIER2_000_phys"
+                        filename = "models/environment/architecture/walls/mossy_stone_wall_uh1rbecfa/mossy_stone_wall_uh1rbecfa.fbx"
+                        import_scale = 0.393700787
+                        surface_prop = "default"
+                        collision_prop = "default"
+                    },
+                ]
+            },
         ]
         model_archetype = ""
         primary_associated_entity = ""

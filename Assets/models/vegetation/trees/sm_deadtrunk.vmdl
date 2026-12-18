@@ -42,6 +42,28 @@
 					},
 				]
 			},
+			{
+				_class = "PhysicsShapeList"
+				children =
+				[
+					{
+						_class = "PhysicsMeshFile"
+						name = "UCX_SM_DeadTrunk_LOD0"
+						filename = "models/vegetation/trees/sm_deadtrunk.fbx"
+						import_scale = 0.39370078740157477
+						surface_prop = "wood"
+						collision_prop = "default"
+						import_filter =
+						{
+							exclude_by_default = true
+							exception_list =
+							[
+								"UCX_SM_DeadTrunk_LOD0",
+							]
+						}
+					},
+				]
+			},
 		]
 		model_archetype = "static_prop_model"
 		primary_associated_entity = ""

@@ -29,6 +29,20 @@
                     },
                 ]
             },
+            {
+                _class = "PhysicsShapeList"
+                children =
+                [
+                    {
+                        _class = "PhysicsMeshFile"
+                        name = "raijin_statue_phys"
+                        filename = "models/environment/props/raijin_statue.fbx"
+                        import_scale = 0.39370078740157477
+                        surface_prop = "default"
+                        collision_prop = "default"
+                    },
+                ]
+            },
         ]
         model_archetype = ""
         primary_associated_entity = ""

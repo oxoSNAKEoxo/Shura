@@ -28,6 +28,20 @@
                     },
                 ]
             },
+            {
+                _class = "PhysicsShapeList"
+                children =
+                [
+                    {
+                        _class = "PhysicsMeshFile"
+                        name = "ubnhbetfa_LOD0_TIER2_000_phys"
+                        filename = "models/environment/architecture/railings/japanese_bridge_railing_ubnhbetfa/japanese_bridge_railing_ubnhbetfa.fbx"
+                        import_scale = 0.393700787
+                        surface_prop = "default"
+                        collision_prop = "default"
+                    },
+                ]
+            },
         ]
         model_archetype = ""
         primary_associated_entity = ""
