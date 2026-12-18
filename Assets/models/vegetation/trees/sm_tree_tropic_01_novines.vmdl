@@ -23,6 +23,34 @@
 							]
 						}
 					},
+					{
+						_class = "RenderMeshFile"
+						name = "SM_Tree_Tropic_01_novines_LOD1"
+						filename = "models/vegetation/trees/sm_tree_tropic_01_novines.fbx"
+						import_scale = 0.39370078740157477
+						import_filter =
+						{
+							exclude_by_default = true
+							exception_list =
+							[
+								"SM_Tree_Tropic_01_novines_LOD1",
+							]
+						}
+					},
+					{
+						_class = "RenderMeshFile"
+						name = "SM_Tree_Tropic_01_novines_LOD2"
+						filename = "models/vegetation/trees/sm_tree_tropic_01_novines.fbx"
+						import_scale = 0.39370078740157477
+						import_filter =
+						{
+							exclude_by_default = true
+							exception_list =
+							[
+								"SM_Tree_Tropic_01_novines_LOD2",
+							]
+						}
+					},
 				]
 			},
 			{
@@ -69,6 +97,36 @@
 								"UCX_SM_Tree_Tropic_01_novines_LOD0",
 							]
 						}
+					},
+				]
+			},
+			{
+				_class = "LODGroupList"
+				children =
+				[
+					{
+						_class = "LODGroup"
+						switch_threshold = 0.0
+						meshes =
+						[
+							"SM_Tree_Tropic_01_novines_LOD0",
+						]
+					},
+					{
+						_class = "LODGroup"
+						switch_threshold = 50.0
+						meshes =
+						[
+							"SM_Tree_Tropic_01_novines_LOD1",
+						]
+					},
+					{
+						_class = "LODGroup"
+						switch_threshold = 110.0
+						meshes =
+						[
+							"SM_Tree_Tropic_01_novines_LOD2",
+						]
 					},
 				]
 			},

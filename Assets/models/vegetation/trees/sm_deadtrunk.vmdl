@@ -23,6 +23,48 @@
 							]
 						}
 					},
+					{
+						_class = "RenderMeshFile"
+						name = "SM_DeadTrunk_LOD1"
+						filename = "models/vegetation/trees/sm_deadtrunk.fbx"
+						import_scale = 0.39370078740157477
+						import_filter =
+						{
+							exclude_by_default = true
+							exception_list =
+							[
+								"SM_DeadTrunk_LOD1",
+							]
+						}
+					},
+					{
+						_class = "RenderMeshFile"
+						name = "SM_DeadTrunk_LOD2"
+						filename = "models/vegetation/trees/sm_deadtrunk.fbx"
+						import_scale = 0.39370078740157477
+						import_filter =
+						{
+							exclude_by_default = true
+							exception_list =
+							[
+								"SM_DeadTrunk_LOD2",
+							]
+						}
+					},
+					{
+						_class = "RenderMeshFile"
+						name = "SM_DeadTrunk_LOD3"
+						filename = "models/vegetation/trees/sm_deadtrunk.fbx"
+						import_scale = 0.39370078740157477
+						import_filter =
+						{
+							exclude_by_default = true
+							exception_list =
+							[
+								"SM_DeadTrunk_LOD3",
+							]
+						}
+					},
 				]
 			},
 			{
@@ -61,6 +103,44 @@
 								"UCX_SM_DeadTrunk_LOD0",
 							]
 						}
+					},
+				]
+			},
+			{
+				_class = "LODGroupList"
+				children =
+				[
+					{
+						_class = "LODGroup"
+						switch_threshold = 0.0
+						meshes =
+						[
+							"SM_DeadTrunk_LOD0",
+						]
+					},
+					{
+						_class = "LODGroup"
+						switch_threshold = 50.0
+						meshes =
+						[
+							"SM_DeadTrunk_LOD1",
+						]
+					},
+					{
+						_class = "LODGroup"
+						switch_threshold = 110.0
+						meshes =
+						[
+							"SM_DeadTrunk_LOD2",
+						]
+					},
+					{
+						_class = "LODGroup"
+						switch_threshold = 220.0
+						meshes =
+						[
+							"SM_DeadTrunk_LOD3",
+						]
 					},
 				]
 			},

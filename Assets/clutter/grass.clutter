@@ -1,0 +1,43 @@
+{
+  "Entries": [
+    {
+      "Prefab": null,
+      "Model": {
+        "Id": "9acf4f9f-e9ce-4333-9a75-a7d597ad31ce",
+        "Path": "models/vegetation/grass/sm_grass_01.vmdl"
+      },
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": false,
+      "EnablePhysics": false,
+      "HasAsset": true,
+      "AssetName": "models/vegetation/grass/sm_grass_01.vmdl"
+    },
+    {
+      "Prefab": null,
+      "Model": {
+        "Id": "7fcfb69a-8ae2-4bb9-955d-47eff8392e53",
+        "Path": "models/vegetation/grass/sm_grass_03.vmdl"
+      },
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": false,
+      "EnablePhysics": false,
+      "HasAsset": true,
+      "AssetName": "models/vegetation/grass/sm_grass_03.vmdl"
+    }
+  ],
+  "IsEmpty": false,
+  "TileSizeEnum": "Size512",
+  "TileRadius": 4,
+  "Scatterer": {
+    "Type": "SimpleScatterer",
+    "Scale": "0.800000012 1.20000005",
+    "Density": 6,
+    "PlaceOnGround": true,
+    "HeightOffset": 0,
+    "AlignToNormal": false
+  },
+  "__references": [],
+  "__version": 0
+}

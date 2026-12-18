@@ -1,0 +1,82 @@
+{
+  "Entries": [
+    {
+      "Prefab": {
+        "_type": "gameobject",
+        "prefab": "prefabs/vegetation/trees/sm_tree_tropic_01.prefab"
+      },
+      "Model": null,
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": true,
+      "EnablePhysics": true,
+      "HasAsset": true,
+      "AssetName": "sm_tree_tropic_01"
+    },
+    {
+      "Prefab": {
+        "_type": "gameobject",
+        "prefab": "prefabs/vegetation/trees/sm_tree_tropic_02.prefab"
+      },
+      "Model": null,
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": true,
+      "EnablePhysics": true,
+      "HasAsset": true,
+      "AssetName": "sm_tree_tropic_02"
+    },
+    {
+      "Prefab": {
+        "_type": "gameobject",
+        "prefab": "prefabs/vegetation/trees/sm_tree_tropic_02_novines.prefab"
+      },
+      "Model": null,
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": true,
+      "EnablePhysics": true,
+      "HasAsset": true,
+      "AssetName": "sm_tree_tropic_02_novines"
+    },
+    {
+      "Prefab": {
+        "_type": "gameobject",
+        "prefab": "prefabs/vegetation/trees/sm_tree_tropic_03.prefab"
+      },
+      "Model": null,
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": true,
+      "EnablePhysics": true,
+      "HasAsset": true,
+      "AssetName": "sm_tree_tropic_03"
+    },
+    {
+      "Prefab": {
+        "_type": "gameobject",
+        "prefab": "prefabs/vegetation/trees/sm_tree_tropic_03_novines.prefab"
+      },
+      "Model": null,
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": true,
+      "EnablePhysics": true,
+      "HasAsset": true,
+      "AssetName": "sm_tree_tropic_03_novines"
+    }
+  ],
+  "IsEmpty": false,
+  "TileSizeEnum": "Size512",
+  "TileRadius": 4,
+  "Scatterer": {
+    "Type": "SimpleScatterer",
+    "Scale": "0.850000024 1.14999998",
+    "Density": 0.5,
+    "PlaceOnGround": true,
+    "HeightOffset": 0,
+    "AlignToNormal": false
+  },
+  "__references": [],
+  "__version": 0
+}

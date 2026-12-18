@@ -7,25 +7,47 @@
 		[
 			{
 				_class = "RenderMeshList"
-				children = 
+				children =
 				[
 					{
 						_class = "RenderMeshFile"
 						name = "SM_Tree_Tropic_03_novines_LOD0"
 						filename = "models/vegetation/trees/sm_tree_tropic_03_novines.fbx"
-						import_translation = [ 0.0, 0.0, 0.0 ]
-						import_rotation = [ 0.0, 0.0, 0.0 ]
 						import_scale = 0.393701
-						align_origin_x_type = "None"
-						align_origin_y_type = "None"
-						align_origin_z_type = "None"
-						parent_bone = ""
-						import_filter = 
+						import_filter =
 						{
 							exclude_by_default = true
-							exception_list = 
+							exception_list =
 							[
 								"SM_Tree_Tropic_03_novines_LOD0",
+							]
+						}
+					},
+					{
+						_class = "RenderMeshFile"
+						name = "SM_Tree_Tropic_03_novines_LOD1"
+						filename = "models/vegetation/trees/sm_tree_tropic_03_novines.fbx"
+						import_scale = 0.393701
+						import_filter =
+						{
+							exclude_by_default = true
+							exception_list =
+							[
+								"SM_Tree_Tropic_03_novines_LOD1",
+							]
+						}
+					},
+					{
+						_class = "RenderMeshFile"
+						name = "SM_Tree_Tropic_03_novines_LOD2"
+						filename = "models/vegetation/trees/sm_tree_tropic_03_novines.fbx"
+						import_scale = 0.393701
+						import_filter =
+						{
+							exclude_by_default = true
+							exception_list =
+							[
+								"SM_Tree_Tropic_03_novines_LOD2",
 							]
 						}
 					},
@@ -76,6 +98,36 @@
 								"UCX_SM_Tree_Tropic_03_novines_LOD0",
 							]
 						}
+					},
+				]
+			},
+			{
+				_class = "LODGroupList"
+				children =
+				[
+					{
+						_class = "LODGroup"
+						switch_threshold = 0.0
+						meshes =
+						[
+							"SM_Tree_Tropic_03_novines_LOD0",
+						]
+					},
+					{
+						_class = "LODGroup"
+						switch_threshold = 50.0
+						meshes =
+						[
+							"SM_Tree_Tropic_03_novines_LOD1",
+						]
+					},
+					{
+						_class = "LODGroup"
+						switch_threshold = 110.0
+						meshes =
+						[
+							"SM_Tree_Tropic_03_novines_LOD2",
+						]
 					},
 				]
 			},

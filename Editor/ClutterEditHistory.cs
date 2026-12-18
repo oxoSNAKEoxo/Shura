@@ -68,7 +68,8 @@ internal sealed class ClutterEditHistory( Scene scene, string name )
 		if ( !gameObject.IsValid() || gameObject.IsDestroyed )
 			return null;
 
-		using var blobs = (IDisposable)CaptureBlobs.Invoke( null, null );
+		var captureArgs = CaptureBlobs.GetParameters().Length == 0 ? null : new object[] { false };
+		using var blobs = (IDisposable)CaptureBlobs.Invoke( null, captureArgs );
 		var json = gameObject.Serialize( SaveOptions );
 		SaveBlobs.Invoke( blobs, [json] );
 		return new ObjectState( gameObject.Parent?.Id ?? Guid.Empty, json );

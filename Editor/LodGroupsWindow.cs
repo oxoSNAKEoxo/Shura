@@ -1,7 +1,11 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Linq;
+using System.Text;
 using System.Text.RegularExpressions;
+using Editor.Mcp;
 
 namespace Shura.EditorTools;
 
@@ -32,6 +36,12 @@ public sealed class LodGroupProfile
 	private static readonly Regex LodNodes = new( @"\b_class\s*=\s*""LODGroup""" );
 	private static readonly Regex Thresholds = new( @"(?m)^([ \t]*switch_threshold[ \t]*=[ \t]*)[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?" );
 	private static readonly Regex BillboardMaterial = new( @"\bto\s*=\s*""materials/[^""]*/(?:billboards|imposters|impostors)/", RegexOptions.IgnoreCase );
+	private static readonly Regex FbxImposterMaterial = new( @"\bM[I]?_[A-Za-z0-9_]+(?:Imposter|Impostor|Billboard)\b", RegexOptions.IgnoreCase );
+	private static readonly Regex RenderMeshFileName = new( @"filename\s*=\s*""([^""]+\.fbx)""", RegexOptions.IgnoreCase );
+	private static readonly Regex RenderMeshImportScale = new( @"import_scale\s*=\s*([^\r\n]+)" );
+	private static readonly Regex FbxLodMeshName = new( @"\b(?!UCX_)[A-Za-z0-9_]+_LOD([0-6])\b" );
+	private static readonly Regex RenderMeshListBlock = new( @"(?s)\t\t\t\{\s*\r?\n\t\t\t\t_class = ""RenderMeshList"".*?\r?\n\t\t\t\}," );
+	private static readonly Regex LodGroupListBlock = new( @"(?s)\t\t\t\{\s*\r?\n\t\t\t\t_class = ""LODGroupList"".*?\r?\n\t\t\t\}," );
 
 	internal void ValidateThresholds()
 	{
@@ -54,13 +64,9 @@ public sealed class LodGroupProfile
 		if ( lodCount <= 1 )
 			return source;
 
-		bool hasBillboard = BillboardMaterial.IsMatch( source );
 		float[] geometry = [0, Lod1, Lod2, Lod3, Lod4, Lod5, Lod6];
-		int lastGeometry = lodCount - (hasBillboard ? 2 : 1);
-		if ( lastGeometry >= geometry.Length || Thresholds.Count( source ) != lodCount )
+		if ( lodCount > geometry.Length || Thresholds.Count( source ) != lodCount )
 			throw new InvalidOperationException( $"Structure des LOD inattendue dans {Path.GetFileName( file )}." );
-		if ( hasBillboard && Billboard <= geometry[lastGeometry] )
-			throw new InvalidOperationException( $"Le seuil de billboard doit dépasser le dernier LOD 3D de {Path.GetFileName( file )}." );
 
 		int slot = -1;
 		return Thresholds.Replace( source, match =>
@@ -68,9 +74,106 @@ public sealed class LodGroupProfile
 			if ( ++slot == 0 )
 				return match.Value;
 
-			float value = hasBillboard && slot == lodCount - 1 ? Billboard : geometry[slot];
-			return match.Groups[1].Value + value.ToString( "0.0######", CultureInfo.InvariantCulture );
+			return match.Groups[1].Value + geometry[slot].ToString( "0.0######", CultureInfo.InvariantCulture );
 		} );
+	}
+
+	internal string SyncFromFbx( string vmdlFile, string source, string assetsPath )
+	{
+		var fileMatch = RenderMeshFileName.Match( source );
+		if ( !fileMatch.Success )
+			return source;
+
+		string fbxRel = fileMatch.Groups[1].Value;
+		string fbxAbs = Path.GetFullPath( fbxRel, assetsPath );
+		if ( !File.Exists( fbxAbs ) )
+			return source;
+
+		string fbxText = Encoding.ASCII.GetString( File.ReadAllBytes( fbxAbs ) );
+		var byLevel = new Dictionary<int, string>();
+		foreach ( Match m in FbxLodMeshName.Matches( fbxText ) )
+		{
+			if ( int.TryParse( m.Groups[1].Value, out int lvl ) && !byLevel.ContainsKey( lvl ) )
+				byLevel[lvl] = m.Value;
+		}
+
+		if ( byLevel.Count <= 1 || !byLevel.ContainsKey( 0 ) )
+			return source;
+
+		var levels = byLevel.Keys.OrderBy( k => k ).ToList();
+		// Drop the coarsest FBX LOD when it is a legacy 2D billboard / imposter card.
+		if ( levels.Count >= 3 && (BillboardMaterial.IsMatch( source ) || FbxImposterMaterial.IsMatch( fbxText )) )
+			levels.RemoveAt( levels.Count - 1 );
+
+		if ( levels.Count <= 1 )
+			return source;
+
+		string scale = RenderMeshImportScale.Match( source ) is { Success: true } sm
+			? sm.Groups[1].Value.Trim()
+			: "0.39370078740157477";
+
+		float[] thresholds = [0f, Lod1, Lod2, Lod3, Lod4, Lod5, Lod6];
+		var renderMeshSb = new StringBuilder();
+		renderMeshSb.AppendLine( "\t\t\t{" );
+		renderMeshSb.AppendLine( "\t\t\t\t_class = \"RenderMeshList\"" );
+		renderMeshSb.AppendLine( "\t\t\t\tchildren =" );
+		renderMeshSb.AppendLine( "\t\t\t\t[" );
+		foreach ( int lvl in levels )
+		{
+			string meshName = byLevel[lvl];
+			renderMeshSb.AppendLine( "\t\t\t\t\t{" );
+			renderMeshSb.AppendLine( "\t\t\t\t\t\t_class = \"RenderMeshFile\"" );
+			renderMeshSb.AppendLine( $"\t\t\t\t\t\tname = \"{meshName}\"" );
+			renderMeshSb.AppendLine( $"\t\t\t\t\t\tfilename = \"{fbxRel}\"" );
+			renderMeshSb.AppendLine( $"\t\t\t\t\t\timport_scale = {scale}" );
+			renderMeshSb.AppendLine( "\t\t\t\t\t\timport_filter =" );
+			renderMeshSb.AppendLine( "\t\t\t\t\t\t{" );
+			renderMeshSb.AppendLine( "\t\t\t\t\t\t\texclude_by_default = true" );
+			renderMeshSb.AppendLine( "\t\t\t\t\t\t\texception_list =" );
+			renderMeshSb.AppendLine( "\t\t\t\t\t\t\t[" );
+			renderMeshSb.AppendLine( $"\t\t\t\t\t\t\t\t\"{meshName}\"," );
+			renderMeshSb.AppendLine( "\t\t\t\t\t\t\t]" );
+			renderMeshSb.AppendLine( "\t\t\t\t\t\t}" );
+			renderMeshSb.AppendLine( "\t\t\t\t\t}," );
+		}
+		renderMeshSb.AppendLine( "\t\t\t\t]" );
+		renderMeshSb.Append( "\t\t\t}," );
+
+		var lodGroupSb = new StringBuilder();
+		lodGroupSb.AppendLine( "\t\t\t{" );
+		lodGroupSb.AppendLine( "\t\t\t\t_class = \"LODGroupList\"" );
+		lodGroupSb.AppendLine( "\t\t\t\tchildren =" );
+		lodGroupSb.AppendLine( "\t\t\t\t[" );
+		for ( int i = 0; i < levels.Count && i < thresholds.Length; i++ )
+		{
+			string meshName = byLevel[levels[i]];
+			string thresh = thresholds[i].ToString( "0.0######", CultureInfo.InvariantCulture );
+			lodGroupSb.AppendLine( "\t\t\t\t\t{" );
+			lodGroupSb.AppendLine( "\t\t\t\t\t\t_class = \"LODGroup\"" );
+			lodGroupSb.AppendLine( $"\t\t\t\t\t\tswitch_threshold = {thresh}" );
+			lodGroupSb.AppendLine( "\t\t\t\t\t\tmeshes =" );
+			lodGroupSb.AppendLine( "\t\t\t\t\t\t[" );
+			lodGroupSb.AppendLine( $"\t\t\t\t\t\t\t\"{meshName}\"," );
+			lodGroupSb.AppendLine( "\t\t\t\t\t\t]" );
+			lodGroupSb.AppendLine( "\t\t\t\t\t}," );
+		}
+		lodGroupSb.AppendLine( "\t\t\t\t]" );
+		lodGroupSb.Append( "\t\t\t}," );
+
+		string updated = RenderMeshListBlock.Replace( source, renderMeshSb.ToString(), 1 );
+		if ( LodGroupListBlock.IsMatch( updated ) )
+			updated = LodGroupListBlock.Replace( updated, lodGroupSb.ToString(), 1 );
+		else
+			updated = updated.Replace( "\t\t]\r\n\t\tmodel_archetype", lodGroupSb.ToString() + "\r\n\t\t]\r\n\t\tmodel_archetype" )
+				.Replace( "\t\t]\n\t\tmodel_archetype", lodGroupSb.ToString() + "\n\t\t]\n\t\tmodel_archetype" );
+
+		updated = Regex.Replace(
+			updated,
+			@"[ \t]*\{\s*\r?\n[ \t]*from\s*=\s*""mi_[^""]+_impostor\.vmat""\s*\r?\n[ \t]*to\s*=\s*""materials/vegetation/impostors/[^""]+""\s*\r?\n[ \t]*\},?\r?\n",
+			"",
+			RegexOptions.IgnoreCase );
+
+		return updated;
 	}
 }
 
@@ -173,17 +276,23 @@ public sealed class LodGroupsSettings : ConfigData
 		EditorUtility.SaveProjectSettings( this, ConfigFile );
 	}
 
-	public int Apply( LodGroupProfile group )
+	public int Apply( LodGroupProfile group ) => Apply( group, out _ );
+
+	public int Apply( LodGroupProfile group, out string impostorNote )
 	{
 		var directories = ResolveGroups()[group];
 		if ( directories.Length == 0 )
 			throw new InvalidOperationException( $"Ajoute au moins un dossier au groupe « {group.Name} »." );
 
 		var files = directories.SelectMany( directory => Directory.EnumerateFiles( directory, "*.vmdl", SearchOption.AllDirectories ) )
-			.Distinct( StringComparer.OrdinalIgnoreCase );
+			.Distinct( StringComparer.OrdinalIgnoreCase )
+			.ToArray();
 		var edits = new List<(string Path, string Before, string After)>();
 		foreach ( var file in files )
 		{
+			if ( file.Contains( "impostor", StringComparison.OrdinalIgnoreCase ) )
+				continue;
+
 			var source = File.ReadAllText( file );
 			var updated = group.UpdateModel( file, source );
 			if ( source != updated )
@@ -204,6 +313,8 @@ public sealed class LodGroupsSettings : ConfigData
 			{
 				applied++;
 				File.WriteAllText( edit.Path, edit.After );
+				var asset = AssetSystem.FindByPath( Path.GetRelativePath( AssetsPath, edit.Path ).Replace( '\\', '/' ) );
+				asset?.Compile( false );
 			}
 
 			EditorUtility.SaveProjectSettings( this, ConfigFile );
@@ -216,7 +327,107 @@ public sealed class LodGroupsSettings : ConfigData
 			throw;
 		}
 
+		impostorNote = SyncForestImpostors( group, directories, files );
 		return edits.Count;
+	}
+
+	private static string SyncForestImpostors( LodGroupProfile group, string[] directories, string[] files )
+	{
+		var scene = SceneEditorSession.Active?.Scene;
+		if ( scene is null )
+			return null;
+
+		var forests = scene.GetAllComponents<Shura.InstancedTreeForest>().ToArray();
+		if ( forests.Length == 0 )
+			return null;
+
+		int maxLodCount = 0;
+		foreach ( var file in files )
+		{
+			if ( file.Contains( "impostor", StringComparison.OrdinalIgnoreCase ) )
+				continue;
+			int count = Regex.Matches( File.ReadAllText( file ), @"\b_class\s*=\s*""LODGroup""" ).Count;
+			if ( count > maxLodCount )
+				maxLodCount = count;
+		}
+
+		float[] thresholds = [0f, group.Lod1, group.Lod2, group.Lod3, group.Lod4, group.Lod5, group.Lod6];
+		if ( maxLodCount <= 1 || maxLodCount >= thresholds.Length )
+			return null;
+
+		float threshold = thresholds[maxLodCount];
+		float start = Math.Clamp( MathF.Round( threshold * 30.5f ), 500f, 30000f );
+		float end = start + 1500f;
+
+		int updatedForests = 0;
+		foreach ( var forest in forests )
+		{
+			if ( forest?.Groups is null )
+				continue;
+
+			bool usesGroup = forest.Groups.Any( g =>
+			{
+				if ( g?.ImpostorModel is null || string.IsNullOrWhiteSpace( g.Model?.ResourcePath ) )
+					return false;
+				string modelAbs = Path.GetFullPath( g.Model.ResourcePath, AssetsPath );
+				return directories.Any( dir => Covers( dir, modelAbs ) );
+			} );
+
+			if ( !usesGroup )
+				continue;
+
+			forest.ImpostorStartDistance = start;
+			forest.ImpostorEndDistance = end;
+			updatedForests++;
+		}
+
+		return updatedForests > 0 ? $"Imposteurs forêt → LOD {maxLodCount} ({start:0})" : null;
+	}
+
+	public int SyncFbxLods( LodGroupProfile group )
+	{
+		var directories = ResolveGroups()[group];
+		if ( directories.Length == 0 )
+			return 0;
+
+		var files = directories.SelectMany( d => Directory.EnumerateFiles( d, "*.vmdl", SearchOption.AllDirectories ) )
+			.Distinct( StringComparer.OrdinalIgnoreCase );
+
+		int updatedCount = 0;
+		foreach ( var file in files )
+		{
+			if ( file.Contains( "impostor", StringComparison.OrdinalIgnoreCase ) )
+				continue;
+
+			var source = File.ReadAllText( file );
+			var updated = group.SyncFromFbx( file, source, AssetsPath );
+			if ( source == updated )
+				continue;
+
+			File.WriteAllText( file, updated );
+			var asset = AssetSystem.FindByPath( Path.GetRelativePath( AssetsPath, file ).Replace( '\\', '/' ) );
+			asset?.Compile( false );
+			updatedCount++;
+		}
+
+		return updatedCount;
+	}
+
+	[McpTool( "sync_vegetation_lods" )]
+	public static string McpSyncVegetationLods()
+	{
+		var settings = Load();
+		int total = 0;
+		var summary = new List<string>();
+		foreach ( var name in new[] { "Arbres", "Plantes", "Buissons", "Herbes et couvre-sol" } )
+		{
+			var g = settings.Groups.FirstOrDefault( x => string.Equals( x.Name, name, StringComparison.OrdinalIgnoreCase ) );
+			if ( g is null ) continue;
+			int n = settings.SyncFbxLods( g );
+			total += n;
+			summary.Add( $"{name}={n}" );
+		}
+		return $"Synced {total} vmdl files ({string.Join( ", ", summary )})";
 	}
 }
 
@@ -260,6 +471,7 @@ internal sealed class LodGroupsWindow : BaseWindow
 		actions.Spacing = 6;
 		actions.Add( new Button( "Enregistrer les groupes", "save" ) { Clicked = SaveGroups } );
 		_apply = actions.Add( new Button( "Appliquer au groupe", "check" ) { Clicked = ApplyGroup } );
+		actions.Add( new Button( "Sync LODs depuis FBX", "auto_fix_high" ) { Clicked = SyncGroupFromFbx } );
 		_status = Layout.Add( new Label( "" ) { WordWrap = true } );
 		Layout.AddStretchCell();
 		RebuildSelector( _settings.Groups.FirstOrDefault() );
@@ -290,7 +502,7 @@ internal sealed class LodGroupsWindow : BaseWindow
 		var serialized = group.GetSerialized();
 		foreach ( var name in new[] { nameof( LodGroupProfile.Name ), nameof( LodGroupProfile.Folders ), nameof( LodGroupProfile.Lod1 ),
 			nameof( LodGroupProfile.Lod2 ), nameof( LodGroupProfile.Lod3 ), nameof( LodGroupProfile.Lod4 ),
-			nameof( LodGroupProfile.Lod5 ), nameof( LodGroupProfile.Lod6 ), nameof( LodGroupProfile.Billboard ) } )
+			nameof( LodGroupProfile.Lod5 ), nameof( LodGroupProfile.Lod6 ) } )
 			sheet.AddRow( serialized.GetProperty( name ) );
 
 		_fields.Add( sheet );
@@ -347,11 +559,21 @@ internal sealed class LodGroupsWindow : BaseWindow
 	{
 		Run( () =>
 		{
-			int count = _settings.Apply( _selected );
+			int count = _settings.Apply( _selected, out var impostorNote );
 			RebuildSelector( _selected );
-			return count == 0
+			string msg = count == 0
 				? $"« {_selected.Name} » enregistré. Les modèles avec LOD utilisent déjà ces seuils."
 				: $"« {_selected.Name} » appliqué à {count} modèles. s&box les recompile.";
+			return string.IsNullOrEmpty( impostorNote ) ? msg : $"{msg} {impostorNote}.";
+		} );
+	}
+
+	private void SyncGroupFromFbx()
+	{
+		Run( () =>
+		{
+			int count = _settings.SyncFbxLods( _selected );
+			return $"« {_selected.Name} » : {count} modèles synchronisés depuis leurs FBX et recompilés.";
 		} );
 	}
 

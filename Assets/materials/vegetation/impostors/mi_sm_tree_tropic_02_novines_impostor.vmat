@@ -1,0 +1,12 @@
+﻿Layer0
+{
+	shader "shaders/tree_impostor.shader"
+	TextureColor "textures/materials/vegetation/impostors/t_sm_tree_tropic_02_novines_oct_color.png"
+	TextureTranslucency "textures/materials/vegetation/impostors/t_sm_tree_tropic_02_novines_oct_opacity.png"
+	TextureObjectNormal "textures/materials/vegetation/impostors/t_sm_tree_tropic_02_novines_oct_normal.png"
+	g_flGridSize "8"
+	g_vBoundsCenter "[-13.963 28.926 242.846]"
+	g_flRadius "620.714"
+	g_flAlphaTestReference "0.45"
+	g_flMinRoughness "0.72"
+}

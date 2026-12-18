@@ -190,6 +190,11 @@ struct PixelInput
 	//
 	[shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
 	{
+    #if ( S_MODE_DEPTH )
+        // Borealis DepthPrepass and shadow passes are depth-only; holes are already clipped in MainVs.
+        return float4( 0.0, 0.0, 0.0, 1.0 );
+    #endif
+
         float2 uv = Terrain::LocalToUV( i.LocalPosition.xy );
 
     #if ( D_GRID == 0 )

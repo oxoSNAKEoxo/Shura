@@ -40,6 +40,11 @@ public struct WetFoliage : ISurface
 	[Attribute( "ShuraFoliageWetRoughness" )] float FoliageWetRoughness = 0.12;
 	[Attribute( "ShuraFoliageWetDarkening" )] float FoliageWetDarkening = 0.20;
 	[Attribute( "ShuraFoliageWetNormalSmoothing" )] float FoliageWetNormalSmoothing = 0.35;
+	[Attribute( "ShuraClutterFadeStart" )] float ClutterFadeStart = 0.0;
+	[Attribute( "ShuraClutterFadeEnd" )] float ClutterFadeEnd = 0.0;
+	[Attribute( "ShuraShadowFadeStart" )] float ShadowFadeStart = 0.0;
+	[Attribute( "ShuraShadowFadeEnd" )] float ShadowFadeEnd = 0.0;
+	[Attribute( "ShuraShadowUnshadowedDiffuse" )] float ShadowUnshadowedDiffuse = 0.55;
 
 	[Group( "Material", 10 ), When( "Transmissive" ), Input( Inputs.TransmissiveColor, "Material", 10, 60 ), Channel( Mask.RGB, Inputs.TransmissiveColor )] Texture2D TransmissiveColor;
 	[Group( "Transmissive" ), Range( 0, 10 ), ShowIf( "Transmissive != 0" )] float TransmissionScale = 1;
@@ -100,10 +105,53 @@ public struct WetFoliage : ISurface
 			o.Normal = normalize( lerp( o.Normal, baseNormal, wetness * wetNormalSmooth ) );
 		}
 
+		if ( !i.Orthographic && ShadowFadeEnd > ShadowFadeStart )
+		{
+			float horizDist = length( i.PositionFromOrigin.xy );
+			float unshadowed = saturate( ( horizDist - ShadowFadeStart ) / max( ShadowFadeEnd - ShadowFadeStart, 1.0 ) );
+			o.Roughness = lerp( o.Roughness, 1.0, unshadowed );
+			o.SpecularScale = lerp( 1.0, 0.0, unshadowed );
+			o.DiffuseScale = lerp( 1.0, ShadowUnshadowedDiffuse, unshadowed );
+			if ( unshadowed >= 0.99 )
+				o.Specular = false;
+		}
+
 		// Scale opacity so the pass cutoff falls at the material's distance-adjusted edge. The scale cancels in
 		// derivative sharpening.
 		float distance = saturate( ( i.ViewDistance - AlphaDistanceStart ) / max( AlphaDistanceEnd - AlphaDistanceStart, 0.001 ) );
 		o.Opacity *= i.AlphaReference / max( lerp( AlphaTestReference, 0.1, distance ), 0.001 );
+
+		if ( ClutterFadeEnd > ClutterFadeStart )
+		{
+			float horizDist = length( i.PositionFromOrigin.xy );
+			float fade = saturate( ( ClutterFadeEnd - horizDist ) / max( ClutterFadeEnd - ClutterFadeStart, 1.0 ) );
+			float dither = frac( 52.9829189 * frac( dot( i.ScreenPosition.xy, float2( 0.06711056, 0.00583715 ) ) ) );
+			if ( fade <= dither )
+			{
+				o.Opacity = 0.0;
+				o.Coverage = 0.0;
+			}
+		}
+		else if ( ClutterFadeStart > ClutterFadeEnd )
+		{
+			float horizDist = length( i.PositionFromOrigin.xy );
+			float fadeOut = saturate( ( ClutterFadeStart - horizDist ) / max( ClutterFadeStart - ClutterFadeEnd, 1.0 ) );
+			float dither = frac( 52.9829189 * frac( dot( i.ScreenPosition.xy, float2( 0.06711056, 0.00583715 ) ) ) );
+			if ( fadeOut > dither )
+			{
+				o.Opacity = 0.0;
+				o.Coverage = 0.0;
+			}
+		}
+
+		if ( i.Orthographic && ShadowFadeEnd > ShadowFadeStart )
+		{
+			float horizDist = length( i.PositionFromOrigin.xy );
+			float shadowFade = saturate( ( ShadowFadeEnd - horizDist ) / max( ShadowFadeEnd - ShadowFadeStart, 1.0 ) );
+			float dither = frac( 52.9829189 * frac( dot( i.ScreenPosition.xy, float2( 0.06711056, 0.00583715 ) ) ) );
+			if ( shadowFade <= dither )
+				o.Opacity = 0.0;
+		}
 
 		// Apply the grazing fade to triangle coverage after the alpha cutoff.
 		if ( GrazingFade )
@@ -137,6 +185,13 @@ public struct WetFoliage : ISurface
 			float3 scatter = normalize( light.Direction + m.Normal * 0.2 );
 			float backlit = pow( saturate( dot( i.View, -scatter ) ), 3.0 );
 			result += m.Albedo * tint * light.Color * ( backlit + 0.1 ) * light.Attenuation * scatterShadow * TransmissionScale * boost;
+		}
+
+		if ( !i.Orthographic && ShadowFadeEnd > ShadowFadeStart )
+		{
+			float horizDist = length( i.PositionFromOrigin.xy );
+			float unshadowed = saturate( ( horizDist - ShadowFadeStart ) / max( ShadowFadeEnd - ShadowFadeStart, 1.0 ) );
+			result *= lerp( 1.0, 0.25, unshadowed );
 		}
 
 		return result;

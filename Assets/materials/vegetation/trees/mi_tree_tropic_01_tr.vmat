@@ -1,6 +1,6 @@
 "Layer0"
 {
-	"shader"		"shaders/wet_foliage.shader"
+	"shader"		"shaders/wet_bark.shader"
 	"TextureColor"		"textures/Trees/t_tree_banyan_01_tr_d.png"
 	"TextureNormal"		"textures/Trees/t_tree_banyan_01_tr_n.png"
 	"TextureRoughness"		"textures/materials/vegetation/trees/tree_banyan_01_tr/t_tree_banyan_01_tr_rough.png"

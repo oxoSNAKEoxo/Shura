@@ -3,6 +3,136 @@
     {
       "Prefab": null,
       "Model": {
+        "Id": "6d3fc101-0968-4f0e-8aae-699eef6611c7",
+        "Path": "models/vegetation/plants/sm_fern_01.vmdl"
+      },
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": false,
+      "EnablePhysics": false,
+      "HasAsset": true,
+      "AssetName": "models/vegetation/plants/sm_fern_01.vmdl"
+    },
+    {
+      "Prefab": null,
+      "Model": {
+        "Id": "7caae923-93f5-4f79-a1ec-114d26017d5e",
+        "Path": "models/vegetation/plants/sm_fern_02.vmdl"
+      },
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": false,
+      "EnablePhysics": false,
+      "HasAsset": true,
+      "AssetName": "models/vegetation/plants/sm_fern_02.vmdl"
+    },
+    {
+      "Prefab": null,
+      "Model": {
+        "Id": "35ef7569-94d9-4298-9ebe-672d9a3f101e",
+        "Path": "models/vegetation/plants/sm_fern_03.vmdl"
+      },
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": false,
+      "EnablePhysics": false,
+      "HasAsset": true,
+      "AssetName": "models/vegetation/plants/sm_fern_03.vmdl"
+    },
+    {
+      "Prefab": null,
+      "Model": {
+        "Id": "406f60aa-a46c-40aa-a193-bc0cbaf0cf02",
+        "Path": "models/vegetation/plants/sm_fern_04.vmdl"
+      },
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": false,
+      "EnablePhysics": false,
+      "HasAsset": true,
+      "AssetName": "models/vegetation/plants/sm_fern_04.vmdl"
+    },
+    {
+      "Prefab": null,
+      "Model": {
+        "Id": "3567b3bd-4856-4fc4-a7fa-506b0dcdecd7",
+        "Path": "models/vegetation/plants/sm_monstera_01.vmdl"
+      },
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": false,
+      "EnablePhysics": false,
+      "HasAsset": true,
+      "AssetName": "models/vegetation/plants/sm_monstera_01.vmdl"
+    },
+    {
+      "Prefab": null,
+      "Model": {
+        "Id": "8a189bd7-4c95-4533-8912-c6a543726165",
+        "Path": "models/vegetation/plants/sm_monstera_02.vmdl"
+      },
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": false,
+      "EnablePhysics": false,
+      "HasAsset": true,
+      "AssetName": "models/vegetation/plants/sm_monstera_02.vmdl"
+    },
+    {
+      "Prefab": null,
+      "Model": {
+        "Id": "b83730af-be5a-4bc2-a581-4374fce02d59",
+        "Path": "models/vegetation/plants/sm_plant01.vmdl"
+      },
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": false,
+      "EnablePhysics": false,
+      "HasAsset": true,
+      "AssetName": "models/vegetation/plants/sm_plant01.vmdl"
+    },
+    {
+      "Prefab": null,
+      "Model": {
+        "Id": "b8d2ef5b-7e6a-4c25-8894-d7e998f34615",
+        "Path": "models/vegetation/plants/sm_plant02.vmdl"
+      },
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": false,
+      "EnablePhysics": false,
+      "HasAsset": true,
+      "AssetName": "models/vegetation/plants/sm_plant02.vmdl"
+    },
+    {
+      "Prefab": null,
+      "Model": {
+        "Id": "2da1f6c5-5934-43c9-81c3-6b8d34279a8b",
+        "Path": "models/vegetation/plants/sm_redginger_01.vmdl"
+      },
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": false,
+      "EnablePhysics": false,
+      "HasAsset": true,
+      "AssetName": "models/vegetation/plants/sm_redginger_01.vmdl"
+    },
+    {
+      "Prefab": null,
+      "Model": {
+        "Id": "856158a6-6f79-46d6-9581-dcbdeceabad3",
+        "Path": "models/vegetation/plants/sm_redginger_02.vmdl"
+      },
+      "Weight": 1,
+      "LocalScale": 1,
+      "CastShadows": false,
+      "EnablePhysics": false,
+      "HasAsset": true,
+      "AssetName": "models/vegetation/plants/sm_redginger_02.vmdl"
+    },
+    {
+      "Prefab": null,
+      "Model": {
         "Id": "e0289ba5-ac21-4f7d-8dd8-0e85e43fd7f2",
         "Path": "models/vegetation/plants/sm_redginger_03.vmdl"
       },
@@ -42,32 +172,6 @@
     {
       "Prefab": null,
       "Model": {
-        "Id": "856158a6-6f79-46d6-9581-dcbdeceabad3",
-        "Path": "models/vegetation/plants/sm_redginger_02.vmdl"
-      },
-      "Weight": 1,
-      "LocalScale": 1,
-      "CastShadows": false,
-      "EnablePhysics": false,
-      "HasAsset": true,
-      "AssetName": "models/vegetation/plants/sm_redginger_02.vmdl"
-    },
-    {
-      "Prefab": null,
-      "Model": {
-        "Id": "2da1f6c5-5934-43c9-81c3-6b8d34279a8b",
-        "Path": "models/vegetation/plants/sm_redginger_01.vmdl"
-      },
-      "Weight": 1,
-      "LocalScale": 1,
-      "CastShadows": false,
-      "EnablePhysics": false,
-      "HasAsset": true,
-      "AssetName": "models/vegetation/plants/sm_redginger_01.vmdl"
-    },
-    {
-      "Prefab": null,
-      "Model": {
         "Id": "dea29139-59bf-4ef4-a4a4-85aee61e2b17",
         "Path": "models/vegetation/plants/sm_rafflesia.vmdl"
       },
@@ -81,106 +185,67 @@
     {
       "Prefab": null,
       "Model": {
-        "Id": "b8d2ef5b-7e6a-4c25-8894-d7e998f34615",
-        "Path": "models/vegetation/plants/sm_plant02.vmdl"
+        "Id": "435d75c1-11b4-4e72-97da-98ab44bfca7c",
+        "Path": "models/vegetation/bush/sm_busha_01.vmdl"
       },
       "Weight": 1,
       "LocalScale": 1,
       "CastShadows": false,
       "EnablePhysics": false,
       "HasAsset": true,
-      "AssetName": "models/vegetation/plants/sm_plant02.vmdl"
+      "AssetName": "models/vegetation/bush/sm_busha_01.vmdl"
     },
     {
       "Prefab": null,
       "Model": {
-        "Id": "b83730af-be5a-4bc2-a581-4374fce02d59",
-        "Path": "models/vegetation/plants/sm_plant01.vmdl"
+        "Id": "21d13892-79d5-4ad7-8d82-8772514ff302",
+        "Path": "models/vegetation/bush/sm_busha_02.vmdl"
       },
       "Weight": 1,
       "LocalScale": 1,
       "CastShadows": false,
       "EnablePhysics": false,
       "HasAsset": true,
-      "AssetName": "models/vegetation/plants/sm_plant01.vmdl"
+      "AssetName": "models/vegetation/bush/sm_busha_02.vmdl"
     },
     {
       "Prefab": null,
       "Model": {
-        "Id": "8a189bd7-4c95-4533-8912-c6a543726165",
-        "Path": "models/vegetation/plants/sm_monstera_02.vmdl"
+        "Id": "2113b61f-c7c7-4223-bfa5-6e7b98ee0475",
+        "Path": "models/vegetation/bush/sm_busha_03.vmdl"
       },
       "Weight": 1,
       "LocalScale": 1,
       "CastShadows": false,
       "EnablePhysics": false,
       "HasAsset": true,
-      "AssetName": "models/vegetation/plants/sm_monstera_02.vmdl"
+      "AssetName": "models/vegetation/bush/sm_busha_03.vmdl"
     },
     {
       "Prefab": null,
       "Model": {
-        "Id": "3567b3bd-4856-4fc4-a7fa-506b0dcdecd7",
-        "Path": "models/vegetation/plants/sm_monstera_01.vmdl"
+        "Id": "aa2e4e26-be32-4453-958b-057ad2c2d57f",
+        "Path": "models/vegetation/bush/sm_busha_04.vmdl"
       },
       "Weight": 1,
       "LocalScale": 1,
       "CastShadows": false,
       "EnablePhysics": false,
       "HasAsset": true,
-      "AssetName": "models/vegetation/plants/sm_monstera_01.vmdl"
+      "AssetName": "models/vegetation/bush/sm_busha_04.vmdl"
     },
     {
       "Prefab": null,
       "Model": {
-        "Id": "406f60aa-a46c-40aa-a193-bc0cbaf0cf02",
-        "Path": "models/vegetation/plants/sm_fern_04.vmdl"
+        "Id": "340aca47-5f56-4afe-8a55-8ebad00a2ae6",
+        "Path": "models/vegetation/plants/sm_saplinsmall_01.vmdl"
       },
       "Weight": 1,
       "LocalScale": 1,
       "CastShadows": false,
       "EnablePhysics": false,
       "HasAsset": true,
-      "AssetName": "models/vegetation/plants/sm_fern_04.vmdl"
-    },
-    {
-      "Prefab": null,
-      "Model": {
-        "Id": "35ef7569-94d9-4298-9ebe-672d9a3f101e",
-        "Path": "models/vegetation/plants/sm_fern_03.vmdl"
-      },
-      "Weight": 1,
-      "LocalScale": 1,
-      "CastShadows": false,
-      "EnablePhysics": false,
-      "HasAsset": true,
-      "AssetName": "models/vegetation/plants/sm_fern_03.vmdl"
-    },
-    {
-      "Prefab": null,
-      "Model": {
-        "Id": "7caae923-93f5-4f79-a1ec-114d26017d5e",
-        "Path": "models/vegetation/plants/sm_fern_02.vmdl"
-      },
-      "Weight": 1,
-      "LocalScale": 1,
-      "CastShadows": false,
-      "EnablePhysics": false,
-      "HasAsset": true,
-      "AssetName": "models/vegetation/plants/sm_fern_02.vmdl"
-    },
-    {
-      "Prefab": null,
-      "Model": {
-        "Id": "6d3fc101-0968-4f0e-8aae-699eef6611c7",
-        "Path": "models/vegetation/plants/sm_fern_01.vmdl"
-      },
-      "Weight": 1,
-      "LocalScale": 1,
-      "CastShadows": false,
-      "EnablePhysics": false,
-      "HasAsset": true,
-      "AssetName": "models/vegetation/plants/sm_fern_01.vmdl"
+      "AssetName": "models/vegetation/plants/sm_saplinsmall_01.vmdl"
     }
   ],
   "IsEmpty": false,
@@ -189,7 +254,7 @@
   "Scatterer": {
     "Type": "SimpleScatterer",
     "Scale": "0.800000012 1.20000005",
-    "Density": 7,
+    "Density": 5,
     "PlaceOnGround": true,
     "HeightOffset": 0,
     "AlignToNormal": false

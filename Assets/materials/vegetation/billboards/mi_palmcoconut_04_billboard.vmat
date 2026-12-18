@@ -1,6 +1,6 @@
 Layer0
 {
-	shader "shaders/wet_foliage.shader"
+	shader "shaders/wet_foliage_static.shader"
 	F_USE_ALPHA_TEST "1"
 	F_RENDER_BACKFACES "1"
 	TextureMetalness "textures/materials/vegetation/inputs/non_metallic.png"

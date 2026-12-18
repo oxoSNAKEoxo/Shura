@@ -1,6 +1,6 @@
 "Layer0"
 {
-	"shader"		"shaders/wet_foliage.shader"
+	"shader"		"shaders/wet_bark.shader"
 	"TextureColor"		"textures/materials/vegetation/trees/recovered/mi_tree_banana_tr/color.png"
 	"TextureNormal"		"textures/materials/vegetation/trees/recovered/shared/t_tree_banana_tr_512_normal.png"
 	"TextureRoughness"		"textures/materials/vegetation/trees/recovered/mi_tree_banana_tr/rough.png"
