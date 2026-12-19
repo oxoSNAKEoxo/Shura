@@ -14,6 +14,9 @@ public sealed class ClutterRenderSettings : Component, Component.ExecuteInEditor
 {
 	private const string NoDdgiTag = "no-ddgi";
 
+	[ConVar( "shura_clutter_material_culling", Help = "Use horizontal distance and material fade bounds for clutter batches." )]
+	public static bool UseMaterialCulling { get; set; } = true;
+
 	[Property] public bool EnableDistanceFade { get; set; } = false;
 	[Property, Range( 0f, 15000f )] public float FadeStartDistance { get; set; } = 1500f;
 	[Property, Range( 0f, 20000f )] public float FadeEndDistance { get; set; } = 2500f;
@@ -22,6 +25,7 @@ public sealed class ClutterRenderSettings : Component, Component.ExecuteInEditor
 	private ClutterDefinition _cachedClutter;
 	private readonly Dictionary<string, bool> _castShadowsByModel = new( StringComparer.OrdinalIgnoreCase );
 	private readonly List<SceneModelInstances> _trackedBatches = new();
+	private Dictionary<Model, float> _cullDistances;
 	private int _lastSceneObjectCount = -1;
 	private bool _lastEnableDistanceFade;
 	private float _lastFadeStartDistance;
@@ -65,7 +69,7 @@ public sealed class ClutterRenderSettings : Component, Component.ExecuteInEditor
 			|| MathF.Abs( _lastFadeStartDistance - FadeStartDistance ) > 0.01f
 			|| MathF.Abs( _lastFadeEndDistance - FadeEndDistance ) > 0.01f;
 
-		if ( _pendingApply || count != _lastSceneObjectCount || !ReferenceEquals( _cachedClutter, clutter ) || fadeChanged )
+		if ( _pendingApply || _cullDistances is null || count != _lastSceneObjectCount || !ReferenceEquals( _cachedClutter, clutter ) || fadeChanged )
 		{
 			ApplyNow();
 			return;
@@ -97,7 +101,9 @@ public sealed class ClutterRenderSettings : Component, Component.ExecuteInEditor
 			return;
 
 		_lastSceneObjectCount = sceneObjects.Count;
+		_cullDistances ??= new();
 		_trackedBatches.Clear();
+		_cullDistances.Clear();
 		if ( _castShadowsByModel.Count == 0 )
 			return;
 
@@ -125,12 +131,37 @@ public sealed class ClutterRenderSettings : Component, Component.ExecuteInEditor
 		UpdateDistanceCulling();
 	}
 
+	// A volume batch has no per-instance material overrides. The material owns
+	// the visible fade. A shorter CPU range must never truncate it, even when
+	// an entry has several materials or the layer settings are out of date.
+	private float CullDistanceSquared( Model model )
+	{
+		float end = FadeEndDistance;
+		if ( model.Materials.IsDefaultOrEmpty )
+			return float.PositiveInfinity;
+
+		foreach ( var material in model.Materials )
+		{
+			if ( material is null || material.IsError )
+				return float.PositiveInfinity;
+
+			float start = material.GetVector4( "g_flClutterFadeStart" ).x;
+			float materialEnd = material.GetVector4( "g_flClutterFadeEnd" ).x;
+			if ( materialEnd <= start )
+				return float.PositiveInfinity;
+			end = MathF.Max( end, materialEnd );
+		}
+
+		return end * end;
+	}
+
 	private void UpdateDistanceCulling()
 	{
 		if ( _trackedBatches.Count == 0 )
 			return;
 
-		if ( !EnableDistanceFade || FadeEndDistance <= 0f || !TryGetCameraPosition( out Vector3 camPos ) )
+		var camera = Scene?.Camera;
+		if ( !EnableDistanceFade || FadeEndDistance <= 0f || !camera.IsValid() )
 		{
 			foreach ( var batch in _trackedBatches )
 			{
@@ -140,35 +171,36 @@ public sealed class ClutterRenderSettings : Component, Component.ExecuteInEditor
 			return;
 		}
 
-		float endSq = FadeEndDistance * FadeEndDistance;
+		Vector3 camPos = camera.WorldPosition;
+		float layerEndSq = FadeEndDistance * FadeEndDistance;
+		// In the editor a material can reload without rebuilding the batches.
+		if ( Scene.IsEditor )
+			_cullDistances.Clear();
 
 		foreach ( var batch in _trackedBatches )
 		{
 			if ( !batch.IsValid() )
+			{
+				_pendingApply = true;
 				continue;
+			}
 
-			Vector3 closest = batch.Bounds.ClosestPoint( camPos );
-			batch.RenderingEnabled = (camPos - closest).LengthSquared <= endSq;
+			// Match the shader's horizontal distance, including on steep slopes.
+			Vector3 delta = camPos - batch.Bounds.ClosestPoint( camPos );
+			if ( !UseMaterialCulling )
+			{
+				batch.RenderingEnabled = delta.LengthSquared <= layerEndSq;
+				continue;
+			}
+
+			var model = batch.Model;
+			if ( !_cullDistances.TryGetValue( model, out var endSq ) )
+			{
+				endSq = CullDistanceSquared( model );
+				_cullDistances.Add( model, endSq );
+			}
+			batch.RenderingEnabled = delta.x * delta.x + delta.y * delta.y <= endSq;
 		}
-	}
-
-	private bool TryGetCameraPosition( out Vector3 camPos )
-	{
-		var camera = Scene?.Camera;
-		if ( camera.IsValid() )
-		{
-			camPos = camera.WorldPosition;
-			return true;
-		}
-
-		if ( Scene?.IsEditor == true )
-		{
-			camPos = Gizmo.CameraTransform.Position;
-			return true;
-		}
-
-		camPos = default;
-		return false;
 	}
 
 	private ClutterComponent GetClutterComponent()
