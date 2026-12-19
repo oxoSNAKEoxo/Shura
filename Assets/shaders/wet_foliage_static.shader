@@ -1,11 +1,6 @@
 // wet_foliage_static: standalone Borealis module for static foliage (no vertex animation -> full Hi-Z + meshlet culling,
 // no DithersLodFade -> clean 1-frame LOD switch without MSAA black-pixel cross-fade artifacts).
 
-// Forward and Depth must test identical masks. Never blend or move vertices.
-// Material-only controls, no new scene attributes. Existing scene inputs:
-// ShuraSurfaceWetness, ShuraFoliageWetnessOverride, ShuraFoliageWetnessResponse,
-// ShuraFoliageWetRoughness, ShuraFoliageWetDarkening, ShuraFoliageWetNormalSmoothing,
-// ShuraShadowFadeStart, ShuraShadowFadeEnd, ShuraShadowUnshadowedDiffuse, ShuraGlobalSpecFillEnabled.
 #include "sbox/pass.slangh"
 
 Mode( Forward );
@@ -97,8 +92,6 @@ struct PixelInput
 
 	float g_flTransmissionScale < Default( 1.0 ); Range( 0.0, 10.0 ); UiGroup( "Transmissive" ); >;
 
-	// 1 is the original sampling footprint. Keep this local to the material.
-	float g_flMaskFootprint < Default( 1.0 ); Range( 1.0, 2.0 ); UiGroup( "Alpha Test" ); >;
 	float g_flAlphaDistanceStart < Default( 500.0 ); Range( 0.0, 5000.0 ); UiGroup( "Alpha Test" ); >;
 	float g_flAlphaDistanceEnd < Default( 2000.0 ); Range( 0.0, 10000.0 ); UiGroup( "Alpha Test" ); >;
 
@@ -136,14 +129,6 @@ struct PixelInput
 		#if ( S_ALPHA_TEST )
 			float alphaRef = g_flAlphaTestReference;
 			float distT = saturate( ( viewDist - g_flAlphaDistanceStart ) / max( g_flAlphaDistanceEnd - g_flAlphaDistanceStart, 0.001 ) );
-			// Widen the anisotropic footprint only while minifying. Preserve the
-			// original gradients for colour, normals and Borealis mip compensation.
-			// A second alpha threshold or distance correction thins out fine masks.
-			if ( g_nMSAASampleCount == 1 && !isOrtho && g_flMaskFootprint > 1.0 )
-			{
-				float scale = lerp( 1.0, g_flMaskFootprint, saturate( flColorMip * 0.5 ) );
-				opacity = g_tColor.SampleGrad( g_sFoliage, uv, ddx( uv ) * scale, ddy( uv ) * scale ).a;
-			}
 			opacity *= alphaRef / max( lerp( alphaRef, 0.1, distT ), 0.001 );
 		#else
 			float alphaRef = 0.5;

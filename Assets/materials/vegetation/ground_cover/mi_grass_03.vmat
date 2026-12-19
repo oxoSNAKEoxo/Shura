@@ -2,7 +2,6 @@ Layer0
 {
 	shader "shaders/wet_foliage_static.shader"
 	F_USE_ALPHA_TEST "1"
-	"g_flMaskFootprint" "1.5"
 	F_RENDER_BACKFACES "1"
 	TextureMetalness "textures/materials/vegetation/inputs/non_metallic.png"
 	g_flMinRoughness "0.550"
