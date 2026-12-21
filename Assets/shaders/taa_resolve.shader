@@ -1,5 +1,6 @@
 // BeforePostProcess HDR resolve. Reads ColorBuffer, HistoryTexture, the view depth
-// chain and Motion::Get. Motion and the optional jitter correction use pixels.
+// chain and Motion::Get. Reprojection keeps engine jitter for history sampling.
+// The frame-to-frame jitter delta is removed from velocity-based blend tuning.
 // The history is sampled in UVs after a single conversion using its dimensions.
 // History alpha marks background depth. Sky history reprojects a ray with w=0
 // and only gathers background taps. Geometry uses the engine's object motion.
@@ -227,18 +228,19 @@ struct PixelInput
 		{
 			float4 previous = ReprojectSky( pixelCenter, invSize );
 			invalidProjection = !all( isfinite( previous ) ) || previous.w <= 1e-6;
-			velocityPx = pixelCenter - previous.xy / max( previous.w, 1e-6 ) - jitterDeltaPx;
+			velocityPx = pixelCenter - previous.xy / max( previous.w, 1e-6 );
 		}
 		else
 		{
-			velocityPx = closestPos - Motion::Get( closestPos ).xy - jitterDeltaPx;
+			velocityPx = closestPos - Motion::Get( closestPos ).xy;
 		}
 		float2 historyPixel = pixelCenter - velocityPx;
 		bool outsideHistory = invalidProjection || !all( isfinite( historyPixel ) )
 			|| any( historyPixel < 0.5 ) || any( historyPixel > viewportSize - 0.5 );
 
+		float2 sceneVelocityPx = velocityPx - jitterDeltaPx;
 		if ( debugMode == 1 )
-			return float4( all( isfinite( velocityPx ) ) ? saturate( abs( velocityPx ) / 8.0 ) : float2( 1.0, 1.0 ), 0.0, 1.0 );
+			return float4( !invalidProjection && all( isfinite( sceneVelocityPx ) ) ? saturate( abs( sceneVelocityPx ) / 8.0 ) : float2( 1.0, 1.0 ), 0.0, 1.0 );
 
 		bool canReadHistory = g_flBlendAlpha < 0.999 && !outsideHistory;
 		float3 historyRGB = 0.0;
@@ -286,7 +288,7 @@ struct PixelInput
 			return float4( clipAmt, 1.0 - clipAmt, 0.0, 1.0 );
 		}
 
-		float movingResponse = sky ? 0.0 : smoothstep( 1.0, 12.0, length( velocityPx ) );
+		float movingResponse = sky ? 0.0 : smoothstep( 1.0, 12.0, length( sceneVelocityPx ) );
 		float currentAlpha = lerp( g_flBlendAlpha, max( g_flBlendAlpha, g_flMovingBlendAlpha ), movingResponse );
 		float wCurrent = currentAlpha / ( 1.0 + Luma( currentRGB ) );
 		float wHistory = ( 1.0 - currentAlpha ) / ( 1.0 + Luma( clippedRGB ) );

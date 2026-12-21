@@ -44,9 +44,6 @@ public sealed class NativeTaaComponent : Component
 	[Property, Group( "Calibration" )]
 	public TaaDebugView DebugMode { get; set; }
 
-	[Property, Group( "Calibration" )]
-	public bool SubtractJitterFromVelocity { get; set; }
-
 	private static readonly ProfilingSampler TaaProfileSampler = new( "Native TAA Resolve" );
 	private static readonly Vector2[] Halton16 = BuildHalton16();
 
@@ -64,7 +61,7 @@ public sealed class NativeTaaComponent : Component
 	private Vector3 _lastCameraPos;
 	private Rotation _lastCameraRotation;
 	private Matrix _lastProjection;
-	private (TaaDebugView Mode, bool UseR2, bool SubtractJitter, float MovingBlend, bool Sky) _lastSettings;
+	private (TaaDebugView Mode, bool UseR2, float MovingBlend, bool Sky) _lastSettings;
 	private bool _resetHistory = true;
 
 	protected override void OnEnabled()
@@ -110,7 +107,7 @@ public sealed class NativeTaaComponent : Component
 		var projection = _originalProjection ?? _camera.ProjectionMatrix;
 		var cameraPos = _camera.WorldPosition;
 		var cameraRotation = _camera.WorldRotation;
-		var settings = (DebugMode, UseR2Sequence, SubtractJitterFromVelocity, MovingBlendAlpha, AccumulateSky);
+		var settings = (DebugMode, UseR2Sequence, MovingBlendAlpha, AccumulateSky);
 		bool resetHistory = _resetHistory
 			|| cameraPos.Distance( _lastCameraPos ) > TeleportResetDistance
 			|| cameraRotation.Distance( _lastCameraRotation ) > CameraCutAngle
@@ -125,18 +122,16 @@ public sealed class NativeTaaComponent : Component
 
 		float jitterNdcX = 2.0f * _currentJitterPx.x / size.x;
 		float jitterNdcY = -2.0f * _currentJitterPx.y / size.y;
-		// Matrix.Transform uses row vectors. Shift clip XY by jitter * W so the
-		// offset after dividing by W is constant at every depth.
+		// CameraComponent sends this projection to Borealis as a column-vector
+		// matrix. Add jitter * clip W to clip XY before perspective division.
 		_camera.CustomProjectionMatrix = new Matrix(
-			projection.M11 + jitterNdcX * projection.M14, projection.M12 + jitterNdcY * projection.M14, projection.M13, projection.M14,
-			projection.M21 + jitterNdcX * projection.M24, projection.M22 + jitterNdcY * projection.M24, projection.M23, projection.M24,
-			projection.M31 + jitterNdcX * projection.M34, projection.M32 + jitterNdcY * projection.M34, projection.M33, projection.M34,
-			projection.M41 + jitterNdcX * projection.M44, projection.M42 + jitterNdcY * projection.M44, projection.M43, projection.M44
+			projection.M11 + jitterNdcX * projection.M41, projection.M12 + jitterNdcX * projection.M42, projection.M13 + jitterNdcX * projection.M43, projection.M14 + jitterNdcX * projection.M44,
+			projection.M21 + jitterNdcY * projection.M41, projection.M22 + jitterNdcY * projection.M42, projection.M23 + jitterNdcY * projection.M43, projection.M24 + jitterNdcY * projection.M44,
+			projection.M31, projection.M32, projection.M33, projection.M34,
+			projection.M41, projection.M42, projection.M43, projection.M44
 		);
 
-		var jitterDeltaPx = SubtractJitterFromVelocity && !resetHistory
-			? _currentJitterPx - previousJitterPx
-			: Vector2.Zero;
+		var jitterDeltaPx = resetHistory ? Vector2.Zero : _currentJitterPx - previousJitterPx;
 		bool rawJitterView = DebugMode == TaaDebugView.RawJitterAmplified;
 		bool saveResolvedColor = DebugMode == TaaDebugView.Final;
 
