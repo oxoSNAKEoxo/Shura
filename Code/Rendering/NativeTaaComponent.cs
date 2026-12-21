@@ -32,7 +32,7 @@ public sealed class NativeTaaComponent : Component
 	[Property, Group( "TAA Quality" ), Range( 0.75f, 1.50f )]
 	public float VarianceGamma { get; set; } = 1.15f;
 
-	[Property, Group( "TAA Quality" )]
+	[Property, Group( "Calibration" )]
 	public bool UseR2Sequence { get; set; }
 
 	[Property, Group( "TAA Quality" )]
@@ -57,7 +57,6 @@ public sealed class NativeTaaComponent : Component
 	private Texture _history;
 	private Vector2Int _lastSize;
 	private int _frameIndex;
-	private Vector2 _currentJitterPx;
 	private Vector3 _lastCameraPos;
 	private Rotation _lastCameraRotation;
 	private Matrix _lastProjection;
@@ -116,31 +115,21 @@ public sealed class NativeTaaComponent : Component
 
 		if ( resetHistory ) _frameIndex = 0;
 
-		var previousJitterPx = _currentJitterPx;
-		var rawJitter = UseR2Sequence ? ComputeR2( _frameIndex ) : Halton16[_frameIndex % Halton16.Length];
-		_currentJitterPx = DebugMode == TaaDebugView.RawJitterAmplified ? rawJitter * 8.0f : rawJitter;
-
-		float jitterNdcX = 2.0f * _currentJitterPx.x / size.x;
-		float jitterNdcY = -2.0f * _currentJitterPx.y / size.y;
-		// CameraComponent sends this projection to Borealis as a column-vector
-		// matrix. Add jitter * clip W to clip XY before perspective division.
-		_camera.CustomProjectionMatrix = new Matrix(
-			projection.M11 + jitterNdcX * projection.M41, projection.M12 + jitterNdcX * projection.M42, projection.M13 + jitterNdcX * projection.M43, projection.M14 + jitterNdcX * projection.M44,
-			projection.M21 + jitterNdcY * projection.M41, projection.M22 + jitterNdcY * projection.M42, projection.M23 + jitterNdcY * projection.M43, projection.M24 + jitterNdcY * projection.M44,
-			projection.M31, projection.M32, projection.M33, projection.M34,
-			projection.M41, projection.M42, projection.M43, projection.M44
-		);
-
-		var jitterDeltaPx = resetHistory ? Vector2.Zero : _currentJitterPx - previousJitterPx;
 		bool rawJitterView = DebugMode == TaaDebugView.RawJitterAmplified;
 		bool saveResolvedColor = DebugMode == TaaDebugView.Final;
+
+		// The resolve writes on the raster grid. Keep the final view on a stable
+		// projection until the current frame can be reconstructed on a fixed grid.
+		_camera.CustomProjectionMatrix = rawJitterView
+			? BuildDiagnosticProjection( projection, size )
+			: _originalProjection;
 
 		_cmd.Reset();
 		using ( _cmd.ProfileScope( TaaProfileSampler ) )
 		{
 			_cmd.Attributes.GrabFrameTexture( "ColorBuffer" );
 			_cmd.Attributes.Set( "HistoryTexture", _history );
-			_cmd.Attributes.Set( "ViewportAndJitter", new Vector4( size.x, size.y, jitterDeltaPx.x, jitterDeltaPx.y ) );
+			_cmd.Attributes.Set( "ViewportAndJitter", new Vector4( size.x, size.y, 0.0f, 0.0f ) );
 			_cmd.Attributes.Set( "BlendAlpha", resetHistory || rawJitterView ? 1.0f : BlendAlpha );
 			_cmd.Attributes.Set( "MovingBlendAlpha", MovingBlendAlpha );
 			_cmd.Attributes.Set( "AccumulateSky", AccumulateSky ? 1.0f : 0.0f );
@@ -170,6 +159,22 @@ public sealed class NativeTaaComponent : Component
 	}
 
 	public void ResetHistory() => _resetHistory = true;
+
+	private Matrix BuildDiagnosticProjection( Matrix projection, Vector2Int size )
+	{
+		var jitter = UseR2Sequence ? ComputeR2( _frameIndex ) : Halton16[_frameIndex % Halton16.Length];
+		float jitterNdcX = 16.0f * jitter.x / size.x;
+		float jitterNdcY = -16.0f * jitter.y / size.y;
+
+		// CameraComponent sends this projection to Borealis as a column-vector
+		// matrix. Add jitter * clip W to clip XY before perspective division.
+		return new Matrix(
+			projection.M11 + jitterNdcX * projection.M41, projection.M12 + jitterNdcX * projection.M42, projection.M13 + jitterNdcX * projection.M43, projection.M14 + jitterNdcX * projection.M44,
+			projection.M21 + jitterNdcY * projection.M41, projection.M22 + jitterNdcY * projection.M42, projection.M23 + jitterNdcY * projection.M43, projection.M24 + jitterNdcY * projection.M44,
+			projection.M31, projection.M32, projection.M33, projection.M34,
+			projection.M41, projection.M42, projection.M43, projection.M44
+		);
+	}
 
 	private void EnsureHistoryTexture( Vector2Int size )
 	{
