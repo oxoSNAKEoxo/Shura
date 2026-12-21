@@ -7,6 +7,8 @@
 // Sky reprojects a ray with w=0. Geometry uses the engine's object motion.
 // The local motion drives validity and blending. Depth-dilated motion only
 // assists foreground reprojection near silhouettes.
+// The variance box uses reversible HDR compression. Blend weights operate
+// after decoding, with a separate cap for accepted history.
 #include "sbox/pass.slangh"
 
 Mode( Forward );
@@ -57,15 +59,31 @@ struct PixelInput
 	// .xy = ViewportSize, .zw = JitterDeltaPx
 	float4 g_vViewportAndJitter < Attribute( "ViewportAndJitter" ); Default4( 1920.0, 1080.0, 0.0, 0.0 ); >;
 	float  g_flBlendAlpha       < Attribute( "BlendAlpha" ); Default( 0.08 ); >;
-	float  g_flMovingBlendAlpha < Attribute( "MovingBlendAlpha" ); Default( 0.45 ); >;
+	float  g_flMovingBlendAlpha < Attribute( "MovingBlendAlpha" ); Default( 0.22 ); >;
 	float  g_flForegroundDilation < Attribute( "ForegroundDilation" ); Default( 1.0 ); >;
 	float  g_flAccumulateSky    < Attribute( "AccumulateSky" ); Default( 1.0 ); >;
-	float  g_flVarianceGamma    < Attribute( "VarianceGamma" ); Default( 1.15 ); >;
+	float  g_flVarianceGamma    < Attribute( "VarianceGamma" ); Default( 1.40 ); >;
+	float  g_flCompressHdrClipping < Attribute( "CompressHdrClipping" ); Default( 1.0 ); >;
 	float  g_flDebugMode        < Attribute( "DebugMode" ); Default( 0.0 ); >;
 
 	float Luma( float3 c )
 	{
 		return dot( max( c, 0.0 ), float3( 0.2126, 0.7152, 0.0722 ) );
+	}
+
+	float MaxChannel( float3 color )
+	{
+		return max( color.r, max( color.g, color.b ) );
+	}
+
+	float3 EncodeClippingColor( float3 color )
+	{
+		return color / ( 1.0 + MaxChannel( color ) );
+	}
+
+	float3 DecodeClippingColor( float3 color )
+	{
+		return color / max( 1.0 - MaxChannel( color ), 1e-6 );
 	}
 
 	float3 RGBToYCoCg( float3 rgb )
@@ -181,22 +199,20 @@ struct PixelInput
 
 	float CurrentFrameWeight( float3 current, float3 history, float speed )
 	{
-		float motionBlend = max( g_flBlendAlpha, g_flMovingBlendAlpha );
-		float moderateBlend = min( motionBlend, max( g_flBlendAlpha, 0.20 ) );
-		float moderateResponse = smoothstep( 1.0, 6.0, speed );
-		float fastResponse = smoothstep( 6.0, 20.0, speed );
-		float currentAlpha = lerp( lerp( g_flBlendAlpha, moderateBlend, moderateResponse ), motionBlend, fastResponse );
+		// Cap the actual HDR blend, including older scenes with a 0.45 setting.
+		const float maxCurrent = 0.25;
+		float baseAlpha = clamp( g_flBlendAlpha, 0.0, maxCurrent );
+		float motionAlpha = clamp( g_flMovingBlendAlpha, baseAlpha, maxCurrent );
+		float response = smoothstep( 1.0, 20.0, speed );
+		float currentAlpha = lerp( baseAlpha, motionAlpha, response );
 
 		float wCurrent = currentAlpha / ( 1.0 + Luma( current ) );
 		float wHistory = ( 1.0 - currentAlpha ) / ( 1.0 + Luma( history ) );
 		float hdrAlpha = wCurrent / max( wCurrent + wHistory, 1e-6 );
-		if ( motionBlend <= g_flBlendAlpha )
-			return hdrAlpha;
-
-		// At moderate speed, retain at least 75% of valid history with the
-		// default settings. Release that floor smoothly for fast pans.
-		float maxCurrent = lerp( max( currentAlpha, 0.25 ), 1.0, fastResponse );
-		return lerp( hdrAlpha, clamp( hdrAlpha, currentAlpha, maxCurrent ), moderateResponse );
+		float effectiveAlpha = motionAlpha > baseAlpha
+			? lerp( hdrAlpha, max( hdrAlpha, currentAlpha ), response )
+			: hdrAlpha;
+		return min( effectiveAlpha, maxCurrent );
 	}
 
 	[shader( "pixel" )] float4 MainPs( PixelInput input ) : SV_Target0
@@ -227,9 +243,11 @@ struct PixelInput
 		if ( g_flBlendAlpha >= 0.999 && debugMode != 1 && debugMode != 5 )
 			return float4( currentRGB, 1.0 );
 
-		// 1. Voisinage 3x3 : moments YCoCg + dilatation de profondeur (Reverse-Z : max = plus proche)
+		// The colour statistics and depth search share taps and keep separate state.
+		bool compressHdr = g_flCompressHdrClipping > 0.5;
 		float3 m1 = 0.0;
 		float3 m2 = 0.0;
+		float maxEncodedChannel = 0.0;
 		float sampleCount = 0.0;
 		float  closestDepth = centerDepth;
 		float  farthestDepth = centerDepth;
@@ -246,9 +264,11 @@ struct PixelInput
 					continue;
 				float3 c = ( x == 0 && y == 0 ) ? currentRGB : max( g_tColorBuffer.Load( int3( sc, 0 ) ).rgb, 0.0 );
 
-				float3 ycocg = RGBToYCoCg( c );
+				float3 clipColor = compressHdr ? EncodeClippingColor( c ) : c;
+				float3 ycocg = RGBToYCoCg( clipColor );
 				m1 += ycocg;
 				m2 += ycocg * ycocg;
+				maxEncodedChannel = max( maxEncodedChannel, MaxChannel( clipColor ) );
 				sampleCount += 1.0;
 				if ( sky )
 					continue;
@@ -335,9 +355,15 @@ struct PixelInput
 		float3 aabbMin = mu - g_flVarianceGamma * sigma;
 		float3 aabbMax = mu + g_flVarianceGamma * sigma;
 
-		float3 historyYCoCg = RGBToYCoCg( historyRGB );
+		float3 historyYCoCg = RGBToYCoCg( compressHdr ? EncodeClippingColor( historyRGB ) : historyRGB );
 		float3 clippedYCoCg = ClipAABB( aabbMin, aabbMax, historyYCoCg );
-		float3 clippedRGB   = max( 0.0, YCoCgToRGB( clippedYCoCg ) );
+		float3 clippedRGB = max( 0.0, YCoCgToRGB( clippedYCoCg ) );
+		if ( compressHdr )
+		{
+			// A YCoCg box can leave the encoded RGB range. Keep a valid
+			// compression denominator without letting it amplify an outlier.
+			clippedRGB = DecodeClippingColor( min( clippedRGB, maxEncodedChannel ) );
+		}
 
 		// Debug 2: colour clipping magnitude.
 		if ( debugMode == 2 )

@@ -23,8 +23,9 @@ public sealed class NativeTaaComponent : Component
 	[Property, Group( "TAA Quality" ), Range( 0.02f, 0.25f )]
 	public float BlendAlpha { get; set; } = 0.08f;
 
-	[Property, Group( "TAA Quality" ), Range( 0.0f, 1.0f )]
-	public float MovingBlendAlpha { get; set; } = 0.45f;
+	[Property, Group( "TAA Quality" ), Range( 0.0f, 0.25f )]
+	[Description( "Current-frame weight targeted at high speed. Zero disables velocity weighting." )]
+	public float MovingBlendAlpha { get; set; } = 0.22f;
 
 	[Property, Group( "TAA Quality" ), Range( 0.0f, 1.0f )]
 	[Description( "Allows similar-depth neighbours to help reproject foreground silhouettes." )]
@@ -35,6 +36,12 @@ public sealed class NativeTaaComponent : Component
 
 	[Property, Group( "TAA Quality" ), Range( 0.75f, 1.50f )]
 	public float VarianceGamma { get; set; } = 1.15f;
+
+	[Property, Group( "TAA Quality" )]
+	public bool CompressHdrClipping { get; set; } = true;
+
+	[Property, Group( "TAA Quality" ), Range( 1.15f, 1.60f )]
+	public float HdrVarianceGamma { get; set; } = 1.40f;
 
 	[Property, Group( "Calibration" )]
 	public bool UseR2Sequence { get; set; }
@@ -64,7 +71,7 @@ public sealed class NativeTaaComponent : Component
 	private Vector3 _lastCameraPos;
 	private Rotation _lastCameraRotation;
 	private Matrix _lastProjection;
-	private (TaaDebugView Mode, bool UseR2, float MovingBlend, float Dilation, bool Sky) _lastSettings;
+	private (TaaDebugView Mode, bool UseR2, float MovingBlend, float Dilation, bool Sky, bool CompressHdr, float Gamma) _lastSettings;
 	private bool _resetHistory = true;
 
 	protected override void OnEnabled()
@@ -110,7 +117,8 @@ public sealed class NativeTaaComponent : Component
 		var projection = _originalProjection ?? _camera.ProjectionMatrix;
 		var cameraPos = _camera.WorldPosition;
 		var cameraRotation = _camera.WorldRotation;
-		var settings = (DebugMode, UseR2Sequence, MovingBlendAlpha, ForegroundDilation, AccumulateSky);
+		float varianceGamma = CompressHdrClipping ? HdrVarianceGamma : VarianceGamma;
+		var settings = (DebugMode, UseR2Sequence, MovingBlendAlpha, ForegroundDilation, AccumulateSky, CompressHdrClipping, varianceGamma);
 		bool resetHistory = _resetHistory
 			|| cameraPos.Distance( _lastCameraPos ) > TeleportResetDistance
 			|| cameraRotation.Distance( _lastCameraRotation ) > CameraCutAngle
@@ -138,7 +146,8 @@ public sealed class NativeTaaComponent : Component
 			_cmd.Attributes.Set( "MovingBlendAlpha", MovingBlendAlpha );
 			_cmd.Attributes.Set( "ForegroundDilation", ForegroundDilation );
 			_cmd.Attributes.Set( "AccumulateSky", AccumulateSky ? 1.0f : 0.0f );
-			_cmd.Attributes.Set( "VarianceGamma", VarianceGamma );
+			_cmd.Attributes.Set( "VarianceGamma", varianceGamma );
+			_cmd.Attributes.Set( "CompressHdrClipping", CompressHdrClipping ? 1.0f : 0.0f );
 			_cmd.Attributes.Set( "DebugMode", (float)DebugMode );
 			_cmd.Blit( _resolveMaterial );
 
