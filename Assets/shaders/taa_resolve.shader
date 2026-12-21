@@ -1,8 +1,9 @@
 // BeforePostProcess HDR resolve. Reads ColorBuffer, HistoryTexture, the view depth
 // chain and Motion::Get. Motion and the optional jitter correction use pixels.
 // The history is sampled in UVs after a single conversion using its dimensions.
-// The sky has no geometry depth. Skip history there until angular reprojection
-// can be validated against sky and geometry coverage.
+// History alpha marks background depth. Sky history reprojects a ray with w=0
+// and only gathers background taps. Geometry uses the engine's object motion.
+// The motion response leaves the stationary HDR weighting in place.
 #include "sbox/pass.slangh"
 
 Mode( Forward );
@@ -53,6 +54,8 @@ struct PixelInput
 	// .xy = ViewportSize, .zw = JitterDeltaPx
 	float4 g_vViewportAndJitter < Attribute( "ViewportAndJitter" ); Default4( 1920.0, 1080.0, 0.0, 0.0 ); >;
 	float  g_flBlendAlpha       < Attribute( "BlendAlpha" ); Default( 0.08 ); >;
+	float  g_flMovingBlendAlpha < Attribute( "MovingBlendAlpha" ); Default( 0.45 ); >;
+	float  g_flAccumulateSky    < Attribute( "AccumulateSky" ); Default( 1.0 ); >;
 	float  g_flVarianceGamma    < Attribute( "VarianceGamma" ); Default( 1.15 ); >;
 	float  g_flDebugMode        < Attribute( "DebugMode" ); Default( 0.0 ); >;
 
@@ -124,6 +127,36 @@ struct PixelInput
 		return max( 0.0, result / ( t0 + t1 + t2 + t3 + t4 ) );
 	}
 
+	float4 ReprojectSky( float2 pixelCenter, float2 invSize )
+	{
+		float2 ndc = pixelCenter * invSize * float2( 2.0, -2.0 ) + float2( -1.0, 1.0 );
+		float4 nearPoint = mul( g_matProjectionToView, float4( ndc, 1.0, 1.0 ) );
+		// The engine's previous projection includes the conversion to screen pixels.
+		// A direction in view space drops translation, as in ReprojectFromLastFrameSs.
+		return mul( g_matCurrFrameViewToPrevFrameProj, float4( nearPoint.xyz, 0.0 ) );
+	}
+
+	float4 SampleSkyHistory( float2 historyPixel, int2 maxPixel )
+	{
+		float2 texel = historyPixel - 0.5;
+		int2 basePixel = int2( floor( texel ) );
+		float2 f = frac( texel );
+		float4 sum = 0.0;
+		[unroll]
+		for ( int y = 0; y < 2; y++ )
+		{
+			[unroll]
+			for ( int x = 0; x < 2; x++ )
+			{
+				int2 p = clamp( basePixel + int2( x, y ), int2( 0, 0 ), maxPixel );
+				float4 history = g_tHistoryTexture.Load( int3( p, 0 ) );
+				float weight = ( x == 0 ? 1.0 - f.x : f.x ) * ( y == 0 ? 1.0 - f.y : f.y );
+				sum += float4( history.rgb, 1.0 ) * weight * history.a;
+			}
+		}
+		return sum;
+	}
+
 	[shader( "pixel" )] float4 MainPs( PixelInput input ) : SV_Target0
 	{
 		float2 viewportSize  = max( g_vViewportAndJitter.xy, float2( 1.0, 1.0 ) );
@@ -135,11 +168,12 @@ struct PixelInput
 		float2 invSize = 1.0 / viewportSize;
 		float2 pixelCenter = float2( pixelCoord ) + 0.5;
 		float centerDepth = Depth::GetNormalized( pixelCenter );
+		bool sky = g_tDepthChain.Load( int3( pixelCoord, 0 ) ).r <= 0.0;
 		float3 currentRGB = max( g_tColorBuffer.Load( int3( pixelCoord, 0 ) ).rgb, 0.0 );
 		if ( debugMode == 3 )
 			return float4( centerDepth.xxx, 1.0 );
 
-		if ( centerDepth <= 0.0 )
+		if ( sky && g_flAccumulateSky < 0.5 )
 		{
 			if ( debugMode == 5 )
 				return float4( 0.0, 0.0, 1.0, 1.0 );
@@ -154,6 +188,7 @@ struct PixelInput
 		// 1. Voisinage 3x3 : moments YCoCg + dilatation de profondeur (Reverse-Z : max = plus proche)
 		float3 m1 = 0.0;
 		float3 m2 = 0.0;
+		float sampleCount = 0.0;
 		float  closestDepth = centerDepth;
 		int2   closestCoord = pixelCoord;
 
@@ -164,11 +199,16 @@ struct PixelInput
 			for ( int x = -1; x <= 1; x++ )
 			{
 				int2 sc = clamp( pixelCoord + int2( x, y ), int2( 0, 0 ), vpMax );
+				if ( sky && g_tDepthChain.Load( int3( sc, 0 ) ).r > 0.0 )
+					continue;
 				float3 c = ( x == 0 && y == 0 ) ? currentRGB : max( g_tColorBuffer.Load( int3( sc, 0 ) ).rgb, 0.0 );
 
 				float3 ycocg = RGBToYCoCg( c );
 				m1 += ycocg;
 				m2 += ycocg * ycocg;
+				sampleCount += 1.0;
+				if ( sky )
+					continue;
 
 				float d = ( x == 0 && y == 0 ) ? centerDepth : Depth::GetNormalized( float2( sc ) + 0.5 );
 				if ( d > closestDepth )
@@ -181,28 +221,57 @@ struct PixelInput
 
 		// Use the nearest surface's displacement to reproject the centre sample.
 		float2 closestPos   = float2( closestCoord ) + 0.5;
-		float2 velocityPx = closestPos - Motion::Get( closestPos ).xy - jitterDeltaPx;
+		float2 velocityPx;
+		bool invalidProjection = false;
+		if ( sky )
+		{
+			float4 previous = ReprojectSky( pixelCenter, invSize );
+			invalidProjection = !all( isfinite( previous ) ) || previous.w <= 1e-6;
+			velocityPx = pixelCenter - previous.xy / max( previous.w, 1e-6 ) - jitterDeltaPx;
+		}
+		else
+		{
+			velocityPx = closestPos - Motion::Get( closestPos ).xy - jitterDeltaPx;
+		}
 		float2 historyPixel = pixelCenter - velocityPx;
-		bool outsideHistory = !all( isfinite( historyPixel ) )
+		bool outsideHistory = invalidProjection || !all( isfinite( historyPixel ) )
 			|| any( historyPixel < 0.5 ) || any( historyPixel > viewportSize - 0.5 );
 
 		if ( debugMode == 1 )
 			return float4( all( isfinite( velocityPx ) ) ? saturate( abs( velocityPx ) / 8.0 ) : float2( 1.0, 1.0 ), 0.0, 1.0 );
+
+		bool canReadHistory = g_flBlendAlpha < 0.999 && !outsideHistory;
+		float3 historyRGB = 0.0;
+		if ( canReadHistory )
+		{
+			if ( sky )
+			{
+				float4 skyHistory = SampleSkyHistory( historyPixel, vpMax );
+				canReadHistory = skyHistory.a >= 0.5;
+				historyRGB = max( skyHistory.rgb / max( skyHistory.a, 0.5 ), 0.0 );
+			}
+			else
+			{
+				int2 previousPixel = int2( historyPixel );
+				canReadHistory = g_flAccumulateSky < 0.5 || g_tHistoryTexture.Load( int3( previousPixel, 0 ) ).a < 0.5;
+				if ( canReadHistory )
+					historyRGB = SampleHistoryCatmullRom( historyPixel * invSize, viewportSize, invSize );
+			}
+		}
+
 		if ( debugMode == 5 )
 		{
 			if ( g_flBlendAlpha >= 0.999 ) return float4( 1.0, 0.5, 0.0, 1.0 );
-			if ( outsideHistory ) return float4( 1.0, 0.0, 0.0, 1.0 );
+			if ( !canReadHistory ) return float4( 1.0, 0.0, 0.0, 1.0 );
+			if ( sky ) return float4( 0.0, 0.6, 1.0, 1.0 );
 			return float4( 0.0, 1.0, 0.0, 1.0 );
 		}
-		if ( outsideHistory )
+		if ( !canReadHistory )
 			return float4( currentRGB, 1.0 );
 
-		// 3. Historique Catmull-Rom 5-taps
-		float3 historyRGB = SampleHistoryCatmullRom( historyPixel * invSize, viewportSize, invSize );
-
 		// 4. Variance Clipping YCoCg
-		float3 mu      = m1 / 9.0;
-		float3 sigma   = sqrt( max( 0.0, ( m2 / 9.0 ) - ( mu * mu ) ) );
+		float3 mu      = m1 / sampleCount;
+		float3 sigma   = sqrt( max( 0.0, ( m2 / sampleCount ) - ( mu * mu ) ) );
 		float3 aabbMin = mu - g_flVarianceGamma * sigma;
 		float3 aabbMax = mu + g_flVarianceGamma * sigma;
 
@@ -217,12 +286,15 @@ struct PixelInput
 			return float4( clipAmt, 1.0 - clipAmt, 0.0, 1.0 );
 		}
 
-		// 5. Mélange pondéré par luminance (Karis) pour stopper le scintillement HDR
-		float wCurrent = g_flBlendAlpha / ( 1.0 + Luma( currentRGB ) );
-		float wHistory = ( 1.0 - g_flBlendAlpha ) / ( 1.0 + Luma( clippedRGB ) );
-
-		float3 resolvedRGB = ( currentRGB * wCurrent + clippedRGB * wHistory )
-		                   / max( wCurrent + wHistory, 1e-6 );
+		float movingResponse = sky ? 0.0 : smoothstep( 1.0, 12.0, length( velocityPx ) );
+		float currentAlpha = lerp( g_flBlendAlpha, max( g_flBlendAlpha, g_flMovingBlendAlpha ), movingResponse );
+		float wCurrent = currentAlpha / ( 1.0 + Luma( currentRGB ) );
+		float wHistory = ( 1.0 - currentAlpha ) / ( 1.0 + Luma( clippedRGB ) );
+		float effectiveAlpha = wCurrent / max( wCurrent + wHistory, 1e-6 );
+		// Limit how much HDR weighting can suppress a newly visible moving sample.
+		if ( g_flMovingBlendAlpha > g_flBlendAlpha )
+			effectiveAlpha = max( effectiveAlpha, movingResponse * g_flMovingBlendAlpha );
+		float3 resolvedRGB = lerp( clippedRGB, currentRGB, effectiveAlpha );
 
 		return float4( resolvedRGB, 1.0 );
 	}
