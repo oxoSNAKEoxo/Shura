@@ -1,5 +1,8 @@
 Layer0
 {
+	"g_flHashedAlphaEnabled" "0"
+	"g_flAlphaTestReference" "0.3333"
+	"g_flAlphaDistanceFadeStrength" "0"
 	shader "shaders/wet_foliage_static.shader"
 	F_USE_ALPHA_TEST "1"
 	F_RENDER_BACKFACES "1"
@@ -7,7 +10,7 @@ Layer0
 	g_flMinRoughness "0"
 	F_TRANSMISSIVE "1"
 	TextureTransmissiveColor "textures/materials/vegetation/ground_cover/recovered/mi_vines_01/transmission.png"
-	TextureTranslucency "textures/materials/vegetation/ground_cover/recovered/shared/t_vines_01_1024_opacity.png"
+	TextureTranslucency "textures/materials/vegetation/ground_cover/recovered/shared/t_vines_01_1024_source_opacity.png"
 	TextureColor "textures/materials/vegetation/ground_cover/recovered/mi_vines_01/color.png"
 	TextureNormal "textures/materials/vegetation/ground_cover/recovered/shared/t_vines_01_1024_normal.png"
 	TextureRoughness "textures/materials/vegetation/ground_cover/recovered/mi_vines_01/rough.png"

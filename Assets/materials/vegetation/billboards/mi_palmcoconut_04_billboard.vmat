@@ -1,5 +1,8 @@
 Layer0
 {
+	"g_flHashedAlphaEnabled" "0"
+	"g_flAlphaTestReference" "0.3333"
+	"g_flAlphaDistanceFadeStrength" "0"
 	shader "shaders/wet_foliage_static.shader"
 	F_USE_ALPHA_TEST "1"
 	F_RENDER_BACKFACES "1"

@@ -1,5 +1,8 @@
 Layer0
 {
+	"g_flHashedAlphaEnabled" "0"
+	"g_flAlphaTestReference" "0.3333"
+	"g_flAlphaDistanceFadeStrength" "0"
 	shader "shaders/wet_foliage_static.shader"
 	F_USE_ALPHA_TEST "1"
 	F_RENDER_BACKFACES "1"
@@ -7,9 +10,9 @@ Layer0
 	g_flMinRoughness "0"
 	F_TRANSMISSIVE "1"
 	TextureTransmissiveColor "textures/materials/vegetation/plants/recovered/mi_redginger_03/transmission.png"
-	TextureTranslucency "textures/materials/vegetation/plants/recovered/shared/t_redginger_2048_opacity.png"
+	TextureTranslucency "textures/materials/vegetation/plants/recovered/shared/t_redginger_1024_source_opacity.png"
 	TextureColor "textures/materials/vegetation/plants/recovered/mi_redginger_03/color.png"
-	TextureNormal "textures/materials/vegetation/plants/recovered/shared/t_redginger_2048_normal.png"
+	TextureNormal "textures/materials/vegetation/plants/recovered/shared/t_redginger_1024_normal.png"
 	TextureRoughness "textures/materials/vegetation/plants/recovered/mi_redginger_03/rough.png"
 	TextureAmbientOcclusion "textures/materials/vegetation/plants/recovered/mi_redginger_03/ao.png"
 	"g_flWetRoughness" "0.200"

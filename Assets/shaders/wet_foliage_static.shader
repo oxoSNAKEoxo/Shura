@@ -1,6 +1,13 @@
 // wet_foliage_static: standalone Borealis module for static foliage (no vertex animation -> full Hi-Z + meshlet culling,
 // no DithersLodFade -> clean 1-frame LOD switch without MSAA black-pixel cross-fade artifacts).
-
+//
+// Pillar 1 AA upgrades:
+// - Pre-clip screen derivatives + SampleGrad across all texture reads (clean quad mips on cutout edges)
+// - World-space PCG Hashed Alpha Testing when 1x MSAA (non-ortho) for Voie A / Native TAA, with clean alphaRef fallback in shadow views
+// - Tokuyoshi-Kaplanyan projected-space Geometric Specular AA (alpha^2 = r^4) evaluated before UV normal jitter and applied independently to wet lobe
+// - Mip-flattening variance compensation for normalMipFade + optional negative mip bias for TAA sharpness
+// - AlphaDistanceFadeStrength controls distance-based cutout threshold easing in Forward and Depth. At 0, the base threshold stays fixed.
+//
 #include "sbox/pass.slangh"
 
 Mode( Forward );
@@ -92,11 +99,19 @@ struct PixelInput
 
 	float g_flTransmissionScale < Default( 1.0 ); Range( 0.0, 10.0 ); UiGroup( "Transmissive" ); >;
 
+	float g_flAlphaDistanceFadeStrength < Default( 1.0 ); Range( 0.0, 1.0 ); UiGroup( "Alpha Test" ); >;
 	float g_flAlphaDistanceStart < Default( 500.0 ); Range( 0.0, 5000.0 ); UiGroup( "Alpha Test" ); >;
 	float g_flAlphaDistanceEnd < Default( 2000.0 ); Range( 0.0, 10000.0 ); UiGroup( "Alpha Test" ); >;
 
 	float g_flGrazingFadeStart < Default( 0.5 ); Range( 0.0, 1.0 ); UiGroup( "Grazing Fade" ); >;
 	float g_flGrazingFadeEnd < Default( 0.1 ); Range( 0.0, 1.0 ); UiGroup( "Grazing Fade" ); >;
+
+	// Réglages Pilier 1 (Anti-Aliasing)
+	float g_flSpecAaVariance < Default( 0.25 ); Range( 0.0, 1.0 ); UiGroup( "Anti-Aliasing,70/10" ); >;
+	float g_flSpecAaThreshold < Default( 0.18 ); Range( 0.0, 0.5 ); UiGroup( "Anti-Aliasing,70/20" ); >;
+	float g_flHashedAlphaEnabled < Default( 1.0 ); Range( 0.0, 1.0 ); UiGroup( "Anti-Aliasing,70/30" ); >;
+	float g_flHashedAlphaScale < Default( 1.0 ); Range( 0.25, 4.0 ); UiGroup( "Anti-Aliasing,70/40" ); >;
+	float g_flMipBias < Default( 0.0 ); Range( -1.0, 0.5 ); UiGroup( "Anti-Aliasing,70/50" ); >;
 
 	float g_flSceneSurfaceWetness < Attribute( "ShuraSurfaceWetness" ); Default( 0.0 ); >;
 	float g_flFoliageWetnessOverride < Attribute( "ShuraFoliageWetnessOverride" ); Default( 0.0 ); >;
@@ -109,87 +124,204 @@ struct PixelInput
 	float g_flShadowUnshadowedDiffuse < Attribute( "ShuraShadowUnshadowedDiffuse" ); Default( 0.55 ); >;
 	float g_flGlobalSpecFillEnabled < Attribute( "ShuraGlobalSpecFillEnabled" ); Default( 0.0 ); >;
 
+	// --- Helpers Pilier 1 ---
+
+	// Filtrage spéculaire géométrique en espace projeté (Tokuyoshi & Kaplanyan, I3D 2019 / JCGT 2021)
+	// Opère en alpha^2 = r^4 (convention rugosité perceptuelle PBR/S&box)
+	float ApplyGeometricSpecularAA( float perceptualRoughness, float normalVariance )
+	{
+		float r = saturate( perceptualRoughness );
+		float alpha = r * r;
+		float alpha2 = alpha * alpha;
+		float kernelRoughness2 = min( 2.0 * g_flSpecAaVariance * normalVariance, g_flSpecAaThreshold );
+		float filteredAlpha2 = saturate( alpha2 + kernelRoughness2 );
+		return sqrt( sqrt( filteredAlpha2 ) );
+	}
+
+	// Hash entier 3D (PCG) : robuste aux grandes coordonnées monde en pouces de Source 2
+	float Hash3DInt( int3 p )
+	{
+		uint3 v = asuint( p ) * 1664525u + 1013904223u;
+		v.x += v.y * v.z;
+		v.y += v.z * v.x;
+		v.z += v.x * v.y;
+		v ^= v >> 16u;
+		v.x += v.y * v.z;
+		v.y += v.z * v.x;
+		v.z += v.x * v.y;
+		return float( v.x & 0x00FFFFFFu ) * ( 1.0 / 16777216.0 );
+	}
+
+	// Hashed Alpha Testing (Wyman & McGuire) ancré en espace monde statique
+	// Utilise dPosDx/dPosDy précalculés avant tout discard/clip
+	float ComputeHashedAlphaThreshold( float3 worldPos, float3 dPosDx, float3 dPosDy, float hashScale )
+	{
+		// Garde-fou >= 1e-3 pouces (~0.025 mm) pour éviter tout débordement int32 très près de la caméra
+		float maxDeriv = max( max( length( dPosDx ), length( dPosDy ) ), 1e-3 );
+		float pixScale = 1.0 / ( max( hashScale, 0.05 ) * maxDeriv );
+
+		float logScale = log2( pixScale );
+		float2 pixScales = float2( exp2( floor( logScale ) ), exp2( ceil( logScale ) ) );
+
+		float2 h = float2(
+			Hash3DInt( int3( floor( pixScales.x * worldPos ) ) ),
+			Hash3DInt( int3( floor( pixScales.y * worldPos ) ) )
+		);
+
+		float lerpFactor = frac( logScale );
+		float x = lerp( h.x, h.y, lerpFactor );
+
+		// Remapping CDF garantissant une distribution uniforme sur [0, 1]
+		float a = min( lerpFactor, 1.0 - lerpFactor );
+		float denom = max( 2.0 * a * ( 1.0 - a ), 1e-6 );
+		float3 cases = float3(
+			( x * x ) / denom,
+			( x - 0.5 * a ) / max( 1.0 - a, 1e-6 ),
+			1.0 - ( ( 1.0 - x ) * ( 1.0 - x ) ) / denom
+		);
+
+		float threshold = ( x < ( 1.0 - a ) ) ? ( ( x < a ) ? cases.x : cases.y ) : cases.z;
+		return clamp( threshold, 1e-5, 1.0 );
+	}
+
+	float InterleavedGradientNoise( float2 screenPos )
+	{
+		return frac( 52.9829189 * frac( dot( screenPos, float2( 0.06711056, 0.00583715 ) ) ) );
+	}
+
 	[shader( "pixel" )] float4 MainPs( PixelInput input ) : SV_Target0
 	{
 		float2 uv = input.vTextureCoords.xy;
-		float4 color = g_tColor.Sample( g_sFoliage, uv );
+
+		bool isOrtho = g_matViewToProjection[3].w != 0.0;
+		bool useMsaaA2C = g_nMSAASampleCount > 1;
+		bool useHashedAlpha = !useMsaaA2C && !isOrtho && ( g_flHashedAlphaEnabled > 0.5 );
+
+		// 1. Calcul de TOUTES les dérivées écran AVANT le premier discard / clip
+		float2 dUVdxRaw = ddx( uv );
+		float2 dUVdyRaw = ddy( uv );
+		float3 dPosDx = ddx( input.vPositionWithOffsetWs.xyz );
+		float3 dPosDy = ddy( input.vPositionWithOffsetWs.xyz );
+
+		float3 unitInputNormal = NormalizeSafe( input.vNormalWs.xyz );
+		float3 dGeomNdx = ddx( unitInputNormal );
+		float3 dGeomNdy = ddy( unitInputNormal );
+
+		// Biais LOD optionnel (recommandé à -0.35..-0.5 uniquement une fois la Voie A / TAA active)
+		float mipBiasScale = ( !useMsaaA2C && !isOrtho ) ? exp2( g_flMipBias ) : 1.0;
+		float2 dUVdx = dUVdxRaw * mipBiasScale;
+		float2 dUVdy = dUVdyRaw * mipBiasScale;
+
+		float4 color = g_tColor.SampleGrad( g_sFoliage, uv, dUVdx, dUVdy );
 
 		float2 colorTexSize = float2( TextureDimensions2DS( g_tColor, 0 ) );
-		float2 colorTexels = uv * colorTexSize;
-		float2 colorDx = ddx( colorTexels );
-		float2 colorDy = ddy( colorTexels );
+		float2 colorDx = dUVdx * colorTexSize;
+		float2 colorDy = dUVdy * colorTexSize;
 		float flColorMip = max( 0.0, 0.5 * log2( max( max( dot( colorDx, colorDx ), dot( colorDy, colorDy ) ), 1e-8 ) ) );
 
 		float viewDist = length( input.vPositionWithOffsetWs.xyz );
 		float horizDist = length( input.vPositionWithOffsetWs.xy );
-		bool isOrtho = g_matViewToProjection[3].w != 0.0;
+		float3 staticWorldPos = input.vPositionWithOffsetWs.xyz + g_vCameraPositionWs.xyz;
 
 		float opacity = color.a;
 
 		#if ( S_ALPHA_TEST )
 			float alphaRef = g_flAlphaTestReference;
 			float distT = saturate( ( viewDist - g_flAlphaDistanceStart ) / max( g_flAlphaDistanceEnd - g_flAlphaDistanceStart, 0.001 ) );
-			opacity *= alphaRef / max( lerp( alphaRef, 0.1, distT ), 0.001 );
+			opacity *= alphaRef / max( lerp( alphaRef, 0.1, distT * g_flAlphaDistanceFadeStrength ), 0.001 );
 		#else
 			float alphaRef = 0.5;
 		#endif
 
+		float clutterFade = 1.0;
 		if ( g_flClutterFadeEnd > g_flClutterFadeStart )
-		{
-			float fade = saturate( ( g_flClutterFadeEnd - horizDist ) / max( g_flClutterFadeEnd - g_flClutterFadeStart, 1.0 ) );
-			if ( g_nMSAASampleCount > 1 )
-			{
-				opacity *= fade;
-			}
-			else
-			{
-				float dither = frac( 52.9829189 * frac( dot( input.vPositionSs.xy, float2( 0.06711056, 0.00583715 ) ) ) );
-				if ( fade <= dither )
-					discard;
-			}
-		}
+			clutterFade = saturate( ( g_flClutterFadeEnd - horizDist ) / max( g_flClutterFadeEnd - g_flClutterFadeStart, 1.0 ) );
 
+		// Shadow fade dédié aux vues orthographiques (cascades d'ombres)
 		if ( isOrtho && g_flShadowFadeEnd > g_flShadowFadeStart )
 		{
 			float shadowFade = saturate( ( g_flShadowFadeEnd - horizDist ) / max( g_flShadowFadeEnd - g_flShadowFadeStart, 1.0 ) );
-			float dither = frac( 52.9829189 * frac( dot( input.vPositionSs.xy, float2( 0.06711056, 0.00583715 ) ) ) );
-			if ( shadowFade <= dither )
+			if ( shadowFade <= InterleavedGradientNoise( input.vPositionSs.xy ) )
 				discard;
 		}
 
-		float adjustedAlpha = opacity;
-		#if ( S_ALPHA_TEST )
-			float edgeStrength = g_flAntiAliasedEdgeStrength * saturate( 1.0 - flColorMip * 0.35 );
-			adjustedAlpha = AdjustOpacityForAlphaToCoverage( opacity, alphaRef, edgeStrength, uv, colorTexSize );
-			clip( min( opacity - 1.0 / 255.0, adjustedAlpha - 0.000001 ) );
+		float grazingCov = 1.0;
+		#if ( S_GRAZING_FADE )
+			float3 faceNormal = NormalizeSafe( cross( dPosDx, dPosDy ) );
+			float3 viewDirPre = NormalizeSafe( -input.vPositionWithOffsetWs.xyz );
+			grazingCov = saturate( ( abs( dot( faceNormal, viewDirPre ) ) - g_flGrazingFadeEnd ) / max( g_flGrazingFadeStart - g_flGrazingFadeEnd, 0.001 ) );
 		#endif
 
-		#if ( S_GRAZING_FADE )
-			float3 faceNormal = normalize( cross( ddx( input.vPositionWithOffsetWs.xyz ), ddy( input.vPositionWithOffsetWs.xyz ) ) );
-			float3 viewDirPre = normalize( -input.vPositionWithOffsetWs.xyz );
-			float grazingCov = saturate( ( abs( dot( faceNormal, viewDirPre ) ) - g_flGrazingFadeEnd ) / max( g_flGrazingFadeStart - g_flGrazingFadeEnd, 0.001 ) );
-			bool spread = ( S_ALPHA_TEST != 0 ) && g_nMSAASampleCount > 1;
-			if ( grazingCov < 1.0 )
-				clip( grazingCov - ( spread ? 1.0 / 255.0 : 0.5 ) );
-			if ( spread )
-				adjustedAlpha *= grazingCov;
-		#endif
+		float adjustedAlpha = 1.0;
+
+		if ( useMsaaA2C )
+		{
+			// Chemin MSAA > 1x : Alpha-to-Coverage matériel
+			opacity *= clutterFade;
+			adjustedAlpha = opacity;
+
+			#if ( S_ALPHA_TEST )
+				float edgeStrength = g_flAntiAliasedEdgeStrength * saturate( 1.0 - flColorMip * 0.35 );
+				adjustedAlpha = AdjustOpacityForAlphaToCoverage( opacity, alphaRef, edgeStrength, uv, colorTexSize );
+				clip( min( opacity - 1.0 / 255.0, adjustedAlpha - 0.000001 ) );
+			#endif
+
+			#if ( S_GRAZING_FADE )
+				if ( grazingCov < 1.0 )
+					clip( grazingCov - ( ( S_ALPHA_TEST != 0 ) ? ( 1.0 / 255.0 ) : 0.5 ) );
+				if ( S_ALPHA_TEST != 0 )
+					adjustedAlpha *= grazingCov;
+			#endif
+		}
+		else if ( useHashedAlpha )
+		{
+			// Chemin 1x MSAA (Voie A / TAA natif) : Hashed Alpha Testing en espace monde statique
+			// Unifie alpha-test + clutter fade + grazing fade sans gonflement opaque A2C
+			float combinedCov = clutterFade * grazingCov;
+			#if ( S_ALPHA_TEST )
+				float remappedAlpha = saturate( opacity / max( 2.0 * alphaRef, 1e-4 ) );
+				combinedCov *= remappedAlpha;
+			#endif
+
+			if ( combinedCov <= 1.0 / 255.0 )
+				discard;
+
+			if ( combinedCov < 0.999 )
+			{
+				float hashThreshold = ComputeHashedAlphaThreshold( staticWorldPos, dPosDx, dPosDy, g_flHashedAlphaScale );
+				clip( combinedCov - hashThreshold );
+			}
+			adjustedAlpha = 1.0;
+		}
+		else
+		{
+			// Chemin 1x MSAA sans Hashed Alpha (shadow maps ortho ou test A/B désactivé) :
+			// Clip propre sur alphaRef (corrige le gonflement des bords que provoquait A2C en 1x)
+			if ( clutterFade < 1.0 && clutterFade <= InterleavedGradientNoise( input.vPositionSs.xy ) )
+				discard;
+
+			#if ( S_ALPHA_TEST )
+				clip( opacity - alphaRef );
+			#endif
+
+			#if ( S_GRAZING_FADE )
+				if ( grazingCov < 1.0 )
+					clip( grazingCov - 0.5 );
+			#endif
+
+			adjustedAlpha = 1.0;
+		}
 
 		#if ( S_MODE_DEPTH )
 			return float4( 0.0, 0.0, 0.0, adjustedAlpha );
 		#endif
 
-		float4 normalSample = g_tNormal.Sample( g_sFoliage, uv );
-		float4 rmaSample = g_tRma.Sample( g_sFoliage, uv );
+		// Lectures post-clip avec dérivées précalculées (zéro artefact de quad sur bords découpés)
+		float4 normalSample = g_tNormal.SampleGrad( g_sFoliage, uv, dUVdx, dUVdy );
+		float4 rmaSample = g_tRma.SampleGrad( g_sFoliage, uv, dUVdx, dUVdy );
 
 		Material m = Material::Init( input.vPositionWithOffsetWs.xyz, input.vPositionSs );
-		float3 vGeomNormal = input.vNormalWs.xyz;
-		#if ( S_RENDER_BACKFACES )
-			vGeomNormal *= ( input.face ? 1.0 : -1.0 );
-		#else
-			vGeomNormal *= ( input.face ? 1.0 : -1.0 );
-		#endif
-		m.GeometricNormal = NormalizeSafe( vGeomNormal );
+		m.GeometricNormal = unitInputNormal * ( input.face ? 1.0 : -1.0 );
 		m.WorldTangentU = input.vTangentUWs;
 		m.WorldTangentV = input.vTangentVWs;
 		m.LightmapUV = input.vLightmapUV;
@@ -201,16 +333,27 @@ struct PixelInput
 		m.AmbientOcclusion = rmaSample.b;
 		m.TintMask = normalSample.a;
 
-		// Keep primary roughness >= 0.51 so SSR tile classification skips foliage while two-lobe specular preserves wet highlights.
+		// Conserve primary roughness >= 0.51 pour que la classification SSR ignore le feuillage
 		float baseRoughness = max( rmaSample.r, max( g_flMinRoughness, 0.51 ) );
 		m.Roughness = baseRoughness;
 
-		float3 normalTs = DecodeNormal( normalSample.xyz );
+		float3 rawNormalTs = DecodeNormal( normalSample.xyz );
 		float normalMipFade = saturate( flColorMip * 0.30 );
-		normalTs = normalize( lerp( normalTs, float3( 0.0, 0.0, 1.0 ), normalMipFade ) );
-		m.Normal = TransformNormal( normalTs, m.GeometricNormal, m.WorldTangentU, m.WorldTangentV );
-		m.Normal = normalize( lerp( m.Normal, float3( 0.0, 0.0, 1.0 ), g_flGrassNormalUp ) );
+		float3 normalTs = normalize( lerp( rawNormalTs, float3( 0.0, 0.0, 1.0 ), normalMipFade ) );
 
+		// Normale espace monde évaluée AVANT la discontinuité UV de g_flNormalVariation
+		float3 smoothWorldNormal = TransformNormal( normalTs, m.GeometricNormal, m.WorldTangentU, m.WorldTangentV );
+		smoothWorldNormal = normalize( lerp( smoothWorldNormal, float3( 0.0, 0.0, 1.0 ), g_flGrassNormalUp ) );
+
+		// Variance géométrique (pré-clip) + variance shading (normal map) + compensation d'aplatissement mip
+		float geomNormalVar = dot( dGeomNdx, dGeomNdx ) + dot( dGeomNdy, dGeomNdy );
+		float3 dNdx = ddx( smoothWorldNormal );
+		float3 dNdy = ddy( smoothWorldNormal );
+		float shadingNormalVar = dot( dNdx, dNdx ) + dot( dNdy, dNdy );
+		float mipFlattenVar = normalMipFade * dot( rawNormalTs.xy, rawNormalTs.xy ) * 0.5;
+		float totalNormalVariance = max( geomNormalVar, shadingNormalVar ) + mipFlattenVar;
+
+		m.Normal = smoothWorldNormal;
 		if ( g_flNormalVariation > 0.0 )
 		{
 			float2 cell = floor( uv * 2.0 );
@@ -226,7 +369,8 @@ struct PixelInput
 		float wetness = saturate( g_flSceneSurfaceWetness * wetResponse );
 
 		float twoLobeRatio = 0.0;
-		float secondLobeRoughness = 1.0;
+		float rawSecondLobeR = baseRoughness;
+		float effectiveVariance = totalNormalVariance;
 
 		if ( wetness > 0.0 )
 		{
@@ -235,10 +379,13 @@ struct PixelInput
 			float waterFilm = smoothstep( 0.20, 0.68, wetness );
 			m.Normal = normalize( lerp( m.Normal, baseNormal, wetness * wetNormalSmooth ) );
 
+			// Le film d'eau atténue le micro-relief de la normal map mais conserve la courbure géométrique
+			effectiveVariance = lerp( totalNormalVariance, geomNormalVar, wetness * wetNormalSmooth );
+
 			if ( targetWetRoughness < 0.51 )
 			{
 				twoLobeRatio = waterFilm * 0.55;
-				secondLobeRoughness = saturate( targetWetRoughness / baseRoughness );
+				rawSecondLobeR = targetWetRoughness;
 			}
 			else
 			{
@@ -246,16 +393,13 @@ struct PixelInput
 			}
 		}
 
-		float3 dndu = ddx( m.Normal );
-		float3 dndv = ddy( m.Normal );
-		float normalVariance = saturate( max( dot( dndu, dndu ), dot( dndv, dndv ) ) * 0.5 );
-		float specAaRoughness = sqrt( saturate( m.Roughness * m.Roughness + normalVariance * 0.35 ) );
-		m.Roughness = max( m.Roughness, specAaRoughness );
+		// Filtrage Tokuyoshi-Kaplanyan indépendant sur chaque lobe, puis calcul du ratio
+		m.Roughness = max( m.Roughness, ApplyGeometricSpecularAA( m.Roughness, effectiveVariance ) );
+		float secondLobeRoughness = 1.0;
 		if ( twoLobeRatio > 0.001 )
 		{
-			float lobeR = m.Roughness * secondLobeRoughness;
-			float lobeAaR = sqrt( saturate( lobeR * lobeR + normalVariance * 0.35 ) );
-			secondLobeRoughness = saturate( lobeAaR / max( m.Roughness, 0.001 ) );
+			float filteredSecondLobeR = ApplyGeometricSpecularAA( rawSecondLobeR, effectiveVariance );
+			secondLobeRoughness = saturate( filteredSecondLobeR / max( m.Roughness, 0.001 ) );
 		}
 
 		float diffuseScale = 1.0;
@@ -273,7 +417,7 @@ struct PixelInput
 				enableSpecular = false;
 		}
 
-		float3 viewDir = normalize( -input.vPositionWithOffsetWs.xyz );
+		float3 viewDir = NormalizeSafe( -input.vPositionWithOffsetWs.xyz );
 		if ( g_flRimStrength > 0.0 && viewDist < g_flDetailFadeDistance * 10.0 )
 			m.Emission += m.Albedo * pow( 1.0 - saturate( dot( m.Normal, viewDir ) ), g_flRimPower ) * g_flRimStrength;
 
@@ -314,7 +458,7 @@ struct PixelInput
 					transResult += m.Albedo * sunColor * max( wrapped - saturate( ndl ), 0.0 ) * g_flWrapStrength * boost;
 				}
 				{
-					float3 tint = g_tTransmissiveColor.Sample( g_sFoliage, uv ).rgb;
+					float3 tint = g_tTransmissiveColor.SampleGrad( g_sFoliage, uv, dUVdx, dUVdy ).rgb;
 					float3 scatter = normalize( sunDir + m.Normal * 0.2 );
 					float backlit = pow( saturate( dot( viewDir, -scatter ) ), 3.0 );
 					transResult += m.Albedo * tint * sunColor * ( backlit + 0.1 ) * g_flTransmissionScale * boost;
@@ -326,8 +470,8 @@ struct PixelInput
 
 			if ( g_flGlobalSpecFillEnabled > 0.5 && enableSpecular && specularScale > 0.01 )
 			{
-				float3 fillDir = normalize( float3( 3300.0, 600.0, 4500.0 ) - m.WorldPosition );
-				float3 halfVec = normalize( fillDir + viewDir );
+				float3 fillDir = NormalizeSafe( float3( 3300.0, 600.0, 4500.0 ) - m.WorldPosition );
+				float3 halfVec = NormalizeSafe( fillDir + viewDir );
 				float ndh = saturate( dot( m.Normal, halfVec ) );
 				float ndlFill = saturate( dot( m.Normal, fillDir ) );
 				float rough = saturate( m.Roughness * ( twoLobeRatio > 0.01 ? secondLobeRoughness : 1.0 ) );

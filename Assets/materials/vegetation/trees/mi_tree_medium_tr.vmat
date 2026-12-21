@@ -2,7 +2,7 @@
 {
 	"shader"		"shaders/wet_bark.shader"
 	"TextureColor"		"textures/materials/vegetation/trees/recovered/mi_tree_medium_tr/color.png"
-	"TextureNormal"		"textures/Trees/t_tree_banyan_01_tr_n.png"
+	"TextureNormal"		"textures/Trees/t_tree_banyan_01_tr_n_1024.png"
 	"TextureRoughness"		"textures/materials/vegetation/trees/recovered/mi_tree_medium_tr/rough.png"
 	"TextureAmbientOcclusion"		"textures/materials/vegetation/trees/recovered/mi_tree_medium_tr/ao.png"
 	"g_flWetRoughness" "0.300"

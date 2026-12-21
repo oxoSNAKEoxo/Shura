@@ -2,7 +2,7 @@
 {
 	"shader"		"shaders/wet_bark.shader"
 	"TextureColor"		"textures/materials/vegetation/plants/recovered/mi_rafflesia_01/color.png"
-	"TextureNormal"		"textures/Trees/T_Rafflesia_n.png"
+	"TextureNormal"		"textures/Trees/T_Rafflesia_n_1024.png"
 	"TextureRoughness"		"textures/materials/vegetation/plants/recovered/mi_rafflesia_01/rough.png"
 	"TextureAmbientOcclusion"		"textures/materials/vegetation/plants/recovered/mi_rafflesia_01/ao.png"
 	"g_flWetRoughness" "0.200"
