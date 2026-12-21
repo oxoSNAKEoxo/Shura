@@ -58,9 +58,8 @@ struct PixelInput
 
 	// .xy = ViewportSize, .zw = JitterDeltaPx
 	float4 g_vViewportAndJitter < Attribute( "ViewportAndJitter" ); Default4( 1920.0, 1080.0, 0.0, 0.0 ); >;
-	float2 g_vCurrentJitterPx < Attribute( "CurrentJitterPx" ); Default2( 0.0, 0.0 ); >;
 	float  g_flBlendAlpha       < Attribute( "BlendAlpha" ); Default( 0.08 ); >;
-	float  g_flMovingBlendAlpha < Attribute( "MovingBlendAlpha" ); Default( 0.22 ); >;
+	float  g_flMovingBlendAlpha < Attribute( "MovingBlendAlpha" ); Default( 0.25 ); >;
 	float  g_flForegroundDilation < Attribute( "ForegroundDilation" ); Default( 1.0 ); >;
 	float  g_flAccumulateSky    < Attribute( "AccumulateSky" ); Default( 1.0 ); >;
 	float  g_flVarianceGamma    < Attribute( "VarianceGamma" ); Default( 1.40 ); >;
@@ -204,9 +203,9 @@ struct PixelInput
 		return g_flAccumulateSky < 0.5 || g_tHistoryTexture.Load( int3( int2( pixel ), 0 ) ).a < 0.5;
 	}
 
-	float2 SceneVelocity( float2 rasterCenter, float2 previousRasterPixel, float2 jitterDeltaPx )
+	float2 SceneVelocity( float2 pixelCenter, float2 previousRasterPixel, float2 jitterDeltaPx )
 	{
-		float2 velocity = rasterCenter - previousRasterPixel - jitterDeltaPx;
+		float2 velocity = pixelCenter - previousRasterPixel - jitterDeltaPx;
 		// Ignore stationary subpixel residue from GPU viewport conversion.
 		return all( abs( velocity ) <= ( 1.0 / 32.0 ) ) ? float2( 0.0, 0.0 ) : velocity;
 	}
@@ -214,10 +213,10 @@ struct PixelInput
 	float CurrentFrameWeight( float3 current, float3 history, float speed )
 	{
 		// Cap the actual HDR blend, including older scenes with a 0.45 setting.
-		const float maxCurrent = 0.25;
+		const float maxCurrent = 0.30;
 		float baseAlpha = clamp( g_flBlendAlpha, 0.0, maxCurrent );
 		float motionAlpha = clamp( g_flMovingBlendAlpha, baseAlpha, maxCurrent );
-		float response = smoothstep( 1.0, 20.0, speed );
+		float response = smoothstep( 0.5, 6.0, speed );
 		float currentAlpha = lerp( baseAlpha, motionAlpha, response );
 
 		float wCurrent = currentAlpha / ( 1.0 + Luma( current ) );
@@ -239,7 +238,6 @@ struct PixelInput
 
 		float2 invSize = 1.0 / viewportSize;
 		float2 pixelCenter = float2( pixelCoord ) + 0.5;
-		float2 rasterCenter = pixelCenter + g_vCurrentJitterPx;
 		float centerDepth = Depth::GetNormalized( pixelCenter );
 		bool sky = g_tDepthChain.Load( int3( pixelCoord, 0 ) ).r <= 0.0;
 		float3 currentRGB = max( g_tColorBuffer.Load( int3( pixelCoord, 0 ) ).rgb, 0.0 );
@@ -302,19 +300,19 @@ struct PixelInput
 		bool invalidProjection = false;
 		if ( sky )
 		{
-			float4 previous = ReprojectSky( rasterCenter, invSize );
+			float4 previous = ReprojectSky( pixelCenter, invSize );
 			invalidProjection = !all( isfinite( previous ) ) || previous.w <= 1e-6;
 			previousRasterPixel = previous.xy / max( previous.w, 1e-6 );
 		}
 		else
 		{
-			previousRasterPixel = Motion::Get( rasterCenter ).xy;
+			previousRasterPixel = Motion::Get( pixelCenter ).xy;
 		}
 
-		float2 sceneVelocityPx = SceneVelocity( rasterCenter, previousRasterPixel, jitterDeltaPx );
+		float2 sceneVelocityPx = SceneVelocity( pixelCenter, previousRasterPixel, jitterDeltaPx );
 		float2 localHistoryPixel = pixelCenter - sceneVelocityPx;
 		if ( debugMode == 1 )
-			return float4( !invalidProjection && all( isfinite( sceneVelocityPx ) ) ? saturate( abs( sceneVelocityPx ) / 8.0 ) : float2( 1.0, 1.0 ), 0.0, 1.0 );
+			return float4( !invalidProjection && all( isfinite( sceneVelocityPx ) ) ? saturate( abs( sceneVelocityPx ) * 16.0 ) : float2( 1.0, 1.0 ), 0.0, 1.0 );
 
 		bool canReadHistory = g_flBlendAlpha < 0.999 && !invalidProjection
 			&& IsInsideHistory( localHistoryPixel, viewportSize );
@@ -333,7 +331,7 @@ struct PixelInput
 					float dilation = g_flForegroundDilation * edge * similarLayer;
 					if ( dilation > 0.0 )
 					{
-						float2 closestPos = float2( closestCoord ) + 0.5 + g_vCurrentJitterPx;
+						float2 closestPos = float2( closestCoord ) + 0.5;
 						float2 dilatedVelocity = SceneVelocity( closestPos, Motion::Get( closestPos ).xy, jitterDeltaPx );
 						float2 dilatedPixel = pixelCenter - dilatedVelocity;
 						float2 candidate = lerp( localHistoryPixel, dilatedPixel, dilation );

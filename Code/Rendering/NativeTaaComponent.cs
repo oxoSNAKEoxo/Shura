@@ -23,9 +23,13 @@ public sealed class NativeTaaComponent : Component
 	[Property, Group( "TAA Quality" ), Range( 0.02f, 0.25f )]
 	public float BlendAlpha { get; set; } = 0.08f;
 
-	[Property, Group( "TAA Quality" ), Range( 0.0f, 0.25f )]
+	[Property, Group( "TAA Quality" ), Range( 0.0f, 0.30f )]
 	[Description( "Current-frame weight targeted at high speed. Zero disables velocity weighting." )]
-	public float MovingBlendAlpha { get; set; } = 0.22f;
+	public float MovingBlendAlpha { get; set; } = 0.25f;
+
+	[Property, Group( "TAA Quality" ), Range( 0.0f, 0.5f )]
+	[Description( "Sharpening applied after the temporal history is saved. Zero disables it." )]
+	public float CasStrength { get; set; } = 0.35f;
 
 	[Property, Group( "TAA Quality" ), Range( 0.0f, 1.0f )]
 	[Description( "Allows similar-depth neighbours to help reproject foreground silhouettes." )]
@@ -64,6 +68,7 @@ public sealed class NativeTaaComponent : Component
 	private CameraComponent _camera;
 	private CommandList _cmd;
 	private Material _resolveMaterial;
+	private Material _casMaterial;
 	private ComputeShader _copyHistoryCompute;
 	private Matrix? _originalProjection;
 	private bool _originalDisableAntiAliasing;
@@ -137,8 +142,7 @@ public sealed class NativeTaaComponent : Component
 		var jitter = UseR2Sequence ? ComputeR2( _frameIndex ) : Halton16[_frameIndex % Halton16.Length];
 		var currentJitterPx = useJitter && !rawJitterView ? jitter : Vector2.Zero;
 		var projectionJitterPx = rawJitterView ? jitter * 8.0f : currentJitterPx;
-		// In the resolve, CurrentJitterPx identifies the phase used by this
-		// projection. The delta is recorded before advancing to the next phase.
+		// Record the difference between the two raster phases before advancing.
 		var jitterDeltaPx = resetHistory ? Vector2.Zero : currentJitterPx - _previousJitterPx;
 		_camera.CustomProjectionMatrix = rawJitterView || useJitter
 			? BuildJitteredProjection( projection, size, projectionJitterPx )
@@ -150,7 +154,6 @@ public sealed class NativeTaaComponent : Component
 			_cmd.Attributes.GrabFrameTexture( "ColorBuffer" );
 			_cmd.Attributes.Set( "HistoryTexture", _history );
 			_cmd.Attributes.Set( "ViewportAndJitter", new Vector4( size.x, size.y, jitterDeltaPx.x, jitterDeltaPx.y ) );
-			_cmd.Attributes.Set( "CurrentJitterPx", currentJitterPx );
 			_cmd.Attributes.Set( "BlendAlpha", resetHistory || rawJitterView ? 1.0f : BlendAlpha );
 			_cmd.Attributes.Set( "MovingBlendAlpha", MovingBlendAlpha );
 			_cmd.Attributes.Set( "ForegroundDilation", ForegroundDilation );
@@ -170,6 +173,13 @@ public sealed class NativeTaaComponent : Component
 				_cmd.Attributes.Set( "ViewportSize", new Vector2( size.x, size.y ) );
 				_cmd.Attributes.Set( "CopyResolvedColor", saveResolvedColor ? 1.0f : 0.0f );
 				_cmd.DispatchCompute( _copyHistoryCompute, size.x, size.y, 1 );
+			}
+
+			if ( saveResolvedColor && CasStrength > 0.0f )
+			{
+				_casMaterial ??= Material.FromShader( "shaders/taa_cas.shader" );
+				_cmd.Attributes.Set( "CasStrength", Math.Clamp( CasStrength, 0.0f, 0.5f ) );
+				_cmd.Blit( _casMaterial );
 			}
 		}
 
