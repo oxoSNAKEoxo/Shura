@@ -26,6 +26,10 @@ public sealed class NativeTaaComponent : Component
 	[Property, Group( "TAA Quality" ), Range( 0.0f, 1.0f )]
 	public float MovingBlendAlpha { get; set; } = 0.45f;
 
+	[Property, Group( "TAA Quality" ), Range( 0.0f, 1.0f )]
+	[Description( "Allows similar-depth neighbours to help reproject foreground silhouettes." )]
+	public float ForegroundDilation { get; set; } = 1.0f;
+
 	[Property, Group( "TAA Quality" )]
 	public bool AccumulateSky { get; set; } = true;
 
@@ -60,7 +64,7 @@ public sealed class NativeTaaComponent : Component
 	private Vector3 _lastCameraPos;
 	private Rotation _lastCameraRotation;
 	private Matrix _lastProjection;
-	private (TaaDebugView Mode, bool UseR2, float MovingBlend, bool Sky) _lastSettings;
+	private (TaaDebugView Mode, bool UseR2, float MovingBlend, float Dilation, bool Sky) _lastSettings;
 	private bool _resetHistory = true;
 
 	protected override void OnEnabled()
@@ -106,7 +110,7 @@ public sealed class NativeTaaComponent : Component
 		var projection = _originalProjection ?? _camera.ProjectionMatrix;
 		var cameraPos = _camera.WorldPosition;
 		var cameraRotation = _camera.WorldRotation;
-		var settings = (DebugMode, UseR2Sequence, MovingBlendAlpha, AccumulateSky);
+		var settings = (DebugMode, UseR2Sequence, MovingBlendAlpha, ForegroundDilation, AccumulateSky);
 		bool resetHistory = _resetHistory
 			|| cameraPos.Distance( _lastCameraPos ) > TeleportResetDistance
 			|| cameraRotation.Distance( _lastCameraRotation ) > CameraCutAngle
@@ -132,6 +136,7 @@ public sealed class NativeTaaComponent : Component
 			_cmd.Attributes.Set( "ViewportAndJitter", new Vector4( size.x, size.y, 0.0f, 0.0f ) );
 			_cmd.Attributes.Set( "BlendAlpha", resetHistory || rawJitterView ? 1.0f : BlendAlpha );
 			_cmd.Attributes.Set( "MovingBlendAlpha", MovingBlendAlpha );
+			_cmd.Attributes.Set( "ForegroundDilation", ForegroundDilation );
 			_cmd.Attributes.Set( "AccumulateSky", AccumulateSky ? 1.0f : 0.0f );
 			_cmd.Attributes.Set( "VarianceGamma", VarianceGamma );
 			_cmd.Attributes.Set( "DebugMode", (float)DebugMode );

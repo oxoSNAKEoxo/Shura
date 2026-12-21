@@ -5,7 +5,8 @@
 // History uses Catmull-Rom with five taps. Alpha marks background depth so sky
 // samples can fall back to a masked filter at mixed silhouettes.
 // Sky reprojects a ray with w=0. Geometry uses the engine's object motion.
-// The motion response leaves the stationary HDR weighting in place.
+// The local motion drives validity and blending. Depth-dilated motion only
+// assists foreground reprojection near silhouettes.
 #include "sbox/pass.slangh"
 
 Mode( Forward );
@@ -57,6 +58,7 @@ struct PixelInput
 	float4 g_vViewportAndJitter < Attribute( "ViewportAndJitter" ); Default4( 1920.0, 1080.0, 0.0, 0.0 ); >;
 	float  g_flBlendAlpha       < Attribute( "BlendAlpha" ); Default( 0.08 ); >;
 	float  g_flMovingBlendAlpha < Attribute( "MovingBlendAlpha" ); Default( 0.45 ); >;
+	float  g_flForegroundDilation < Attribute( "ForegroundDilation" ); Default( 1.0 ); >;
 	float  g_flAccumulateSky    < Attribute( "AccumulateSky" ); Default( 1.0 ); >;
 	float  g_flVarianceGamma    < Attribute( "VarianceGamma" ); Default( 1.15 ); >;
 	float  g_flDebugMode        < Attribute( "DebugMode" ); Default( 0.0 ); >;
@@ -167,6 +169,36 @@ struct PixelInput
 		return sum;
 	}
 
+	bool IsInsideHistory( float2 pixel, float2 size )
+	{
+		return all( isfinite( pixel ) ) && all( pixel >= 0.5 ) && all( pixel <= size - 0.5 );
+	}
+
+	bool IsGeometryHistory( float2 pixel )
+	{
+		return g_flAccumulateSky < 0.5 || g_tHistoryTexture.Load( int3( int2( pixel ), 0 ) ).a < 0.5;
+	}
+
+	float CurrentFrameWeight( float3 current, float3 history, float speed )
+	{
+		float motionBlend = max( g_flBlendAlpha, g_flMovingBlendAlpha );
+		float moderateBlend = min( motionBlend, max( g_flBlendAlpha, 0.20 ) );
+		float moderateResponse = smoothstep( 1.0, 6.0, speed );
+		float fastResponse = smoothstep( 6.0, 20.0, speed );
+		float currentAlpha = lerp( lerp( g_flBlendAlpha, moderateBlend, moderateResponse ), motionBlend, fastResponse );
+
+		float wCurrent = currentAlpha / ( 1.0 + Luma( current ) );
+		float wHistory = ( 1.0 - currentAlpha ) / ( 1.0 + Luma( history ) );
+		float hdrAlpha = wCurrent / max( wCurrent + wHistory, 1e-6 );
+		if ( motionBlend <= g_flBlendAlpha )
+			return hdrAlpha;
+
+		// At moderate speed, retain at least 75% of valid history with the
+		// default settings. Release that floor smoothly for fast pans.
+		float maxCurrent = lerp( max( currentAlpha, 0.25 ), 1.0, fastResponse );
+		return lerp( hdrAlpha, clamp( hdrAlpha, currentAlpha, maxCurrent ), moderateResponse );
+	}
+
 	[shader( "pixel" )] float4 MainPs( PixelInput input ) : SV_Target0
 	{
 		float2 viewportSize  = max( g_vViewportAndJitter.xy, float2( 1.0, 1.0 ) );
@@ -200,6 +232,7 @@ struct PixelInput
 		float3 m2 = 0.0;
 		float sampleCount = 0.0;
 		float  closestDepth = centerDepth;
+		float  farthestDepth = centerDepth;
 		int2   closestCoord = pixelCoord;
 
 		[unroll]
@@ -221,6 +254,7 @@ struct PixelInput
 					continue;
 
 				float d = ( x == 0 && y == 0 ) ? centerDepth : Depth::GetNormalized( float2( sc ) + 0.5 );
+				farthestDepth = min( farthestDepth, d );
 				if ( d > closestDepth )
 				{
 					closestDepth = d;
@@ -229,36 +263,47 @@ struct PixelInput
 			}
 		}
 
-		// Use the nearest surface's displacement to reproject the centre sample.
-		float2 closestPos   = float2( closestCoord ) + 0.5;
-		float2 velocityPx;
+		float2 localHistoryPixel;
 		bool invalidProjection = false;
 		if ( sky )
 		{
 			float4 previous = ReprojectSky( pixelCenter, invSize );
 			invalidProjection = !all( isfinite( previous ) ) || previous.w <= 1e-6;
-			velocityPx = pixelCenter - previous.xy / max( previous.w, 1e-6 );
+			localHistoryPixel = previous.xy / max( previous.w, 1e-6 );
 		}
 		else
 		{
-			velocityPx = closestPos - Motion::Get( closestPos ).xy;
+			localHistoryPixel = Motion::Get( pixelCenter ).xy;
 		}
-		float2 historyPixel = pixelCenter - velocityPx;
-		bool outsideHistory = invalidProjection || !all( isfinite( historyPixel ) )
-			|| any( historyPixel < 0.5 ) || any( historyPixel > viewportSize - 0.5 );
 
-		float2 sceneVelocityPx = velocityPx - jitterDeltaPx;
+		float2 sceneVelocityPx = pixelCenter - localHistoryPixel - jitterDeltaPx;
 		if ( debugMode == 1 )
 			return float4( !invalidProjection && all( isfinite( sceneVelocityPx ) ) ? saturate( abs( sceneVelocityPx ) / 8.0 ) : float2( 1.0, 1.0 ), 0.0, 1.0 );
 
-		bool canReadHistory = g_flBlendAlpha < 0.999 && !outsideHistory;
+		bool canReadHistory = g_flBlendAlpha < 0.999 && !invalidProjection
+			&& IsInsideHistory( localHistoryPixel, viewportSize );
+		float2 historyPixel = localHistoryPixel;
 		float3 historyRGB = 0.0;
 		if ( canReadHistory )
 		{
 			if ( !sky )
 			{
-				int2 previousPixel = int2( historyPixel );
-				canReadHistory = g_flAccumulateSky < 0.5 || g_tHistoryTexture.Load( int3( previousPixel, 0 ) ).a < 0.5;
+				canReadHistory = IsGeometryHistory( localHistoryPixel );
+				if ( canReadHistory && any( closestCoord != pixelCoord ) )
+				{
+					float invFrontDepth = rcp( max( closestDepth, 1e-5 ) );
+					float edge = smoothstep( 0.025, 0.12, ( closestDepth - farthestDepth ) * invFrontDepth );
+					float similarLayer = 1.0 - smoothstep( 0.015, 0.08, ( closestDepth - centerDepth ) * invFrontDepth );
+					float dilation = g_flForegroundDilation * edge * similarLayer;
+					if ( dilation > 0.0 )
+					{
+						float2 closestPos = float2( closestCoord ) + 0.5;
+						float2 dilatedPixel = pixelCenter + ( Motion::Get( closestPos ).xy - closestPos );
+						float2 candidate = lerp( localHistoryPixel, dilatedPixel, dilation );
+						if ( IsInsideHistory( candidate, viewportSize ) && IsGeometryHistory( candidate ) )
+							historyPixel = candidate;
+					}
+				}
 			}
 
 			if ( canReadHistory )
@@ -301,14 +346,7 @@ struct PixelInput
 			return float4( clipAmt, 1.0 - clipAmt, 0.0, 1.0 );
 		}
 
-		float movingResponse = sky ? 0.0 : smoothstep( 1.0, 12.0, length( sceneVelocityPx ) );
-		float currentAlpha = lerp( g_flBlendAlpha, max( g_flBlendAlpha, g_flMovingBlendAlpha ), movingResponse );
-		float wCurrent = currentAlpha / ( 1.0 + Luma( currentRGB ) );
-		float wHistory = ( 1.0 - currentAlpha ) / ( 1.0 + Luma( clippedRGB ) );
-		float effectiveAlpha = wCurrent / max( wCurrent + wHistory, 1e-6 );
-		// Limit how much HDR weighting can suppress a newly visible moving sample.
-		if ( g_flMovingBlendAlpha > g_flBlendAlpha )
-			effectiveAlpha = max( effectiveAlpha, movingResponse * g_flMovingBlendAlpha );
+		float effectiveAlpha = CurrentFrameWeight( currentRGB, clippedRGB, sky ? 0.0 : length( sceneVelocityPx ) );
 		float3 resolvedRGB = lerp( clippedRGB, currentRGB, effectiveAlpha );
 
 		return float4( resolvedRGB, 1.0 );
