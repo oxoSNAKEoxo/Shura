@@ -29,9 +29,6 @@ public sealed class NativeTaaComponent : Component
 	[Property, Group( "TAA Quality" )]
 	public bool AccumulateSky { get; set; } = true;
 
-	[Property, Group( "TAA Quality" )]
-	public bool ValidateHistoryDepth { get; set; } = true;
-
 	[Property, Group( "TAA Quality" ), Range( 0.75f, 1.50f )]
 	public float VarianceGamma { get; set; } = 1.15f;
 
@@ -63,7 +60,7 @@ public sealed class NativeTaaComponent : Component
 	private Vector3 _lastCameraPos;
 	private Rotation _lastCameraRotation;
 	private Matrix _lastProjection;
-	private (TaaDebugView Mode, bool UseR2, float MovingBlend, bool Sky, bool Depth) _lastSettings;
+	private (TaaDebugView Mode, bool UseR2, float MovingBlend, bool Sky) _lastSettings;
 	private bool _resetHistory = true;
 
 	protected override void OnEnabled()
@@ -109,7 +106,7 @@ public sealed class NativeTaaComponent : Component
 		var projection = _originalProjection ?? _camera.ProjectionMatrix;
 		var cameraPos = _camera.WorldPosition;
 		var cameraRotation = _camera.WorldRotation;
-		var settings = (DebugMode, UseR2Sequence, MovingBlendAlpha, AccumulateSky, ValidateHistoryDepth);
+		var settings = (DebugMode, UseR2Sequence, MovingBlendAlpha, AccumulateSky);
 		bool resetHistory = _resetHistory
 			|| cameraPos.Distance( _lastCameraPos ) > TeleportResetDistance
 			|| cameraRotation.Distance( _lastCameraRotation ) > CameraCutAngle
@@ -136,7 +133,6 @@ public sealed class NativeTaaComponent : Component
 			_cmd.Attributes.Set( "BlendAlpha", resetHistory || rawJitterView ? 1.0f : BlendAlpha );
 			_cmd.Attributes.Set( "MovingBlendAlpha", MovingBlendAlpha );
 			_cmd.Attributes.Set( "AccumulateSky", AccumulateSky ? 1.0f : 0.0f );
-			_cmd.Attributes.Set( "ValidateHistoryDepth", ValidateHistoryDepth ? 1.0f : 0.0f );
 			_cmd.Attributes.Set( "VarianceGamma", VarianceGamma );
 			_cmd.Attributes.Set( "DebugMode", (float)DebugMode );
 			_cmd.Blit( _resolveMaterial );
