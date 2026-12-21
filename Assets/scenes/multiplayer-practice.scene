@@ -46,6 +46,14 @@
           "Viewport": "0,0,1,1",
           "ZFar": 30000,
           "ZNear": 10
+        },
+        {
+          "__type": "NativeTaaComponent",
+          "__guid": "bc15d2f3-56b5-48a5-b79e-eeb75ced988f",
+          "__enabled": false,
+          "Flags": 0,
+          "AccumulateSky": false,
+          "MovingBlendAlpha": 0.22
         }
       ],
       "Children": []
@@ -188,6 +196,13 @@
           "OnComponentFixedUpdate": null,
           "OnComponentStart": null,
           "OnComponentUpdate": null
+        },
+        {
+          "__type": "Shura.GraphicsSettingsHud",
+          "__guid": "922c2607-5f2d-4036-9926-879fe8531e89",
+          "__enabled": true,
+          "Flags": 0,
+          "ShowShortcut": true
         }
       ],
       "Children": []

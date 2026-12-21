@@ -1,0 +1,112 @@
+@import "ShuraTheme.scss";
+
+GraphicsSettingsHud {
+	position: absolute;
+	inset: 0;
+	z-index: 100;
+	pointer-events: none;
+	font-family: $font-body;
+	color: $ivory;
+
+	.settings-shortcut {
+		position: absolute;
+		top: 24px;
+		right: 28px;
+		padding: 7px 12px;
+		border: 1px solid $ink-border;
+		background-color: $ink-wash;
+		color: $parchment;
+		font-size: 15px;
+	}
+
+	.settings-backdrop {
+		position: absolute;
+		inset: 0;
+		padding: 24px;
+		align-items: center;
+		justify-content: center;
+		background-color: rgba(8, 7, 6, 0.78);
+		pointer-events: all;
+	}
+
+	.settings-card {
+		width: 660px;
+		max-width: 100%;
+		flex-direction: column;
+		gap: 22px;
+		padding: 32px;
+		border: 1px solid $ink-border-strong;
+		border-top: 3px solid $vermilion;
+		background-color: $ink-charcoal;
+	}
+
+	h1 {
+		margin: 0;
+		font-family: $font-display;
+		font-size: 33px;
+		font-weight: 700;
+	}
+
+	.recommendation {
+		flex-direction: column;
+		gap: 10px;
+		color: $parchment;
+		font-size: 18px;
+	}
+
+	p {
+		margin: 0;
+	}
+
+	button {
+		pointer-events: all;
+		cursor: pointer;
+		font-size: 18px;
+		font-weight: 600;
+	}
+
+	.setting-row {
+		padding: 13px 15px;
+		justify-content: space-between;
+		align-items: center;
+		border: 1px solid $ink-border-strong;
+		background-color: $ink-deep;
+
+		&:hover, &:focus {
+			border-color: $fire-soft;
+		}
+	}
+
+	.setting-state {
+		min-width: 60px;
+		padding: 5px 12px;
+		justify-content: center;
+		background-color: $ink-charcoal;
+		color: $parchment;
+
+		&.on {
+			background-color: $vermilion;
+			color: $ivory;
+		}
+	}
+
+	.notice {
+		color: $fire-soft;
+		font-size: 16px;
+	}
+
+	.settings-actions {
+		justify-content: flex-end;
+	}
+
+	.close-button {
+		min-width: 115px;
+		padding: 10px 20px;
+		justify-content: center;
+		background-color: $vermilion;
+
+		&:hover, &:focus {
+			background-color: $vermilion-bright;
+		}
+	}
+}

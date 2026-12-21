@@ -31,6 +31,9 @@
 					<div class="nav-item @(_tab == MenuTab.Options ? "active" : "")" onclick=@(() => _tab = MenuTab.Options)>
 						<span class="nav-label">Commandes</span>
 					</div>
+					<div class="nav-item" onclick=@OpenSettings>
+						<span class="nav-label">Paramètres</span>
+					</div>
 				</div>
 
 				<div class="left-footer">
@@ -216,6 +219,7 @@
 	private int[] _build = PlayerBuildStorage.Load();
 
 	private MainMenuController Controller => Scene.GetAllComponents<MainMenuController>().FirstOrDefault();
+	private void OpenSettings() => Components.Get<GraphicsSettingsHud>()?.Open();
 
 	private void ApplyPreset( int index )
 	{

@@ -1,0 +1,170 @@
+@using Sandbox.Engine.Settings
+@using Sandbox.UI
+@namespace Shura
+@inherits PanelComponent
+
+<root>
+	@if ( _isOpen )
+	{
+		<div class="settings-backdrop">
+			<div class="settings-card">
+				<h1>@(_isFirstLaunch ? "Anti-aliasing setup" : "Settings")</h1>
+				<div class="recommendation">
+					<p>We strongly recommend using anti-aliasing. Without it, severe jagged edges and shimmering will significantly degrade the game's visual quality.</p>
+					<p>Choose NVIDIA DLAA in your graphics settings if available. Otherwise, choose AMD FSR 3. If you can't use either, enable Shura's built-in TAA below.</p>
+				</div>
+
+				<button class="setting-row" onclick=@ToggleNativeTaa>
+					<span>Shura's built-in TAA</span>
+					<span class="setting-state @(PlayerGraphicsSettings.NativeTaaEnabled ? "on" : "")">@(PlayerGraphicsSettings.NativeTaaEnabled ? "On" : "Off")</span>
+				</button>
+
+				@if ( PlayerGraphicsSettings.NativeTaaEnabled && UsesExternalTemporalAa )
+				{
+					<p class="notice">Shura's TAA is inactive while DLSS or FSR 3 is selected.</p>
+				}
+
+				@if ( _saveFailed )
+				{
+					<p class="notice">Your graphics settings could not be saved to this device.</p>
+				}
+
+				<div class="settings-actions">
+					<button class="close-button" onclick=@ContinueOrClose>@(_isFirstLaunch ? "Continue" : "Close")</button>
+				</div>
+			</div>
+		</div>
+	}
+	else if ( ShowShortcut && !Application.IsHeadless )
+	{
+		<div class="settings-shortcut">@($"{Input.GetButtonOrigin( SettingsAction )} · Settings")</div>
+	}
+</root>
+
+@code {
+	private const string SettingsAction = "Settings";
+
+	[Property] public bool ShowShortcut { get; set; }
+	internal bool IsOpen => _isOpen;
+
+	private bool _isOpen;
+	private bool _isFirstLaunch;
+	private bool _saveFailed;
+	private MouseVisibility _previousMouseVisibility;
+	private CameraComponent _camera;
+	private NativeTaaComponent _taa;
+
+	private static bool UsesExternalTemporalAa =>
+		Application.RenderSettings?.UpscalerMode is UpscalerMode.DLSS or UpscalerMode.FSR3;
+
+	protected override void OnEnabled()
+	{
+		if ( Scene.IsEditor || Application.IsHeadless )
+			return;
+
+		GraphicsSettingsInput.Get( Scene ).Hud = this;
+		_isFirstLaunch = !PlayerGraphicsSettings.GuidanceAcknowledged;
+		if ( _isFirstLaunch )
+			Open();
+
+		ApplyCameraSetting();
+	}
+
+	protected override void OnUpdate()
+	{
+		if ( Scene.IsEditor || Application.IsHeadless )
+			return;
+
+		ApplyCameraSetting();
+	}
+
+	internal void HandleInput()
+	{
+		if ( !_isFirstLaunch && Input.Pressed( SettingsAction ) )
+		{
+			if ( _isOpen )
+				Close();
+			else
+				Open();
+		}
+
+		if ( _isOpen && !_isFirstLaunch && Input.EscapePressed )
+		{
+			Input.EscapePressed = false;
+			Close();
+		}
+	}
+
+	protected override void OnDisabled()
+	{
+		Close();
+		var input = GraphicsSettingsInput.Get( Scene );
+		if ( input?.Hud == this )
+			input.Hud = null;
+		if ( _taa.IsValid() )
+			_taa.Enabled = false;
+		_taa = null;
+		_camera = null;
+	}
+
+	public void Open()
+	{
+		if ( _isOpen || Scene.IsEditor || Application.IsHeadless )
+			return;
+
+		_isOpen = true;
+		_previousMouseVisibility = Mouse.Visibility;
+		Mouse.Visibility = MouseVisibility.Visible;
+	}
+
+	private void Close()
+	{
+		if ( !_isOpen )
+			return;
+
+		_isOpen = false;
+		Input.ReleaseActions();
+		Mouse.Visibility = _previousMouseVisibility;
+	}
+
+	private void ContinueOrClose()
+	{
+		if ( _isFirstLaunch )
+		{
+			_saveFailed = !PlayerGraphicsSettings.AcknowledgeGuidance();
+			_isFirstLaunch = false;
+			if ( _saveFailed )
+				return;
+		}
+
+		Close();
+	}
+
+	private void ToggleNativeTaa()
+	{
+		_saveFailed = !PlayerGraphicsSettings.SetNativeTaa( !PlayerGraphicsSettings.NativeTaaEnabled );
+		ApplyCameraSetting();
+	}
+
+	private void ApplyCameraSetting()
+	{
+		var camera = Scene.Camera;
+		if ( _camera != camera )
+		{
+			if ( _taa.IsValid() )
+				_taa.Enabled = false;
+
+			_camera = camera;
+			_taa = camera.IsValid() ? camera.Components.Get<NativeTaaComponent>( FindMode.EverythingInSelf ) : null;
+		}
+
+		if ( _taa.IsValid() )
+			_taa.Enabled = PlayerGraphicsSettings.NativeTaaEnabled && !UsesExternalTemporalAa;
+	}
+
+	protected override int BuildHash() => System.HashCode.Combine(
+		_isOpen, _isFirstLaunch, _saveFailed,
+		_isOpen && PlayerGraphicsSettings.NativeTaaEnabled,
+		_isOpen && UsesExternalTemporalAa,
+		ShowShortcut && !_isOpen ? Input.GetButtonOrigin( SettingsAction ) : null );
+}

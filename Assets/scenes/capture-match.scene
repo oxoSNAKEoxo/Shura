@@ -50,7 +50,7 @@
         {
           "__type": "NativeTaaComponent",
           "__guid": "69f61d41-b98b-46bd-85a9-c2c84a08b1c6",
-          "__enabled": true,
+          "__enabled": false,
           "Flags": 0,
           "AccumulateSky": false,
           "BlendAlpha": 0.08,
@@ -242,6 +242,13 @@
           "OnComponentFixedUpdate": null,
           "OnComponentStart": null,
           "OnComponentUpdate": null
+        },
+        {
+          "__type": "Shura.GraphicsSettingsHud",
+          "__guid": "5bebb136-76a8-430a-b1a5-4f66e07ea4b7",
+          "__enabled": true,
+          "Flags": 0,
+          "ShowShortcut": true
         }
       ],
       "Children": []
