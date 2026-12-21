@@ -46,6 +46,32 @@
           "Viewport": "0,0,1,1",
           "ZFar": 30000,
           "ZNear": 10
+        },
+        {
+          "__type": "NativeTaaComponent",
+          "__guid": "69f61d41-b98b-46bd-85a9-c2c84a08b1c6",
+          "__enabled": true,
+          "Flags": 0,
+          "AccumulateSky": false,
+          "BlendAlpha": 0.08,
+          "CameraCutAngle": 45,
+          "CompressHdrClipping": true,
+          "CopyHistoryShaderPath": "shaders/taa_copy_history.shader",
+          "DebugMode": "Final",
+          "ForegroundDilation": 1,
+          "HdrVarianceGamma": 1.25,
+          "MovingBlendAlpha": 0.22,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "ResolveShaderPath": "shaders/taa_resolve.shader",
+          "TeleportResetDistance": 150,
+          "UseProjectionJitter": true,
+          "UseR2Sequence": false,
+          "VarianceGamma": 1.15
         }
       ],
       "Children": []

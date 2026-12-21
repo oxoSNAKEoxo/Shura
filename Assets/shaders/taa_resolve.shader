@@ -1,6 +1,6 @@
 // BeforePostProcess HDR resolve. Reads ColorBuffer, HistoryTexture, the view depth
-// chain and Motion::Get. Reprojection keeps engine jitter for history sampling.
-// The frame-to-frame jitter delta is removed from velocity-based blend tuning.
+// chain and Motion::Get. Reconstructs scene colour on a fixed pixel grid,
+// then reprojects into history stored on the same grid.
 // The history is sampled in UVs after a single conversion using its dimensions.
 // History uses Catmull-Rom with five taps. Alpha marks background depth so sky
 // samples can fall back to a masked filter at mixed silhouettes.
@@ -58,6 +58,7 @@ struct PixelInput
 
 	// .xy = ViewportSize, .zw = JitterDeltaPx
 	float4 g_vViewportAndJitter < Attribute( "ViewportAndJitter" ); Default4( 1920.0, 1080.0, 0.0, 0.0 ); >;
+	float2 g_vCurrentJitterPx < Attribute( "CurrentJitterPx" ); Default2( 0.0, 0.0 ); >;
 	float  g_flBlendAlpha       < Attribute( "BlendAlpha" ); Default( 0.08 ); >;
 	float  g_flMovingBlendAlpha < Attribute( "MovingBlendAlpha" ); Default( 0.22 ); >;
 	float  g_flForegroundDilation < Attribute( "ForegroundDilation" ); Default( 1.0 ); >;
@@ -197,6 +198,13 @@ struct PixelInput
 		return g_flAccumulateSky < 0.5 || g_tHistoryTexture.Load( int3( int2( pixel ), 0 ) ).a < 0.5;
 	}
 
+	float3 ReadCurrentColor( int2 pixel, float2 invSize )
+	{
+		// The raster sample for this fixed-grid position is shifted by the current jitter.
+		float2 samplePixel = float2( pixel ) + 0.5 + g_vCurrentJitterPx;
+		return max( g_tColorBuffer.SampleLevel( g_sLinearClamp, samplePixel * invSize, 0 ).rgb, 0.0 );
+	}
+
 	float CurrentFrameWeight( float3 current, float3 history, float speed )
 	{
 		// Cap the actual HDR blend, including older scenes with a 0.45 setting.
@@ -225,9 +233,11 @@ struct PixelInput
 
 		float2 invSize = 1.0 / viewportSize;
 		float2 pixelCenter = float2( pixelCoord ) + 0.5;
+		float2 rasterCenter = pixelCenter + g_vCurrentJitterPx;
+		float2 previousJitterPx = g_vCurrentJitterPx - jitterDeltaPx;
 		float centerDepth = Depth::GetNormalized( pixelCenter );
 		bool sky = g_tDepthChain.Load( int3( pixelCoord, 0 ) ).r <= 0.0;
-		float3 currentRGB = max( g_tColorBuffer.Load( int3( pixelCoord, 0 ) ).rgb, 0.0 );
+		float3 currentRGB = ReadCurrentColor( pixelCoord, invSize );
 		if ( debugMode == 3 )
 			return float4( centerDepth.xxx, 1.0 );
 
@@ -262,7 +272,7 @@ struct PixelInput
 				int2 sc = clamp( pixelCoord + int2( x, y ), int2( 0, 0 ), vpMax );
 				if ( sky && g_tDepthChain.Load( int3( sc, 0 ) ).r > 0.0 )
 					continue;
-				float3 c = ( x == 0 && y == 0 ) ? currentRGB : max( g_tColorBuffer.Load( int3( sc, 0 ) ).rgb, 0.0 );
+				float3 c = ( x == 0 && y == 0 ) ? currentRGB : ReadCurrentColor( sc, invSize );
 
 				float3 clipColor = compressHdr ? EncodeClippingColor( c ) : c;
 				float3 ycocg = RGBToYCoCg( clipColor );
@@ -283,20 +293,21 @@ struct PixelInput
 			}
 		}
 
-		float2 localHistoryPixel;
+		float2 previousRasterPixel;
 		bool invalidProjection = false;
 		if ( sky )
 		{
-			float4 previous = ReprojectSky( pixelCenter, invSize );
+			float4 previous = ReprojectSky( rasterCenter, invSize );
 			invalidProjection = !all( isfinite( previous ) ) || previous.w <= 1e-6;
-			localHistoryPixel = previous.xy / max( previous.w, 1e-6 );
+			previousRasterPixel = previous.xy / max( previous.w, 1e-6 );
 		}
 		else
 		{
-			localHistoryPixel = Motion::Get( pixelCenter ).xy;
+			previousRasterPixel = Motion::Get( rasterCenter ).xy;
 		}
 
-		float2 sceneVelocityPx = pixelCenter - localHistoryPixel - jitterDeltaPx;
+		float2 localHistoryPixel = previousRasterPixel - previousJitterPx;
+		float2 sceneVelocityPx = rasterCenter - previousRasterPixel - jitterDeltaPx;
 		if ( debugMode == 1 )
 			return float4( !invalidProjection && all( isfinite( sceneVelocityPx ) ) ? saturate( abs( sceneVelocityPx ) / 8.0 ) : float2( 1.0, 1.0 ), 0.0, 1.0 );
 
@@ -317,8 +328,9 @@ struct PixelInput
 					float dilation = g_flForegroundDilation * edge * similarLayer;
 					if ( dilation > 0.0 )
 					{
-						float2 closestPos = float2( closestCoord ) + 0.5;
-						float2 dilatedPixel = pixelCenter + ( Motion::Get( closestPos ).xy - closestPos );
+						float2 closestPos = float2( closestCoord ) + 0.5 + g_vCurrentJitterPx;
+						float2 dilatedVelocity = closestPos - Motion::Get( closestPos ).xy - jitterDeltaPx;
+						float2 dilatedPixel = pixelCenter - dilatedVelocity;
 						float2 candidate = lerp( localHistoryPixel, dilatedPixel, dilation );
 						if ( IsInsideHistory( candidate, viewportSize ) && IsGeometryHistory( candidate ) )
 							historyPixel = candidate;

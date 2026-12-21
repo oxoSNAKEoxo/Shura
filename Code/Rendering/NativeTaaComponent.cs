@@ -41,7 +41,10 @@ public sealed class NativeTaaComponent : Component
 	public bool CompressHdrClipping { get; set; } = true;
 
 	[Property, Group( "TAA Quality" ), Range( 1.15f, 1.60f )]
-	public float HdrVarianceGamma { get; set; } = 1.40f;
+	public float HdrVarianceGamma { get; set; } = 1.25f;
+
+	[Property, Group( "TAA Quality" )]
+	public bool UseProjectionJitter { get; set; } = true;
 
 	[Property, Group( "Calibration" )]
 	public bool UseR2Sequence { get; set; }
@@ -71,7 +74,8 @@ public sealed class NativeTaaComponent : Component
 	private Vector3 _lastCameraPos;
 	private Rotation _lastCameraRotation;
 	private Matrix _lastProjection;
-	private (TaaDebugView Mode, bool UseR2, float MovingBlend, float Dilation, bool Sky, bool CompressHdr, float Gamma) _lastSettings;
+	private Vector2 _previousJitterPx;
+	private (TaaDebugView Mode, bool UseJitter, bool UseR2, float MovingBlend, float Dilation, bool Sky, bool CompressHdr, float Gamma) _lastSettings;
 	private bool _resetHistory = true;
 
 	protected override void OnEnabled()
@@ -118,7 +122,9 @@ public sealed class NativeTaaComponent : Component
 		var cameraPos = _camera.WorldPosition;
 		var cameraRotation = _camera.WorldRotation;
 		float varianceGamma = CompressHdrClipping ? HdrVarianceGamma : VarianceGamma;
-		var settings = (DebugMode, UseR2Sequence, MovingBlendAlpha, ForegroundDilation, AccumulateSky, CompressHdrClipping, varianceGamma);
+		bool rawJitterView = DebugMode == TaaDebugView.RawJitterAmplified;
+		bool useJitter = UseProjectionJitter && !_camera.Orthographic;
+		var settings = (DebugMode, useJitter, UseR2Sequence, MovingBlendAlpha, ForegroundDilation, AccumulateSky, CompressHdrClipping, varianceGamma);
 		bool resetHistory = _resetHistory
 			|| cameraPos.Distance( _lastCameraPos ) > TeleportResetDistance
 			|| cameraRotation.Distance( _lastCameraRotation ) > CameraCutAngle
@@ -127,13 +133,13 @@ public sealed class NativeTaaComponent : Component
 
 		if ( resetHistory ) _frameIndex = 0;
 
-		bool rawJitterView = DebugMode == TaaDebugView.RawJitterAmplified;
 		bool saveResolvedColor = DebugMode == TaaDebugView.Final;
-
-		// The resolve writes on the raster grid. Keep the final view on a stable
-		// projection until the current frame can be reconstructed on a fixed grid.
-		_camera.CustomProjectionMatrix = rawJitterView
-			? BuildDiagnosticProjection( projection, size )
+		var jitter = UseR2Sequence ? ComputeR2( _frameIndex ) : Halton16[_frameIndex % Halton16.Length];
+		var currentJitterPx = useJitter && !rawJitterView ? jitter : Vector2.Zero;
+		var projectionJitterPx = rawJitterView ? jitter * 8.0f : currentJitterPx;
+		var jitterDeltaPx = resetHistory ? Vector2.Zero : currentJitterPx - _previousJitterPx;
+		_camera.CustomProjectionMatrix = rawJitterView || useJitter
+			? BuildJitteredProjection( projection, size, projectionJitterPx )
 			: _originalProjection;
 
 		_cmd.Reset();
@@ -141,7 +147,8 @@ public sealed class NativeTaaComponent : Component
 		{
 			_cmd.Attributes.GrabFrameTexture( "ColorBuffer" );
 			_cmd.Attributes.Set( "HistoryTexture", _history );
-			_cmd.Attributes.Set( "ViewportAndJitter", new Vector4( size.x, size.y, 0.0f, 0.0f ) );
+			_cmd.Attributes.Set( "ViewportAndJitter", new Vector4( size.x, size.y, jitterDeltaPx.x, jitterDeltaPx.y ) );
+			_cmd.Attributes.Set( "CurrentJitterPx", currentJitterPx );
 			_cmd.Attributes.Set( "BlendAlpha", resetHistory || rawJitterView ? 1.0f : BlendAlpha );
 			_cmd.Attributes.Set( "MovingBlendAlpha", MovingBlendAlpha );
 			_cmd.Attributes.Set( "ForegroundDilation", ForegroundDilation );
@@ -167,6 +174,7 @@ public sealed class NativeTaaComponent : Component
 		_lastCameraPos = cameraPos;
 		_lastCameraRotation = cameraRotation;
 		_lastProjection = projection;
+		_previousJitterPx = currentJitterPx;
 		_lastSettings = settings;
 		_resetHistory = false;
 		_frameIndex = (_frameIndex + 1) % (Halton16.Length * 4096);
@@ -174,11 +182,10 @@ public sealed class NativeTaaComponent : Component
 
 	public void ResetHistory() => _resetHistory = true;
 
-	private Matrix BuildDiagnosticProjection( Matrix projection, Vector2Int size )
+	private static Matrix BuildJitteredProjection( Matrix projection, Vector2Int size, Vector2 jitterPx )
 	{
-		var jitter = UseR2Sequence ? ComputeR2( _frameIndex ) : Halton16[_frameIndex % Halton16.Length];
-		float jitterNdcX = 16.0f * jitter.x / size.x;
-		float jitterNdcY = -16.0f * jitter.y / size.y;
+		float jitterNdcX = 2.0f * jitterPx.x / size.x;
+		float jitterNdcY = -2.0f * jitterPx.y / size.y;
 
 		// CameraComponent sends this projection to Borealis as a column-vector
 		// matrix. Add jitter * clip W to clip XY before perspective division.
