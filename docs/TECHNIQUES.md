@@ -1,4 +1,4 @@
-# Shura — Composition des techniques
+﻿# Shura — Composition des techniques
 
 Chaque technique associe une **application**, un **déclenchement** et un ou plusieurs **effets**. Un même effet peut être appliqué par des techniques très différentes. Une explosion peut repousser, infliger des dégâts ou faire les deux.
 
@@ -18,11 +18,11 @@ Pour régler les visuels des 15 sorts élémentaires, ouvre leur prefab dans l�
 
 | Feu | Foudre | Eau |
 | --- | --- | --- |
-| [Boule de feu](Assets/vfx/fire/spells/fireball.prefab) | [Trait de foudre](Assets/vfx/lightning/spells/lightning-bolt.prefab) | [Jet d’eau](Assets/vfx/water/spells/water-jet.prefab) |
-| [Frappe de braise](Assets/vfx/fire/spells/ember-strike.prefab) | [Garde d’étincelles](Assets/vfx/lightning/spells/lightning-guard.prefab) | [Voile d’eau](Assets/vfx/water/spells/water-veil.prefab) |
-| [Sceau explosif](Assets/vfx/fire/spells/explosive-seal.prefab) | [Percée foudroyante](Assets/vfx/lightning/spells/lightning-thrust.prefab) | [Bulle d’eau](Assets/vfx/water/spells/water-prison.prefab) |
-| [Souffle du dragon](Assets/vfx/fire/spells/dragon-breath.prefab) | [Balayage foudroyant](Assets/vfx/lightning/spells/lightning-sweep.prefab) | [Vague de ressac](Assets/vfx/water/spells/water-surge.prefab) |
-| [Mur de feu](Assets/vfx/fire/spells/fire-wall.prefab) | [Mur de foudre](Assets/vfx/lightning/spells/lightning-wall.prefab) | [Mur d’eau](Assets/vfx/water/spells/water-wall.prefab) |
+| [Boule de feu](../Assets/vfx/fire/spells/fireball.prefab) | [Trait de foudre](../Assets/vfx/lightning/spells/lightning-bolt.prefab) | [Jet d’eau](../Assets/vfx/water/spells/water-jet.prefab) |
+| [Frappe de braise](../Assets/vfx/fire/spells/ember-strike.prefab) | [Garde d’étincelles](../Assets/vfx/lightning/spells/lightning-guard.prefab) | [Voile d’eau](../Assets/vfx/water/spells/water-veil.prefab) |
+| [Sceau explosif](../Assets/vfx/fire/spells/explosive-seal.prefab) | [Percée foudroyante](../Assets/vfx/lightning/spells/lightning-thrust.prefab) | [Bulle d’eau](../Assets/vfx/water/spells/water-prison.prefab) |
+| [Souffle du dragon](../Assets/vfx/fire/spells/dragon-breath.prefab) | [Balayage foudroyant](../Assets/vfx/lightning/spells/lightning-sweep.prefab) | [Vague de ressac](../Assets/vfx/water/spells/water-surge.prefab) |
+| [Mur de feu](../Assets/vfx/fire/spells/fire-wall.prefab) | [Mur de foudre](../Assets/vfx/lightning/spells/lightning-wall.prefab) | [Mur d’eau](../Assets/vfx/water/spells/water-wall.prefab) |
 
 Pour ajuster uniquement un sort, sélectionne l’instance dans son assemblage et modifie ses propriétés dans l’inspecteur. Pour corriger une brique partout où elle est utilisée, ouvre son prefab maître et modifie la propriété à la source. Une surcharge locale garde sa valeur jusqu’à ce que tu la réinitialises. Les étapes gèrent le passage d’un événement à l’autre, et le composant de présentation positionne les briques mobiles ou trace leur trajectoire.
 
@@ -49,9 +49,9 @@ Les attaques de mêlée déclarent leur apparence dans `MeleeProfile`. Le Balaya
 
 Pour les techniques qui affichent un état ou un message, le profil ou la méthode d’exécution indique le libellé et le type de retour. `CombatFeedback.cs` gère leur rendu partagé. Les raccourcis de Ruée et de Saut chargé portent leurs réglages dans la partie `PlayerMovement` de leur propre fichier.
 
-Chaque technique a son fichier dans [Code/Techniques/Definitions](Code/Techniques/Definitions). Ouvre [Heal.cs](Code/Techniques/Definitions/Heal.cs) pour un effet immédiat, [Fireball.cs](Code/Techniques/Definitions/Fireball.cs) pour un projectile avec effets de vol et d’impact, ou [RecallMark.cs](Code/Techniques/Definitions/RecallMark.cs) pour une technique à deux activations. Ces fichiers associent les règles de jeu aux retours visuels et sonores. Les ressources d’effets référencées restent dans `Assets/vfx`.
+Chaque technique a son fichier dans [Code/Techniques/Definitions](../Code/Techniques/Definitions). Ouvre [Heal.cs](../Code/Techniques/Definitions/Heal.cs) pour un effet immédiat, [Fireball.cs](../Code/Techniques/Definitions/Fireball.cs) pour un projectile avec effets de vol et d’impact, ou [RecallMark.cs](../Code/Techniques/Definitions/RecallMark.cs) pour une technique à deux activations. Ces fichiers associent les règles de jeu aux retours visuels et sonores. Les ressources d’effets référencées restent dans `Assets/vfx`.
 
-Pour ajouter une technique, attribue-lui une nouvelle valeur dans [TechniqueId.cs](Code/Techniques/TechniqueId.cs), écris sa définition puis enregistre-la par identifiant dans [TechniqueCatalog.cs](Code/Techniques/TechniqueCatalog.cs). C’est aussi dans le catalogue que tu choisis sa catégorie dans le menu. Garde les valeurs déjà attribuées, car les emplacements équipés les utilisent sur le réseau.
+Pour ajouter une technique, attribue-lui une nouvelle valeur dans [TechniqueId.cs](../Code/Techniques/TechniqueId.cs), écris sa définition puis enregistre-la par identifiant dans [TechniqueCatalog.cs](../Code/Techniques/TechniqueCatalog.cs). C’est aussi dans le catalogue que tu choisis sa catégorie dans le menu. Garde les valeurs déjà attribuées, car les emplacements équipés les utilisent sur le réseau.
 
 ## Dériver une variante
 
@@ -221,6 +221,6 @@ Au placement, une bande au sol annonce les bords. Le mur apparaît ensuite en mo
 
 ### Premiers branchements visuels
 
-- **Feu.** La Boule de feu peut reprendre le projectile Cascade et les impacts Feu présents dans le projet. Vérifier la préparation, le vol et le contact dans l'arène. [Ressources Feu](SourceAssets/Unreal/vfx/README.md#boule-de-feu-cascade)
-- **Foudre.** La Percée et le Balayage donnent deux usages distincts aux auras, impacts et traînées déjà présents. Commencer par la Percée pour montrer le départ et le contact. [Ressources Foudre](SourceAssets/Unreal/vfx/README.md#foudre)
-- **Eau.** La Bulle donne une cible concrète au premier effet de contrôle. Le projet contient un matériau d'eau et des références Niagara. Vérifier la disponibilité de la composition de la bulle au moment du branchement. [Ressources Eau](SourceAssets/Unreal/vfx/README.md#eau-tropicale)
+- **Feu.** La Boule de feu peut reprendre le projectile Cascade et les impacts Feu présents dans le projet. Vérifier la préparation, le vol et le contact dans l'arène. [Ressources Feu](../SourceAssets/Unreal/vfx/README.md#boule-de-feu-cascade)
+- **Foudre.** La Percée et le Balayage donnent deux usages distincts aux auras, impacts et traînées déjà présents. Commencer par la Percée pour montrer le départ et le contact. [Ressources Foudre](../SourceAssets/Unreal/vfx/README.md#foudre)
+- **Eau.** La Bulle donne une cible concrète au premier effet de contrôle. Le projet contient un matériau d'eau et des références Niagara. Vérifier la disponibilité de la composition de la bulle au moment du branchement. [Ressources Eau](../SourceAssets/Unreal/vfx/README.md#eau-tropicale)

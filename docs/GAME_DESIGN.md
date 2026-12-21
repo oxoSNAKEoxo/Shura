@@ -1,10 +1,10 @@
-# Shura — Inventaire du prototype jouable
+﻿# Shura — Inventaire du prototype jouable
 
 Les valeurs ci-dessous sont les réglages actuels de la scène d'essai et de son prefab joueur.
 
 ## Session et caméra
 
-- **Scène d'essai** — [multiplayer-practice.scene](Assets/scenes/multiplayer-practice.scene). Session privée à deux joueurs, avec deux points de départ, des repères de distance au sol et un bloc servant de couvert ou de plateforme.
+- **Scène d'essai** — [multiplayer-practice.scene](../Assets/scenes/multiplayer-practice.scene). Session privée à deux joueurs, avec deux points de départ, des repères de distance au sol et un bloc servant de couvert ou de plateforme.
 - **Caméra** — troisième personne centrée par défaut. **C** bascule entre la troisième et la première personne.
 - **Vie** — chaque joueur commence à **100 PV**. La barre de vie personnelle est en bas à gauche. À 0 PV, le joueur perd ses commandes de déplacement et réapparaît après **2 s** avec 100 PV. L'autre joueur conserve ses PV. L'hôte confirme les impacts et applique les dégâts.
 
@@ -104,4 +104,4 @@ Pour essayer la parade, approche-toi de l'attaquant et appuie sur la touche de s
 
 Les deux joueurs voient au-dessus du personnage concerné les PV réellement perdus ou récupérés ainsi que les confirmations de parade, de protection et de contrôle. Une perte de PV provoque aussi un bref flash rouge sur le personnage. Les effets actifs, comme le ralentissement ou la protection absorbante, restent affichés pendant leur durée. Les dernières confirmations personnelles apparaissent au-dessus de la barre de vie, y compris en première personne.
 
-Le [prefab du joueur](Assets/prefabs/practice-player.prefab) contient les réglages du contrôleur et des techniques. La [feuille de route](ROADMAP.md) donne l'ordre des prochains prototypes.
+Le [prefab du joueur](../Assets/prefabs/practice-player.prefab) contient les réglages du contrôleur et des techniques. La [feuille de route](ROADMAP.md) donne l'ordre des prochains prototypes.
