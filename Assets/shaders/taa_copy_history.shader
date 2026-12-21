@@ -1,6 +1,7 @@
 // BeforePostProcess history write. Final mode saves the resolved HDR colour.
 // Diagnostics save ColorBuffer so the displayed overlay stays out of history.
-// History alpha records whether the original pixel had background depth.
+// History alpha is 1 for sky and one quarter of raw Reverse-Z depth for geometry.
+// Resolve normalizes saved depth in the same viewport range as Motion::Get.
 import sbox.compute.v1;
 
 [Attribute( "TaaResolvedFrame" )]
@@ -32,6 +33,6 @@ void MainCs( uint3 id : SV_DispatchThreadID )
 	float3 color = CopyResolvedColor > 0.5
 		? TaaResolvedFrame.Load( int3( px, 0 ) ).rgb
 		: ColorBuffer.Load( int3( px, 0 ) ).rgb;
-	float sky = DepthChain.Load( int3( px, 0 ) ).r <= 0.0 ? 1.0 : 0.0;
-	HistoryOut[px] = float4( color, sky );
+	float depth = DepthChain.Load( int3( px, 0 ) ).r;
+	HistoryOut[px] = float4( color, depth > 0.0 ? 0.25 * depth : 1.0 );
 }

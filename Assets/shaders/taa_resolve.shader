@@ -2,8 +2,8 @@
 // chain and Motion::Get. Reprojection keeps engine jitter for history sampling.
 // The frame-to-frame jitter delta is removed from velocity-based blend tuning.
 // The history is sampled in UVs after a single conversion using its dimensions.
-// History uses Catmull-Rom with five taps. Alpha marks background depth so sky
-// samples can fall back to a masked filter at mixed silhouettes.
+// History uses Catmull-Rom with five taps. Alpha is 1 for sky and a quarter
+// of raw depth for geometry. History depth is validated before colour filtering.
 // Sky reprojects a ray with w=0. Geometry uses the engine's object motion.
 // The motion response leaves the stationary HDR weighting in place.
 #include "sbox/pass.slangh"
@@ -58,6 +58,7 @@ struct PixelInput
 	float  g_flBlendAlpha       < Attribute( "BlendAlpha" ); Default( 0.08 ); >;
 	float  g_flMovingBlendAlpha < Attribute( "MovingBlendAlpha" ); Default( 0.45 ); >;
 	float  g_flAccumulateSky    < Attribute( "AccumulateSky" ); Default( 1.0 ); >;
+	float  g_flValidateHistoryDepth < Attribute( "ValidateHistoryDepth" ); Default( 1.0 ); >;
 	float  g_flVarianceGamma    < Attribute( "VarianceGamma" ); Default( 1.15 ); >;
 	float  g_flDebugMode        < Attribute( "DebugMode" ); Default( 0.0 ); >;
 
@@ -93,6 +94,14 @@ struct PixelInput
 		float  maxUnit = max( ts.x, max( ts.y, ts.z ) );
 
 		return ( maxUnit > 1.0 ) ? ( center + offset / maxUnit ) : history;
+	}
+
+	bool SameDepthLayer( float a, float b )
+	{
+		// The history is FP16. Use a floor for quantization at the far end
+		// of the viewport depth range, and room for subpixel surface slopes.
+		float tolerance = max( 0.00005, 0.05 * max( a, b ) );
+		return abs( a - b ) <= tolerance;
 	}
 
 	float3 SampleHistoryCatmullRom( float2 uv, float2 texSize, float2 invTexSize, out bool skyOnly )
@@ -161,7 +170,7 @@ struct PixelInput
 				int2 p = clamp( basePixel + int2( x, y ), int2( 0, 0 ), maxPixel );
 				float4 history = g_tHistoryTexture.Load( int3( p, 0 ) );
 				float weight = ( x == 0 ? 1.0 - f.x : f.x ) * ( y == 0 ? 1.0 - f.y : f.y );
-				sum += float4( history.rgb, 1.0 ) * weight * history.a;
+				sum += float4( history.rgb, 1.0 ) * weight * step( 0.5, history.a );
 			}
 		}
 		return sum;
@@ -229,25 +238,28 @@ struct PixelInput
 			}
 		}
 
-		// Use the nearest surface's displacement to reproject the centre sample.
-		float2 closestPos   = float2( closestCoord ) + 0.5;
-		float2 velocityPx;
+		// Propagate the nearest surface's current-to-previous offset within
+		// the depth layer it represents. Screen coordinates are in pixels.
+		float2 closestPos = float2( closestCoord ) + 0.5;
+		float2 historyPixel;
+		float previousDepth = 0.0;
 		bool invalidProjection = false;
 		if ( sky )
 		{
 			float4 previous = ReprojectSky( pixelCenter, invSize );
 			invalidProjection = !all( isfinite( previous ) ) || previous.w <= 1e-6;
-			velocityPx = pixelCenter - previous.xy / max( previous.w, 1e-6 );
+			historyPixel = previous.xy / max( previous.w, 1e-6 );
 		}
 		else
 		{
-			velocityPx = closestPos - Motion::Get( closestPos ).xy;
+			float3 previous = Motion::Get( closestPos );
+			historyPixel = pixelCenter + ( previous.xy - closestPos );
+			previousDepth = previous.z;
 		}
-		float2 historyPixel = pixelCenter - velocityPx;
 		bool outsideHistory = invalidProjection || !all( isfinite( historyPixel ) )
 			|| any( historyPixel < 0.5 ) || any( historyPixel > viewportSize - 0.5 );
 
-		float2 sceneVelocityPx = velocityPx - jitterDeltaPx;
+		float2 sceneVelocityPx = pixelCenter - historyPixel - jitterDeltaPx;
 		if ( debugMode == 1 )
 			return float4( !invalidProjection && all( isfinite( sceneVelocityPx ) ) ? saturate( abs( sceneVelocityPx ) / 8.0 ) : float2( 1.0, 1.0 ), 0.0, 1.0 );
 
@@ -258,7 +270,15 @@ struct PixelInput
 			if ( !sky )
 			{
 				int2 previousPixel = int2( historyPixel );
-				canReadHistory = g_flAccumulateSky < 0.5 || g_tHistoryTexture.Load( int3( previousPixel, 0 ) ).a < 0.5;
+				float depthTag = g_tHistoryTexture.Load( int3( previousPixel, 0 ) ).a;
+				canReadHistory = g_flAccumulateSky < 0.5 || depthTag < 0.5;
+				if ( g_flValidateHistoryDepth > 0.5 )
+				{
+					// Zero tags can be present in geometry history recorded before depth tagging.
+					canReadHistory = depthTag < 0.5 && previousDepth > 0.0 && previousDepth <= 1.0
+						&& SameDepthLayer( centerDepth, closestDepth )
+						&& ( depthTag <= 0.0 || SameDepthLayer( previousDepth, Depth::Normalize( depthTag * 4.0 ) ) );
+				}
 			}
 
 			if ( canReadHistory )
