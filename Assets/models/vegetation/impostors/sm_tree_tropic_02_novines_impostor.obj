@@ -1,10 +1,10 @@
 ﻿# Auto-generated octahedral impostor quad for sm_tree_tropic_02_novines
 o sm_tree_tropic_02_novines_impostor
 usemtl mi_sm_tree_tropic_02_novines_impostor
-v 28.9256 -377.8688 -634.6777
-v 28.9256 -377.8688 606.751
-v 28.9256 863.5599 606.751
-v 28.9256 863.5599 -634.6777
+v 28.9256 -377.4121 -635.0993
+v 28.9256 -377.4121 607.1725
+v 28.9256 864.8597 607.1725
+v 28.9256 864.8597 -635.0993
 vt 0 0
 vt 1 0
 vt 1 1
