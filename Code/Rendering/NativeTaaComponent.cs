@@ -1,0 +1,219 @@
+using Sandbox;
+using Sandbox.Rendering;
+using System;
+
+public sealed class NativeTaaComponent : Component
+{
+	public enum TaaDebugView
+	{
+		Final = 0,
+		Velocity = 1,
+		HistoryDelta = 2,
+		Depth = 3,
+		RawJitterAmplified = 4,
+		HistoryRejection = 5
+	}
+
+	[Property, Group( "Shaders" )]
+	public string ResolveShaderPath { get; set; } = "shaders/taa_resolve.shader";
+
+	[Property, Group( "Shaders" )]
+	public string CopyHistoryShaderPath { get; set; } = "shaders/taa_copy_history.shader";
+
+	[Property, Group( "TAA Quality" ), Range( 0.02f, 0.25f )]
+	public float BlendAlpha { get; set; } = 0.08f;
+
+	[Property, Group( "TAA Quality" ), Range( 0.75f, 1.50f )]
+	public float VarianceGamma { get; set; } = 1.15f;
+
+	[Property, Group( "TAA Quality" )]
+	public bool UseR2Sequence { get; set; }
+
+	[Property, Group( "TAA Quality" )]
+	public float TeleportResetDistance { get; set; } = 150.0f;
+
+	[Property, Group( "TAA Quality" ), Range( 1.0f, 180.0f )]
+	public float CameraCutAngle { get; set; } = 45.0f;
+
+	[Property, Group( "Calibration" )]
+	public TaaDebugView DebugMode { get; set; }
+
+	[Property, Group( "Calibration" )]
+	public bool SubtractJitterFromVelocity { get; set; }
+
+	private static readonly ProfilingSampler TaaProfileSampler = new( "Native TAA Resolve" );
+	private static readonly Vector2[] Halton16 = BuildHalton16();
+
+	private CameraComponent _camera;
+	private CommandList _cmd;
+	private Material _resolveMaterial;
+	private ComputeShader _copyHistoryCompute;
+	private Matrix? _originalProjection;
+	private bool _originalDisableAntiAliasing;
+
+	private Texture _history;
+	private Vector2Int _lastSize;
+	private int _frameIndex;
+	private Vector2 _currentJitterPx;
+	private Vector3 _lastCameraPos;
+	private Rotation _lastCameraRotation;
+	private Matrix _lastProjection;
+	private (TaaDebugView Mode, bool UseR2, bool SubtractJitter) _lastSettings;
+	private bool _resetHistory = true;
+
+	protected override void OnEnabled()
+	{
+		_camera = Components.Get<CameraComponent>();
+		if ( _camera is null ) return;
+
+		_resolveMaterial = Material.FromShader( ResolveShaderPath );
+		_copyHistoryCompute = new ComputeShader( CopyHistoryShaderPath );
+		_originalProjection = _camera.CustomProjectionMatrix;
+		_originalDisableAntiAliasing = _camera.DisableAntiAliasing;
+		_camera.DisableAntiAliasing = true;
+
+		_cmd = new CommandList( "NativeTAA" );
+		_camera.AddCommandList( _cmd, Stage.BeforePostProcess );
+		_resetHistory = true;
+	}
+
+	protected override void OnDisabled()
+	{
+		if ( _camera is not null && _cmd is not null )
+		{
+			_camera.RemoveCommandList( _cmd );
+			_camera.CustomProjectionMatrix = _originalProjection;
+			_camera.DisableAntiAliasing = _originalDisableAntiAliasing;
+		}
+
+		DisposeHistory();
+		_cmd = null;
+		_camera = null;
+	}
+
+	protected override void OnPreRender()
+	{
+		if ( _camera is null || _cmd is null || _resolveMaterial is null || _copyHistoryCompute is null ) return;
+
+		Vector2 rectSize = _camera.ScreenRect.Size;
+		if ( rectSize.x <= 0 || rectSize.y <= 0 ) rectSize = Screen.Size;
+
+		var size = new Vector2Int( Math.Max( 1, (int)MathF.Round( rectSize.x ) ), Math.Max( 1, (int)MathF.Round( rectSize.y ) ) );
+		EnsureHistoryTexture( size );
+
+		var projection = _originalProjection ?? _camera.ProjectionMatrix;
+		var cameraPos = _camera.WorldPosition;
+		var cameraRotation = _camera.WorldRotation;
+		var settings = (DebugMode, UseR2Sequence, SubtractJitterFromVelocity);
+		bool resetHistory = _resetHistory
+			|| cameraPos.Distance( _lastCameraPos ) > TeleportResetDistance
+			|| cameraRotation.Distance( _lastCameraRotation ) > CameraCutAngle
+			|| !projection.Equals( _lastProjection )
+			|| settings != _lastSettings;
+
+		if ( resetHistory ) _frameIndex = 0;
+
+		var previousJitterPx = _currentJitterPx;
+		var rawJitter = UseR2Sequence ? ComputeR2( _frameIndex ) : Halton16[_frameIndex % Halton16.Length];
+		_currentJitterPx = DebugMode == TaaDebugView.RawJitterAmplified ? rawJitter * 8.0f : rawJitter;
+
+		float jitterNdcX = 2.0f * _currentJitterPx.x / size.x;
+		float jitterNdcY = -2.0f * _currentJitterPx.y / size.y;
+		// Matrix.Transform uses row vectors. Shift clip XY by jitter * W so the
+		// offset after dividing by W is constant at every depth.
+		_camera.CustomProjectionMatrix = new Matrix(
+			projection.M11 + jitterNdcX * projection.M14, projection.M12 + jitterNdcY * projection.M14, projection.M13, projection.M14,
+			projection.M21 + jitterNdcX * projection.M24, projection.M22 + jitterNdcY * projection.M24, projection.M23, projection.M24,
+			projection.M31 + jitterNdcX * projection.M34, projection.M32 + jitterNdcY * projection.M34, projection.M33, projection.M34,
+			projection.M41 + jitterNdcX * projection.M44, projection.M42 + jitterNdcY * projection.M44, projection.M43, projection.M44
+		);
+
+		var jitterDeltaPx = SubtractJitterFromVelocity && !resetHistory
+			? _currentJitterPx - previousJitterPx
+			: Vector2.Zero;
+		bool rawJitterView = DebugMode == TaaDebugView.RawJitterAmplified;
+		bool saveResolvedColor = DebugMode == TaaDebugView.Final;
+
+		_cmd.Reset();
+		using ( _cmd.ProfileScope( TaaProfileSampler ) )
+		{
+			_cmd.Attributes.GrabFrameTexture( "ColorBuffer" );
+			_cmd.Attributes.Set( "HistoryTexture", _history );
+			_cmd.Attributes.Set( "ViewportAndJitter", new Vector4( size.x, size.y, jitterDeltaPx.x, jitterDeltaPx.y ) );
+			_cmd.Attributes.Set( "BlendAlpha", resetHistory || rawJitterView ? 1.0f : BlendAlpha );
+			_cmd.Attributes.Set( "VarianceGamma", VarianceGamma );
+			_cmd.Attributes.Set( "DebugMode", (float)DebugMode );
+			_cmd.Blit( _resolveMaterial );
+
+			if ( saveResolvedColor )
+				_cmd.Attributes.GrabFrameTexture( "TaaResolvedFrame" );
+
+			// Diagnostics accumulate the original scene colour, independently of the overlay.
+			if ( !rawJitterView )
+			{
+				_cmd.Attributes.Set( "HistoryOut", _history );
+				_cmd.Attributes.Set( "ViewportSize", new Vector2( size.x, size.y ) );
+				_cmd.Attributes.Set( "CopyResolvedColor", saveResolvedColor ? 1.0f : 0.0f );
+				_cmd.DispatchCompute( _copyHistoryCompute, size.x, size.y, 1 );
+			}
+		}
+
+		_lastCameraPos = cameraPos;
+		_lastCameraRotation = cameraRotation;
+		_lastProjection = projection;
+		_lastSettings = settings;
+		_resetHistory = false;
+		_frameIndex = (_frameIndex + 1) % (Halton16.Length * 4096);
+	}
+
+	public void ResetHistory() => _resetHistory = true;
+
+	private void EnsureHistoryTexture( Vector2Int size )
+	{
+		if ( _history is not null && _lastSize == size ) return;
+
+		DisposeHistory();
+		_lastSize = size;
+
+		_history = Texture.Create( size.x, size.y, ImageFormat.RGBA16161616F )
+			.WithUAVBinding()
+			.Finish();
+
+		_resetHistory = true;
+	}
+
+	private void DisposeHistory()
+	{
+		_history?.Dispose();
+		_history = null;
+	}
+
+	private static Vector2 ComputeR2( int n )
+	{
+		const float a1 = 0.7548776662466927f;
+		const float a2 = 0.5698402909980532f;
+		float x = (0.5f + a1 * (n + 1)) % 1.0f - 0.5f;
+		float y = (0.5f + a2 * (n + 1)) % 1.0f - 0.5f;
+		return new Vector2( x, y );
+	}
+
+	private static Vector2[] BuildHalton16()
+	{
+		var arr = new Vector2[16];
+		for ( int i = 0; i < 16; i++ )
+			arr[i] = new Vector2( Halton( i + 1, 2 ) - 0.5f, Halton( i + 1, 3 ) - 0.5f );
+		return arr;
+	}
+
+	private static float Halton( int index, int b )
+	{
+		float f = 1.0f, r = 0.0f;
+		while ( index > 0 )
+		{
+			f /= b;
+			r += f * (index % b);
+			index /= b;
+		}
+		return r;
+	}
+}

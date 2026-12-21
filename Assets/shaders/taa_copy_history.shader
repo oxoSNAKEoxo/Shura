@@ -1,0 +1,32 @@
+// BeforePostProcess history write. Final mode saves the resolved HDR colour.
+// Diagnostics save ColorBuffer so the displayed overlay stays out of history.
+import sbox.compute.v1;
+
+[Attribute( "TaaResolvedFrame" )]
+Texture2D<float4> TaaResolvedFrame;
+
+[Attribute( "ColorBuffer" )]
+Texture2D<float4> ColorBuffer;
+
+[Attribute( "CopyResolvedColor" )]
+float CopyResolvedColor = 1.0;
+
+[Attribute( "HistoryOut" )]
+RWTexture2D<float4> HistoryOut;
+
+[Attribute( "ViewportSize" )]
+float2 ViewportSize = float2( 1920.0, 1080.0 );
+
+[numthreads( 8, 8, 1 )]
+[shader( "compute" )]
+void MainCs( uint3 id : SV_DispatchThreadID )
+{
+	int2 px = int2( id.xy );
+	if ( px.x >= int( ViewportSize.x ) || px.y >= int( ViewportSize.y ) )
+		return;
+
+	if ( CopyResolvedColor > 0.5 )
+		HistoryOut[px] = TaaResolvedFrame.Load( int3( px, 0 ) );
+	else
+		HistoryOut[px] = ColorBuffer.Load( int3( px, 0 ) );
+}
