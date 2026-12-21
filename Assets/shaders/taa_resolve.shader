@@ -2,8 +2,9 @@
 // chain and Motion::Get. Reprojection keeps engine jitter for history sampling.
 // The frame-to-frame jitter delta is removed from velocity-based blend tuning.
 // The history is sampled in UVs after a single conversion using its dimensions.
-// History alpha marks background depth. Sky history reprojects a ray with w=0
-// and only gathers background taps. Geometry uses the engine's object motion.
+// History uses Catmull-Rom with five taps. Alpha marks background depth so sky
+// samples can fall back to a masked filter at mixed silhouettes.
+// Sky reprojects a ray with w=0. Geometry uses the engine's object motion.
 // The motion response leaves the stationary HDR weighting in place.
 #include "sbox/pass.slangh"
 
@@ -94,7 +95,7 @@ struct PixelInput
 		return ( maxUnit > 1.0 ) ? ( center + offset / maxUnit ) : history;
 	}
 
-	float3 SampleHistoryCatmullRom( float2 uv, float2 texSize, float2 invTexSize )
+	float3 SampleHistoryCatmullRom( float2 uv, float2 texSize, float2 invTexSize, out bool skyOnly )
 	{
 		float2 samplePos = uv * texSize;
 		float2 texPos1   = floor( samplePos - 0.5 ) + 0.5;
@@ -118,13 +119,21 @@ struct PixelInput
 		float t3 = w3.x  * w12.y;
 		float t4 = w12.x * w3.y;
 
-		float3 result = 0.0;
-		result += g_tHistoryTexture.SampleLevel( g_sLinearClamp, float2( texPos12.x, texPos0.y  ), 0 ).rgb * t0;
-		result += g_tHistoryTexture.SampleLevel( g_sLinearClamp, float2( texPos0.x,  texPos12.y ), 0 ).rgb * t1;
-		result += g_tHistoryTexture.SampleLevel( g_sLinearClamp, float2( texPos12.x, texPos12.y ), 0 ).rgb * t2;
-		result += g_tHistoryTexture.SampleLevel( g_sLinearClamp, float2( texPos3.x,  texPos12.y ), 0 ).rgb * t3;
-		result += g_tHistoryTexture.SampleLevel( g_sLinearClamp, float2( texPos12.x, texPos3.y  ), 0 ).rgb * t4;
+		float4 s0 = g_tHistoryTexture.SampleLevel( g_sLinearClamp, float2( texPos12.x, texPos0.y  ), 0 );
+		float4 s1 = g_tHistoryTexture.SampleLevel( g_sLinearClamp, float2( texPos0.x,  texPos12.y ), 0 );
+		float4 s2 = g_tHistoryTexture.SampleLevel( g_sLinearClamp, float2( texPos12.x, texPos12.y ), 0 );
+		float4 s3 = g_tHistoryTexture.SampleLevel( g_sLinearClamp, float2( texPos3.x,  texPos12.y ), 0 );
+		float4 s4 = g_tHistoryTexture.SampleLevel( g_sLinearClamp, float2( texPos12.x, texPos3.y  ), 0 );
 
+		// Check coverage per tap before the signed cubic weights can cancel gaps.
+		const float fullSky = 0.99999;
+		skyOnly = s2.a >= fullSky
+			&& ( t0 == 0.0 || s0.a >= fullSky )
+			&& ( t1 == 0.0 || s1.a >= fullSky )
+			&& ( t3 == 0.0 || s3.a >= fullSky )
+			&& ( t4 == 0.0 || s4.a >= fullSky );
+
+		float3 result = s0.rgb * t0 + s1.rgb * t1 + s2.rgb * t2 + s3.rgb * t3 + s4.rgb * t4;
 		return max( 0.0, result / ( t0 + t1 + t2 + t3 + t4 ) );
 	}
 
@@ -137,7 +146,7 @@ struct PixelInput
 		return mul( g_matCurrFrameViewToPrevFrameProj, float4( nearPoint.xyz, 0.0 ) );
 	}
 
-	float4 SampleSkyHistory( float2 historyPixel, int2 maxPixel )
+	float4 SampleMaskedSkyHistory( float2 historyPixel, int2 maxPixel )
 	{
 		float2 texel = historyPixel - 0.5;
 		int2 basePixel = int2( floor( texel ) );
@@ -246,18 +255,22 @@ struct PixelInput
 		float3 historyRGB = 0.0;
 		if ( canReadHistory )
 		{
-			if ( sky )
-			{
-				float4 skyHistory = SampleSkyHistory( historyPixel, vpMax );
-				canReadHistory = skyHistory.a >= 0.5;
-				historyRGB = max( skyHistory.rgb / max( skyHistory.a, 0.5 ), 0.0 );
-			}
-			else
+			if ( !sky )
 			{
 				int2 previousPixel = int2( historyPixel );
 				canReadHistory = g_flAccumulateSky < 0.5 || g_tHistoryTexture.Load( int3( previousPixel, 0 ) ).a < 0.5;
-				if ( canReadHistory )
-					historyRGB = SampleHistoryCatmullRom( historyPixel * invSize, viewportSize, invSize );
+			}
+
+			if ( canReadHistory )
+			{
+				bool skyOnly;
+				historyRGB = SampleHistoryCatmullRom( historyPixel * invSize, viewportSize, invSize, skyOnly );
+				if ( sky && !skyOnly )
+				{
+					float4 skyHistory = SampleMaskedSkyHistory( historyPixel, vpMax );
+					canReadHistory = skyHistory.a >= 0.5;
+					historyRGB = max( skyHistory.rgb / max( skyHistory.a, 0.5 ), 0.0 );
+				}
 			}
 		}
 
