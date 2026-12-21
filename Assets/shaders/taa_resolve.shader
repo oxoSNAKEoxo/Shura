@@ -1,6 +1,6 @@
 // BeforePostProcess HDR resolve. Reads ColorBuffer, HistoryTexture, the view depth
-// chain and Motion::Get. Reconstructs scene colour on a fixed pixel grid,
-// then reprojects into history stored on the same grid.
+// chain and Motion::Get. Accumulates one current raster sample per pixel
+// and reprojects into history stored on a fixed pixel grid.
 // The history is sampled in UVs after a single conversion using its dimensions.
 // History uses Catmull-Rom with five taps. Alpha marks background depth so sky
 // samples can fall back to a masked filter at mixed silhouettes.
@@ -116,11 +116,17 @@ struct PixelInput
 		return ( maxUnit > 1.0 ) ? ( center + offset / maxUnit ) : history;
 	}
 
-	float3 SampleHistoryCatmullRom( float2 uv, float2 texSize, float2 invTexSize, out bool skyOnly )
+	float3 SampleHistoryCatmullRom( float2 samplePos, float2 invTexSize, out bool skyOnly )
 	{
-		float2 samplePos = uv * texSize;
 		float2 texPos1   = floor( samplePos - 0.5 ) + 0.5;
 		float2 f         = samplePos - texPos1;
+		if ( all( f == 0.0 ) )
+		{
+			// The cubic kernel reduces to the centre texel at an exact pixel centre.
+			float4 texel = g_tHistoryTexture.Load( int3( int2( texPos1 ), 0 ) );
+			skyOnly = texel.a >= 0.99999;
+			return max( 0.0, texel.rgb );
+		}
 
 		float2 w0 = f * ( -0.5 + f * ( 1.0 - 0.5 * f ) );
 		float2 w1 = 1.0 + f * f * ( -2.5 + 1.5 * f );
@@ -198,11 +204,11 @@ struct PixelInput
 		return g_flAccumulateSky < 0.5 || g_tHistoryTexture.Load( int3( int2( pixel ), 0 ) ).a < 0.5;
 	}
 
-	float3 ReadCurrentColor( int2 pixel, float2 invSize )
+	float2 SceneVelocity( float2 rasterCenter, float2 previousRasterPixel, float2 jitterDeltaPx )
 	{
-		// The raster sample for this fixed-grid position is shifted by the current jitter.
-		float2 samplePixel = float2( pixel ) + 0.5 + g_vCurrentJitterPx;
-		return max( g_tColorBuffer.SampleLevel( g_sLinearClamp, samplePixel * invSize, 0 ).rgb, 0.0 );
+		float2 velocity = rasterCenter - previousRasterPixel - jitterDeltaPx;
+		// Ignore stationary subpixel residue from GPU viewport conversion.
+		return all( abs( velocity ) <= ( 1.0 / 32.0 ) ) ? float2( 0.0, 0.0 ) : velocity;
 	}
 
 	float CurrentFrameWeight( float3 current, float3 history, float speed )
@@ -234,10 +240,9 @@ struct PixelInput
 		float2 invSize = 1.0 / viewportSize;
 		float2 pixelCenter = float2( pixelCoord ) + 0.5;
 		float2 rasterCenter = pixelCenter + g_vCurrentJitterPx;
-		float2 previousJitterPx = g_vCurrentJitterPx - jitterDeltaPx;
 		float centerDepth = Depth::GetNormalized( pixelCenter );
 		bool sky = g_tDepthChain.Load( int3( pixelCoord, 0 ) ).r <= 0.0;
-		float3 currentRGB = ReadCurrentColor( pixelCoord, invSize );
+		float3 currentRGB = max( g_tColorBuffer.Load( int3( pixelCoord, 0 ) ).rgb, 0.0 );
 		if ( debugMode == 3 )
 			return float4( centerDepth.xxx, 1.0 );
 
@@ -272,7 +277,7 @@ struct PixelInput
 				int2 sc = clamp( pixelCoord + int2( x, y ), int2( 0, 0 ), vpMax );
 				if ( sky && g_tDepthChain.Load( int3( sc, 0 ) ).r > 0.0 )
 					continue;
-				float3 c = ( x == 0 && y == 0 ) ? currentRGB : ReadCurrentColor( sc, invSize );
+				float3 c = ( x == 0 && y == 0 ) ? currentRGB : max( g_tColorBuffer.Load( int3( sc, 0 ) ).rgb, 0.0 );
 
 				float3 clipColor = compressHdr ? EncodeClippingColor( c ) : c;
 				float3 ycocg = RGBToYCoCg( clipColor );
@@ -306,8 +311,8 @@ struct PixelInput
 			previousRasterPixel = Motion::Get( rasterCenter ).xy;
 		}
 
-		float2 localHistoryPixel = previousRasterPixel - previousJitterPx;
-		float2 sceneVelocityPx = rasterCenter - previousRasterPixel - jitterDeltaPx;
+		float2 sceneVelocityPx = SceneVelocity( rasterCenter, previousRasterPixel, jitterDeltaPx );
+		float2 localHistoryPixel = pixelCenter - sceneVelocityPx;
 		if ( debugMode == 1 )
 			return float4( !invalidProjection && all( isfinite( sceneVelocityPx ) ) ? saturate( abs( sceneVelocityPx ) / 8.0 ) : float2( 1.0, 1.0 ), 0.0, 1.0 );
 
@@ -329,7 +334,7 @@ struct PixelInput
 					if ( dilation > 0.0 )
 					{
 						float2 closestPos = float2( closestCoord ) + 0.5 + g_vCurrentJitterPx;
-						float2 dilatedVelocity = closestPos - Motion::Get( closestPos ).xy - jitterDeltaPx;
+						float2 dilatedVelocity = SceneVelocity( closestPos, Motion::Get( closestPos ).xy, jitterDeltaPx );
 						float2 dilatedPixel = pixelCenter - dilatedVelocity;
 						float2 candidate = lerp( localHistoryPixel, dilatedPixel, dilation );
 						if ( IsInsideHistory( candidate, viewportSize ) && IsGeometryHistory( candidate ) )
@@ -341,7 +346,7 @@ struct PixelInput
 			if ( canReadHistory )
 			{
 				bool skyOnly;
-				historyRGB = SampleHistoryCatmullRom( historyPixel * invSize, viewportSize, invSize, skyOnly );
+				historyRGB = SampleHistoryCatmullRom( historyPixel, invSize, skyOnly );
 				if ( sky && !skyOnly )
 				{
 					float4 skyHistory = SampleMaskedSkyHistory( historyPixel, vpMax );

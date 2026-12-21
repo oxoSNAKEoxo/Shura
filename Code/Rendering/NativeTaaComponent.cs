@@ -137,6 +137,8 @@ public sealed class NativeTaaComponent : Component
 		var jitter = UseR2Sequence ? ComputeR2( _frameIndex ) : Halton16[_frameIndex % Halton16.Length];
 		var currentJitterPx = useJitter && !rawJitterView ? jitter : Vector2.Zero;
 		var projectionJitterPx = rawJitterView ? jitter * 8.0f : currentJitterPx;
+		// In the resolve, CurrentJitterPx identifies the phase used by this
+		// projection. The delta is recorded before advancing to the next phase.
 		var jitterDeltaPx = resetHistory ? Vector2.Zero : currentJitterPx - _previousJitterPx;
 		_camera.CustomProjectionMatrix = rawJitterView || useJitter
 			? BuildJitteredProjection( projection, size, projectionJitterPx )
