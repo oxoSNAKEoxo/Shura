@@ -8,17 +8,6 @@ GraphicsSettingsHud {
 	font-family: $font-body;
 	color: $ivory;
 
-	.settings-shortcut {
-		position: absolute;
-		top: 24px;
-		right: 28px;
-		padding: 7px 12px;
-		border: 1px solid $ink-border;
-		background-color: $ink-wash;
-		color: $parchment;
-		font-size: 15px;
-	}
-
 	.settings-backdrop {
 		position: absolute;
 		inset: 0;
@@ -97,6 +86,18 @@ GraphicsSettingsHud {
 
 	.settings-actions {
 		justify-content: flex-end;
+		gap: 12px;
+	}
+
+	.settings-link {
+		padding: 10px 16px;
+		border: 1px solid $ink-border-strong;
+		color: $parchment;
+
+		&:hover, &:focus {
+			color: $ivory;
+			border-color: $fire-soft;
+		}
 	}
 
 	.close-button {

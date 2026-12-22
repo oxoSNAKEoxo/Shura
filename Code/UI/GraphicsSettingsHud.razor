@@ -4,51 +4,60 @@
 @inherits PanelComponent
 
 <root>
-	@if ( _isOpen )
+	@if ( IsOpen )
 	{
 		<div class="settings-backdrop">
 			<div class="settings-card">
-				<h1>@(_isFirstLaunch ? "Anti-aliasing setup" : "Settings")</h1>
-				<div class="recommendation">
-					<p>We strongly recommend using anti-aliasing. Without it, severe jagged edges and shimmering will significantly degrade the game's visual quality.</p>
-					<p>Choose NVIDIA DLAA in your graphics settings if available. Otherwise, choose AMD FSR 3. If you can't use either, enable Shura's built-in TAA below.</p>
-				</div>
-
-				<button class="setting-row" onclick=@ToggleNativeTaa>
-					<span>Shura's built-in TAA</span>
-					<span class="setting-state @(PlayerGraphicsSettings.NativeTaaEnabled ? "on" : "")">@(PlayerGraphicsSettings.NativeTaaEnabled ? "On" : "Off")</span>
-				</button>
-
-				@if ( PlayerGraphicsSettings.NativeTaaEnabled && UsesExternalTemporalAa )
+				@if ( _page == MenuPage.Pause )
 				{
-					<p class="notice">Shura's TAA is inactive while DLSS or FSR 3 is selected.</p>
+					<h1>Pause</h1>
+					<button class="setting-row" onclick=@OpenSettingsFromPause>Paramètres</button>
+					<button class="setting-row" onclick=@ReturnToMainMenu>Retour au menu</button>
 				}
-
-				@if ( _saveFailed )
+				else
 				{
-					<p class="notice">Your graphics settings could not be saved to this device.</p>
-				}
+					<h1>@(_page == MenuPage.Guidance ? "Anti-aliasing setup" : "Paramètres")</h1>
+					<div class="recommendation">
+						<p>We strongly recommend using anti-aliasing. Without it, severe jagged edges and shimmering will significantly degrade the game's visual quality.</p>
+						<p>Choose NVIDIA DLAA in your graphics settings if available. Otherwise, choose AMD FSR 3. If you can't use either, enable Shura's built-in TAA below.</p>
+					</div>
 
-				<div class="settings-actions">
-					<button class="close-button" onclick=@ContinueOrClose>@(_isFirstLaunch ? "Continue" : "Close")</button>
-				</div>
+					<button class="setting-row" onclick=@ToggleNativeTaa>
+						<span>Shura's built-in TAA</span>
+						<span class="setting-state @(PlayerGraphicsSettings.NativeTaaEnabled ? "on" : "")">@(PlayerGraphicsSettings.NativeTaaEnabled ? "On" : "Off")</span>
+					</button>
+
+					@if ( PlayerGraphicsSettings.NativeTaaEnabled && UsesExternalTemporalAa )
+					{
+						<p class="notice">Shura's TAA is inactive while DLSS or FSR 3 is selected.</p>
+					}
+
+					@if ( _saveFailed )
+					{
+						<p class="notice">Your graphics settings could not be saved to this device.</p>
+					}
+
+					<div class="settings-actions">
+						@if ( !Application.IsStandalone )
+						{
+							<button class="settings-link" onclick=@OpenPlatformGraphics>Open s&amp;box graphics settings</button>
+						}
+						<button class="close-button" onclick=@ContinueOrBack>@(_page == MenuPage.Guidance ? "Continue" : "Retour")</button>
+					</div>
+				}
 			</div>
 		</div>
-	}
-	else if ( ShowShortcut && !Application.IsHeadless )
-	{
-		<div class="settings-shortcut">@($"{Input.GetButtonOrigin( SettingsAction )} · Settings")</div>
 	}
 </root>
 
 @code {
-	private const string SettingsAction = "Settings";
+	private enum MenuPage { Closed, Pause, Settings, Guidance }
 
-	[Property] public bool ShowShortcut { get; set; }
-	internal bool IsOpen => _isOpen;
+	[Property] public bool ShowPauseMenu { get; set; }
+	internal bool IsOpen => _page != MenuPage.Closed;
 
-	private bool _isOpen;
-	private bool _isFirstLaunch;
+	private MenuPage _page;
+	private MenuPage _settingsBackPage;
 	private bool _saveFailed;
 	private MouseVisibility _previousMouseVisibility;
 	private CameraComponent _camera;
@@ -63,9 +72,8 @@
 			return;
 
 		GraphicsSettingsInput.Get( Scene ).Hud = this;
-		_isFirstLaunch = !PlayerGraphicsSettings.GuidanceAcknowledged;
-		if ( _isFirstLaunch )
-			Open();
+		if ( !PlayerGraphicsSettings.GuidanceAcknowledged )
+			ShowPage( MenuPage.Guidance );
 
 		ApplyCameraSetting();
 	}
@@ -80,24 +88,22 @@
 
 	internal void HandleInput()
 	{
-		if ( !_isFirstLaunch && Input.Pressed( SettingsAction ) )
-		{
-			if ( _isOpen )
-				Close();
-			else
-				Open();
-		}
+		if ( !Input.EscapePressed )
+			return;
 
-		if ( _isOpen && !_isFirstLaunch && Input.EscapePressed )
-		{
-			Input.EscapePressed = false;
-			Close();
-		}
+		// Consume Escape before s&box opens its own pause overlay.
+		Input.EscapePressed = false;
+		if ( _page == MenuPage.Closed )
+			ShowPage( ShowPauseMenu ? MenuPage.Pause : MenuPage.Settings );
+		else if ( _page == MenuPage.Settings )
+			ShowPage( _settingsBackPage );
+		else if ( _page == MenuPage.Pause )
+			ShowPage( MenuPage.Closed );
 	}
 
 	protected override void OnDisabled()
 	{
-		Close();
+		ShowPage( MenuPage.Closed );
 		var input = GraphicsSettingsInput.Get( Scene );
 		if ( input?.Hud == this )
 			input.Hud = null;
@@ -109,35 +115,68 @@
 
 	public void Open()
 	{
-		if ( _isOpen || Scene.IsEditor || Application.IsHeadless )
+		if ( IsOpen || Scene.IsEditor || Application.IsHeadless )
 			return;
 
-		_isOpen = true;
-		_previousMouseVisibility = Mouse.Visibility;
-		Mouse.Visibility = MouseVisibility.Visible;
+		_settingsBackPage = MenuPage.Closed;
+		ShowPage( MenuPage.Settings );
 	}
 
-	private void Close()
+	private void OpenSettingsFromPause()
 	{
-		if ( !_isOpen )
+		_settingsBackPage = MenuPage.Pause;
+		ShowPage( MenuPage.Settings );
+	}
+
+	private void ShowPage( MenuPage page )
+	{
+		if ( _page == page )
 			return;
 
-		_isOpen = false;
-		Input.ReleaseActions();
-		Mouse.Visibility = _previousMouseVisibility;
-	}
-
-	private void ContinueOrClose()
-	{
-		if ( _isFirstLaunch )
+		if ( page == MenuPage.Closed )
 		{
-			_saveFailed = !PlayerGraphicsSettings.AcknowledgeGuidance();
-			_isFirstLaunch = false;
-			if ( _saveFailed )
-				return;
+			Input.ReleaseActions();
+			Mouse.Visibility = _previousMouseVisibility;
+			_settingsBackPage = MenuPage.Closed;
+		}
+		else if ( !IsOpen )
+		{
+			_previousMouseVisibility = Mouse.Visibility;
+			Mouse.Visibility = MouseVisibility.Visible;
 		}
 
-		Close();
+		_page = page;
+	}
+
+	private void ContinueOrBack()
+	{
+		if ( _page == MenuPage.Guidance )
+		{
+			_saveFailed = !PlayerGraphicsSettings.AcknowledgeGuidance();
+			ShowPage( MenuPage.Closed );
+			return;
+		}
+
+		ShowPage( _settingsBackPage );
+	}
+
+	private void OpenPlatformGraphics() => Game.Overlay.ShowSettingsModal( "graphics" );
+
+	private void ReturnToMainMenu()
+	{
+		ShowPage( MenuPage.Closed );
+		MainMenuController.ReturnToMenu( Scene );
+	}
+
+	[ConCmd( "shura_reset_aa_setup" )]
+	private static void ResetAaSetup()
+	{
+		var hud = Game.ActiveScene?.GetAllComponents<GraphicsSettingsHud>().FirstOrDefault();
+		if ( !hud.IsValid() )
+			return;
+
+		hud._saveFailed = !PlayerGraphicsSettings.ResetGuidance();
+		hud.ShowPage( MenuPage.Guidance );
 	}
 
 	private void ToggleNativeTaa()
@@ -163,8 +202,6 @@
 	}
 
 	protected override int BuildHash() => System.HashCode.Combine(
-		_isOpen, _isFirstLaunch, _saveFailed,
-		_isOpen && PlayerGraphicsSettings.NativeTaaEnabled,
-		_isOpen && UsesExternalTemporalAa,
-		ShowShortcut && !_isOpen ? Input.GetButtonOrigin( SettingsAction ) : null );
+		_page, _saveFailed, IsOpen && PlayerGraphicsSettings.NativeTaaEnabled,
+		IsOpen && UsesExternalTemporalAa );
 }

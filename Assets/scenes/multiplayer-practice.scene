@@ -202,7 +202,7 @@
           "__guid": "922c2607-5f2d-4036-9926-879fe8531e89",
           "__enabled": true,
           "Flags": 0,
-          "ShowShortcut": true
+          "ShowPauseMenu": true
         }
       ],
       "Children": []

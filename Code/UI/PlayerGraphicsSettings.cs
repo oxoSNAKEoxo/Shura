@@ -14,6 +14,7 @@ internal static class PlayerGraphicsSettings
 
 	internal static bool SetNativeTaa( bool enabled ) => Save( Current with { NativeTaaEnabled = enabled } );
 	internal static bool AcknowledgeGuidance() => Save( Current with { GuidanceAcknowledged = true } );
+	internal static bool ResetGuidance() => Save( Current with { GuidanceAcknowledged = false } );
 
 	private static Preferences Load()
 	{

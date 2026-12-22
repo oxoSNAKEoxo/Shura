@@ -269,11 +269,7 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 		Phase = MatchPhase.Waiting;
 	}
 
-	public void ReturnToMenu()
-	{
-		Networking.Disconnect();
-		Scene.Load( MainMenuController.MenuScene );
-	}
+	public void ReturnToMenu() => MainMenuController.ReturnToMenu( Scene );
 
 	private void RemoveDisconnected()
 	{

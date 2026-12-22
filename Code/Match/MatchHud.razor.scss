@@ -118,15 +118,6 @@ MatchHud {
 
 	.capture-label.alert { color: $vermilion-bright; }
 
-	.waiting-hint {
-		margin-top: 6px;
-		font-size: 13px;
-		letter-spacing: 2px;
-		text-transform: uppercase;
-		color: $parchment;
-		text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
-	}
-
 	.finish-overlay {
 		position: absolute;
 		inset: 0;

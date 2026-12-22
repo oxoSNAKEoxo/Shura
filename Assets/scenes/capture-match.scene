@@ -248,7 +248,7 @@
           "__guid": "5bebb136-76a8-430a-b1a5-4f66e07ea4b7",
           "__enabled": true,
           "Flags": 0,
-          "ShowShortcut": true
+          "ShowPauseMenu": true
         }
       ],
       "Children": []

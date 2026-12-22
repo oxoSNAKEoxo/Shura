@@ -23,11 +23,7 @@
 					<span class="team-name">ÉQUIPE B</span>
 				</div>
 			</div>
-			@if ( match.Phase == MatchPhase.Waiting )
-			{
-				<div class="waiting-hint">TAB · Retour au menu</div>
-			}
-			else if ( match.Phase == MatchPhase.Playing )
+			@if ( match.Phase == MatchPhase.Playing )
 			{
 				<div class="objective @(isAttacking ? "attack" : isAlert ? "alert" : "defend")">@Objective( match, localTeam )</div>
 				<div class="capture-wrap">
@@ -60,12 +56,6 @@
 @code {
 	private CaptureMatch Match => Scene.GetAllComponents<CaptureMatch>().FirstOrDefault();
 	private MatchTeam LocalTeam => Scene.GetAllComponents<MatchTeam>().FirstOrDefault( x => !x.IsProxy );
-
-	protected override void OnUpdate()
-	{
-		if ( Match is { Phase: MatchPhase.Waiting } match && Input.Pressed( "Score" ) )
-			match.ReturnToMenu();
-	}
 
 	private string Status( CaptureMatch match ) => match.Phase switch
 	{

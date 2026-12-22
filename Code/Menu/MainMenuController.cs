@@ -163,4 +163,10 @@ public sealed class MainMenuController : Component
 	}
 
 	public void QuitGame() => Game.Close();
+
+	internal static void ReturnToMenu( Scene scene )
+	{
+		Networking.Disconnect();
+		scene.Load( MenuScene );
+	}
 }
