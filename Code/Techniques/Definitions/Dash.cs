@@ -61,6 +61,9 @@ public sealed partial class PlayerMovement
 
 	protected override void OnUpdate()
 	{
+		if ( Application.IsDedicatedServer )
+			return;
+
 		if ( IsDashing && !_dashTrail.IsValid() )
 			CreateDashTrail();
 
@@ -94,7 +97,8 @@ public sealed partial class PlayerMovement
 		_nextDash = TechniqueDefinitions.DashCooldown;
 		_controller.UseInputControls = false;
 		_controller.WishVelocity = Vector3.Zero;
-		_controller.Body.Velocity = Vector3.Up * _controller.Body.Velocity.z;
+		if ( _controller.Body.IsValid() )
+			_controller.Body.Velocity = Vector3.Up * _controller.Body.Velocity.z;
 		IsDashing = true;
 		SetHostMovementLock( true );
 		PlayDashPose( _dashDirection );
@@ -116,7 +120,10 @@ public sealed partial class PlayerMovement
 	[Rpc.Broadcast( NetFlags.OwnerOnly )]
 	private void PlayDashPose( Vector3 direction )
 	{
-		_dashPoseDirection = direction;
+		if ( !float.IsFinite( direction.LengthSquared ) || direction.LengthSquared < 0.0001f )
+			return;
+
+		_dashPoseDirection = direction.Normal;
 		_dashPoseElapsed = 0f;
 		_dashPoseActive = true;
 	}

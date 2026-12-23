@@ -85,7 +85,7 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 		if ( !Scene.IsEditor && !Networking.IsActive )
 			Networking.CreateLobby( new LobbyConfig
 			{
-				Name = "Shura · Duel 1v1",
+				Name = "Shura · 1v1 Duel",
 				Privacy = LobbyPrivacy.Public,
 				Hidden = false,
 				MaxPlayers = MaxDuelPlayers,
@@ -142,8 +142,11 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 		{
 			if ( Phase != MatchPhase.Waiting )
 			{
-				// The previous round was already scored before the break began.
-				if ( Phase == MatchPhase.Intermission ) RoundNumber++;
+				ClearRoundEntities();
+				RoundNumber = 1;
+				TeamAScore = 0;
+				TeamBScore = 0;
+				WinningTeam = -1;
 				Phase = MatchPhase.Waiting;
 				_captureTime = 0;
 				CapturePercent = 0;
@@ -195,7 +198,7 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 			foreach ( var member in members )
 			{
 				var offset = member.WorldPosition - objective.WorldPosition;
-				if ( offset.WithZ( 0 ).LengthSquared > CaptureRadius * CaptureRadius || Math.Abs( offset.z ) > CaptureHeight ) continue;
+				if ( offset.WithZ( 0 ).LengthSquared > CaptureRadius * CaptureRadius || offset.z < -16f || offset.z > CaptureHeight ) continue;
 				if ( member.Team == AttackingTeam ) attackers++; else defenders++;
 			}
 			IsContested = attackers > 0 && defenders > 0;
@@ -234,14 +237,12 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 
 	internal void OnPlayerKnockedOut( GameObject player )
 	{
-		if ( !Networking.IsHost || Phase != MatchPhase.Playing || !player.IsValid() ) return;
-		var member = player.Components.Get<MatchTeam>();
-		if ( !member.IsValid() ) return;
-		EndRound( 1 - member.Team, RoundEndReason.Knockout );
+		// Resolved in OnFixedUpdate so simultaneous knockouts use the defender tie-break.
 	}
 
 	private void StartRound()
 	{
+		ClearRoundEntities();
 		AttackingTeam = (RoundNumber - 1) % 2;
 		_captureTime = 0;
 		CapturePercent = 0;
@@ -253,8 +254,37 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 		SecondsRemaining = (int)Math.Ceiling( _timeRemaining );
 		Phase = MatchPhase.Playing;
 		// Recreate players to reset health, status effects and position between rounds.
+		var loadouts = new Dictionary<Connection, int[]>();
 		foreach ( var member in Scene.GetAllComponents<MatchTeam>().ToArray() )
-			Respawn( member.GameObject );
+		{
+			if ( !member.IsValid() ) continue;
+			var connection = member.GameObject.Network.Owner;
+			if ( connection is not null && member.Components.Get<TechniqueLoadout>() is { } loadout )
+				loadouts[connection] = loadout.CopyLoadout();
+			member.GameObject.Destroy();
+		}
+		foreach ( var connection in _teams.Keys.Where( c => c.IsActive ).ToArray() )
+			Spawn( connection, loadouts.GetValueOrDefault( connection ) );
+	}
+
+	private void ClearRoundEntities()
+	{
+		foreach ( var item in Scene.GetAllComponents<CombatProjectile>().ToArray() )
+			if ( item.IsValid() ) item.GameObject.Destroy();
+		foreach ( var item in Scene.GetAllComponents<LobbedProjectile>().ToArray() )
+			if ( item.IsValid() ) item.GameObject.Destroy();
+		foreach ( var item in Scene.GetAllComponents<MeleeSwing>().ToArray() )
+			if ( item.IsValid() ) item.GameObject.Destroy();
+		foreach ( var item in Scene.GetAllComponents<TechniqueField>().ToArray() )
+			if ( item.IsValid() ) item.GameObject.Destroy();
+		foreach ( var item in Scene.GetAllComponents<TechniqueObject>().ToArray() )
+			if ( item.IsValid() ) item.GameObject.Destroy();
+		foreach ( var item in Scene.GetAllComponents<ElementalZone>().ToArray() )
+			if ( item.IsValid() ) item.GameObject.Destroy();
+		foreach ( var item in Scene.GetAllComponents<ElementalDefense>().ToArray() )
+			if ( item.IsValid() ) item.GameObject.Destroy();
+		foreach ( var item in Scene.GetAllComponents<DragonBreath>().ToArray() )
+			if ( item.IsValid() ) item.GameObject.Destroy();
 	}
 
 	private void EndRound( int winner, RoundEndReason reason )
@@ -292,6 +322,14 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 		LastRoundReason = RoundEndReason.None;
 		LastRoundWinner = -1;
 		Phase = MatchPhase.Waiting;
+		RemoveDisconnected();
+		foreach ( var connection in Connection.All.Where( c => c.IsActive && !_teams.ContainsKey( c ) ).ToArray() )
+		{
+			if ( _teams.Count >= MaxDuelPlayers ) break;
+			_teams[connection] = _teams.Values.Contains( 0 ) ? 1 : 0;
+			Spawn( connection );
+		}
+		PlayerCount = _teams.Count;
 	}
 
 	public void ReturnToMenu() => MainMenuController.ReturnToMenu( Scene );

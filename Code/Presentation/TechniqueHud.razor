@@ -48,7 +48,7 @@
 					<div class="combat-slot @elementKey @(option is null ? "empty" : recharge ? "recharge" : reactivate ? "reactivate" : "")">
 						<div class="slot-accent"></div>
 						<div class="slot-top">
-							<span class="key">@(slot + 1)</span>
+							<span class="key">@ShuraControls.FormatBind( $"Slot{slot + 1}" )</span>
 							@if ( emblem is not null )
 							{
 								<div class="slot-crest" style=@($"background-image: url({emblem});")></div>
@@ -67,7 +67,7 @@
 			</div>
 			@if ( loadout.AllowInGameEditing )
 			{
-				<div class="bar-hint">@ShuraControls.FormatBind( "TechniqueMenu" ) · Technique Workshop</div>
+				<div class="bar-hint">@ShuraControls.FormatBind( "TechniqueMenu" ) · @(loadout.AllowCustomEditing ? "Technique Workshop" : "Switch Path")</div>
 			}
 		</div>
 
@@ -78,7 +78,7 @@
 			<div class="overlay">
 				<div class="menu">
 					<div class="menu-header">
-						<div class="menu-title">Technique Workshop</div>
+						<div class="menu-title">@(loadout.AllowCustomEditing ? "Technique Workshop" : "Elemental Path")</div>
 						<div class="menu-actions">
 							@if ( TechniqueDebug.IsAvailable )
 							{
@@ -94,29 +94,32 @@
 					</div>
 					<div class="menu-divider"></div>
 					<div class="menu-body">
-						<div class="build-slots">
-							<div class="section-title">Slots</div>
-							@for ( var slot = 0; slot < TechniqueLoadout.SlotCount; slot++ )
-							{
-								var index = slot;
-								var techId = loadout.TechniqueAt( slot );
-								var option = Option( techId );
-								var elem = option is null ? "neutral" : TechniqueCatalog.ElementKeyForTechnique( techId );
-								<div class="entry build-slot @elem @(loadout.MenuSlot == slot ? "selected" : "")" onclick=@(() => loadout.SelectMenuSlot( index ))>
-									<span class="key">@(slot + 1)</span>
-									<span class="entry-name">@(option?.Name ?? "Empty")</span>
-								</div>
-							}
-							@if ( loadout.MenuSlot >= 0 )
-							{
-								<div class="menu-command" onclick=@loadout.ClearMenuSlot>0 · Clear Slot</div>
-							}
-						</div>
+						@if ( loadout.AllowCustomEditing )
+						{
+							<div class="build-slots">
+								<div class="section-title">Slots</div>
+								@for ( var slot = 0; slot < TechniqueLoadout.SlotCount; slot++ )
+								{
+									var index = slot;
+									var techId = loadout.TechniqueAt( slot );
+									var option = Option( techId );
+									var elem = option is null ? "neutral" : TechniqueCatalog.ElementKeyForTechnique( techId );
+									<div class="entry build-slot @elem @(loadout.MenuSlot == slot ? "selected" : "")" onclick=@(() => loadout.SelectMenuSlot( index ))>
+										<span class="key">@(slot + 1)</span>
+										<span class="entry-name">@(option?.Name ?? "Empty")</span>
+									</div>
+								}
+								@if ( loadout.MenuSlot >= 0 )
+								{
+									<div class="menu-command" onclick=@loadout.ClearMenuSlot>0 · Clear Slot</div>
+								}
+							</div>
+						}
 						<div class="catalogue">
-							@if ( loadout.MenuSlot < 0 )
+							@if ( !loadout.AllowCustomEditing || loadout.MenuSlot < 0 )
 							{
 								<div class="section-title">Elemental Paths</div>
-								<div class="hint">Equip a full path or choose a slot on the left to customize it.</div>
+								<div class="hint">@(loadout.AllowCustomEditing ? "Equip a full path or choose a slot on the left to customize it." : "Choose an Elemental Path to equip.")</div>
 								<div class="entries">
 									@for ( var index = 0; index < TechniqueCatalog.BuildPresets.Length; index++ )
 									{
@@ -124,7 +127,7 @@
 										var preset = TechniqueCatalog.BuildPresets[index];
 										var emblem = TechniqueCatalog.ElementEmblemPath( preset.Folder );
 										<div class="entry preset @preset.Folder" onclick=@(() => loadout.ApplyPreset( entry ))>
-											<span class="key">@(TechniqueLoadout.SlotCount + index + 1)</span>
+											<span class="key">@(loadout.AllowCustomEditing ? TechniqueLoadout.SlotCount + index + 1 : index + 1)</span>
 											@if ( emblem is not null )
 											{
 												<div class="preset-crest" style=@($"background-image: url({emblem});")></div>
@@ -236,6 +239,7 @@
 		var hash = new System.HashCode();
 		hash.Add( loadout.Id );
 		hash.Add( loadout.AllowInGameEditing );
+		hash.Add( loadout.AllowCustomEditing );
 		hash.Add( loadout.MenuOpen );
 		hash.Add( loadout.MenuOpen && TechniqueDebug.DrawTracesActive );
 		hash.Add( TechniqueDebug.ShowAudioActive );
@@ -244,6 +248,7 @@
 		hash.Add( loadout.MenuApplication );
 		hash.Add( loadout.MenuPage );
 		hash.Add( caster.Feedback );
+		hash.Add( ShuraControls.ComputeBindsHash() );
 		hash.Add( InMist );
 		hash.Add( effects.ActiveStatuses );
 		hash.Add( effects.ShieldPoints );

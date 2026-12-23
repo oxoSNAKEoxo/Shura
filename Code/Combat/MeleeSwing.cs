@@ -6,10 +6,12 @@ internal sealed record MeleeAppearance( Color Windup, Color Hit, Color Parried, 
 {
 	[SkipHotload]
 	internal static readonly MeleeAppearance Standard = new(
-		new Color( 0.64f, 0.45f, 1f, 0.8f ),
-		new Color( 1f, 0.25f, 0.58f ),
-		new Color( 0.4f, 0.9f, 1f ),
-		new Color( 0.85f, 0.74f, 1f ) );
+		Windup: new Color( 0.85f, 0.9f, 0.96f, 0f ),
+		Hit: new Color( 1f, 0.84f, 0.52f, 0.95f ),
+		Parried: new Color( 0.65f, 0.92f, 1f, 0.95f ),
+		Missed: new Color( 0.9f, 0.94f, 1f, 0.82f ),
+		WindupWidth: 1.5f,
+		StrikeWidth: 7.5f );
 }
 
 internal sealed record MeleeProfile( float Windup, float Reach, float HalfAngle, int Damage )
@@ -137,7 +139,8 @@ public sealed partial class MeleeSwing : Component
 		if ( _phaseEnds > 0f )
 			return;
 
-		var emberStrike = _attacker.Components.Get<CombatStatusEffects>()?.ConsumeEmberStrike() == true;
+		var attackerEffects = _attacker.Components.Get<CombatStatusEffects>();
+		var emberStrike = attackerEffects?.HasEmberStrike == true;
 		var targets = Scene.GetAllComponents<PlayerController>().Where( CanHit )
 			.OrderBy( player => player.WorldPosition.DistanceSquared( WorldPosition ) ).ToArray();
 		var nearest = targets.FirstOrDefault();
@@ -147,6 +150,7 @@ public sealed partial class MeleeSwing : Component
 		if ( decoy.IsValid() && (!nearest.IsValid() || decoy.WorldPosition.DistanceSquared( WorldPosition ) < nearest.WorldPosition.DistanceSquared( WorldPosition )) )
 		{
 			decoy.Dissolve();
+			attackerEffects?.ConsumeEmberStrike();
 			emberStrike = false;
 			Phase = SwingPhase.Hit;
 			if ( !_profile.HitsMultipleTargets )
@@ -160,23 +164,24 @@ public sealed partial class MeleeSwing : Component
 			var result = health?.TakeDamage( damage, _attacker.GameObject, WorldPosition );
 			if ( emberStrike && result == DamageResult.Damaged )
 			{
+				attackerEffects?.ConsumeEmberStrike();
+				emberStrike = false;
 				var center = SweepOrigin( target, _profile.OriginHeight );
 				var normal = (WorldPosition - center).WithZ( 0f ).Normal;
 				TechniqueDefinitions.ShowEmberStrikeImpact( Scene, center + normal * 12f, normal );
 			}
-			emberStrike = false;
 			if ( result is DamageResult.Parried or DamageResult.Substituted )
 			{
 				if ( Phase != SwingPhase.Hit )
 					Phase = SwingPhase.Parried;
 			}
-			else
+			else if ( result == DamageResult.Damaged )
 			{
 				Phase = SwingPhase.Hit;
 				if ( _profile.LightningVisualTechnique is { } technique )
 					ElementalSpellImpact.Emit( Scene, SpellElement.Lightning, SpellImpactKind.Contact,
 						SweepOrigin( target, _profile.OriginHeight ), -WorldRotation.Forward, spell: technique );
-				if ( _profile.RootDuration > 0f && result == DamageResult.Damaged && health.IsKnockedOut == false )
+				if ( _profile.RootDuration > 0f && health.IsKnockedOut == false )
 					target.Components.Get<CombatStatusEffects>()?.Grant( CombatStatus.Root, _profile.RootDuration );
 			}
 			if ( !_profile.HitsMultipleTargets )
@@ -236,7 +241,7 @@ public sealed partial class MeleeSwing : Component
 
 	private static Vector3[] MakeArc( float reach, float halfAngle )
 	{
-		var segments = (int)MathF.Ceiling( 2f * halfAngle / 4f );
+		var segments = Math.Max( 1, (int)MathF.Ceiling( 2f * halfAngle / 4f ) );
 		var points = new Vector3[segments + 1];
 		for ( var index = 0; index <= segments; index++ )
 		{

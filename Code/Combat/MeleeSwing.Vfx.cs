@@ -7,11 +7,15 @@ public sealed partial class MeleeSwing
 	private LightningRibbonEmitter _lightningSweepTrail;
 	private bool _sweepTrailStarted;
 	private List<VfxLightEffect> _phaseLights = [];
+	private readonly List<Vector3> _slashPoints = new( 14 );
 
 	protected override void OnStart()
 	{
+		if ( Application.IsDedicatedServer )
+			return;
+
 		_arc = Components.Get<LineRenderer>();
-		if ( LightningVisualTechnique.HasValue && !Application.IsDedicatedServer )
+		if ( LightningVisualTechnique.HasValue )
 		{
 			_lightningColors = ElementalSpellVfx.Colors( SpellElement.Lightning );
 			if ( !_preview )
@@ -46,7 +50,7 @@ public sealed partial class MeleeSwing
 		if ( LightningVisualTechnique.HasValue )
 			UpdateLightningArc();
 		else
-			UpdateArcPoints();
+			UpdateStandardSlash();
 	}
 
 	protected override void OnDisabled()
@@ -84,6 +88,18 @@ public sealed partial class MeleeSwing
 		};
 		_arc.Color = new Gradient( new Gradient.ColorFrame( 0.5f, color ) );
 		_arc.Width = Phase == SwingPhase.Windup ? _windupWidth : _strikeWidth;
+		if ( !LightningVisualTechnique.HasValue )
+		{
+			if ( Phase == SwingPhase.Windup )
+			{
+				_arc.Enabled = false;
+			}
+			else
+			{
+				_arc.Enabled = true;
+				_arc.Width = CreateSlashWidth( StrikeWidth );
+			}
+		}
 		if ( LightningVisualTechnique is { } technique )
 		{
 			var part = SpellVfx.Part( technique, Phase == SwingPhase.Windup ? SpellVfxPhase.Charge : SpellVfxPhase.Main, Scene );
@@ -111,7 +127,8 @@ public sealed partial class MeleeSwing
 			var lightPose = Phase == SwingPhase.Windup
 				? new Transform( WorldPosition, WorldRotation )
 				: new Transform( WorldPosition + WorldRotation.Forward * (Reach * 0.5f), WorldRotation );
-			_phaseLights = part.CloneLights( Scene, lightPose );
+			if ( !Application.IsDedicatedServer )
+				_phaseLights = part.CloneLights( Scene, lightPose );
 		}
 		_renderedPhase = Phase;
 	}
@@ -175,6 +192,61 @@ public sealed partial class MeleeSwing
 
 	private static Curve CreateWidth( float center ) =>
 		new( new Curve.Frame( 0f, 0.5f ), new Curve.Frame( 0.5f, center ), new Curve.Frame( 1f, 0.5f ) );
+
+	private static Curve CreateSlashWidth( float peak ) =>
+		new(
+			new Curve.Frame( 0f, 0.1f ),
+			new Curve.Frame( 0.25f, peak * 0.45f ),
+			new Curve.Frame( 0.72f, peak ),
+			new Curve.Frame( 1f, 0.05f )
+		);
+
+	private void UpdateStandardSlash()
+	{
+		if ( Phase == SwingPhase.Windup )
+			return;
+
+		var age = (float)_visualPhaseAge;
+		var duration = MathF.Max( GestureRecovery, 0.22f );
+		var head = Math.Clamp( age / 0.10f, 0f, 1f );
+		var tail = Math.Clamp( (age - 0.045f) / MathF.Max( duration - 0.045f, 0.01f ), 0f, 1f );
+		if ( tail >= head - 0.01f )
+		{
+			_arc.Enabled = false;
+			return;
+		}
+
+		_arc.Enabled = true;
+		var origin = WorldPosition;
+		var rotation = WorldRotation;
+		var radius = Reach * (0.92f + 0.08f * head);
+		const int pointCount = 14;
+		_slashPoints.Clear();
+		for ( var i = 0; i < pointCount; i++ )
+		{
+			var u = i / (float)(pointCount - 1);
+			var t = tail + (head - tail) * u;
+			var angle = HalfAngle - 2f * HalfAngle * t;
+			var local = new Angles( 0f, angle, 0f ).Forward * radius + Vector3.Up * ( -6f + 14f * t );
+			_slashPoints.Add( origin + rotation * local );
+		}
+		_arc.VectorPoints = _slashPoints;
+
+		var baseColor = Phase switch
+		{
+			SwingPhase.Hit => HitTint,
+			SwingPhase.Parried => ParryTint,
+			_ => MissTint
+		};
+		var fade = Math.Clamp( 1f - age / duration, 0f, 1f );
+		var peakAlpha = baseColor.a * fade;
+		_arc.Color = new Gradient(
+			new Gradient.ColorFrame( 0f, baseColor.WithAlpha( 0f ) ),
+			new Gradient.ColorFrame( 0.45f, baseColor.WithAlpha( peakAlpha * 0.6f ) ),
+			new Gradient.ColorFrame( 0.8f, baseColor.WithAlpha( peakAlpha ) ),
+			new Gradient.ColorFrame( 1f, baseColor.WithAlpha( peakAlpha * 0.2f ) )
+		);
+	}
 
 	private void UpdateArcPoints()
 	{

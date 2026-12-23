@@ -100,6 +100,12 @@ public sealed partial class TechniqueField : Component
 		if ( !Networking.IsHost || _profile is null )
 			return;
 
+		if ( Kind == FieldKind.Trap && !_source.IsValid() )
+		{
+			GameObject.Destroy();
+			return;
+		}
+
 		if ( _expires <= 0f )
 		{
 			GameObject.Destroy();

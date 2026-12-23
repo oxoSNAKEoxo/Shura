@@ -19,9 +19,13 @@ public sealed class MainMenuController : Component
 	public string StatusMessage { get; private set; }
 	public int Revision { get; private set; }
 
+	private const float JoinTimeoutSeconds = 8f;
+
 	private Vector3 _basePosition;
 	private Rotation _baseRotation;
 	private bool _hasCameraBase;
+	private bool _connectingToLobby;
+	private TimeUntil _joinTimeout;
 
 	protected override void OnStart()
 	{
@@ -40,6 +44,14 @@ public sealed class MainMenuController : Component
 
 	protected override void OnUpdate()
 	{
+		if ( _connectingToLobby && IsJoining && _joinTimeout <= 0f )
+		{
+			_connectingToLobby = false;
+			IsJoining = false;
+			StatusMessage = "Connection timed out. Please try again.";
+			Revision++;
+		}
+
 		if ( !_hasCameraBase || !Scene.Camera.IsValid() )
 			return;
 
@@ -95,6 +107,8 @@ public sealed class MainMenuController : Component
 			if ( match.LobbyId != 0 )
 			{
 				StatusMessage = $"Connecting to {match.Name}…";
+				_connectingToLobby = true;
+				_joinTimeout = JoinTimeoutSeconds;
 				Revision++;
 				Networking.Connect( match.LobbyId.ToString() );
 				return;
@@ -114,6 +128,7 @@ public sealed class MainMenuController : Component
 		if ( IsJoining )
 			return;
 
+		_connectingToLobby = false;
 		IsJoining = true;
 		StatusMessage = "Creating duel…";
 		Revision++;
@@ -137,6 +152,8 @@ public sealed class MainMenuController : Component
 			return;
 
 		IsJoining = true;
+		_connectingToLobby = true;
+		_joinTimeout = JoinTimeoutSeconds;
 		StatusMessage = $"Connecting to {lobby.Name}…";
 		Revision++;
 		Networking.Connect( lobby.LobbyId.ToString() );
@@ -147,6 +164,7 @@ public sealed class MainMenuController : Component
 		if ( IsJoining )
 			return;
 
+		_connectingToLobby = false;
 		IsJoining = true;
 		StatusMessage = "Loading training…";
 		Revision++;

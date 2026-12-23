@@ -22,7 +22,7 @@ internal static partial class TechniqueDefinitions
 		Effect: "Damage in a short frontal arc",
 		Trigger: "After preparation",
 		Cooldown: FrontalCooldown,
-		Shortcut: "Right Click" );
+		Shortcut: "Left Click" );
 }
 
 [Alias( "Shura.PracticeMeleeAttack" )]

@@ -88,7 +88,7 @@ public sealed partial class TechniqueActions
 			if ( _chargeWindup > 0f )
 				return;
 			_charged = true;
-			_emberThrust = Effects.ConsumeEmberStrike();
+			_emberThrust = Effects.HasEmberStrike;
 			_chargeStart = WorldPosition + Vector3.Up * 2f;
 			_chargeScanned = 0f;
 			_chargeTravel = _thrust.Distance / _thrust.Speed;
@@ -127,12 +127,19 @@ public sealed partial class TechniqueActions
 			_emberThrust = false;
 			MoveInstantly( _chargeStart + _chargeDirection * travel );
 			if ( hitDecoy )
+			{
+				if ( emberStrike )
+					Effects?.ConsumeEmberStrike();
 				decoy.Dissolve();
+			}
 			else if ( hit.GameObject?.Components.GetInAncestorsOrSelf<CombatHealth>() is { } health && health.IsValid() )
 			{
 				var damage = profile.Damage + (emberStrike ? TechniqueDefinitions.EmberStrikeBonusDamage : 0);
 				if ( health.TakeDamage( damage, GameObject, _chargeStart ) == DamageResult.Damaged && emberStrike )
+				{
+					Effects?.ConsumeEmberStrike();
 					TechniqueDefinitions.ShowEmberStrikeImpact( Scene, hit.HitPosition, -_chargeDirection );
+				}
 			}
 			if ( profile.LightningImpact is { } technique )
 				ElementalSpellImpact.Emit( Scene, SpellElement.Lightning, SpellImpactKind.Contact,

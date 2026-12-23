@@ -11,7 +11,7 @@ internal static class ShuraControls
 	{
 		"Forward", "Left", "Backward", "Right",
 		"Jump", "Run", "Duck",
-		"Attack1", "Attack2",
+		"Attack1",
 		"Slot1", "Slot2", "Slot3", "Slot4", "Slot5",
 		"TechniqueMenu"
 	};
@@ -48,10 +48,9 @@ internal static class ShuraControls
 		new( "Jump / Hold to Charge", FormatBind( "Jump" ), "Movement" ),
 		new( "Sprint", FormatBind( "Run" ), "Movement" ),
 		new( "Crouch", FormatBind( "Duck" ), "Movement" ),
-		new( "Primary Attack (Projectile)", FormatBind( "Attack1" ), "Combat" ),
-		new( "Melee Attack", FormatBind( "Attack2" ), "Combat" ),
+		new( "Melee Attack", FormatBind( "Attack1" ), "Combat" ),
 		new( "Techniques 1–5", FormatSlotRange(), "Combat" ),
-		new( "Technique Workshop (Training)", FormatBind( "TechniqueMenu" ), "Training" )
+		new( "Switch Elemental Path (Training)", FormatBind( "TechniqueMenu" ), "Training" )
 	};
 
 	internal static int ComputeBindsHash()

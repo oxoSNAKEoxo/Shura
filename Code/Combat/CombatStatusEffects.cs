@@ -74,7 +74,8 @@ public sealed class CombatStatusEffects : Component
 	internal void Grant( StatusApplication application, bool report = true )
 	{
 		var status = application.Status;
-		_expires[status] = Time.Now + application.Duration;
+		var newExpiry = Time.Now + application.Duration;
+		_expires[status] = _expires.TryGetValue( status, out var current ) ? MathF.Max( current, newExpiry ) : newExpiry;
 
 		switch ( status )
 		{
@@ -92,7 +93,7 @@ public sealed class CombatStatusEffects : Component
 				_resistanceScale = application.Multiplier ?? 0.65f;
 				break;
 			case CombatStatus.Shield:
-				ShieldPoints = application.ShieldPoints;
+				ShieldPoints = Math.Max( ShieldPoints, application.ShieldPoints );
 				break;
 		}
 		ActiveStatuses |= status;
@@ -163,6 +164,8 @@ public sealed class CombatStatusEffects : Component
 		return true;
 	}
 
+	internal bool HasEmberStrike => _expires.TryGetValue( CombatStatus.EmberStrike, out var expires ) && expires > Time.Now;
+
 	internal bool ConsumeEmberStrike()
 	{
 		if ( !_expires.TryGetValue( CombatStatus.EmberStrike, out var expires ) || expires <= Time.Now )
@@ -172,21 +175,26 @@ public sealed class CombatStatusEffects : Component
 		return true;
 	}
 
-	internal int AbsorbDamage( int amount, Vector3 origin )
+	internal int AbsorbDamage( int amount, Vector3? origin )
 	{
-		var facing = new Angles( 0, Components.Get<PlayerController>().EyeAngles.yaw, 0 ).Forward;
-		var direction = (origin - WorldPosition).WithZ( 0 ).Normal;
-		if ( ActiveStatuses.HasFlag( CombatStatus.Guard ) && Vector3.Dot( facing, direction ) >= _guardFacingDot )
+		var controller = Components.Get<PlayerController>();
+		if ( origin.HasValue && controller.IsValid() )
 		{
-			amount = (int)MathF.Ceiling( amount * _guardScale );
-			Feedback?.Report( "Guard · damage reduced", CombatFeedbackKind.Defense );
+			var facing = new Angles( 0, controller.EyeAngles.yaw, 0 ).Forward;
+			var direction = (origin.Value - WorldPosition).WithZ( 0 ).Normal;
+			if ( ActiveStatuses.HasFlag( CombatStatus.Guard ) && Vector3.Dot( facing, direction ) >= _guardFacingDot )
+			{
+				amount = (int)MathF.Ceiling( amount * _guardScale );
+				Feedback?.Report( "Guard · damage reduced", CombatFeedbackKind.Defense );
+			}
 		}
 		if ( ActiveStatuses.HasFlag( CombatStatus.Resistance ) )
 		{
 			amount = (int)MathF.Ceiling( amount * _resistanceScale );
 			Feedback?.Report( "Resistance · damage reduced", CombatFeedbackKind.Defense );
 		}
-		amount = Components.Get<TechniqueActions>()?.AbsorbWithElementalDefense( amount, origin ) ?? amount;
+		if ( origin.HasValue )
+			amount = Components.Get<TechniqueActions>()?.AbsorbWithElementalDefense( amount, origin.Value ) ?? amount;
 		if ( ShieldPoints > 0 )
 		{
 			var absorbed = Math.Min( amount, ShieldPoints );

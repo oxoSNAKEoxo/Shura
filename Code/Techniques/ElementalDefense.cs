@@ -64,15 +64,16 @@ public sealed partial class ElementalDefense : Component
 			return amount;
 
 		var position = Actor.WorldPosition;
-		var incoming = (origin - position).WithZ( 0f ).Normal;
 		var facing = Facing;
+		var horizontal = (origin - position).WithZ( 0f );
+		var incoming = horizontal.LengthSquared > 0.0001f ? horizontal.Normal : facing.Forward;
 		if ( Element != SpellElement.Water && Vector3.Dot( incoming, facing.Forward ) < 0.44f )
 			return amount;
 
 		var absorbed = Math.Min( _reserve, (int)MathF.Ceiling( amount * _absorption ) );
 		_reserve -= absorbed;
 		if ( !_preview )
-			Actor.Components.Get<CombatFeedback>()?.Report( $"Défense · {absorbed} absorbés", CombatFeedbackKind.Defense );
+			Actor.Components.Get<CombatFeedback>()?.Report( $"Defense · {absorbed} absorbed", CombatFeedbackKind.Defense );
 		var side = Math.Clamp( Vector3.Dot( incoming, facing.Left ), -0.75f, 0.75f );
 		var height = Math.Clamp( origin.z - position.z, 22f, 64f );
 		var center = position + Vector3.Up * height;

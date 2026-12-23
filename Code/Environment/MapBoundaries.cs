@@ -57,13 +57,22 @@ public sealed class MapBoundaries : Component
 
 		foreach ( var controller in Scene.GetAllComponents<PlayerController>() )
 		{
-			if ( !controller.IsValid() || controller.IsProxy || controller.Components.Get<PracticeTrainingBot>().IsValid() )
+			if ( !controller.IsValid() )
 				continue;
 
 			var pos = controller.WorldPosition;
-			if ( pos.z >= _minZ - VoidThresholdOffset &&
-				pos.x >= _minX && pos.x <= _maxX &&
-				pos.y >= _minY && pos.y <= _maxY )
+			var inBounds = pos.z >= _minZ - VoidThresholdOffset &&
+				pos.x >= _minX + EdgeInset && pos.x <= _maxX - EdgeInset &&
+				pos.y >= _minY + EdgeInset && pos.y <= _maxY - EdgeInset;
+
+			if ( controller.Components.Get<PracticeTrainingBot>() is { } bot && bot.IsValid() )
+			{
+				if ( Networking.IsHost && !inBounds )
+					bot.ReturnHome();
+				continue;
+			}
+
+			if ( controller.IsProxy || inBounds )
 				continue;
 
 			var safeX = Math.Clamp( pos.x, _minX + EdgeInset + 64f, _maxX - EdgeInset - 64f );

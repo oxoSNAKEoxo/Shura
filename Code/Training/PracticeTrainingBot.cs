@@ -43,16 +43,18 @@ public sealed class PracticeTrainingBot : Component
 
 	protected override void OnFixedUpdate()
 	{
-		if ( !Networking.IsHost || !_controller.IsValid() )
+		if ( !Networking.IsHost || !_controller.IsValid() || !_health.IsValid() || !_effects.IsValid() )
 			return;
 
-		if ( _health.IsKnockedOut || !_controller.IsOnGround )
+		if ( _health.IsKnockedOut || _effects.IsStunned || !_controller.IsOnGround )
 		{
 			_controller.WishVelocity = Vector3.Zero;
+			if ( _controller.Body.IsValid() )
+				_controller.Body.Velocity = Vector3.Up * _controller.Body.Velocity.z;
 			return;
 		}
 
-		if ( _effects.SpeedScale <= 0f )
+		if ( _effects.SpeedScale <= 0f && _controller.Body.IsValid() )
 			_controller.Body.Velocity = Vector3.Up * _controller.Body.Velocity.z;
 
 		if ( Role == PracticeBotRole.Patrol )
@@ -73,6 +75,8 @@ public sealed class PracticeTrainingBot : Component
 
 		var direction = (destination - WorldPosition).WithZ( 0 ).Normal;
 		_controller.WishVelocity = direction * PatrolSpeed * _effects.SpeedScale;
+		if ( _effects.SpeedScale <= 0f )
+			return;
 		_controller.EyeAngles = Rotation.LookAt( direction, Vector3.Up ).Angles();
 	}
 

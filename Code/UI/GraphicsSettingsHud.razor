@@ -229,10 +229,13 @@
 								}
 							</div>
 
-							<div class="inline-actions">
-								<button class="settings-link" onclick=@OpenKeybindsOverlay>Edit Keybinds</button>
-							</div>
-							<p class="muted-note">Keybind changes are saved automatically by s&amp;box.</p>
+							@if ( !Application.IsStandalone )
+							{
+								<div class="inline-actions">
+									<button class="settings-link" onclick=@OpenKeybindsOverlay>Edit Keybinds</button>
+								</div>
+								<p class="muted-note">Keybind changes are saved automatically by s&amp;box.</p>
+							}
 						</div>
 					}
 					else
@@ -334,6 +337,13 @@
 		Input.EscapePressed = false;
 		if ( _page == MenuPage.Closed )
 		{
+			var loadout = Scene.GetAllComponents<TechniqueLoadout>().FirstOrDefault( x =>
+				!x.IsProxy && !x.Components.Get<PracticeTrainingBot>().IsValid() );
+			if ( loadout.IsValid() && loadout.MenuOpen )
+			{
+				loadout.ToggleMenu();
+				return;
+			}
 			_settingsTab = SettingsTab.Display;
 			ShowPage( ShowPauseMenu ? MenuPage.Pause : MenuPage.Settings );
 		}

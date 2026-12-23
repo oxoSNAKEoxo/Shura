@@ -32,6 +32,7 @@ public sealed class CombatProjectile : Component
 	private Vector3 _launchOrigin;
 	private TimeUntil _phaseEnds;
 	private float _speed;
+	private float _initialRange;
 	private float _remainingRange;
 	private int _damage;
 	private float _slowDuration;
@@ -40,6 +41,7 @@ public sealed class CombatProjectile : Component
 	private ProjectileVfx _vfx;
 	private TechniqueAudioPlayback _audio;
 	private bool _audioLaunched;
+	private bool _wasReflected;
 
 	internal static void StartCast( PlayerController caster, Vector3 aimPoint, Vector3 cameraForward,
 		TechniqueId technique, ProjectileLaunch launchOverride = null )
@@ -58,6 +60,7 @@ public sealed class CombatProjectile : Component
 		projectile._direction = projectile.AimFrom( projectile.MuzzleOrigin() );
 		projectile._phaseEnds = launch.ChargeDuration;
 		projectile._speed = launch.Speed;
+		projectile._initialRange = launch.Range;
 		projectile._remainingRange = launch.Range;
 		projectile._damage = launch.Damage;
 		projectile._slowDuration = launch.SlowDuration;
@@ -93,10 +96,21 @@ public sealed class CombatProjectile : Component
 
 	protected override void OnUpdate()
 	{
-		if ( IsProxy && Phase is CastPhase.PlayerImpact or CastPhase.WorldImpact or CastPhase.Parried )
+		if ( Application.IsDedicatedServer )
+			return;
+
+		if ( IsProxy )
 		{
-			Transform.ClearInterpolation();
-			WorldPosition = ImpactPosition;
+			if ( Reflected && !_wasReflected )
+			{
+				_wasReflected = true;
+				Transform.ClearInterpolation();
+			}
+			if ( Phase is CastPhase.PlayerImpact or CastPhase.WorldImpact or CastPhase.Parried )
+			{
+				Transform.ClearInterpolation();
+				WorldPosition = ImpactPosition;
+			}
 		}
 
 		_audio?.MoveSource( WorldPosition );
@@ -251,7 +265,7 @@ public sealed class CombatProjectile : Component
 		}
 		if ( Profile.CollidesWithDecoys )
 		{
-			var decoy = TechniqueObject.FindDecoy( Scene, _caster?.GameObject, WorldPosition, segmentEnd, CollisionRadius );
+			var decoy = TechniqueObject.FindDecoy( Scene, _caster.IsValid() ? _caster.GameObject : null, WorldPosition, segmentEnd, CollisionRadius );
 			if ( decoy.IsValid() )
 			{
 				var contact = decoy.WorldPosition + Vector3.Up * 36f;
@@ -273,17 +287,23 @@ public sealed class CombatProjectile : Component
 					if ( HasPhaseEffects )
 						WorldRotation = Rotation.LookAt( _direction );
 					_launchOrigin = hit.EndPosition;
+					_remainingRange = _initialRange;
 					WorldPosition = hit.EndPosition + _direction * (CollisionRadius + Profile.DeflectionClearance);
 					Transform.ClearInterpolation();
 					Reflected = true;
 					return;
 				}
 				var health = target.Components.Get<CombatHealth>();
-				if ( Slows && health?.IsKnockedOut == false )
-					target.Components.Get<CombatStatusEffects>()?.Grant( new StatusApplication( CombatStatus.Slow, _slowDuration ) { Multiplier = Profile.SlowMultiplier } );
-				else if ( (Profile.DealsContactDamage ?? Profile.Explosion is null) &&
-					health?.TakeDamage( _damage, _caster?.GameObject, _launchOrigin ) is DamageResult.Parried or DamageResult.Substituted )
+				var casterObj = _caster.IsValid() ? _caster.GameObject : null;
+				var parried = false;
+				if ( (Profile.DealsContactDamage ?? Profile.Explosion is null) &&
+					health?.TakeDamage( _damage, casterObj, _launchOrigin ) is DamageResult.Parried or DamageResult.Substituted )
+				{
 					impact = CastPhase.Parried;
+					parried = true;
+				}
+				if ( !parried && Slows && health?.IsKnockedOut == false )
+					target.Components.Get<CombatStatusEffects>()?.Grant( new StatusApplication( CombatStatus.Slow, _slowDuration ) { Multiplier = Profile.SlowMultiplier } );
 			}
 			var contact = Profile.UseSurfaceContact && hit.Hit && !hit.StartedSolid
 				? hit.HitPosition : hit.EndPosition;
@@ -304,9 +324,9 @@ public sealed class CombatProjectile : Component
 	private void Impact( Vector3 position, CastPhase phase, Vector3 normal )
 	{
 		ImpactNormal = normal.LengthSquared > 0.01f ? normal.Normal : -_direction;
-		if ( Profile.Explosion is { } blast && _caster.IsValid() )
+		if ( Profile.Explosion is { } blast )
 		{
-			TechniqueField.Spawn( Scene, _caster.GameObject, position,
+			TechniqueField.Spawn( Scene, _caster.IsValid() ? _caster.GameObject : null, position,
 				Profile.UseLaunchDamageForExplosion ? blast with { Damage = _damage } : blast );
 		}
 		ImpactPosition = position;

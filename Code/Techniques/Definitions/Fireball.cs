@@ -31,6 +31,7 @@ internal static partial class TechniqueDefinitions
 		DispersedByWind = false,
 		Explosion = new( Kind: FieldKind.Explosion, Lifetime: 0.4f, Radius: 122f )
 		{
+			AffectsCaster = false,
 			Appearance = new FieldAppearance { ShowMarker = false }
 		},
 		Visuals = FireballVisuals

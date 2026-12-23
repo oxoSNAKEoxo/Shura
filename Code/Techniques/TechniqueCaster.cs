@@ -15,8 +15,10 @@ public sealed partial class TechniqueCaster : Component
 	internal TechniqueLoadout Loadout => Components.Get<TechniqueLoadout>();
 	private CombatHealth Health => Components.Get<CombatHealth>();
 	private TechniqueActions Actions => Components.Get<TechniqueActions>();
+	private bool IsPreparing => Scene.GetAllComponents<CombatProjectile>().Any( p => p.IsPreparingFor( GameObject ) ) ||
+		Scene.GetAllComponents<MeleeSwing>().Any( s => s.IsPreparingFor( GameObject ) );
 	private bool ActionLocked => Health?.IsKnockedOut != false ||
-		Components.Get<CombatStatusEffects>()?.IsStunned == true || Components.Get<PlayerMovement>()?.BlocksAttacks == true;
+		Components.Get<CombatStatusEffects>()?.IsStunned == true || Components.Get<PlayerMovement>()?.BlocksAttacks == true || IsPreparing;
 
 	internal TimeUntil Cooldown( int technique ) => technique == (int)TechniqueId.Dash
 		? Components.Get<PlayerMovement>().DashRecharge : _cooldowns.GetValueOrDefault( (TechniqueId)technique );
@@ -53,23 +55,22 @@ public sealed partial class TechniqueCaster : Component
 					return;
 			}
 		}
-		if ( Input.Pressed( "Attack1" ) && TryRequestTechnique( -1, (int)TechniqueId.Projectile ) )
-			return;
-		if ( Input.Pressed( "Attack2" ) )
+		if ( Input.Pressed( "Attack1" ) )
 			TryRequestTechnique( -1, (int)TechniqueId.Frontal );
 	}
 
 	private bool TryRequestTechnique( int slot, int selection )
 	{
-		var projectile = Components.Get<BasicProjectileAttack>();
-		var melee = Components.Get<BasicMeleeAttack>();
-		if ( !SupportsInput( slot, selection, projectile, melee ) || !Loadout.HasEquipped( (TechniqueId)selection ) )
+		var isBasicMelee = slot == -1 && selection == (int)TechniqueId.Frontal &&
+			Components.Get<BasicMeleeAttack>() is { IsValid: true, Enabled: true };
+		if ( !isBasicMelee && (slot < 0 || TechniqueCatalog.Find( selection )?.CanCastFromSlot != true || !Loadout.HasEquipped( (TechniqueId)selection )) )
 			return false;
 		if ( ActionLocked )
 		{
 			if ( Health?.IsKnockedOut == false )
 				SetFeedback( Components.Get<CombatStatusEffects>()?.IsStunned == true
-					? "Cannot act while stunned" : "Technique unavailable while sprinting or dashing" );
+					? "Cannot act while stunned"
+					: IsPreparing ? "Already casting a technique" : "Technique unavailable while sprinting or dashing" );
 			return true;
 		}
 		if ( Cooldown( selection ) > 0f )
@@ -81,9 +82,9 @@ public sealed partial class TechniqueCaster : Component
 		var controller = Components.Get<PlayerController>();
 		if ( !controller.IsValid() )
 			return false;
-		if ( selection == (int)TechniqueId.Frontal )
+		if ( isBasicMelee )
 		{
-			RequestTechnique( slot, selection, Vector3.Zero, Rotation.FromYaw( controller.EyeAngles.yaw ).Forward, false );
+			RequestTechnique( -1, selection, Vector3.Zero, Rotation.FromYaw( controller.EyeAngles.yaw ).Forward, false );
 			return true;
 		}
 
@@ -91,22 +92,11 @@ public sealed partial class TechniqueCaster : Component
 		if ( !camera.IsValid() )
 			return false;
 		var ray = camera.ScreenNormalToRay( new Vector3( 0.5f, 0.5f, 0f ) );
-		var range = selection == (int)TechniqueId.Projectile
-			? projectile.TravelDistance + (controller.EyeTransform.Position - ray.Position).Length
-			: 2400f;
-		var aim = Scene.Trace.Ray( ray.Position, ray.Position + ray.Forward * range )
+		var aim = Scene.Trace.Ray( ray.Position, ray.Position + ray.Forward * 2400f )
 			.IgnoreGameObjectHierarchy( GameObject ).Run();
 		RequestTechnique( slot, selection, aim.EndPosition, ray.Forward, Input.Down( "Walk" ) );
 		return true;
 	}
-
-	private static bool SupportsInput( int slot, int selection, BasicProjectileAttack projectile, BasicMeleeAttack melee ) =>
-		(TechniqueId)selection switch
-		{
-			TechniqueId.Projectile => projectile.IsValid() && projectile.Enabled,
-			TechniqueId.Frontal => melee.IsValid() && melee.Enabled,
-			_ => slot >= 0 && TechniqueCatalog.Find( selection )?.CanCastFromSlot == true
-		};
 
 	[Rpc.Host( NetFlags.OwnerOnly )]
 	private void RequestTechnique( int slot, int selection, Vector3 point, Vector3 cameraForward, bool alternate )
@@ -116,12 +106,32 @@ public sealed partial class TechniqueCaster : Component
 			cameraForward.LengthSquared < 0.5f || cameraForward.LengthSquared > 1.5f )
 			return;
 
-		if ( slot >= 0 && selection != Loadout.TechniqueAt( slot ) )
-			return;
-		var projectile = Components.Get<BasicProjectileAttack>();
-		var melee = Components.Get<BasicMeleeAttack>();
 		var controller = Components.Get<PlayerController>();
-		if ( !SupportsInput( slot, selection, projectile, melee ) || !controller.IsValid() )
+		if ( !controller.IsValid() )
+			return;
+
+		if ( slot == -1 )
+		{
+			if ( selection != (int)TechniqueId.Frontal )
+				return;
+			var melee = Components.Get<BasicMeleeAttack>();
+			if ( !melee.IsValid() || !melee.Enabled )
+				return;
+			if ( Cooldown( selection ) > 0f )
+			{
+				ShowFeedback( "Technique on cooldown" );
+				return;
+			}
+			var meleeDirection = cameraForward.Normal;
+			if ( meleeDirection.WithZ( 0 ).LengthSquared < 0.5f )
+				return;
+			BeginAction();
+			melee.Swing( controller, Rotation.LookAt( meleeDirection.WithZ( 0 ) ) );
+			StartCooldown( TechniqueId.Frontal, MathF.Max( TechniqueCatalog.Get( TechniqueId.Frontal ).Cooldown, melee.WindupDuration ) );
+			return;
+		}
+
+		if ( selection != Loadout.TechniqueAt( slot ) || TechniqueCatalog.Find( selection )?.CanCastFromSlot != true )
 			return;
 		var technique = (TechniqueId)selection;
 		if ( !Loadout.HasEquipped( technique ) )
@@ -134,21 +144,7 @@ public sealed partial class TechniqueCaster : Component
 
 		var definition = TechniqueCatalog.Get( technique );
 		var direction = cameraForward.Normal;
-		if ( technique == TechniqueId.Frontal && direction.WithZ( 0 ).LengthSquared < 0.5f )
-			return;
 		BeginAction();
-		if ( technique == TechniqueId.Projectile )
-		{
-			projectile.Cast( controller, point, direction );
-			StartCooldown( technique, MathF.Max( definition.Cooldown, projectile.ChargeDuration ) );
-			return;
-		}
-		if ( technique == TechniqueId.Frontal )
-		{
-			melee.Swing( controller, Rotation.LookAt( direction.WithZ( 0 ) ) );
-			StartCooldown( technique, MathF.Max( definition.Cooldown, melee.WindupDuration ) );
-			return;
-		}
 
 		var cast = new TechniqueCast( this, point, direction, alternate );
 		if ( definition.Execute?.Invoke( cast ) ?? cast.LaunchProjectile( technique ) )

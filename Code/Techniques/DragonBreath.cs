@@ -127,7 +127,10 @@ public sealed class DragonBreath : Component
 	{
 		if ( _preview || !Networking.IsHost )
 			return;
-		if ( !_caster.IsValid() || !_actor.IsValid() || _age >= Duration )
+		if ( !_caster.IsValid() || !_actor.IsValid() || _age >= Duration ||
+			_actor.Components.Get<CombatHealth>()?.IsKnockedOut == true ||
+			_actor.Components.Get<CombatStatusEffects>()?.IsStunned == true ||
+			_actor.Components.Get<PlayerMovement>()?.BlocksAttacks == true )
 		{
 			GameObject.Destroy();
 			return;

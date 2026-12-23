@@ -8,6 +8,8 @@ public static class PlayerBuildStorage
 {
 	private const string FilePath = "shura-build.json";
 
+	internal static bool AllowCustomBuilds => Application.IsEditor;
+
 	public static int[] Load()
 	{
 		try
@@ -47,17 +49,22 @@ public static class PlayerBuildStorage
 		if ( (uint)presetIndex >= (uint)TechniqueCatalog.BuildPresets.Length )
 			return Load();
 
+		return Save( PresetSlots( presetIndex ) );
+	}
+
+	internal static int[] PresetSlots( int presetIndex )
+	{
 		var preset = TechniqueCatalog.BuildPresets[presetIndex].Techniques;
 		var slots = new int[TechniqueLoadout.SlotCount];
 		for ( var i = 0; i < slots.Length; i++ )
 			slots[i] = i < preset.Length ? (int)preset[i] : TechniqueLoadout.EmptySlot;
-		return Save( slots );
+		return slots;
 	}
 
 	public static int[] Equip( int[] current, int slot, int technique )
 	{
 		var slots = Normalize( current );
-		if ( (uint)slot >= (uint)slots.Length )
+		if ( !AllowCustomBuilds || (uint)slot >= (uint)slots.Length )
 			return slots;
 
 		if ( technique != TechniqueLoadout.EmptySlot && TechniqueCatalog.Find( technique )?.CanEquip != true )
@@ -72,6 +79,21 @@ public static class PlayerBuildStorage
 
 	internal static int[] Normalize( int[] slots )
 	{
+		if ( !AllowCustomBuilds )
+		{
+			if ( slots is null )
+				return DefaultBuild();
+
+			for ( var presetIndex = 0; presetIndex < TechniqueCatalog.BuildPresets.Length; presetIndex++ )
+			{
+				var preset = TechniqueCatalog.BuildPresets[presetIndex].Techniques;
+				if ( slots.Length >= TechniqueLoadout.SlotCount && Enumerable.Range( 0, TechniqueLoadout.SlotCount ).All( i => slots[i] == (int)preset[i] ) )
+					return PresetSlots( presetIndex );
+			}
+
+			return PresetSlots( TechniqueCatalog.FindPresetIndexForBuild( slots ) );
+		}
+
 		var result = new int[TechniqueLoadout.SlotCount];
 		Array.Fill( result, TechniqueLoadout.EmptySlot );
 		if ( slots is null )

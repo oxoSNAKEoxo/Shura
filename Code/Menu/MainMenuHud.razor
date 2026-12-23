@@ -113,7 +113,7 @@
 										}
 										else
 										{
-											<div class="join-btn" onclick=@(() => ctrl.JoinLobby( entry ))>Join</div>
+											<div class="join-btn @(ctrl.IsJoining ? "disabled" : "")" onclick=@(() => ctrl.JoinLobby( entry ))>Join</div>
 										}
 									</div>
 								}
@@ -177,8 +177,8 @@
 						</div>
 
 						<div class="training-notes">
-							<div class="note-line"><span class="key-pill">@ShuraControls.FormatBind( "TechniqueMenu" )</span><span>Open the live workshop to freely test any technique or slot.</span></div>
-							<div class="note-line"><span class="key-pill">@ShuraControls.FormatSlotRange()</span><span>Cast your 5 techniques with no match restrictions.</span></div>
+							<div class="note-line"><span class="key-pill">@ShuraControls.FormatBind( "TechniqueMenu" )</span><span>Switch between Fire, Lightning and Water paths in the dojo.</span></div>
+							<div class="note-line"><span class="key-pill">@ShuraControls.FormatSlotRange()</span><span>Cast your 5 elemental techniques with no match restrictions.</span></div>
 							<div class="note-line"><span class="key-pill">Solo</span><span>Private session outside matchmaking to practice combos.</span></div>
 						</div>
 

@@ -14,6 +14,7 @@ public sealed class TechniqueLoadout : Component
 
 	private bool _submittedInitialBuild;
 
+	internal bool AllowCustomEditing => AllowInGameEditing && Application.IsEditor;
 	internal bool MenuOpen { get; private set; }
 	internal int MenuSlot { get; private set; } = -1;
 	internal int MenuApplication { get; private set; } = -1;
@@ -99,7 +100,7 @@ public sealed class TechniqueLoadout : Component
 
 	internal void ChooseMenuEntry( int index )
 	{
-		if ( !AllowInGameEditing )
+		if ( !AllowCustomEditing )
 			return;
 		if ( MenuSlot < 0 )
 		{
@@ -126,6 +127,8 @@ public sealed class TechniqueLoadout : Component
 
 	internal void SelectMenuSlot( int slot )
 	{
+		if ( !AllowCustomEditing )
+			return;
 		MenuSlot = slot;
 		MenuApplication = -1;
 		MenuPage = 0;
@@ -133,6 +136,8 @@ public sealed class TechniqueLoadout : Component
 
 	internal void MenuBack()
 	{
+		if ( !AllowCustomEditing )
+			return;
 		if ( MenuApplication >= 0 )
 			MenuApplication = -1;
 		else
@@ -147,7 +152,7 @@ public sealed class TechniqueLoadout : Component
 
 	internal void ClearMenuSlot()
 	{
-		if ( !AllowInGameEditing || MenuSlot < 0 )
+		if ( !AllowCustomEditing || MenuSlot < 0 )
 			return;
 		if ( !IsProxy )
 			PlayerBuildStorage.Equip( CopyLoadout(), MenuSlot, EmptySlot );
@@ -159,6 +164,19 @@ public sealed class TechniqueLoadout : Component
 
 	private void UpdateSelection()
 	{
+		if ( !AllowCustomEditing )
+		{
+			for ( var index = 0; index < TechniqueCatalog.BuildPresets.Length; index++ )
+			{
+				if ( SlotPressed( index ) )
+				{
+					ApplyPreset( index );
+					break;
+				}
+			}
+			return;
+		}
+
 		var applications = TechniqueCatalog.ApplicationGroups;
 		if ( MenuPageCount > 1 && (Input.Pressed( "SlotNext" ) || Input.Pressed( "SlotPrev" )) )
 		{
@@ -210,7 +228,7 @@ public sealed class TechniqueLoadout : Component
 	[Rpc.Host( NetFlags.OwnerOnly )]
 	private void RequestEquip( int slot, int technique )
 	{
-		if ( !AllowInGameEditing || (uint)slot >= (uint)Equipped.Count || technique < EmptySlot ||
+		if ( !AllowCustomEditing || (uint)slot >= (uint)Equipped.Count || technique < EmptySlot ||
 			(technique != EmptySlot && TechniqueCatalog.Find( technique )?.CanEquip != true) )
 			return;
 

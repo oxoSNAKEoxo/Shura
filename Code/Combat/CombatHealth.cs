@@ -29,16 +29,23 @@ public sealed class CombatHealth : Component
 		if ( !Networking.IsHost || IsKnockedOut || amount <= 0 )
 			return DamageResult.NoDamage;
 
+		var match = Scene.GetAllComponents<CaptureMatch>().FirstOrDefault();
+		if ( match.IsValid() && match.Phase != MatchPhase.Playing )
+			return DamageResult.NoDamage;
+
 		var effects = Components.Get<CombatStatusEffects>();
 		var references = Components.Get<TechniqueActions>();
-		if ( effects.IsValid() && origin.HasValue )
+		if ( effects.IsValid() )
 		{
 			if ( effects.TryParry( source ) )
 				return DamageResult.Parried;
-			if ( references?.TrySubstitute( origin.Value ) == true )
-				return DamageResult.Substituted;
-			amount = references?.ReduceReactiveDamage( amount, origin.Value ) ?? amount;
-			amount = effects.AbsorbDamage( amount, origin.Value );
+			if ( origin.HasValue )
+			{
+				if ( references?.TrySubstitute( origin.Value ) == true )
+					return DamageResult.Substituted;
+				amount = references?.ReduceReactiveDamage( amount, origin.Value ) ?? amount;
+			}
+			amount = effects.AbsorbDamage( amount, origin );
 		}
 
 		if ( amount <= 0 )
@@ -52,8 +59,8 @@ public sealed class CombatHealth : Component
 		if ( IsKnockedOut )
 		{
 			_respawnIn = RespawnDelay;
+			effects?.Clear();
 			feedback?.Report( "KO", CombatFeedbackKind.Control );
-			Scene.GetAllComponents<CaptureMatch>().FirstOrDefault()?.OnPlayerKnockedOut( GameObject );
 		}
 
 		return DamageResult.Damaged;
@@ -75,9 +82,13 @@ public sealed class CombatHealth : Component
 			return;
 
 		var controller = Components.Get<PlayerController>();
+		if ( !controller.IsValid() )
+			return;
+
 		controller.UseInputControls = false;
 		controller.WishVelocity = Vector3.Zero;
-		controller.Body.Velocity = Vector3.Zero;
+		if ( controller.Body.IsValid() )
+			controller.Body.Velocity = Vector3.Zero;
 		_movementStopped = true;
 	}
 

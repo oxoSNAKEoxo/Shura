@@ -36,7 +36,7 @@ public sealed partial class PlayerMovement : Component, PlayerController.IEvents
 		}
 	}
 
-	internal bool BlocksAttacks => IsProxy ? _hostMovementLock : IsWaitingForMatch || IsDashing || _travelSpeed > 0f || WantsSprint( Input.Down( SprintAction ) );
+	internal bool BlocksAttacks => IsProxy ? (_hostMovementLock || IsWaitingForMatch || IsDashing) : IsWaitingForMatch || IsDashing || _travelSpeed > 0f || WantsSprint( Input.Down( SprintAction ) );
 	internal int JumpChargePercent => _chargingJump ? (int)MathF.Round( JumpCharge * 100f ) : -1;
 	internal TimeUntil DashRecharge => _nextDash;
 
@@ -89,7 +89,8 @@ public sealed partial class PlayerMovement : Component, PlayerController.IEvents
 			if ( _travelSpeed > 0f )
 				EndTravel( false );
 			_controller.WishVelocity = Vector3.Zero;
-			_controller.Body.Velocity = Vector3.Up * _controller.Body.Velocity.z;
+			if ( _controller.Body.IsValid() )
+				_controller.Body.Velocity = Vector3.Up * _controller.Body.Velocity.z;
 		}
 
 		var held = Input.Down( SprintAction );
@@ -118,13 +119,14 @@ public sealed partial class PlayerMovement : Component, PlayerController.IEvents
 				_controller.UseInputControls = !IsKnockedOut;
 			SetHostMovementLock( _localSprint || IsDashing );
 		}
-		if ( Components.Get<CombatStatusEffects>()?.IsStunned == true )
+		if ( (Components.Get<CombatStatusEffects>()?.SpeedScale ?? 1f) <= 0f )
 		{
 			CancelDash();
 			if ( _travelSpeed > 0f )
 				EndTravel( false );
 			_controller.WishVelocity = Vector3.Zero;
-			_controller.Body.Velocity = Vector3.Up * _controller.Body.Velocity.z;
+			if ( _controller.Body.IsValid() )
+				_controller.Body.Velocity = Vector3.Up * _controller.Body.Velocity.z;
 			return;
 		}
 		if ( _travelSpeed > 0f )
@@ -148,11 +150,11 @@ public sealed partial class PlayerMovement : Component, PlayerController.IEvents
 		if ( !_lockedForWaiting )
 		{
 			_lockedForWaiting = true;
-			_controller.UseInputControls = false;
 			UpdateSprint( false );
 			CancelDash();
 			if ( _travelSpeed > 0f )
 				EndTravel( false );
+			_controller.UseInputControls = false;
 			_holdingJump = false;
 			_chargingJump = false;
 			SetHostMovementLock( true );
@@ -168,13 +170,16 @@ public sealed partial class PlayerMovement : Component, PlayerController.IEvents
 
 	private void Relocate( Vector3 position )
 	{
+		if ( !EnsureController() )
+			return;
 		if ( _travelSpeed > 0f )
 			EndTravel( false );
 		CancelDash();
 		_controller.WorldPosition = position;
 		_controller.Transform.ClearInterpolation();
 		_controller.WishVelocity = Vector3.Zero;
-		_controller.Body.Velocity = Vector3.Zero;
+		if ( _controller.Body.IsValid() )
+			_controller.Body.Velocity = Vector3.Zero;
 	}
 
 	[Rpc.Owner( NetFlags.HostOnly )]
@@ -209,7 +214,8 @@ public sealed partial class PlayerMovement : Component, PlayerController.IEvents
 		var distance = offset.Length;
 		var step = MathF.Min( distance, _travelSpeed * Time.Delta );
 		var direction = offset.Normal;
-		_controller.Body.Velocity = Vector3.Zero;
+		if ( _controller.Body.IsValid() )
+			_controller.Body.Velocity = Vector3.Zero;
 		_controller.PreventGrounding( 0.1f );
 		var lift = Vector3.Up * DashClearance;
 		var trace = _controller.TraceBody( start + lift, start + lift + direction * step );

@@ -1,691 +1,643 @@
 {
-    "RootObject":  {
-                       "__guid":  "79c47514-06cf-43ff-ba7c-8ec48f4023ba",
-                       "__version":  2,
-                       "Flags":  0,
-                       "Name":  "lightning-bolt",
-                       "Position":  "0,0,0",
-                       "Rotation":  "0,0,0,1",
-                       "Scale":  "1,1,1",
-                       "Tags":  "",
-                       "Enabled":  true,
-                       "NetworkMode":  0,
-                       "NetworkFlags":  0,
-                       "NetworkOrphaned":  0,
-                       "NetworkTransmit":  true,
-                       "OwnerTransfer":  1,
-                       "Components":  [
-
-                                      ],
-                       "Children":  [
-                                        {
-                                            "__guid":  "7af16264-b2d1-4042-9cbd-715b8f727d1c",
-                                            "__version":  2,
-                                            "Flags":  0,
-                                            "Name":  "Trait",
-                                            "Position":  "0,0,0",
-                                            "Rotation":  "0,0,0,1",
-                                            "Scale":  "1,1,1",
-                                            "Tags":  "",
-                                            "Enabled":  true,
-                                            "NetworkMode":  2,
-                                            "NetworkFlags":  0,
-                                            "NetworkOrphaned":  0,
-                                            "NetworkTransmit":  true,
-                                            "OwnerTransfer":  1,
-                                            "Components":  [
-                                                               {
-                                                                   "__guid":  "02fee5ab-3634-4e6b-a0c5-8c8143010c63",
-                                                                   "__enabled":  true,
-                                                                   "Flags":  0,
-                                                                   "AssemblyScale":  1,
-                                                                   "Composition":  "Filament qui relie exactement le lancer au point touché, enveloppe lumineuse et deux ramifications.",
-                                                                   "Controls":  0,
-                                                                   "Duration":  0.31,
-                                                                   "Effect":  null,
-                                                                   "Light":  null,
-                                                                   "LightIntensity":  1,
-                                                                   "LightRadius":  1,
-                                                                   "NormalStrength":  0.49,
-                                                                   "OnComponentDestroy":  null,
-                                                                   "OnComponentDisabled":  null,
-                                                                   "OnComponentEnabled":  null,
-                                                                   "OnComponentFixedUpdate":  null,
-                                                                   "OnComponentStart":  null,
-                                                                   "OnComponentUpdate":  null,
-                                                                   "Opacity":  1,
-                                                                   "ParticleCount":  1,
-                                                                   "ParticleLifetime":  1,
-                                                                   "ParticleSize":  1,
-                                                                   "ParticleSpeed":  1,
-                                                                   "Phase":  "Main",
-                                                                   "Refraction":  1.13,
-                                                                   "Scale":  1,
-                                                                   "StrokeTint":  "1,1,1,1",
-                                                                   "StrokeWidth":  1,
-                                                                   "Surface":  null,
-                                                                   "UsesLayers":  true
-                                                               }
-                                                           ],
-                                            "Children":  [
-                                                             {
-                                                                 "__guid":  "97d6f537-9365-48b7-906a-f7cfa79dce2d",
-                                                                 "__version":  2,
-                                                                 "__Prefab":  {
-                                                                                  "Id":  "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
-                                                                                  "Path":  "vfx/shared/spells/masters/spell-stroke.prefab"
-                                                                              },
-                                                                 "__PrefabInstancePatch":  {
-                                                                                               "AddedObjects":  [
-
-                                                                                                                ],
-                                                                                               "RemovedObjects":  [
-
-                                                                                                                  ],
-                                                                                               "PropertyOverrides":  [
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "GameObject",
-                                                                                                                                            "IdValue":  "cab5ff39-40ba-40db-8fff-6ab772a06c53"
-                                                                                                                                        },
-                                                                                                                             "Property":  "Name",
-                                                                                                                             "Value":  "Halo du trait"
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
-                                                                                                                                        },
-                                                                                                                             "Property":  "ArcAmplitude",
-                                                                                                                             "Value":  21
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
-                                                                                                                                        },
-                                                                                                                             "Property":  "ArcHalo",
-                                                                                                                             "Value":  true
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
-                                                                                                                                        },
-                                                                                                                             "Property":  "ArcOpacity",
-                                                                                                                             "Value":  0.34
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
-                                                                                                                                        },
-                                                                                                                             "Property":  "ArcWidth",
-                                                                                                                             "Value":  2.7
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
-                                                                                                                                        },
-                                                                                                                             "Property":  "WidthScale",
-                                                                                                                             "Value":  1.15
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
-                                                                                                                                        },
-                                                                                                                             "Property":  "Additive",
-                                                                                                                             "Value":  true
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
-                                                                                                                                        },
-                                                                                                                             "Property":  "Opaque",
-                                                                                                                             "Value":  false
-                                                                                                                         }
-                                                                                                                     ],
-                                                                                               "MovedObjects":  [
-
-                                                                                                                ]
-                                                                                           },
-                                                                 "__PrefabIdToInstanceId":  {
-                                                                                                "cab5ff39-40ba-40db-8fff-6ab772a06c53":  "97d6f537-9365-48b7-906a-f7cfa79dce2d",
-                                                                                                "87a45cbd-fb50-42f4-a931-7d1b6c832ac4":  "dbae577a-89a1-4d88-8180-75e1d3568fcb",
-                                                                                                "f18854a4-7bf8-4db1-bd1c-04c9f2c43781":  "06f3215b-09b4-42a5-82c2-a522e272f3c5"
-                                                                                            }
-                                                             },
-                                                             {
-                                                                 "__guid":  "24b9eb00-8310-43ae-968f-c9a132872d86",
-                                                                 "__version":  2,
-                                                                 "__Prefab":  {
-                                                                                  "Id":  "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
-                                                                                  "Path":  "vfx/shared/spells/masters/spell-stroke.prefab"
-                                                                              },
-                                                                 "__PrefabInstancePatch":  {
-                                                                                               "AddedObjects":  [
-
-                                                                                                                ],
-                                                                                               "RemovedObjects":  [
-
-                                                                                                                  ],
-                                                                                               "PropertyOverrides":  [
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "GameObject",
-                                                                                                                                            "IdValue":  "cab5ff39-40ba-40db-8fff-6ab772a06c53"
-                                                                                                                                        },
-                                                                                                                             "Property":  "Name",
-                                                                                                                             "Value":  "Filament"
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
-                                                                                                                                        },
-                                                                                                                             "Property":  "ArcAmplitude",
-                                                                                                                             "Value":  21
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
-                                                                                                                                        },
-                                                                                                                             "Property":  "WidthScale",
-                                                                                                                             "Value":  0.74
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
-                                                                                                                                        },
-                                                                                                                             "Property":  "Opaque",
-                                                                                                                             "Value":  false
-                                                                                                                         }
-                                                                                                                     ],
-                                                                                               "MovedObjects":  [
-
-                                                                                                                ]
-                                                                                           },
-                                                                 "__PrefabIdToInstanceId":  {
-                                                                                                "cab5ff39-40ba-40db-8fff-6ab772a06c53":  "24b9eb00-8310-43ae-968f-c9a132872d86",
-                                                                                                "87a45cbd-fb50-42f4-a931-7d1b6c832ac4":  "f387886e-14a2-4765-8f0e-3838b4fc7dc1",
-                                                                                                "f18854a4-7bf8-4db1-bd1c-04c9f2c43781":  "f1fc62d2-ef5e-41e2-b315-1eb51e1dbf90"
-                                                                                            }
-                                                             },
-                                                             {
-                                                                 "__guid":  "8016b0e4-7bbd-4346-86f7-97449893d807",
-                                                                 "__version":  2,
-                                                                 "__Prefab":  {
-                                                                                  "Id":  "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
-                                                                                  "Path":  "vfx/shared/spells/masters/spell-stroke.prefab"
-                                                                              },
-                                                                 "__PrefabInstancePatch":  {
-                                                                                               "AddedObjects":  [
-
-                                                                                                                ],
-                                                                                               "RemovedObjects":  [
-
-                                                                                                                  ],
-                                                                                               "PropertyOverrides":  [
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "GameObject",
-                                                                                                                                            "IdValue":  "cab5ff39-40ba-40db-8fff-6ab772a06c53"
-                                                                                                                                        },
-                                                                                                                             "Property":  "Name",
-                                                                                                                             "Value":  "Branche haute"
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
-                                                                                                                                        },
-                                                                                                                             "Property":  "ArcAmplitude",
-                                                                                                                             "Value":  8
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
-                                                                                                                                        },
-                                                                                                                             "Property":  "ArcBranch",
-                                                                                                                             "Value":  1
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
-                                                                                                                                        },
-                                                                                                                             "Property":  "ArcOpacity",
-                                                                                                                             "Value":  0.76
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
-                                                                                                                                        },
-                                                                                                                             "Property":  "ArcWidth",
-                                                                                                                             "Value":  0.82
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
-                                                                                                                                        },
-                                                                                                                             "Property":  "Duration",
-                                                                                                                             "Value":  0.18
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
-                                                                                                                                        },
-                                                                                                                             "Property":  "Opaque",
-                                                                                                                             "Value":  false
-                                                                                                                         }
-                                                                                                                     ],
-                                                                                               "MovedObjects":  [
-
-                                                                                                                ]
-                                                                                           },
-                                                                 "__PrefabIdToInstanceId":  {
-                                                                                                "cab5ff39-40ba-40db-8fff-6ab772a06c53":  "8016b0e4-7bbd-4346-86f7-97449893d807",
-                                                                                                "87a45cbd-fb50-42f4-a931-7d1b6c832ac4":  "d8184b98-22ce-4e03-aca1-55294aa66e29",
-                                                                                                "f18854a4-7bf8-4db1-bd1c-04c9f2c43781":  "75dc0648-ab03-4639-9a42-e9f9ea45324b"
-                                                                                            }
-                                                             },
-                                                             {
-                                                                 "__guid":  "ce2957b6-a1ba-4d4b-9122-a444da6e17e6",
-                                                                 "__version":  2,
-                                                                 "__Prefab":  {
-                                                                                  "Id":  "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
-                                                                                  "Path":  "vfx/shared/spells/masters/spell-stroke.prefab"
-                                                                              },
-                                                                 "__PrefabInstancePatch":  {
-                                                                                               "AddedObjects":  [
-
-                                                                                                                ],
-                                                                                               "RemovedObjects":  [
-
-                                                                                                                  ],
-                                                                                               "PropertyOverrides":  [
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "GameObject",
-                                                                                                                                            "IdValue":  "cab5ff39-40ba-40db-8fff-6ab772a06c53"
-                                                                                                                                        },
-                                                                                                                             "Property":  "Name",
-                                                                                                                             "Value":  "Branche basse"
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
-                                                                                                                                        },
-                                                                                                                             "Property":  "ArcAmplitude",
-                                                                                                                             "Value":  7
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
-                                                                                                                                        },
-                                                                                                                             "Property":  "ArcBranch",
-                                                                                                                             "Value":  -0.8
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
-                                                                                                                                        },
-                                                                                                                             "Property":  "ArcOpacity",
-                                                                                                                             "Value":  0.68
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
-                                                                                                                                        },
-                                                                                                                             "Property":  "ArcWidth",
-                                                                                                                             "Value":  0.65
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
-                                                                                                                                        },
-                                                                                                                             "Property":  "Duration",
-                                                                                                                             "Value":  0.16
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
-                                                                                                                                        },
-                                                                                                                             "Property":  "Opaque",
-                                                                                                                             "Value":  false
-                                                                                                                         }
-                                                                                                                     ],
-                                                                                               "MovedObjects":  [
-
-                                                                                                                ]
-                                                                                           },
-                                                                 "__PrefabIdToInstanceId":  {
-                                                                                                "cab5ff39-40ba-40db-8fff-6ab772a06c53":  "ce2957b6-a1ba-4d4b-9122-a444da6e17e6",
-                                                                                                "87a45cbd-fb50-42f4-a931-7d1b6c832ac4":  "ee9ba887-5c64-4cc2-97ef-f23b3be4f250",
-                                                                                                "f18854a4-7bf8-4db1-bd1c-04c9f2c43781":  "665df1ee-0cd3-40d1-8ffb-7c9203718615"
-                                                                                            }
-                                                             },
-                                                             {
-                                                                 "__guid":  "b99462c5-547b-471d-92a7-08a7c3eee7dc",
-                                                                 "__version":  2,
-                                                                 "__Prefab":  {
-                                                                                  "Id":  "bdb68ed7-ca8a-4106-9f10-f302315944c5",
-                                                                                  "Path":  "vfx/shared/lights/vfx-light.prefab"
-                                                                              },
-                                                                 "__PrefabInstancePatch":  {
-                                                                                               "AddedObjects":  [
-
-                                                                                                                ],
-                                                                                               "RemovedObjects":  [
-
-                                                                                                                  ],
-                                                                                               "PropertyOverrides":  [
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "GameObject",
-                                                                                                                                            "IdValue":  "82335529-990c-4830-b49a-db6c86d415c3"
-                                                                                                                                        },
-                                                                                                                             "Property":  "Name",
-                                                                                                                             "Value":  "Flash du trait"
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
-                                                                                                                                        },
-                                                                                                                             "Property":  "FadeOut",
-                                                                                                                             "Value":  0.15
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
-                                                                                                                                        },
-                                                                                                                             "Property":  "LightColor",
-                                                                                                                             "Value":  "0.55,0.82,1,1"
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
-                                                                                                                                        },
-                                                                                                                             "Property":  "HoldUntilStopped",
-                                                                                                                             "Value":  false
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
-                                                                                                                                        },
-                                                                                                                             "Property":  "HoldDuration",
-                                                                                                                             "Value":  0.05
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
-                                                                                                                                        },
-                                                                                                                             "Property":  "Radius",
-                                                                                                                             "Value":  220
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
-                                                                                                                                        },
-                                                                                                                             "Property":  "FadeIn",
-                                                                                                                             "Value":  0.01
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
-                                                                                                                                        },
-                                                                                                                             "Property":  "Intensity",
-                                                                                                                             "Value":  2.8
-                                                                                                                         }
-                                                                                                                     ],
-                                                                                               "MovedObjects":  [
-
-                                                                                                                ]
-                                                                                           },
-                                                                 "__PrefabIdToInstanceId":  {
-                                                                                                "82335529-990c-4830-b49a-db6c86d415c3":  "b99462c5-547b-471d-92a7-08a7c3eee7dc",
-                                                                                                "f993b4c0-5801-4c7b-ac8a-e09d7b613094":  "2916bbf4-2665-4848-8c83-fcb97a072777"
-                                                                                            }
-                                                             }
-                                                         ]
-                                        },
-                                        {
-                                            "__guid":  "ea429b98-bdfa-4e2b-8943-51f36674c37d",
-                                            "__version":  2,
-                                            "Flags":  0,
-                                            "Name":  "Ramification",
-                                            "Position":  "0,0,0",
-                                            "Rotation":  "0,0,0,1",
-                                            "Scale":  "1,1,1",
-                                            "Tags":  "",
-                                            "Enabled":  true,
-                                            "NetworkMode":  2,
-                                            "NetworkFlags":  0,
-                                            "NetworkOrphaned":  0,
-                                            "NetworkTransmit":  true,
-                                            "OwnerTransfer":  1,
-                                            "Components":  [
-                                                               {
-                                                                   "__guid":  "7226559d-16f4-4f9c-95cd-2837f2672adb",
-                                                                   "__enabled":  true,
-                                                                   "Flags":  0,
-                                                                   "AssemblyScale":  1,
-                                                                   "Composition":  "Éclair bref, sprites d\u0027arcs et étincelles courtes au point touché.",
-                                                                   "Controls":  0,
-                                                                   "Duration":  0.31,
-                                                                   "Effect":  null,
-                                                                   "Light":  null,
-                                                                   "LightIntensity":  1,
-                                                                   "LightRadius":  1,
-                                                                   "NormalStrength":  0.49,
-                                                                   "OnComponentDestroy":  null,
-                                                                   "OnComponentDisabled":  null,
-                                                                   "OnComponentEnabled":  null,
-                                                                   "OnComponentFixedUpdate":  null,
-                                                                   "OnComponentStart":  null,
-                                                                   "OnComponentUpdate":  null,
-                                                                   "Opacity":  1,
-                                                                   "ParticleCount":  1,
-                                                                   "ParticleLifetime":  1,
-                                                                   "ParticleSize":  1,
-                                                                   "ParticleSpeed":  1,
-                                                                   "Phase":  "Contact",
-                                                                   "Refraction":  1.13,
-                                                                   "Scale":  1,
-                                                                   "StrokeTint":  "1,1,1,1",
-                                                                   "StrokeWidth":  1,
-                                                                   "Surface":  null,
-                                                                   "UsesLayers":  true
-                                                               }
-                                                           ],
-                                            "Children":  [
-                                                             {
-                                                                 "__guid":  "e51ce998-1ff6-4d62-973f-6f9892331abe",
-                                                                 "__version":  2,
-                                                                 "__Prefab":  {
-                                                                                  "Id":  "6a63aac0-c6b5-4537-bbb8-9b960b259b55",
-                                                                                  "Path":  "vfx/lightning/spells/masters/bolt-contact.prefab"
-                                                                              },
-                                                                 "__PrefabInstancePatch":  {
-                                                                                               "AddedObjects":  [
-
-                                                                                                                ],
-                                                                                               "RemovedObjects":  [
-
-                                                                                                                  ],
-                                                                                               "PropertyOverrides":  [
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "GameObject",
-                                                                                                                                            "IdValue":  "ddf3cd3d-476a-4200-98ca-43d07b221011"
-                                                                                                                                        },
-                                                                                                                             "Property":  "Name",
-                                                                                                                             "Value":  "Contact contextuel"
-                                                                                                                         }
-                                                                                                                     ],
-                                                                                               "MovedObjects":  [
-
-                                                                                                                ]
-                                                                                           },
-                                                                 "__PrefabIdToInstanceId":  {
-                                                                                                "ddf3cd3d-476a-4200-98ca-43d07b221011":  "e51ce998-1ff6-4d62-973f-6f9892331abe",
-                                                                                                "6e33fdc4-db68-4e80-bbf1-36be5ad730f5":  "5700e3fb-46a0-4890-b5e2-513a5d1ddf99",
-                                                                                                "9d78f533-4b34-4010-bb69-395cc8649d78":  "071c9e60-00bc-4721-9965-e9cb24eb20cb",
-                                                                                                "248312bd-32a3-4dee-bd59-09f1d88e2a90":  "fd3ae03f-824a-4ef1-92cf-e9692fbc7700"
-                                                                                            }
-                                                             },
-                                                             {
-                                                                 "__guid":  "f813606a-52b3-46cb-a307-72f8ade4039d",
-                                                                 "__version":  2,
-                                                                 "__Prefab":  {
-                                                                                  "Id":  "bdb68ed7-ca8a-4106-9f10-f302315944c5",
-                                                                                  "Path":  "vfx/shared/lights/vfx-light.prefab"
-                                                                              },
-                                                                 "__PrefabInstancePatch":  {
-                                                                                               "AddedObjects":  [
-
-                                                                                                                ],
-                                                                                               "RemovedObjects":  [
-
-                                                                                                                  ],
-                                                                                               "PropertyOverrides":  [
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "GameObject",
-                                                                                                                                            "IdValue":  "82335529-990c-4830-b49a-db6c86d415c3"
-                                                                                                                                        },
-                                                                                                                             "Property":  "Name",
-                                                                                                                             "Value":  "Flash d’impact"
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
-                                                                                                                                        },
-                                                                                                                             "Property":  "FadeOut",
-                                                                                                                             "Value":  0.14
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
-                                                                                                                                        },
-                                                                                                                             "Property":  "LightColor",
-                                                                                                                             "Value":  "0.55,0.82,1,1"
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
-                                                                                                                                        },
-                                                                                                                             "Property":  "HoldUntilStopped",
-                                                                                                                             "Value":  false
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
-                                                                                                                                        },
-                                                                                                                             "Property":  "HoldDuration",
-                                                                                                                             "Value":  0.04
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
-                                                                                                                                        },
-                                                                                                                             "Property":  "Radius",
-                                                                                                                             "Value":  145
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
-                                                                                                                                        },
-                                                                                                                             "Property":  "FadeIn",
-                                                                                                                             "Value":  0.01
-                                                                                                                         },
-                                                                                                                         {
-                                                                                                                             "Target":  {
-                                                                                                                                            "Type":  "Component",
-                                                                                                                                            "IdValue":  "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
-                                                                                                                                        },
-                                                                                                                             "Property":  "Intensity",
-                                                                                                                             "Value":  3
-                                                                                                                         }
-                                                                                                                     ],
-                                                                                               "MovedObjects":  [
-
-                                                                                                                ]
-                                                                                           },
-                                                                 "__PrefabIdToInstanceId":  {
-                                                                                                "82335529-990c-4830-b49a-db6c86d415c3":  "f813606a-52b3-46cb-a307-72f8ade4039d",
-                                                                                                "f993b4c0-5801-4c7b-ac8a-e09d7b613094":  "1a850c57-5776-4082-b360-699d4f9cca31"
-                                                                                            }
-                                                             }
-                                                         ]
-                                        }
-                                    ],
-                       "__properties":  {
-                                            "NetworkInterpolation":  true,
-                                            "PhysicsMode":  "Physics3D",
-                                            "TimeScale":  1,
-                                            "WantsSystemScene":  true,
-                                            "Metadata":  {
-
-                                                         },
-                                            "NavMesh":  {
-                                                            "Enabled":  false,
-                                                            "IncludeStaticBodies":  true,
-                                                            "IncludeKeyframedBodies":  true,
-                                                            "EditorAutoUpdate":  false,
-                                                            "AgentHeight":  64,
-                                                            "AgentRadius":  16,
-                                                            "AgentStepSize":  18,
-                                                            "AgentMaxSlope":  40,
-                                                            "GenerateLinks":  false,
-                                                            "AgentMaxDrop":  192,
-                                                            "AgentMaxJumpDistance":  250,
-                                                            "AgentMaxJumpHeight":  80,
-                                                            "ExcludedBodies":  "nonav",
-                                                            "IncludedBodies":  "",
-                                                            "DeferGeneration":  false,
-                                                            "CustomBounds":  false
-                                                        }
-                                        },
-                       "__variables":  [
-
-                                       ]
-                   },
-    "ResourceVersion":  2,
-    "ShowInMenu":  false,
-    "MenuPath":  null,
-    "MenuIcon":  null,
-    "DontBreakAsTemplate":  false,
-    "__references":  [
-
-                     ],
-    "__version":  2
+  "RootObject": {
+    "__guid": "79c47514-06cf-43ff-ba7c-8ec48f4023ba",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "lightning-bolt",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 0,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [],
+    "Children": [
+      {
+        "__guid": "7af16264-b2d1-4042-9cbd-715b8f727d1c",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Trait",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Shura.SpellVfxPart",
+            "__guid": "02fee5ab-3634-4e6b-a0c5-8c8143010c63",
+            "__enabled": true,
+            "Flags": 0,
+            "AssemblyScale": 1,
+            "Composition": "Filament qui relie exactement le lancer au point touché, enveloppe lumineuse et deux ramifications.",
+            "Controls": 0,
+            "Duration": 0.31,
+            "Effect": null,
+            "Light": null,
+            "LightIntensity": 1,
+            "LightRadius": 1,
+            "NormalStrength": 0.49,
+            "OnComponentDestroy": null,
+            "OnComponentDisabled": null,
+            "OnComponentEnabled": null,
+            "OnComponentFixedUpdate": null,
+            "OnComponentStart": null,
+            "OnComponentUpdate": null,
+            "Opacity": 1,
+            "ParticleCount": 1,
+            "ParticleLifetime": 1,
+            "ParticleSize": 1,
+            "ParticleSpeed": 1,
+            "Phase": "Main",
+            "Refraction": 1.13,
+            "Scale": 1,
+            "StrokeTint": "1,1,1,1",
+            "StrokeWidth": 1,
+            "Surface": null,
+            "UsesLayers": true
+          }
+        ],
+        "Children": [
+          {
+            "__guid": "97d6f537-9365-48b7-906a-f7cfa79dce2d",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Halo du trait"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "ArcAmplitude",
+                  "Value": 21
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "ArcHalo",
+                  "Value": true
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "ArcOpacity",
+                  "Value": 0.34
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "ArcWidth",
+                  "Value": 2.7
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "WidthScale",
+                  "Value": 1.15
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Additive",
+                  "Value": true
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Opaque",
+                  "Value": false
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "97d6f537-9365-48b7-906a-f7cfa79dce2d",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "dbae577a-89a1-4d88-8180-75e1d3568fcb",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "06f3215b-09b4-42a5-82c2-a522e272f3c5"
+            }
+          },
+          {
+            "__guid": "24b9eb00-8310-43ae-968f-c9a132872d86",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Filament"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "ArcAmplitude",
+                  "Value": 21
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "WidthScale",
+                  "Value": 0.74
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Opaque",
+                  "Value": false
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "24b9eb00-8310-43ae-968f-c9a132872d86",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "f387886e-14a2-4765-8f0e-3838b4fc7dc1",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "f1fc62d2-ef5e-41e2-b315-1eb51e1dbf90"
+            }
+          },
+          {
+            "__guid": "8016b0e4-7bbd-4346-86f7-97449893d807",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Branche haute"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "ArcAmplitude",
+                  "Value": 8
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "ArcBranch",
+                  "Value": 1
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "ArcOpacity",
+                  "Value": 0.76
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "ArcWidth",
+                  "Value": 0.82
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "Duration",
+                  "Value": 0.18
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Opaque",
+                  "Value": false
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "8016b0e4-7bbd-4346-86f7-97449893d807",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "d8184b98-22ce-4e03-aca1-55294aa66e29",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "75dc0648-ab03-4639-9a42-e9f9ea45324b"
+            }
+          },
+          {
+            "__guid": "ce2957b6-a1ba-4d4b-9122-a444da6e17e6",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "112b9199-a1ac-4c82-99b8-7838c1d04e0b",
+              "Path": "vfx/shared/spells/masters/spell-stroke.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "cab5ff39-40ba-40db-8fff-6ab772a06c53"
+                  },
+                  "Property": "Name",
+                  "Value": "Branche basse"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "ArcAmplitude",
+                  "Value": 7
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "ArcBranch",
+                  "Value": -0.8
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "ArcOpacity",
+                  "Value": 0.68
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "ArcWidth",
+                  "Value": 0.65
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "87a45cbd-fb50-42f4-a931-7d1b6c832ac4"
+                  },
+                  "Property": "Duration",
+                  "Value": 0.16
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f18854a4-7bf8-4db1-bd1c-04c9f2c43781"
+                  },
+                  "Property": "Opaque",
+                  "Value": false
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "cab5ff39-40ba-40db-8fff-6ab772a06c53": "ce2957b6-a1ba-4d4b-9122-a444da6e17e6",
+              "87a45cbd-fb50-42f4-a931-7d1b6c832ac4": "ee9ba887-5c64-4cc2-97ef-f23b3be4f250",
+              "f18854a4-7bf8-4db1-bd1c-04c9f2c43781": "665df1ee-0cd3-40d1-8ffb-7c9203718615"
+            }
+          },
+          {
+            "__guid": "46fc5346-5861-4574-830b-024ad1f38b42",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "bdb68ed7-ca8a-4106-9f10-f302315944c5",
+              "Path": "vfx/shared/lights/vfx-light.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "82335529-990c-4830-b49a-db6c86d415c3"
+                  },
+                  "Property": "Name",
+                  "Value": "Flash du trait"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
+                  },
+                  "Property": "LightColor",
+                  "Value": "0.55,0.82,1,1"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
+                  },
+                  "Property": "HoldUntilStopped",
+                  "Value": false
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
+                  },
+                  "Property": "Intensity",
+                  "Value": 2.8
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
+                  },
+                  "Property": "Radius",
+                  "Value": 220
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
+                  },
+                  "Property": "FadeIn",
+                  "Value": 0.01
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
+                  },
+                  "Property": "HoldDuration",
+                  "Value": 0.05
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
+                  },
+                  "Property": "FadeOut",
+                  "Value": 0.15
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "82335529-990c-4830-b49a-db6c86d415c3": "46fc5346-5861-4574-830b-024ad1f38b42",
+              "f993b4c0-5801-4c7b-ac8a-e09d7b613094": "4a3febf8-b890-4eb8-8ed7-bdbd7512b97d"
+            }
+          }
+        ]
+      },
+      {
+        "__guid": "ea429b98-bdfa-4e2b-8943-51f36674c37d",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Ramification",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Shura.SpellVfxPart",
+            "__guid": "7226559d-16f4-4f9c-95cd-2837f2672adb",
+            "__enabled": true,
+            "Flags": 0,
+            "AssemblyScale": 1,
+            "Composition": "Éclair bref, sprites d'arcs et étincelles courtes au point touché.",
+            "Controls": 0,
+            "Duration": 0.31,
+            "Effect": null,
+            "Light": null,
+            "LightIntensity": 1,
+            "LightRadius": 1,
+            "NormalStrength": 0.49,
+            "OnComponentDestroy": null,
+            "OnComponentDisabled": null,
+            "OnComponentEnabled": null,
+            "OnComponentFixedUpdate": null,
+            "OnComponentStart": null,
+            "OnComponentUpdate": null,
+            "Opacity": 1,
+            "ParticleCount": 1,
+            "ParticleLifetime": 1,
+            "ParticleSize": 1,
+            "ParticleSpeed": 1,
+            "Phase": "Contact",
+            "Refraction": 1.13,
+            "Scale": 1,
+            "StrokeTint": "1,1,1,1",
+            "StrokeWidth": 1,
+            "Surface": null,
+            "UsesLayers": true
+          }
+        ],
+        "Children": [
+          {
+            "__guid": "e51ce998-1ff6-4d62-973f-6f9892331abe",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "6a63aac0-c6b5-4537-bbb8-9b960b259b55",
+              "Path": "vfx/lightning/spells/masters/bolt-contact.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "ddf3cd3d-476a-4200-98ca-43d07b221011"
+                  },
+                  "Property": "Name",
+                  "Value": "Contact contextuel"
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "ddf3cd3d-476a-4200-98ca-43d07b221011": "e51ce998-1ff6-4d62-973f-6f9892331abe",
+              "6e33fdc4-db68-4e80-bbf1-36be5ad730f5": "5700e3fb-46a0-4890-b5e2-513a5d1ddf99",
+              "9d78f533-4b34-4010-bb69-395cc8649d78": "071c9e60-00bc-4721-9965-e9cb24eb20cb",
+              "248312bd-32a3-4dee-bd59-09f1d88e2a90": "fd3ae03f-824a-4ef1-92cf-e9692fbc7700"
+            }
+          },
+          {
+            "__guid": "0a443138-f687-4c2c-afc0-eebb4fc5d2b3",
+            "__version": 2,
+            "__Prefab": {
+              "Id": "bdb68ed7-ca8a-4106-9f10-f302315944c5",
+              "Path": "vfx/shared/lights/vfx-light.prefab"
+            },
+            "__PrefabInstancePatch": {
+              "AddedObjects": [],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "82335529-990c-4830-b49a-db6c86d415c3"
+                  },
+                  "Property": "Name",
+                  "Value": "Flash d’impact"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
+                  },
+                  "Property": "LightColor",
+                  "Value": "0.55,0.82,1,1"
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
+                  },
+                  "Property": "HoldUntilStopped",
+                  "Value": false
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
+                  },
+                  "Property": "Intensity",
+                  "Value": 3.0
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
+                  },
+                  "Property": "Radius",
+                  "Value": 145
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
+                  },
+                  "Property": "FadeIn",
+                  "Value": 0.01
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
+                  },
+                  "Property": "HoldDuration",
+                  "Value": 0.04
+                },
+                {
+                  "Target": {
+                    "Type": "Component",
+                    "IdValue": "f993b4c0-5801-4c7b-ac8a-e09d7b613094"
+                  },
+                  "Property": "FadeOut",
+                  "Value": 0.14
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "82335529-990c-4830-b49a-db6c86d415c3": "0a443138-f687-4c2c-afc0-eebb4fc5d2b3",
+              "f993b4c0-5801-4c7b-ac8a-e09d7b613094": "d84248e0-146a-4bc0-8d3a-47c8699f35fc"
+            }
+          }
+        ]
+      }
+    ],
+    "__properties": {
+      "NetworkInterpolation": true,
+      "PhysicsMode": "Physics3D",
+      "TimeScale": 1,
+      "WantsSystemScene": true,
+      "Metadata": {},
+      "NavMesh": {
+        "Enabled": false,
+        "IncludeStaticBodies": true,
+        "IncludeKeyframedBodies": true,
+        "EditorAutoUpdate": false,
+        "AgentHeight": 64,
+        "AgentRadius": 16,
+        "AgentStepSize": 18,
+        "AgentMaxSlope": 40,
+        "GenerateLinks": false,
+        "AgentMaxDrop": 192,
+        "AgentMaxJumpDistance": 250,
+        "AgentMaxJumpHeight": 80,
+        "ExcludedBodies": "nonav",
+        "IncludedBodies": "",
+        "DeferGeneration": false,
+        "CustomBounds": false
+      }
+    },
+    "__variables": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
 }
