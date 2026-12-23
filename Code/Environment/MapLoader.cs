@@ -9,12 +9,13 @@ namespace Shura;
 public sealed class MapLoader : Component, Component.ExecuteInEditor
 {
 	public const string DefaultMapScene = "scenes/maps/capture-arena.scene";
+	private const string PreviewTag = "shura-maploader-preview";
 
 	[Property] public SceneFile MapScene { get; set; }
 	[Property] public string FallbackScenePath { get; set; } = DefaultMapScene;
 	[Property] public bool PreviewInEditor { get; set; } = true;
 
-	private readonly List<GameObject> _editorPreviewObjects = new();
+	private List<GameObject> _editorPreviewObjects;
 	private string _previewTarget;
 	private bool _loaded;
 
@@ -31,7 +32,7 @@ public sealed class MapLoader : Component, Component.ExecuteInEditor
 
 		if ( !PreviewInEditor )
 		{
-			if ( _editorPreviewObjects.Count > 0 || _previewTarget is not null )
+			if ( (_editorPreviewObjects?.Count ?? 0) > 0 || _previewTarget is not null )
 				ClearEditorPreview();
 			return;
 		}
@@ -98,12 +99,14 @@ public sealed class MapLoader : Component, Component.ExecuteInEditor
 		}
 
 		_previewTarget = targetPath;
+		_editorPreviewObjects ??= new();
 		foreach ( var child in Scene.Children )
 		{
 			if ( !child.IsValid() || existingRoots.Contains( child ) )
 				continue;
 
 			_editorPreviewObjects.Add( child );
+			child.Tags.Add( PreviewTag );
 			child.Flags |= GameObjectFlags.Hidden;
 			MarkTransientRecursive( child );
 		}
@@ -111,12 +114,25 @@ public sealed class MapLoader : Component, Component.ExecuteInEditor
 
 	private void ClearEditorPreview()
 	{
-		foreach ( var go in _editorPreviewObjects )
+		if ( _editorPreviewObjects is not null )
 		{
-			if ( go.IsValid() )
-				go.Destroy();
+			foreach ( var go in _editorPreviewObjects )
+			{
+				if ( go.IsValid() )
+					go.Destroy();
+			}
+			_editorPreviewObjects.Clear();
 		}
-		_editorPreviewObjects.Clear();
+
+		if ( Scene.IsValid() )
+		{
+			foreach ( var child in Scene.Children.ToArray() )
+			{
+				if ( child.IsValid() && child.Tags.Has( PreviewTag ) )
+					child.Destroy();
+			}
+		}
+
 		_previewTarget = null;
 	}
 

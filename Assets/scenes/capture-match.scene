@@ -55,6 +55,7 @@
           "AccumulateSky": false,
           "BlendAlpha": 0.08,
           "CameraCutAngle": 45,
+          "CasStrength": 0.35,
           "CompressHdrClipping": true,
           "CopyHistoryShaderPath": "shaders/taa_copy_history.shader",
           "DebugMode": "Final",
@@ -80,8 +81,8 @@
       "__guid": "71d1046b-6516-4512-9f31-527faa49eb23",
       "__version": 2,
       "Flags": 0,
-      "Name": "Départ ouest",
-      "Position": "-600,-240,3145",
+      "Name": "Départ attaquant",
+      "Position": "-6051,-81,-28",
       "Rotation": "0,0,0,1",
       "Scale": "1,1,1",
       "Tags": "",
@@ -98,9 +99,27 @@
       "__guid": "a020ef79-a187-426e-b78d-4f81457d99f4",
       "__version": 2,
       "Flags": 0,
-      "Name": "Départ est",
-      "Position": "600,-240,2951",
+      "Name": "Départ défenseur",
+      "Position": "1956,-115,121",
       "Rotation": "-0,0,1,-4.37113883E-08",
+      "Scale": "1,1,1",
+      "Tags": "",
+      "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [],
+      "Children": []
+    },
+    {
+      "__guid": "c4b1e720-5b8d-4f3a-9e21-8a1c6d3f9042",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Point de capture",
+      "Position": "2015,-115,94",
+      "Rotation": "0,0,0,1",
       "Scale": "1,1,1",
       "Tags": "",
       "Enabled": true,
@@ -133,9 +152,18 @@
           "__guid": "4b56b5ee-5a21-4e85-a56d-4aee340d0a2e",
           "__enabled": true,
           "Flags": 0,
+          "AttackerSpawn": {
+            "_type": "gameobject",
+            "go": "71d1046b-6516-4512-9f31-527faa49eb23"
+          },
           "CaptureDurationSeconds": 10,
+          "CaptureHeight": 160,
+          "CapturePoint": {
+            "_type": "gameobject",
+            "go": "c4b1e720-5b8d-4f3a-9e21-8a1c6d3f9042"
+          },
           "CaptureRadius": 160,
-          "EastSpawn": {
+          "DefenderSpawn": {
             "_type": "gameobject",
             "go": "a020ef79-a187-426e-b78d-4f81457d99f4"
           },
@@ -150,11 +178,7 @@
             "_type": "gameobject",
             "prefab": "prefabs/practice-player.prefab"
           },
-          "RoundDurationSeconds": 75,
-          "WestSpawn": {
-            "_type": "gameobject",
-            "go": "71d1046b-6516-4512-9f31-527faa49eb23"
-          }
+          "RoundDurationSeconds": 75
         },
         {
           "__type": "Shura.CaptureObjectiveMarker",
@@ -248,6 +272,12 @@
           "__guid": "5bebb136-76a8-430a-b1a5-4f66e07ea4b7",
           "__enabled": true,
           "Flags": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
           "ShowPauseMenu": true
         }
       ],
@@ -284,7 +314,8 @@
           "OnComponentEnabled": null,
           "OnComponentFixedUpdate": null,
           "OnComponentStart": null,
-          "OnComponentUpdate": null
+          "OnComponentUpdate": null,
+          "PreviewInEditor": true
         }
       ],
       "Children": []
@@ -313,6 +344,19 @@
       "IncludedBodies": "",
       "DeferGeneration": false,
       "CustomBounds": false
+    },
+    "Lightmap": {
+      "Size": "Size4096",
+      "Quality": "Medium",
+      "Denoise": true,
+      "RealtimeSunShadows": true,
+      "Bounces": 2,
+      "AmbientOcclusion": 128,
+      "BakeFog": true,
+      "ProbeSpacing": 64,
+      "LuxelSize": 0,
+      "Textures": null,
+      "FittedProbes": "00000000-0000-0000-0000-000000000000"
     },
     "GameObjectSystems": {
       "Sandbox.Clutter.ClutterGridSystem": {

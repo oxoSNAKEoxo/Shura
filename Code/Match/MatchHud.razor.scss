@@ -192,4 +192,141 @@ MatchHud {
 	.finish-btn.primary:hover {
 		background-tint: $vermilion-bright;
 	}
+
+	.objective-waypoint {
+		position: absolute;
+		flex-direction: column;
+		align-items: center;
+		gap: 4px;
+		transform: translate(-50%, -50%);
+		pointer-events: none;
+	}
+
+	.objective-waypoint.inside {
+		opacity: 0.55;
+	}
+
+	.wp-arrow {
+		font-size: 13px;
+		font-weight: 700;
+		color: $ivory;
+		text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+		margin-bottom: 2px;
+	}
+
+	.wp-diamond {
+		width: 20px;
+		height: 20px;
+		transform: rotate(45deg);
+		border: 2px solid $ivory;
+		background-color: rgba(14, 12, 11, 0.85);
+		align-items: center;
+		justify-content: center;
+		box-shadow: 0 0 12px rgba(0, 0, 0, 0.9);
+	}
+
+	.wp-diamond-core {
+		width: 8px;
+		height: 8px;
+		background-color: $ivory;
+	}
+
+	.wp-tag {
+		flex-direction: row;
+		align-items: baseline;
+		gap: 6px;
+		padding: 3px 9px;
+		background-color: rgba(14, 12, 11, 0.86);
+		border: 1px solid rgba(239, 233, 220, 0.25);
+		text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+	}
+
+	.wp-role {
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 2px;
+		color: $ivory;
+	}
+
+	.wp-dist {
+		font-family: $font-display;
+		font-size: 12px;
+		font-weight: 700;
+		color: $parchment;
+	}
+
+	.wp-progress-track {
+		width: 76px;
+		height: 4px;
+		background-color: rgba(14, 12, 11, 0.9);
+		border: 1px solid rgba(239, 233, 220, 0.22);
+		overflow: hidden;
+	}
+
+	.wp-progress-fill {
+		height: 100%;
+		background-color: $ivory;
+	}
+
+	.objective-waypoint.attack {
+		.wp-diamond { border-color: $team-b-color; }
+		.wp-diamond-core, .wp-progress-fill { background-color: $team-b-color; }
+		.wp-role, .wp-arrow { color: $team-b-color; }
+	}
+
+	.objective-waypoint.defend {
+		.wp-diamond { border-color: $team-a-color; }
+		.wp-diamond-core, .wp-progress-fill { background-color: $team-a-color; }
+		.wp-role, .wp-arrow { color: $team-a-color; }
+	}
+
+	.objective-waypoint.alert {
+		.wp-diamond { border-color: $vermilion-bright; }
+		.wp-diamond-core, .wp-progress-fill { background-color: $vermilion-bright; }
+		.wp-role, .wp-arrow { color: $vermilion-bright; }
+	}
+
+	.objective-waypoint.contested {
+		.wp-diamond { border-color: #ffd666; }
+		.wp-diamond-core, .wp-progress-fill { background-color: #ffd666; }
+		.wp-role, .wp-arrow { color: #ffd666; }
+	}
+
+	.waiting-overlay {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		justify-content: center;
+		align-items: center;
+		background-color: rgba(18, 18, 20, 0.62);
+		backdrop-filter: blur(3px);
+	}
+
+	.waiting-card {
+		flex-direction: column;
+		align-items: center;
+		gap: 8px;
+		padding: 24px 64px;
+		background-image: url(ui/brush-stroke-wide.png);
+		background-size: 100% 100%;
+		background-repeat: no-repeat;
+		background-tint: rgba(14, 12, 11, 0.92);
+	}
+
+	.waiting-title {
+		font-family: $font-display;
+		font-size: 30px;
+		font-weight: 700;
+		letter-spacing: 5px;
+		text-transform: uppercase;
+		color: $ivory;
+		text-shadow: 0 3px 14px rgba(0, 0, 0, 0.95);
+	}
+
+	.waiting-sub {
+		font-size: 13px;
+		font-weight: 600;
+		letter-spacing: 3px;
+		color: $parchment;
+	}
 }

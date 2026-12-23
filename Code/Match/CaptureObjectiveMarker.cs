@@ -4,17 +4,20 @@ using System.Linq;
 
 namespace Shura;
 
-/// <summary>Local 3D perimeter ring, capture progress ring, and beacon above the active capture base.</summary>
+/// <summary>Local 3D perimeter ring, boundary pillars, capture progress ring, and sky beacon above the active capture base.</summary>
 public sealed class CaptureObjectiveMarker : Component
 {
-	private const int RingSegments = 48;
-	private const float BeaconHeight = 260f;
+	private const int RingSegments = 64;
+	private const float BeaconHeight = 850f;
+	private const float OrbBaseHeight = 240f;
 
 	private GameObject _root;
 	private GameObject _marker;
 	private LineRenderer _perimeterLine;
+	private LineRenderer _upperRingLine;
 	private LineRenderer _progressLine;
 	private LineRenderer _beaconLine;
+	private LineRenderer[] _pillarLines;
 
 	protected override void OnStart()
 	{
@@ -22,15 +25,20 @@ public sealed class CaptureObjectiveMarker : Component
 		_root.Name = "Zone de capture";
 		_root.NetworkMode = NetworkMode.Never;
 
-		_perimeterLine = CreateRingRenderer( "Périmètre", 6f );
-		_progressLine = CreateRingRenderer( "Progression", 4f );
-		_beaconLine = CreateLineObject( "Balise verticale", 5f, additive: true );
+		_perimeterLine = CreateLineObject( "Périmètre", 8f, additive: false );
+		_upperRingLine = CreateLineObject( "Halo supérieur", 4f, additive: true );
+		_progressLine = CreateLineObject( "Progression", 6f, additive: false );
+		_beaconLine = CreateLineObject( "Balise verticale", 8f, additive: true );
+
+		_pillarLines = new LineRenderer[4];
+		for ( var i = 0; i < 4; i++ )
+			_pillarLines[i] = CreateLineObject( $"Pilier {i + 1}", 5f, additive: true );
 
 		_marker = Scene.CreateObject( true );
 		_marker.Parent = _root;
 		_marker.Name = "Objectif de capture";
 		_marker.NetworkMode = NetworkMode.Never;
-		_marker.LocalScale = new Vector3( 0.55f );
+		_marker.LocalScale = new Vector3( 0.65f );
 		var renderer = _marker.Components.Create<ModelRenderer>();
 		renderer.Model = Model.Load( "models/dev/sphere.vmdl" );
 		renderer.Tint = new Color( 1f, 0.68f, 0.15f );
@@ -41,54 +49,88 @@ public sealed class CaptureObjectiveMarker : Component
 	{
 		if ( !_root.IsValid() ) return;
 		var match = Scene.GetAllComponents<CaptureMatch>().FirstOrDefault();
-		var active = match.IsValid() && match.Objective.IsValid() && match.Phase == MatchPhase.Playing;
+		var active = match.IsValid() && match.Objective.IsValid() && match.Phase is MatchPhase.Playing or MatchPhase.Waiting;
 		_root.Enabled = active;
 		if ( !active ) return;
 
 		var center = match.Objective.WorldPosition;
+		var radius = MathF.Max( 20f, match.CaptureRadius );
+		var upperHeight = MathF.Min( 110f, MathF.Max( 40f, match.CaptureHeight * 0.7f ) );
 		var localTeam = Scene.GetAllComponents<MatchTeam>().FirstOrDefault( x => !x.IsProxy );
 		var isAttacking = localTeam.IsValid() && localTeam.Team == match.AttackingTeam;
 		var capturing = match.CapturePercent > 0;
+		var isWaiting = match.Phase == MatchPhase.Waiting;
 
 		Color zoneColor;
-		if ( isAttacking )
+		if ( match.IsContested )
 		{
-			zoneColor = capturing ? new Color( 0.53f, 0.87f, 0.82f ) : new Color( 0.95f, 0.62f, 0.25f );
+			var pulse = 0.5f + 0.5f * MathF.Sin( Time.Now * 10f );
+			zoneColor = Color.Lerp( new Color( 1f, 0.78f, 0.25f ), new Color( 1f, 0.95f, 0.7f ), pulse );
+		}
+		else if ( isAttacking )
+		{
+			zoneColor = capturing ? new Color( 0.35f, 0.90f, 0.80f ) : new Color( 0.95f, 0.62f, 0.25f );
 		}
 		else
 		{
 			var pulse = capturing ? 0.5f + 0.5f * MathF.Sin( Time.Now * 8f ) : 0f;
 			zoneColor = capturing
-				? Color.Lerp( new Color( 0.94f, 0.38f, 0.29f ), new Color( 1f, 0.72f, 0.35f ), pulse )
-				: new Color( 0.37f, 0.78f, 0.9f );
+				? Color.Lerp( new Color( 0.96f, 0.30f, 0.24f ), new Color( 1f, 0.68f, 0.30f ), pulse )
+				: new Color( 0.37f, 0.78f, 0.95f );
 		}
 
-		WriteRing( _perimeterLine, center + Vector3.Up * 6f, match.CaptureRadius, zoneColor );
+		if ( isWaiting )
+			zoneColor = zoneColor.WithAlpha( 0.55f );
 
-		_progressLine.GameObject.Enabled = capturing;
-		if ( capturing )
+		WriteRing( _perimeterLine, center + Vector3.Up * 6f, radius, zoneColor );
+		WriteRing( _upperRingLine, center + Vector3.Up * upperHeight, radius, zoneColor.WithAlpha( isWaiting ? 0.3f : 0.55f ) );
+
+		if ( _pillarLines is not null )
 		{
-			var progressRadius = match.CaptureRadius * Math.Max( 0.08f, match.CapturePercent / 100f );
-			var progressColor = isAttacking ? new Color( 0.72f, 0.95f, 0.89f ) : new Color( 1f, 0.45f, 0.35f );
+			var offsets = new[]
+			{
+				new Vector3( radius, 0f, 0f ),
+				new Vector3( -radius, 0f, 0f ),
+				new Vector3( 0f, radius, 0f ),
+				new Vector3( 0f, -radius, 0f )
+			};
+			var pillarGrad = new Gradient(
+				new Gradient.ColorFrame( 0f, zoneColor.WithAlpha( isWaiting ? 0.35f : 0.7f ) ),
+				new Gradient.ColorFrame( 1f, zoneColor.WithAlpha( 0.08f ) ) );
+			for ( var i = 0; i < 4; i++ )
+			{
+				if ( !_pillarLines[i].IsValid() ) continue;
+				var pBase = center + offsets[i] + Vector3.Up * 6f;
+				var pTop = center + offsets[i] + Vector3.Up * upperHeight;
+				_pillarLines[i].VectorPoints = new List<Vector3> { pBase, pTop };
+				_pillarLines[i].Color = pillarGrad;
+			}
+		}
+
+		_progressLine.GameObject.Enabled = capturing && match.Phase == MatchPhase.Playing;
+		if ( _progressLine.GameObject.Enabled )
+		{
+			var progressRadius = radius * Math.Max( 0.08f, match.CapturePercent / 100f );
+			var progressColor = isAttacking ? new Color( 0.72f, 0.95f, 0.89f ) : new Color( 1f, 0.40f, 0.32f );
 			WriteRing( _progressLine, center + Vector3.Up * 10f, progressRadius, progressColor );
 		}
 
-		var bob = MathF.Sin( Time.Now * 2.5f ) * 10f;
-		var topPos = center + Vector3.Up * (BeaconHeight + bob);
-		_beaconLine.VectorPoints = new List<Vector3> { center + Vector3.Up * 8f, topPos };
-		_beaconLine.Color = new Gradient( new Gradient.ColorFrame( 0f, zoneColor.WithAlpha( 0.75f ) ), new Gradient.ColorFrame( 1f, zoneColor.WithAlpha( 0.1f ) ) );
+		_beaconLine.VectorPoints = new List<Vector3> { center + Vector3.Up * 8f, center + Vector3.Up * BeaconHeight };
+		_beaconLine.Color = new Gradient(
+			new Gradient.ColorFrame( 0f, zoneColor.WithAlpha( isWaiting ? 0.45f : 0.85f ) ),
+			new Gradient.ColorFrame( 0.55f, zoneColor.WithAlpha( isWaiting ? 0.20f : 0.40f ) ),
+			new Gradient.ColorFrame( 1f, zoneColor.WithAlpha( 0.0f ) ) );
 
 		if ( _marker.IsValid() )
 		{
-			_marker.WorldPosition = topPos;
+			var bob = MathF.Sin( Time.Now * 2.5f ) * 12f;
+			_marker.WorldPosition = center + Vector3.Up * (OrbBaseHeight + bob);
 			if ( _marker.Components.Get<ModelRenderer>() is { } mr )
 				mr.Tint = zoneColor;
 		}
 	}
 
 	protected override void OnDestroy() => _root?.Destroy();
-
-	private LineRenderer CreateRingRenderer( string name, float width ) => CreateLineObject( name, width, additive: false );
 
 	private LineRenderer CreateLineObject( string name, float width, bool additive )
 	{

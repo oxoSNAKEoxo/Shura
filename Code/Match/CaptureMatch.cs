@@ -29,12 +29,15 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 	public const int MaxDuelPlayers = 2;
 
 	[Property] public GameObject PlayerPrefab { get; set; }
-	[Property] public GameObject WestSpawn { get; set; }
-	[Property] public GameObject EastSpawn { get; set; }
+	[Property, Title( "Départ attaquant" )] public GameObject AttackerSpawn { get; set; }
+	[Property, Title( "Départ défenseur" )] public GameObject DefenderSpawn { get; set; }
+	[Property, Title( "Point de capture" )] public GameObject CapturePoint { get; set; }
 	[Property] public float RoundDurationSeconds { get; set; } = 75f;
 	[Property] public float CaptureDurationSeconds { get; set; } = 10f;
-	[Property] public float CaptureRadius { get; set; } = 160f;
+	[Property, Title( "Rayon de capture" ), Range( 40f, 1000f )] public float CaptureRadius { get; set; } = 160f;
+	[Property, Title( "Hauteur de capture" ), Range( 40f, 600f )] public float CaptureHeight { get; set; } = 160f;
 	[Property] public float IntermissionSeconds { get; set; } = 5f;
+	[Property, Title( "Test solo (Éditeur)" )] public bool AllowSoloTestInEditor { get; set; } = false;
 
 	[Sync( SyncFlags.FromHost )] public MatchPhase Phase { get; private set; } = MatchPhase.Waiting;
 	[Sync( SyncFlags.FromHost )] public int RoundNumber { get; private set; } = 1;
@@ -54,7 +57,28 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 	private float _timeRemaining;
 	private float _captureTime;
 
-	public GameObject Objective => AttackingTeam == 0 ? EastSpawn : WestSpawn;
+	public GameObject Objective => CapturePoint.IsValid() ? CapturePoint : DefenderSpawn;
+
+	protected override void DrawGizmos()
+	{
+		var target = Objective;
+		if ( !target.IsValid() ) return;
+
+		var pos = target.WorldPosition;
+		var radius = MathF.Max( 20f, CaptureRadius );
+		var height = MathF.Max( 20f, CaptureHeight );
+
+		Gizmo.Draw.Color = new Color( 0.95f, 0.68f, 0.25f, 0.85f );
+		var bottom = pos + Vector3.Up * 6f;
+		var top = pos + Vector3.Up * height;
+		Gizmo.Draw.LineCircle( in bottom, radius, 0f, 360f, 48 );
+		Gizmo.Draw.LineCircle( in top, radius, 0f, 360f, 48 );
+
+		Gizmo.Draw.Line( bottom + Vector3.Forward * radius, top + Vector3.Forward * radius );
+		Gizmo.Draw.Line( bottom - Vector3.Forward * radius, top - Vector3.Forward * radius );
+		Gizmo.Draw.Line( bottom + Vector3.Left * radius, top + Vector3.Left * radius );
+		Gizmo.Draw.Line( bottom - Vector3.Left * radius, top - Vector3.Left * radius );
+	}
 
 	protected override Task OnLoad()
 	{
@@ -93,7 +117,7 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 	private void Spawn( Connection connection, int[] loadout = null )
 	{
 		if ( !_teams.TryGetValue( connection, out var team ) || !PlayerPrefab.IsValid() ) return;
-		var spawn = team == 0 ? WestSpawn : EastSpawn;
+		var spawn = team == AttackingTeam ? AttackerSpawn : DefenderSpawn;
 		if ( !spawn.IsValid() ) return;
 		var player = PlayerPrefab.Clone( spawn.WorldTransform.WithScale( 1 ), name: $"Player - {connection.Name}" );
 		var slot = _teams.Where( entry => entry.Value == team ).Select( entry => entry.Key ).ToList().IndexOf( connection );
@@ -113,7 +137,8 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 		RemoveDisconnected();
 		if ( Phase == MatchPhase.Finished ) return;
 
-		if ( !_teams.Values.Contains( 0 ) || !_teams.Values.Contains( 1 ) )
+		var soloEditorTest = Application.IsEditor && AllowSoloTestInEditor && _teams.Count >= 1;
+		if ( !soloEditorTest && (!_teams.Values.Contains( 0 ) || !_teams.Values.Contains( 1 )) )
 		{
 			if ( Phase != MatchPhase.Waiting )
 			{
@@ -170,7 +195,7 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 			foreach ( var member in members )
 			{
 				var offset = member.WorldPosition - objective.WorldPosition;
-				if ( offset.WithZ( 0 ).LengthSquared > CaptureRadius * CaptureRadius || Math.Abs( offset.z ) > 160f ) continue;
+				if ( offset.WithZ( 0 ).LengthSquared > CaptureRadius * CaptureRadius || Math.Abs( offset.z ) > CaptureHeight ) continue;
 				if ( member.Team == AttackingTeam ) attackers++; else defenders++;
 			}
 			IsContested = attackers > 0 && defenders > 0;

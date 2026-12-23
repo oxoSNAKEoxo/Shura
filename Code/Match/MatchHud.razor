@@ -1,3 +1,4 @@
+@using System
 @using Sandbox.UI
 @namespace Shura
 @inherits PanelComponent
@@ -35,6 +36,41 @@
 			}
 		</div>
 
+		@if ( match.Objective.IsValid() && match.Phase == MatchPhase.Playing )
+		{
+			var wpClass = match.IsContested ? "contested" : isAttacking ? "attack" : isAlert ? "alert" : "defend";
+			var wpLabel = match.IsContested ? "CONTESTÉ" : isAttacking ? "CAPTURER" : "DÉFENDRE";
+			<div class="objective-waypoint @wpClass @(_waypointInside ? "inside" : "") @(_waypointOffscreen ? "offscreen" : "")" @ref="_waypointPanel">
+				@if ( _waypointOffscreen )
+				{
+					<div class="wp-arrow" style=@($"transform: rotate({_waypointAngleDeg:0.#}deg);")>▲</div>
+				}
+				<div class="wp-diamond">
+					<div class="wp-diamond-core"></div>
+				</div>
+				<div class="wp-tag">
+					<span class="wp-role">@wpLabel</span>
+					<span class="wp-dist">@(_waypointDistanceMeters) m</span>
+				</div>
+				@if ( match.CapturePercent > 0 )
+				{
+					<div class="wp-progress-track">
+						<div class="wp-progress-fill" style=@($"width: {System.Math.Clamp( match.CapturePercent, 0, 100 )}%")></div>
+					</div>
+				}
+			</div>
+		}
+
+		@if ( match.Phase == MatchPhase.Waiting )
+		{
+			<div class="waiting-overlay">
+				<div class="waiting-card">
+					<div class="waiting-title">Waiting for adversary</div>
+					<div class="waiting-sub">@match.PlayerCount / @CaptureMatch.MaxDuelPlayers</div>
+				</div>
+			</div>
+		}
+
 		@if ( match.Phase == MatchPhase.Finished )
 		{
 			<div class="finish-overlay">
@@ -54,8 +90,76 @@
 </root>
 
 @code {
+	private Panel _waypointPanel;
+	private int _waypointDistanceMeters;
+	private bool _waypointOffscreen;
+	private bool _waypointInside;
+	private float _waypointAngleDeg;
+
 	private CaptureMatch Match => Scene.GetAllComponents<CaptureMatch>().FirstOrDefault();
 	private MatchTeam LocalTeam => Scene.GetAllComponents<MatchTeam>().FirstOrDefault( x => !x.IsProxy );
+
+	protected override void OnUpdate()
+	{
+		var match = Match;
+		var cam = Scene?.Camera;
+		if ( !match.IsValid() || !match.Objective.IsValid() || !cam.IsValid()
+			|| match.Phase is not (MatchPhase.Playing or MatchPhase.Waiting) )
+			return;
+
+		var targetPos = match.Objective.WorldPosition + Vector3.Up * 110f;
+		var dist = Vector3.DistanceBetween( cam.WorldPosition, match.Objective.WorldPosition );
+		_waypointDistanceMeters = (int)MathF.Round( dist * 0.0254f );
+
+		var horizDist = (cam.WorldPosition - match.Objective.WorldPosition).WithZ( 0f ).Length;
+		_waypointInside = horizDist <= match.CaptureRadius;
+
+		var screenPos = cam.PointToScreenNormal( targetPos, out var isBehind );
+		float x = screenPos.x;
+		float y = screenPos.y;
+
+		const float minX = 0.06f;
+		const float maxX = 0.94f;
+		const float minY = 0.14f;
+		const float maxY = 0.88f;
+
+		if ( isBehind )
+		{
+			x = 1f - x;
+			y = 1f - y;
+		}
+
+		bool outside = isBehind || x < minX || x > maxX || y < minY || y > maxY;
+		_waypointOffscreen = outside;
+
+		if ( outside )
+		{
+			float dx = x - 0.5f;
+			float dy = y - 0.5f;
+			if ( MathF.Abs( dx ) < 1e-4f && MathF.Abs( dy ) < 1e-4f )
+			{
+				dx = 0f;
+				dy = 1f;
+			}
+
+			float sx = dx > 0f ? (maxX - 0.5f) / dx : dx < 0f ? (minX - 0.5f) / dx : float.MaxValue;
+			float sy = dy > 0f ? (maxY - 0.5f) / dy : dy < 0f ? (minY - 0.5f) / dy : float.MaxValue;
+			float t = MathF.Min( sx, sy );
+			x = 0.5f + dx * t;
+			y = 0.5f + dy * t;
+			_waypointAngleDeg = MathF.Atan2( dx, -dy ) * (180f / MathF.PI);
+		}
+		else
+		{
+			_waypointAngleDeg = 0f;
+		}
+
+		if ( _waypointPanel is not null )
+		{
+			_waypointPanel.Style.Left = Length.Percent( Math.Clamp( x, minX, maxX ) * 100f );
+			_waypointPanel.Style.Top = Length.Percent( Math.Clamp( y, minY, maxY ) * 100f );
+		}
+	}
 
 	private string Status( CaptureMatch match ) => match.Phase switch
 	{
@@ -120,6 +224,10 @@
 		hash.Add( match.LastRoundReason );
 		hash.Add( match.LastRoundWinner );
 		hash.Add( LocalTeam?.Team );
+		hash.Add( _waypointDistanceMeters );
+		hash.Add( _waypointOffscreen );
+		hash.Add( _waypointInside );
+		hash.Add( (int)MathF.Round( _waypointAngleDeg / 10f ) );
 		return hash.ToHashCode();
 	}
 }

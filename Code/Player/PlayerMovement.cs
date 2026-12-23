@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 namespace Shura;
 
@@ -22,8 +23,20 @@ public sealed partial class PlayerMovement : Component, PlayerController.IEvents
 	private float _normalCrouch;
 	private Vector3 _travelDestination, _travelExit;
 	private float _travelSpeed;
+	private CaptureMatch _captureMatch;
+	private bool _lockedForWaiting;
 
-	internal bool BlocksAttacks => IsProxy ? _hostMovementLock : IsDashing || _travelSpeed > 0f || WantsSprint( Input.Down( SprintAction ) );
+	private bool IsWaitingForMatch
+	{
+		get
+		{
+			if ( !_captureMatch.IsValid() )
+				_captureMatch = Scene?.GetAllComponents<CaptureMatch>().FirstOrDefault();
+			return _captureMatch.IsValid() && _captureMatch.Phase == MatchPhase.Waiting;
+		}
+	}
+
+	internal bool BlocksAttacks => IsProxy ? _hostMovementLock : IsWaitingForMatch || IsDashing || _travelSpeed > 0f || WantsSprint( Input.Down( SprintAction ) );
 	internal int JumpChargePercent => _chargingJump ? (int)MathF.Round( JumpCharge * 100f ) : -1;
 	internal TimeUntil DashRecharge => _nextDash;
 
@@ -60,6 +73,12 @@ public sealed partial class PlayerMovement : Component, PlayerController.IEvents
 		if ( !EnsureController() )
 			return;
 
+		if ( IsWaitingForMatch )
+		{
+			ApplyWaitingLock();
+			return;
+		}
+
 		var speed = Components.Get<CombatStatusEffects>()?.SpeedScale ?? 1f;
 		_controller.WalkSpeed = _normalRun * speed;
 		_controller.RunSpeed = _normalSprint * speed;
@@ -77,8 +96,6 @@ public sealed partial class PlayerMovement : Component, PlayerController.IEvents
 		if ( Input.Pressed( SprintAction ) )
 			_releaseAfterJump = false;
 
-		ReleaseChargePosture();
-
 		UpdateSprint( WantsSprint( held ) );
 		UpdateJump();
 		TryStartDash();
@@ -88,6 +105,19 @@ public sealed partial class PlayerMovement : Component, PlayerController.IEvents
 	{
 		if ( IsProxy || !EnsureController() )
 			return;
+
+		if ( IsWaitingForMatch )
+		{
+			ApplyWaitingLock();
+			return;
+		}
+		else if ( _lockedForWaiting )
+		{
+			_lockedForWaiting = false;
+			if ( _travelSpeed <= 0f )
+				_controller.UseInputControls = !IsKnockedOut;
+			SetHostMovementLock( _localSprint || IsDashing );
+		}
 		if ( Components.Get<CombatStatusEffects>()?.IsStunned == true )
 		{
 			CancelDash();
@@ -112,6 +142,26 @@ public sealed partial class PlayerMovement : Component, PlayerController.IEvents
 	}
 
 	private bool IsKnockedOut => Components.Get<CombatHealth>()?.IsKnockedOut == true;
+
+	private void ApplyWaitingLock()
+	{
+		if ( !_lockedForWaiting )
+		{
+			_lockedForWaiting = true;
+			_controller.UseInputControls = false;
+			UpdateSprint( false );
+			CancelDash();
+			if ( _travelSpeed > 0f )
+				EndTravel( false );
+			_holdingJump = false;
+			_chargingJump = false;
+			SetHostMovementLock( true );
+		}
+
+		_controller.WishVelocity = Vector3.Zero;
+		if ( _controller.Body.IsValid() )
+			_controller.Body.Velocity = Vector3.Up * _controller.Body.Velocity.z;
+	}
 
 	[Rpc.Owner( NetFlags.HostOnly )]
 	internal void RelocateForTechnique( Vector3 position ) => Relocate( position );
@@ -195,7 +245,7 @@ public sealed partial class PlayerMovement : Component, PlayerController.IEvents
 	}
 
 	private void UpdateDuckButton() =>
-		_controller.DuckButton = _localSprint || _duckLockedAfterCharge ? string.Empty : _duckButton;
+		_controller.DuckButton = _localSprint ? string.Empty : _duckButton;
 
 	// The owner sends movement locks on the same reliable channel as attack requests.
 	[Rpc.Host( NetFlags.OwnerOnly )]

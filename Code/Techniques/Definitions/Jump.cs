@@ -4,19 +4,22 @@ namespace Shura;
 
 internal static partial class TechniqueDefinitions
 {
-	/// <summary>UpdateJump, dans PlayerMovement ci-dessous, règle la charge, la posture et l’impulsion.</summary>
+	/// <summary>UpdateJump, dans PlayerMovement ci-dessous, règle la charge et l’impulsion.</summary>
 	[SkipHotload]
 	internal static readonly TechniqueDefinition Jump = new(
 		Name: "Saut chargé",
 		Effect: "Impulsion verticale",
 		Trigger: "Au relâchement d’Espace",
 		Cooldown: 0f,
-		Shortcut: "Ctrl + Espace", CanEquip: false );
+		Shortcut: "Maintenir Espace", CanEquip: false );
 }
 
 public sealed partial class PlayerMovement
 {
 	private const string JumpAction = "Jump";
+
+	[Property, Range( 0.05f, 0.4f )]
+	public float JumpChargeDelay { get; set; } = 0.14f;
 
 	[Property, Range( 0.15f, 2f )]
 	public float FullJumpChargeTime { get; set; } = 0.9f;
@@ -24,21 +27,12 @@ public sealed partial class PlayerMovement
 	[Property, Range( 300f, 800f )]
 	public float ChargedJumpSpeed { get; set; } = 620f;
 
+	private bool _holdingJump;
 	private bool _chargingJump;
-	private bool _duckLockedAfterCharge;
 	private TimeSince _jumpChargeElapsed;
 	private float _normalJumpSpeed;
 
-	private float JumpCharge => Math.Clamp( (float)_jumpChargeElapsed / FullJumpChargeTime, 0f, 1f );
-
-	private void ReleaseChargePosture()
-	{
-		if ( _duckLockedAfterCharge && _controller.IsOnGround && !Input.Down( _duckButton ) )
-		{
-			_duckLockedAfterCharge = false;
-			UpdateDuckButton();
-		}
-	}
+	private float JumpCharge => Math.Clamp( ((float)_jumpChargeElapsed - JumpChargeDelay) / MathF.Max( 0.05f, FullJumpChargeTime ), 0f, 1f );
 
 	private void UpdateJump()
 	{
@@ -46,45 +40,45 @@ public sealed partial class PlayerMovement
 			!IsKnockedOut;
 		if ( !canJump )
 		{
+			_holdingJump = false;
 			_chargingJump = false;
 			return;
 		}
 
-		var crouchHeld = !_localSprint && !_duckLockedAfterCharge &&
-			!string.IsNullOrEmpty( _duckButton ) && Input.Down( _duckButton );
 		var jumpHeld = Input.Down( JumpAction );
-
-		if ( crouchHeld && jumpHeld )
+		if ( Input.Pressed( JumpAction ) )
 		{
-			if ( !_chargingJump )
-				_jumpChargeElapsed = 0f;
-
-			_chargingJump = true;
+			_holdingJump = true;
+			_chargingJump = false;
+			_jumpChargeElapsed = 0f;
 			return;
 		}
 
-		if ( !_chargingJump )
-		{
-			if ( Input.Pressed( JumpAction ) && _normalJumpSpeed > 0f )
-				LaunchJump( _normalJumpSpeed );
-
+		if ( !_holdingJump )
 			return;
-		}
 
-		_chargingJump = false;
-		// Releasing Space fires the charge, including when both keys come up together.
 		if ( jumpHeld )
+		{
+			if ( _jumpChargeElapsed >= JumpChargeDelay )
+				_chargingJump = true;
 			return;
+		}
+
+		var wasCharging = _chargingJump;
+		_holdingJump = false;
+		_chargingJump = false;
+
+		if ( !wasCharging )
+		{
+			if ( _normalJumpSpeed > 0f )
+				LaunchJump( _normalJumpSpeed );
+			return;
+		}
 
 		// Height is proportional to squared launch speed, so the meter grows linearly with height.
 		var minSpeedSquared = _normalJumpSpeed * _normalJumpSpeed;
 		var maxSpeedSquared = ChargedJumpSpeed * ChargedJumpSpeed;
 		var speed = MathF.Sqrt( minSpeedSquared + (maxSpeedSquared - minSpeedSquared) * JumpCharge );
-
-		// Change posture before takeoff. Airborne uncrouching moves the player's feet down.
-		_controller.UpdateDucking( false );
-		_duckLockedAfterCharge = true;
-		UpdateDuckButton();
 		LaunchJump( speed );
 	}
 
