@@ -6,7 +6,7 @@ internal static partial class TechniqueDefinitions
 
 	[SkipHotload]
 	internal static readonly TechniqueDefinition WaterVeil = new(
-		"Voile d’eau", "Pellicule qui absorbe les coups jusqu’à épuisement", "Autour du lanceur", 7f,
+		"Water Veil", "Water film that absorbs hits until depleted", "Around the caster", 7f,
 		cast => cast.Actions?.StartElementalDefense( WaterVeilDefense ) == true )
 	{
 		VisualPrefab = "vfx/water/spells/water-veil.prefab",

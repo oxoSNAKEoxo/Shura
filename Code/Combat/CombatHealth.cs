@@ -48,7 +48,7 @@ public sealed class CombatHealth : Component
 		CurrentHealth = Math.Max( 0, CurrentHealth - amount );
 		references?.OnDamaged();
 		var feedback = Components.Get<CombatFeedback>();
-		feedback?.Report( $"−{previous - CurrentHealth} PV", CombatFeedbackKind.Damage );
+		feedback?.Report( $"−{previous - CurrentHealth} HP", CombatFeedbackKind.Damage );
 		if ( IsKnockedOut )
 		{
 			_respawnIn = RespawnDelay;

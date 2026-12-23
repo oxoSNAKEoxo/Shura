@@ -18,11 +18,11 @@ internal static partial class TechniqueDefinitions
 
 	[SkipHotload]
 	internal static readonly TechniqueDefinition Frontal = new(
-		Name: "Coup frontal",
-		Effect: "Dégâts dans un secteur court",
-		Trigger: "Après préparation",
+		Name: "Melee Strike",
+		Effect: "Damage in a short frontal arc",
+		Trigger: "After preparation",
 		Cooldown: FrontalCooldown,
-		Shortcut: "Clic droit" );
+		Shortcut: "Right Click" );
 }
 
 [Alias( "Shura.PracticeMeleeAttack" )]

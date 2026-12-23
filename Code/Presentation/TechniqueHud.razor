@@ -14,10 +14,10 @@
 		@if ( loadout.AllowInGameEditing && TechniqueDebug.ShowAudioActive )
 		{
 			<div class="audio-debug">
-				<div class="audio-title">Debug audio</div>
+				<div class="audio-title">Audio Debug</div>
 				@if ( _audioDebug.Rows.Length == 0 )
 				{
-					<div class="audio-idle">Aucun son actif ou récent</div>
+					<div class="audio-idle">No active or recent sounds</div>
 				}
 				@foreach ( var sound in _audioDebug.Rows )
 				{
@@ -54,11 +54,11 @@
 								<div class="slot-crest" style=@($"background-image: url({emblem});")></div>
 							}
 						</div>
-						<div class="slot-name">@(option?.Name ?? "Vide")</div>
+						<div class="slot-name">@(option?.Name ?? "Empty")</div>
 						<div class="slot-footer">
 							@if ( option is not null )
 							{
-								<span class="availability">@(recharge ? Seconds( remaining ) : reactivate ? "Réactiver" : "Prêt")</span>
+								<span class="availability">@(recharge ? Seconds( remaining ) : reactivate ? "Reactivate" : "Ready")</span>
 							}
 							<div class="track"><div class="fill" style=@($"width: {(option is null ? 0 : percent)}%")></div></div>
 						</div>
@@ -67,7 +67,7 @@
 			</div>
 			@if ( loadout.AllowInGameEditing )
 			{
-				<div class="bar-hint">B · Atelier de techniques</div>
+				<div class="bar-hint">@ShuraControls.FormatBind( "TechniqueMenu" ) · Technique Workshop</div>
 			}
 		</div>
 
@@ -78,24 +78,24 @@
 			<div class="overlay">
 				<div class="menu">
 					<div class="menu-header">
-						<div class="menu-title">Atelier de techniques</div>
+						<div class="menu-title">Technique Workshop</div>
 						<div class="menu-actions">
 							@if ( TechniqueDebug.IsAvailable )
 							{
 								<div class="menu-command" onclick=@TechniqueDebug.ToggleTraces>
-									Tracés · @(TechniqueDebug.DrawTraces ? "Activés" : "Désactivés")
+									Traces · @(TechniqueDebug.DrawTraces ? "On" : "Off")
 								</div>
 								<div class="menu-command" onclick=@TechniqueDebug.ToggleAudio>
-									Audio · @(TechniqueDebug.ShowAudio ? "Activé" : "Désactivé")
+									Audio · @(TechniqueDebug.ShowAudio ? "On" : "Off")
 								</div>
 							}
-							<div class="menu-command close" onclick=@loadout.ToggleMenu>B · Fermer</div>
+							<div class="menu-command close" onclick=@loadout.ToggleMenu>@ShuraControls.FormatBind( "TechniqueMenu" ) · Close</div>
 						</div>
 					</div>
 					<div class="menu-divider"></div>
 					<div class="menu-body">
 						<div class="build-slots">
-							<div class="section-title">Emplacements</div>
+							<div class="section-title">Slots</div>
 							@for ( var slot = 0; slot < TechniqueLoadout.SlotCount; slot++ )
 							{
 								var index = slot;
@@ -104,19 +104,19 @@
 								var elem = option is null ? "neutral" : TechniqueCatalog.ElementKeyForTechnique( techId );
 								<div class="entry build-slot @elem @(loadout.MenuSlot == slot ? "selected" : "")" onclick=@(() => loadout.SelectMenuSlot( index ))>
 									<span class="key">@(slot + 1)</span>
-									<span class="entry-name">@(option?.Name ?? "Vide")</span>
+									<span class="entry-name">@(option?.Name ?? "Empty")</span>
 								</div>
 							}
 							@if ( loadout.MenuSlot >= 0 )
 							{
-								<div class="menu-command" onclick=@loadout.ClearMenuSlot>0 · Vider l’emplacement</div>
+								<div class="menu-command" onclick=@loadout.ClearMenuSlot>0 · Clear Slot</div>
 							}
 						</div>
 						<div class="catalogue">
 							@if ( loadout.MenuSlot < 0 )
 							{
-								<div class="section-title">Voies élémentaires</div>
-								<div class="hint">Équipe une voie complète ou choisis un emplacement à gauche pour le modifier.</div>
+								<div class="section-title">Elemental Paths</div>
+								<div class="hint">Equip a full path or choose a slot on the left to customize it.</div>
 								<div class="entries">
 									@for ( var index = 0; index < TechniqueCatalog.BuildPresets.Length; index++ )
 									{
@@ -133,14 +133,14 @@
 												<span class="entry-name">@preset.Name</span>
 												<span class="hint">@preset.Description</span>
 											</div>
-											<span class="effect">Équiper</span>
+											<span class="effect">Equip</span>
 										</div>
 									}
 								</div>
 							}
 							else if ( application is null )
 							{
-								<div class="section-title">Choisir un groupe</div>
+								<div class="section-title">Choose a Group</div>
 								<div class="entries grid">
 									@for ( var index = 0; index < applications.Length; index++ )
 									{
@@ -155,14 +155,14 @@
 							{
 								<div class="catalogue-top">
 									<div class="section-title">@application.Name</div>
-									<div class="menu-command" onclick=@loadout.MenuBack>Groupes</div>
+									<div class="menu-command" onclick=@loadout.MenuBack>Groups</div>
 								</div>
 								@if ( loadout.MenuPageCount > 1 )
 								{
 									<div class="page-nav">
-										<div class="menu-command" onclick=@(() => loadout.ChangeMenuPage( -1 ))>‹ Précédente</div>
-										<span class="hint">@($"Page {loadout.MenuPage + 1} sur {loadout.MenuPageCount}")</span>
-										<div class="menu-command" onclick=@(() => loadout.ChangeMenuPage( 1 ))>Suivante ›</div>
+										<div class="menu-command" onclick=@(() => loadout.ChangeMenuPage( -1 ))>‹ Previous</div>
+										<span class="hint">@($"Page {loadout.MenuPage + 1} of {loadout.MenuPageCount}")</span>
+										<div class="menu-command" onclick=@(() => loadout.ChangeMenuPage( 1 ))>Next ›</div>
 									</div>
 								}
 								var first = loadout.MenuPage * TechniqueLoadout.MenuPageSize;
@@ -182,7 +182,7 @@
 												<span class="hint">@option.Trigger</span>
 												@if ( option.Shortcut is not null )
 												{
-													<span class="hint">@(common ? $"Action commune · {option.Shortcut}" : $"Raccourci · {option.Shortcut}")</span>
+													<span class="hint">@(common ? $"Common Action · {option.Shortcut}" : $"Shortcut · {option.Shortcut}")</span>
 												}
 											</div>
 										</div>
@@ -223,7 +223,7 @@
 
 	private static int Tenths( TimeUntil timer ) => (int)System.Math.Ceiling( System.Math.Max( 0f, timer.Relative ) * 10f );
 
-	private static string Seconds( int tenths ) => $"{tenths / 10},{tenths % 10} s";
+	private static string Seconds( int tenths ) => $"{tenths / 10}.{tenths % 10}s";
 
 	protected override int BuildHash()
 	{

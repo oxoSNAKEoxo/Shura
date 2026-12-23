@@ -13,9 +13,9 @@ internal static partial class TechniqueDefinitions
 
 	[SkipHotload]
 	internal static readonly TechniqueDefinition WaterPrison = new(
-		Name: "Bulle d’eau",
-		Effect: "Retient une cible à portée de bras",
-		Trigger: "À la capture, même si le lanceur se déplace",
+		Name: "Water Prison",
+		Effect: "Traps a target within arm's reach",
+		Trigger: "On capture, even while the caster moves",
 		Cooldown: 5f,
 		Execute: CastWaterPrison )
 	{

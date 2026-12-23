@@ -12,9 +12,9 @@ internal static partial class TechniqueDefinitions
 
 	[SkipHotload]
 	internal static readonly TechniqueDefinition DragonBreath = new(
-		Name: "Souffle du dragon",
-		Effect: "Un cône de flammes inflige des dégâts répétés à courte portée",
-		Trigger: "Crache du feu dans la direction du regard",
+		Name: "Dragon Breath",
+		Effect: "A cone of flames dealing repeated damage at close range",
+		Trigger: "Breathes fire in the direction of your aim",
 		Cooldown: 5f,
 		Execute: cast => cast.Actions?.StartDragonBreath( cast ) == true )
 	{

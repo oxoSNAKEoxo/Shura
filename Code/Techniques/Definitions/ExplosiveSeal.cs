@@ -32,9 +32,9 @@ internal static partial class TechniqueDefinitions
 
 	[SkipHotload]
 	internal static readonly TechniqueDefinition ExplosiveSeal = new(
-		Name: "Sceau explosif",
-		Effect: "Explosion de 2,7 m de rayon et étourdissement de 1 s",
-		Trigger: "Armé après 5 s. Explose au passage d’un autre combattant",
+		Name: "Explosive Seal",
+		Effect: "2.7 m radius explosion and 1s stun",
+		Trigger: "Arms after 5s. Detonates when another fighter enters",
 		Cooldown: 4f,
 		Execute: CastExplosiveSeal )
 	{

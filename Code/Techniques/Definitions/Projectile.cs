@@ -27,11 +27,11 @@ internal static partial class TechniqueDefinitions
 
 	[SkipHotload]
 	internal static readonly TechniqueDefinition Projectile = new(
-		Name: "Projectile direct",
-		Effect: "Dégâts à la cible touchée",
-		Trigger: "À l’impact, après la charge",
+		Name: "Direct Projectile",
+		Effect: "Damage to the hit target",
+		Trigger: "On impact, after charge",
 		Cooldown: ProjectileCooldown,
-		Shortcut: "Clic gauche", Projectile: DirectProjectile );
+		Shortcut: "Left Click", Projectile: DirectProjectile );
 }
 
 [Alias( "Shura.PracticeProjectileAttack" )]

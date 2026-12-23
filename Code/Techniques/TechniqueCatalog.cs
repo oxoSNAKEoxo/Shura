@@ -8,13 +8,13 @@ internal static class TechniqueCatalog
 	[SkipHotload]
 	internal static readonly TechniqueLoadoutPreset[] BuildPresets =
 	[
-		new( "Feu", "fire", "Boule de feu, Frappe de braise, Sceau explosif, Souffle du dragon, Mur de feu", [
+		new( "Fire", "fire", "Fireball, Ember Strike, Explosive Seal, Dragon Breath, Fire Wall", [
 			TechniqueId.Fireball, TechniqueId.EmberStrike, TechniqueId.ExplosiveSeal, TechniqueId.DragonBreath, TechniqueId.FireWall
 		] ),
-		new( "Foudre", "lightning", "Trait, Garde, Percée, Balayage et Mur de foudre", [
+		new( "Lightning", "lightning", "Lightning Bolt, Spark Guard, Lightning Thrust, Lightning Sweep, Lightning Wall", [
 			TechniqueId.LightningBolt, TechniqueId.LightningGuard, TechniqueId.LightningThrust, TechniqueId.LightningSweep, TechniqueId.LightningWall
 		] ),
-		new( "Eau", "water", "Jet d’eau, Voile d’eau, Bulle d’eau, Vague de ressac, Mur d’eau", [
+		new( "Water", "water", "Water Jet, Water Veil, Water Prison, Tidal Surge, Water Wall", [
 			TechniqueId.WaterJet, TechniqueId.WaterVeil, TechniqueId.WaterPrison, TechniqueId.WaterSurge, TechniqueId.WaterWall
 		] )
 	];
@@ -23,7 +23,7 @@ internal static class TechniqueCatalog
 
 	internal static readonly TechniqueApplication[] ApplicationGroups =
 		BuildPresets.Select( preset => new TechniqueApplication( preset.Name, preset.Techniques ) )
-			.Append( new TechniqueApplication( "Anciennes techniques",
+			.Append( new TechniqueApplication( "Legacy Techniques",
 				System.Enum.GetValues<TechniqueId>().Except( BuildPresets.SelectMany( preset => preset.Techniques ) ).ToArray() ) )
 			.ToArray();
 

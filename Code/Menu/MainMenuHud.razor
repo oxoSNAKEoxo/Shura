@@ -15,24 +15,24 @@
 				<div class="brand">
 					<div class="brand-title">SHURA</div>
 					<div class="brand-divider"></div>
-					<div class="brand-sub">DUEL 1V1</div>
+					<div class="brand-sub">1V1 DUEL</div>
 				</div>
 
 				<div class="nav">
 					<div class="nav-item @(_tab == MenuTab.Play ? "active" : "")" onclick=@(() => _tab = MenuTab.Play)>
-						<span class="nav-label">Jouer</span>
+						<span class="nav-label">Play</span>
 					</div>
 					<div class="nav-item @(_tab == MenuTab.Element ? "active" : "")" onclick=@(() => _tab = MenuTab.Element)>
-						<span class="nav-label">Élément</span>
+						<span class="nav-label">Element</span>
 					</div>
 					<div class="nav-item @(_tab == MenuTab.Training ? "active" : "")" onclick=@(() => _tab = MenuTab.Training)>
-						<span class="nav-label">Entraînement</span>
+						<span class="nav-label">Training</span>
 					</div>
 					<div class="nav-item @(_tab == MenuTab.Options ? "active" : "")" onclick=@(() => _tab = MenuTab.Options)>
-						<span class="nav-label">Commandes</span>
+						<span class="nav-label">Controls</span>
 					</div>
 					<div class="nav-item" onclick=@OpenSettings>
-						<span class="nav-label">Paramètres</span>
+						<span class="nav-label">Settings</span>
 					</div>
 				</div>
 
@@ -43,11 +43,11 @@
 							<div class="element-crest" style=@($"background-image: url({activeEmblem});")></div>
 						}
 						<div class="element-meta">
-							<span class="element-kicker">Voie active</span>
+							<span class="element-kicker">Active Path</span>
 							<span class="element-name">@activePreset.Name</span>
 						</div>
 					</div>
-					<div class="quit-btn" onclick=@ctrl.QuitGame>Quitter</div>
+					<div class="quit-btn" onclick=@ctrl.QuitGame>Quit</div>
 				</div>
 			</div>
 
@@ -61,24 +61,24 @@
 				{
 					<div class="stage-section play-stage">
 						<div class="stage-header">
-							<div class="stage-title">Entrer en duel</div>
-							<div class="stage-sub">BO9 (premier à 5) · KO, Capture ou Chrono · Build verrouillé en match</div>
+							<div class="stage-title">Enter Duel</div>
+							<div class="stage-sub">BO9 (first to 5) · KO, Capture or Timer · Build locked in match</div>
 						</div>
 
 						<div class="play-primary">
 							<div class="brush-cta @(ctrl.IsJoining ? "disabled" : "")" onclick=@(() => _ = ctrl.QuickPlayAsync())>
-								<span class="brush-cta-title">Partie rapide</span>
-								<span class="brush-cta-sub">Rejoindre un duel 1v1 ou ouvrir une arène</span>
+								<span class="brush-cta-title">Quick Play</span>
+								<span class="brush-cta-sub">Join a 1v1 duel or open an arena</span>
 							</div>
 						</div>
 
 						<div class="play-secondary">
 							<div class="text-action @(ctrl.IsJoining ? "disabled" : "")" onclick=@(() => ctrl.CreateMatchLobby( LobbyPrivacy.Public, false ))>
-								Créer un duel public
+								Create Public Duel
 							</div>
 							<span class="action-sep">·</span>
 							<div class="text-action @(ctrl.IsJoining ? "disabled" : "")" onclick=@(() => ctrl.CreateMatchLobby( LobbyPrivacy.Private, false ))>
-								Créer un duel privé
+								Create Private Duel
 							</div>
 						</div>
 
@@ -86,9 +86,9 @@
 
 						<div class="lobby-section">
 							<div class="lobby-header">
-								<span class="section-label">Arènes ouvertes</span>
+								<span class="section-label">Open Arenas</span>
 								<div class="quiet-btn" onclick=@(() => _ = ctrl.RefreshLobbiesAsync())>
-									@(ctrl.IsLoadingLobbies ? "Actualisation…" : "Actualiser")
+									@(ctrl.IsLoadingLobbies ? "Refreshing…" : "Refresh")
 								</div>
 							</div>
 
@@ -96,7 +96,7 @@
 								@if ( ctrl.Lobbies.Count == 0 )
 								{
 									<div class="empty-state">
-										@(ctrl.IsLoadingLobbies ? "Recherche des arènes en cours…" : "Aucune arène ouverte pour le moment.")
+										@(ctrl.IsLoadingLobbies ? "Searching for arenas…" : "No open arenas right now.")
 									</div>
 								}
 								@foreach ( var lobby in ctrl.Lobbies )
@@ -105,15 +105,15 @@
 									<div class="lobby-row">
 										<div class="lobby-info">
 											<span class="lobby-name">@entry.Name</span>
-											<span class="lobby-meta">@entry.Members / @entry.MaxMembers combattants · @(entry.Ping >= 0 ? $"{entry.Ping} ms" : "Ping inconnu")</span>
+											<span class="lobby-meta">@entry.Members / @entry.MaxMembers fighters · @(entry.Ping >= 0 ? $"{entry.Ping} ms" : "Unknown ping")</span>
 										</div>
 										@if ( entry.IsFull )
 										{
-											<div class="quiet-btn disabled">Complet</div>
+											<div class="quiet-btn disabled">Full</div>
 										}
 										else
 										{
-											<div class="join-btn" onclick=@(() => ctrl.JoinLobby( entry ))>Rejoindre</div>
+											<div class="join-btn" onclick=@(() => ctrl.JoinLobby( entry ))>Join</div>
 										}
 									</div>
 								}
@@ -125,8 +125,8 @@
 				{
 					<div class="stage-section element-stage">
 						<div class="stage-header">
-							<div class="stage-title">Voie élémentaire</div>
-							<div class="stage-sub">Choisis ton élément pour le duel · 5 techniques par voie</div>
+							<div class="stage-title">Elemental Path</div>
+							<div class="stage-sub">Choose your element for the duel · 5 techniques per path</div>
 						</div>
 
 						<div class="element-choices">
@@ -143,7 +143,7 @@
 									}
 									<div class="choice-info">
 										<span class="choice-name">@preset.Name</span>
-										<span class="choice-state">@(isSelected ? "Voie équipée" : "Choisir")</span>
+										<span class="choice-state">@(isSelected ? "Equipped" : "Select")</span>
 									</div>
 								</div>
 							}
@@ -152,7 +152,7 @@
 						<div class="ink-rule"></div>
 
 						<div class="technique-list">
-							<div class="section-label">Techniques de la voie · @activePreset.Name</div>
+							<div class="section-label">Path Techniques · @activePreset.Name</div>
 							@for ( var slot = 0; slot < activePreset.Techniques.Length; slot++ )
 							{
 								var option = TechniqueCatalog.Get( activePreset.Techniques[slot] );
@@ -172,19 +172,19 @@
 				{
 					<div class="stage-section training-stage">
 						<div class="stage-header">
-							<div class="stage-title">Dojo d’entraînement</div>
-							<div class="stage-sub">Session solo libre face aux mannequins d’entraînement</div>
+							<div class="stage-title">Training Dojo</div>
+							<div class="stage-sub">Free solo session against training dummies</div>
 						</div>
 
 						<div class="training-notes">
-							<div class="note-line"><span class="key-pill">B</span><span>Ouvre l’atelier en direct pour tester librement chaque technique ou emplacement.</span></div>
-							<div class="note-line"><span class="key-pill">1 – 5</span><span>Déclenche tes 5 techniques sans restriction de match.</span></div>
-							<div class="note-line"><span class="key-pill">Solo</span><span>Session privée hors matchmaking pour affiner tes enchaînements.</span></div>
+							<div class="note-line"><span class="key-pill">@ShuraControls.FormatBind( "TechniqueMenu" )</span><span>Open the live workshop to freely test any technique or slot.</span></div>
+							<div class="note-line"><span class="key-pill">@ShuraControls.FormatSlotRange()</span><span>Cast your 5 techniques with no match restrictions.</span></div>
+							<div class="note-line"><span class="key-pill">Solo</span><span>Private session outside matchmaking to practice combos.</span></div>
 						</div>
 
 						<div class="brush-cta @(ctrl.IsJoining ? "disabled" : "")" onclick=@ctrl.StartTraining>
-							<span class="brush-cta-title">Lancer l’entraînement</span>
-							<span class="brush-cta-sub">Entrer dans le dojo avec la voie @activePreset.Name</span>
+							<span class="brush-cta-title">Start Training</span>
+							<span class="brush-cta-sub">Enter the dojo with the @activePreset.Name path</span>
 						</div>
 					</div>
 				}
@@ -192,18 +192,15 @@
 				{
 					<div class="stage-section options-stage">
 						<div class="stage-header">
-							<div class="stage-title">Commandes &amp; Repères</div>
-							<div class="stage-sub">Mouvements, garde et techniques en duel</div>
+							<div class="stage-title">Controls &amp; Keybinds</div>
+							<div class="stage-sub">Movement, combat and techniques in duel</div>
 						</div>
 
 						<div class="controls-list">
-							<div class="control-row"><span class="key-pill">Z Q S D</span><span class="control-desc">Déplacement</span></div>
-							<div class="control-row"><span class="key-pill">Espace</span><span class="control-desc">Saut · Maintenir pour charger un saut</span></div>
-							<div class="control-row"><span class="key-pill">Shift</span><span class="control-desc">Sprint · Double-appui ou en l’air pour Dash</span></div>
-							<div class="control-row"><span class="key-pill">Clic gauche</span><span class="control-desc">Attaque au corps à corps</span></div>
-							<div class="control-row"><span class="key-pill">Clic droit</span><span class="control-desc">Lancer rapide / Projectile</span></div>
-							<div class="control-row"><span class="key-pill">1 – 5</span><span class="control-desc">Activer les techniques de la voie</span></div>
-							<div class="control-row"><span class="key-pill">B</span><span class="control-desc">Atelier de techniques (Entraînement uniquement)</span></div>
+							@foreach ( var entry in ShuraControls.GetEntries() )
+							{
+								<div class="control-row"><span class="key-pill">@entry.BindDisplay</span><span class="control-desc">@entry.ActionLabel</span></div>
+							}
 						</div>
 					</div>
 				}
@@ -241,6 +238,8 @@
 		}
 		for ( var i = 0; i < _build.Length; i++ )
 			hash.Add( _build[i] );
+		if ( _tab == MenuTab.Options || _tab == MenuTab.Training )
+			hash.Add( ShuraControls.ComputeBindsHash() );
 		return hash.ToHashCode();
 	}
 }

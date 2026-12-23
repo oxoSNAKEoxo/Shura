@@ -10,7 +10,7 @@ internal static partial class TechniqueDefinitions
 
 	[SkipHotload]
 	internal static readonly TechniqueDefinition WaterSurge = new(
-		"Vague de ressac", "Lame basse qui avance et repousse les cibles", "Devant le lanceur", 5f,
+		"Tidal Surge", "Low wave that advances and knocks targets back", "In front of the caster", 5f,
 		cast =>
 		{
 			var start = cast.Position + cast.FlatForward * 36f;

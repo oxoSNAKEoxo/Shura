@@ -7,8 +7,8 @@ internal static partial class TechniqueDefinitions
 
 	[SkipHotload]
 	internal static readonly TechniqueDefinition EmberStrike = new(
-		"Frappe de braise", $"Le prochain coup de mêlée inflige {EmberStrikeBonusDamage} dégâts supplémentaires à sa première cible",
-		$"À l’impact, dans les {EmberStrikeDuration:0} s suivant l’activation", 6f, CastEmberStrike )
+		"Ember Strike", $"Your next melee hit deals {EmberStrikeBonusDamage} bonus damage to its first target",
+		$"On hit, within {EmberStrikeDuration:0}s after activation", 6f, CastEmberStrike )
 	{
 		VisualPrefab = "vfx/fire/spells/ember-strike.prefab",
 		Audio =

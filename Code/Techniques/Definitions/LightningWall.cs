@@ -6,7 +6,7 @@ internal static partial class TechniqueDefinitions
 
 	[SkipHotload]
 	internal static readonly TechniqueDefinition LightningWall = new(
-		"Mur de foudre", "Réseau d’arcs qui décharge au franchissement", "Sur le sol visé", 8f,
+		"Lightning Wall", "Arc barrier that discharges on crossing", "On targeted ground", 8f,
 		cast => CastElementalWall( cast, LightningWallZone ) )
 	{
 		VisualPrefab = "vfx/lightning/spells/lightning-wall.prefab",

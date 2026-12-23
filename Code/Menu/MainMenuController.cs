@@ -82,7 +82,7 @@ public sealed class MainMenuController : Component
 			return;
 
 		IsJoining = true;
-		StatusMessage = "Recherche d’un duel 1v1…";
+		StatusMessage = "Searching for a 1v1 duel…";
 		Revision++;
 
 		try
@@ -94,7 +94,7 @@ public sealed class MainMenuController : Component
 
 			if ( match.LobbyId != 0 )
 			{
-				StatusMessage = $"Connexion à {match.Name}…";
+				StatusMessage = $"Connecting to {match.Name}…";
 				Revision++;
 				Networking.Connect( match.LobbyId.ToString() );
 				return;
@@ -115,11 +115,11 @@ public sealed class MainMenuController : Component
 			return;
 
 		IsJoining = true;
-		StatusMessage = "Création du duel…";
+		StatusMessage = "Creating duel…";
 		Revision++;
 
 		var hostName = Connection.Local?.DisplayName;
-		var title = string.IsNullOrWhiteSpace( hostName ) ? "Shura · Duel 1v1" : $"Shura · {hostName}";
+		var title = string.IsNullOrWhiteSpace( hostName ) ? "Shura · 1v1 Duel" : $"Shura · {hostName}";
 		Networking.CreateLobby( new LobbyConfig
 		{
 			Name = title,
@@ -137,7 +137,7 @@ public sealed class MainMenuController : Component
 			return;
 
 		IsJoining = true;
-		StatusMessage = $"Connexion à {lobby.Name}…";
+		StatusMessage = $"Connecting to {lobby.Name}…";
 		Revision++;
 		Networking.Connect( lobby.LobbyId.ToString() );
 	}
@@ -148,12 +148,12 @@ public sealed class MainMenuController : Component
 			return;
 
 		IsJoining = true;
-		StatusMessage = "Chargement de l’entraînement…";
+		StatusMessage = "Loading training…";
 		Revision++;
 
 		Networking.CreateLobby( new LobbyConfig
 		{
-			Name = "Shura · Entraînement",
+			Name = "Shura · Training",
 			Privacy = LobbyPrivacy.Private,
 			Hidden = true,
 			MaxPlayers = 1,

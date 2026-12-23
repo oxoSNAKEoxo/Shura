@@ -69,12 +69,12 @@ public sealed partial class TechniqueCaster : Component
 		{
 			if ( Health?.IsKnockedOut == false )
 				SetFeedback( Components.Get<CombatStatusEffects>()?.IsStunned == true
-					? "Impossible d’agir pendant l’étourdissement" : "Technique indisponible pendant le sprint ou la ruée" );
+					? "Cannot act while stunned" : "Technique unavailable while sprinting or dashing" );
 			return true;
 		}
 		if ( Cooldown( selection ) > 0f )
 		{
-			SetFeedback( "Technique en recharge" );
+			SetFeedback( "Technique on cooldown" );
 			return true;
 		}
 
@@ -128,7 +128,7 @@ public sealed partial class TechniqueCaster : Component
 			return;
 		if ( !CanUse( technique ) )
 		{
-			ShowFeedback( "Technique en recharge" );
+			ShowFeedback( "Technique on cooldown" );
 			return;
 		}
 
@@ -159,7 +159,7 @@ public sealed partial class TechniqueCaster : Component
 				StartCooldown( technique, definition.Cooldown );
 		}
 		else
-			ShowFeedback( "Cible ou emplacement hors de portée" );
+			ShowFeedback( "Target or location out of range" );
 	}
 
 	[Rpc.Broadcast( NetFlags.HostOnly )]
@@ -216,7 +216,7 @@ public sealed partial class TechniqueCaster : Component
 			interrupted = true;
 		}
 		if ( interrupted )
-			Components.Get<CombatFeedback>()?.Report( "Interrompu", CombatFeedbackKind.Control );
+			Components.Get<CombatFeedback>()?.Report( "Interrupted", CombatFeedbackKind.Control );
 		return interrupted;
 	}
 

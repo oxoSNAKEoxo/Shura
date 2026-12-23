@@ -7,11 +7,11 @@ internal static partial class TechniqueDefinitions
 	/// <summary>UpdateJump, dans PlayerMovement ci-dessous, règle la charge et l’impulsion.</summary>
 	[SkipHotload]
 	internal static readonly TechniqueDefinition Jump = new(
-		Name: "Saut chargé",
-		Effect: "Impulsion verticale",
-		Trigger: "Au relâchement d’Espace",
+		Name: "Charged Jump",
+		Effect: "Vertical impulse",
+		Trigger: "On Space release",
 		Cooldown: 0f,
-		Shortcut: "Maintenir Espace", CanEquip: false );
+		Shortcut: "Hold Space", CanEquip: false );
 }
 
 public sealed partial class PlayerMovement

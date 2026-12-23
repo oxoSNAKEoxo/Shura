@@ -13,7 +13,7 @@ internal static partial class TechniqueDefinitions
 
 	[SkipHotload]
 	internal static readonly TechniqueDefinition LightningSweep = new(
-		"Balayage foudroyant", "Frappe électrique à 150° et 2,4 m de portée", "Après une brève charge du bras", 4f,
+		"Lightning Sweep", "150° electric strike with 2.4 m reach", "After a brief arm windup", 4f,
 		cast =>
 		{
 			MeleeSwing.StartSwing( cast.Controller, cast.AimFacing, LightningSweepProfile );

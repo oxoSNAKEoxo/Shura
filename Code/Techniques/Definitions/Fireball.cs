@@ -38,9 +38,9 @@ internal static partial class TechniqueDefinitions
 
 	[SkipHotload]
 	internal static readonly TechniqueDefinition Fireball = new(
-		Name: "Boule de feu",
-		Effect: "Explosion sphérique",
-		Trigger: "Au premier contact, après préparation",
+		Name: "Fireball",
+		Effect: "Spherical explosion",
+		Trigger: "On first contact, after preparation",
 		Cooldown: 4f,
 		Projectile: FireballProjectile )
 	{

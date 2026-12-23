@@ -37,11 +37,11 @@ public sealed class CombatStatusEffects : Component
 	private float _resistanceScale;
 	private static readonly (CombatStatus Status, string Label)[] StatusLabels =
 	[
-		( CombatStatus.Speed, "Vitesse +" ), ( CombatStatus.Guard, "Garde" ),
-		( CombatStatus.Parry, "Parade active" ), ( CombatStatus.Resistance, "Résistance" ),
-		( CombatStatus.Slow, "Ralenti" ), ( CombatStatus.Root, "Immobilisé" ),
-		( CombatStatus.Prison, "Retenu par la bulle" ), ( CombatStatus.Stun, "Étourdi" ),
-		( CombatStatus.EmberStrike, "Frappe de braise prête" )
+		( CombatStatus.Speed, "Speed +" ), ( CombatStatus.Guard, "Guard" ),
+		( CombatStatus.Parry, "Parry Active" ), ( CombatStatus.Resistance, "Resistance" ),
+		( CombatStatus.Slow, "Slowed" ), ( CombatStatus.Root, "Rooted" ),
+		( CombatStatus.Prison, "Trapped in Bubble" ), ( CombatStatus.Stun, "Stunned" ),
+		( CombatStatus.EmberStrike, "Ember Strike Ready" )
 	];
 
 	private CombatFeedback Feedback => Components.Get<CombatFeedback>();
@@ -63,7 +63,7 @@ public sealed class CombatStatusEffects : Component
 		var labels = StatusLabels.Where( entry => ActiveStatuses.HasFlag( entry.Status ) )
 			.Select( entry => entry.Label ).ToList();
 		if ( ShieldPoints > 0 )
-			labels.Add( $"Protection {ShieldPoints}" );
+			labels.Add( $"Shield {ShieldPoints}" );
 		_description = string.Join( " · ", labels );
 		return _description;
 	}
@@ -101,7 +101,7 @@ public sealed class CombatStatusEffects : Component
 		if ( !report )
 			return;
 
-		var label = application.Feedback ?? (status == CombatStatus.Shield ? $"Protection +{ShieldPoints}" :
+		var label = application.Feedback ?? (status == CombatStatus.Shield ? $"Shield +{ShieldPoints}" :
 			StatusLabels.FirstOrDefault( entry => entry.Status == status ).Label);
 		var kind = status switch
 		{
@@ -147,7 +147,7 @@ public sealed class CombatStatusEffects : Component
 		{
 			Remove( status );
 			if ( status == CombatStatus.Parry )
-				Feedback?.Report( "Parade expirée", CombatFeedbackKind.Defense );
+				Feedback?.Report( "Parry expired", CombatFeedbackKind.Defense );
 		}
 	}
 
@@ -157,7 +157,7 @@ public sealed class CombatStatusEffects : Component
 			return false;
 
 		Remove( CombatStatus.Parry );
-		Feedback?.Report( "Paré", CombatFeedbackKind.Defense );
+		Feedback?.Report( "Parried", CombatFeedbackKind.Defense );
 		if ( source.IsValid() && source != GameObject )
 			source.Components.Get<TechniqueCaster>()?.InterruptPreparation();
 		return true;
@@ -179,12 +179,12 @@ public sealed class CombatStatusEffects : Component
 		if ( ActiveStatuses.HasFlag( CombatStatus.Guard ) && Vector3.Dot( facing, direction ) >= _guardFacingDot )
 		{
 			amount = (int)MathF.Ceiling( amount * _guardScale );
-			Feedback?.Report( "Garde · dégâts réduits", CombatFeedbackKind.Defense );
+			Feedback?.Report( "Guard · damage reduced", CombatFeedbackKind.Defense );
 		}
 		if ( ActiveStatuses.HasFlag( CombatStatus.Resistance ) )
 		{
 			amount = (int)MathF.Ceiling( amount * _resistanceScale );
-			Feedback?.Report( "Résistance · dégâts réduits", CombatFeedbackKind.Defense );
+			Feedback?.Report( "Resistance · damage reduced", CombatFeedbackKind.Defense );
 		}
 		amount = Components.Get<TechniqueActions>()?.AbsorbWithElementalDefense( amount, origin ) ?? amount;
 		if ( ShieldPoints > 0 )
@@ -192,7 +192,7 @@ public sealed class CombatStatusEffects : Component
 			var absorbed = Math.Min( amount, ShieldPoints );
 			amount -= absorbed;
 			ShieldPoints -= absorbed;
-			Feedback?.Report( $"Protection · {absorbed} absorbés", CombatFeedbackKind.Defense );
+			Feedback?.Report( $"Shield · {absorbed} absorbed", CombatFeedbackKind.Defense );
 			if ( ShieldPoints == 0 )
 				Remove( CombatStatus.Shield );
 		}
@@ -207,7 +207,7 @@ public sealed class CombatStatusEffects : Component
 		var direction = offset.WithZ( 0f ).Normal;
 		var impulse = knockback ?? Knockback.Standard;
 		Push( (pull ? -direction : direction) * impulse.Horizontal + Vector3.Up * impulse.Lift );
-		Feedback?.Report( pull ? "Attiré" : "Repoussé", CombatFeedbackKind.Control );
+		Feedback?.Report( pull ? "Pulled" : "Pushed", CombatFeedbackKind.Control );
 	}
 
 	[Rpc.Owner( NetFlags.HostOnly )]

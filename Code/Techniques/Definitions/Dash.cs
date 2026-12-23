@@ -12,13 +12,11 @@ internal static partial class TechniqueDefinitions
 		Name: "Ruée",
 		Effect: "Déplacement très rapide",
 		Trigger: "À la commande",
-		Cooldown: DashCooldown,
-		Shortcut: "X" );
+		Cooldown: DashCooldown );
 }
 
 public sealed partial class PlayerMovement
 {
-	private const string DashAction = "Dash";
 	private const float DashDuration = 0.14f;
 	private const float DashPoseDuration = 0.22f;
 	private const float DashClearance = 1.5f;
@@ -83,7 +81,7 @@ public sealed partial class PlayerMovement
 	{
 		var techniques = Components.Get<TechniqueCaster>();
 		if ( !techniques.IsValid() || techniques.Loadout?.MenuOpen == true || !techniques.CanUse( TechniqueId.Dash ) ||
-			(!Input.Pressed( DashAction ) && !techniques.Loadout.PressedSlotFor( TechniqueId.Dash )) || IsDashing || _localSprint || _chargingJump ||
+			!techniques.Loadout.PressedSlotFor( TechniqueId.Dash ) || IsDashing || _localSprint || _chargingJump ||
 			Input.Down( JumpAction ) || !_controller.UseInputControls || !_controller.IsOnGround ||
 			_controller.IsDucking || _controller.WalkSpeed <= 0f || IsKnockedOut )
 			return;

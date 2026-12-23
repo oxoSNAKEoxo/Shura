@@ -6,7 +6,7 @@ internal static partial class TechniqueDefinitions
 
 	[SkipHotload]
 	internal static readonly TechniqueDefinition LightningGuard = new(
-		"Garde d’étincelles", "Bloque le premier coup frontal et libère une décharge d’arcs", "Au premier coup reçu de face", 5f,
+		"Spark Guard", "Blocks the first frontal hit and unleashes an arc discharge", "On first frontal hit", 5f,
 		cast => cast.Actions?.StartElementalDefense( LightningGuardDefense ) == true )
 	{
 		VisualPrefab = "vfx/lightning/spells/lightning-guard.prefab",

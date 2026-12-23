@@ -9,7 +9,7 @@ internal static partial class TechniqueDefinitions
 
 	[SkipHotload]
 	internal static readonly TechniqueDefinition WaterWall = new(
-		"Mur d’eau", "Nappe descendante qui ralentit à la traversée", "Sur le sol visé", 8f,
+		"Water Wall", "Falling sheet of water that slows on crossing", "On targeted ground", 8f,
 		cast => CastElementalWall( cast, WaterWallZone ) )
 	{
 		VisualPrefab = "vfx/water/spells/water-wall.prefab",

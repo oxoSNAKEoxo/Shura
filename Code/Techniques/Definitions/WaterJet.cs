@@ -27,9 +27,9 @@ internal static partial class TechniqueDefinitions
 
 	[SkipHotload]
 	internal static readonly TechniqueDefinition WaterJet = new(
-		Name: "Jet d’eau",
-		Effect: "Masse d’eau projetée en ligne droite",
-		Trigger: "Après préparation",
+		Name: "Water Jet",
+		Effect: "Water mass launched in a straight line",
+		Trigger: "After preparation",
 		Cooldown: 2.5f,
 		Projectile: WaterJetProjectile )
 	{

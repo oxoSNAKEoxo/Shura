@@ -23,7 +23,7 @@ internal static partial class TechniqueDefinitions
 
 	[SkipHotload]
 	internal static readonly TechniqueDefinition LightningThrust = new(
-		"Percée foudroyante", "Ruée électrique suivie d’une salve au contact", "Après charge du bras, jusqu’à 9,3 m", 5f,
+		"Lightning Thrust", "Electric dash followed by a burst on contact", "After arm charge, up to 9.3 m", 5f,
 		cast => cast.Actions?.PrepareThrust( cast.FlatForward, LightningThrustProfile ) == true )
 	{
 		VisualPrefab = "vfx/lightning/spells/lightning-thrust.prefab",

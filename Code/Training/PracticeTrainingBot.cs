@@ -22,9 +22,9 @@ public sealed class PracticeTrainingBot : Component
 
 	internal static string LabelFor( PracticeBotRole role ) => role switch
 	{
-		PracticeBotRole.Patrol => "Patrouilleur",
-		PracticeBotRole.Attacker => "Attaquant",
-		_ => "Mannequin"
+		PracticeBotRole.Patrol => "Patrol",
+		PracticeBotRole.Attacker => "Attacker",
+		_ => "Dummy"
 	};
 
 	internal void Configure( PracticeBotRole role, Transform home )

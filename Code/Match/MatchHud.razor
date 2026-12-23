@@ -12,16 +12,16 @@
 		<div class="match-header">
 			<div class="banner-brush">
 				<div class="team team-a">
-					<span class="team-name">ÉQUIPE A</span>
+					<span class="team-name">TEAM A</span>
 					<span class="score">@match.TeamAScore</span>
 				</div>
 				<div class="center-meta">
-					<div class="round">PREMIER À @CaptureMatch.RoundsToWin · MANCHE @match.RoundNumber</div>
+					<div class="round">FIRST TO @CaptureMatch.RoundsToWin · ROUND @match.RoundNumber</div>
 					<div class="status @(match.IsOvertime ? "overtime" : "")">@Status( match )</div>
 				</div>
 				<div class="team team-b">
 					<span class="score">@match.TeamBScore</span>
-					<span class="team-name">ÉQUIPE B</span>
+					<span class="team-name">TEAM B</span>
 				</div>
 			</div>
 			@if ( match.Phase == MatchPhase.Playing )
@@ -39,7 +39,7 @@
 		@if ( match.Objective.IsValid() && match.Phase == MatchPhase.Playing )
 		{
 			var wpClass = match.IsContested ? "contested" : isAttacking ? "attack" : isAlert ? "alert" : "defend";
-			var wpLabel = match.IsContested ? "CONTESTÉ" : isAttacking ? "CAPTURER" : "DÉFENDRE";
+			var wpLabel = match.IsContested ? "CONTESTED" : isAttacking ? "CAPTURE" : "DEFEND";
 			<div class="objective-waypoint @wpClass @(_waypointInside ? "inside" : "") @(_waypointOffscreen ? "offscreen" : "")" @ref="_waypointPanel">
 				@if ( _waypointOffscreen )
 				{
@@ -65,7 +65,7 @@
 		{
 			<div class="waiting-overlay">
 				<div class="waiting-card">
-					<div class="waiting-title">Waiting for adversary</div>
+					<div class="waiting-title">Waiting for opponent</div>
 					<div class="waiting-sub">@match.PlayerCount / @CaptureMatch.MaxDuelPlayers</div>
 				</div>
 			</div>
@@ -78,10 +78,10 @@
 					<div class="finish-brush">
 						<div class="finish-result">@FinishHeadline( match, localTeam )</div>
 					</div>
-					<div class="finish-score">ÉQUIPE A @match.TeamAScore — @match.TeamBScore ÉQUIPE B</div>
+					<div class="finish-score">TEAM A @match.TeamAScore — @match.TeamBScore TEAM B</div>
 					<div class="finish-actions">
-						<div class="finish-btn primary" onclick=@match.RequestRematch>Rejouer</div>
-						<div class="finish-btn" onclick=@match.ReturnToMenu>Retour au menu</div>
+						<div class="finish-btn primary" onclick=@match.RequestRematch>Rematch</div>
+						<div class="finish-btn" onclick=@match.ReturnToMenu>Return to Menu</div>
 					</div>
 				</div>
 			</div>
@@ -163,46 +163,46 @@
 
 	private string Status( CaptureMatch match ) => match.Phase switch
 	{
-		MatchPhase.Waiting => $"EN ATTENTE D’UN ADVERSAIRE ({match.PlayerCount} / {CaptureMatch.MaxDuelPlayers})",
+		MatchPhase.Waiting => $"WAITING FOR OPPONENT ({match.PlayerCount} / {CaptureMatch.MaxDuelPlayers})",
 		MatchPhase.Intermission => IntermissionStatus( match ),
-		MatchPhase.Finished => match.WinningTeam < 0 ? "MATCH TERMINÉ · ÉGALITÉ" : $"MATCH TERMINÉ · VICTOIRE ÉQUIPE {(match.WinningTeam == 0 ? "A" : "B")}",
-		_ => match.IsOvertime ? "PROLONGATION" : $"{System.Math.Max( 0, match.SecondsRemaining ) / 60:00}:{System.Math.Max( 0, match.SecondsRemaining ) % 60:00}"
+		MatchPhase.Finished => match.WinningTeam < 0 ? "MATCH OVER · DRAW" : $"MATCH OVER · TEAM {(match.WinningTeam == 0 ? "A" : "B")} WINS",
+		_ => match.IsOvertime ? "OVERTIME" : $"{System.Math.Max( 0, match.SecondsRemaining ) / 60:00}:{System.Math.Max( 0, match.SecondsRemaining ) % 60:00}"
 	};
 
 	private static string IntermissionStatus( CaptureMatch match )
 	{
-		var team = match.LastRoundWinner == 0 ? "ÉQUIPE A" : match.LastRoundWinner == 1 ? "ÉQUIPE B" : "";
+		var team = match.LastRoundWinner == 0 ? "TEAM A" : match.LastRoundWinner == 1 ? "TEAM B" : "";
 		var reason = match.LastRoundReason switch
 		{
 			RoundEndReason.Knockout => "KO",
-			RoundEndReason.Capture => "BASE CAPTURÉE",
-			RoundEndReason.TimeExpired => "TEMPS ÉCOULÉ",
-			_ => "MANCHE TERMINÉE"
+			RoundEndReason.Capture => "BASE CAPTURED",
+			RoundEndReason.TimeExpired => "TIME EXPIRED",
+			_ => "ROUND OVER"
 		};
-		return string.IsNullOrEmpty( team ) ? reason : $"MANCHE {team} · {reason}";
+		return string.IsNullOrEmpty( team ) ? reason : $"{team} ROUND · {reason}";
 	}
 
 	private static string CaptureLabel( CaptureMatch match, bool isAlert )
 	{
 		if ( match.IsContested )
-			return $"ZONE CONTESTÉE · {match.CapturePercent} %";
-		return isAlert ? $"BASE EN COURS DE CAPTURE · {match.CapturePercent} %" : $"CAPTURE · {match.CapturePercent} %";
+			return $"ZONE CONTESTED · {match.CapturePercent}%";
+		return isAlert ? $"BASE BEING CAPTURED · {match.CapturePercent}%" : $"CAPTURE · {match.CapturePercent}%";
 	}
 
 	private static string Objective( CaptureMatch match, MatchTeam team )
 	{
 		if ( !team.IsValid() )
-			return $"ÉQUIPE {(match.AttackingTeam == 0 ? "A" : "B")} EN ATTAQUE";
-		return team.Team == match.AttackingTeam ? "ATTAQUE · CAPTUREZ LA BASE ADVERSE" : "DÉFENSE · PROTÉGEZ VOTRE BASE";
+			return $"TEAM {(match.AttackingTeam == 0 ? "A" : "B")} ATTACKING";
+		return team.Team == match.AttackingTeam ? "ATTACK · CAPTURE THE ENEMY BASE" : "DEFEND · PROTECT YOUR BASE";
 	}
 
 	private static string FinishHeadline( CaptureMatch match, MatchTeam team )
 	{
 		if ( match.WinningTeam < 0 )
-			return "ÉGALITÉ";
+			return "DRAW";
 		if ( team.IsValid() )
-			return team.Team == match.WinningTeam ? "VICTOIRE" : "DÉFAITE";
-		return $"VICTOIRE ÉQUIPE {(match.WinningTeam == 0 ? "A" : "B")}";
+			return team.Team == match.WinningTeam ? "VICTORY" : "DEFEAT";
+		return $"TEAM {(match.WinningTeam == 0 ? "A" : "B")} VICTORY";
 	}
 
 	protected override int BuildHash()

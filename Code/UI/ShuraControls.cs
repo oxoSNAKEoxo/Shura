@@ -10,7 +10,7 @@ internal static class ShuraControls
 	private static readonly string[] TrackedActions =
 	{
 		"Forward", "Left", "Backward", "Right",
-		"Jump", "Run", "Dash", "Duck",
+		"Jump", "Run", "Duck",
 		"Attack1", "Attack2",
 		"Slot1", "Slot2", "Slot3", "Slot4", "Slot5",
 		"TechniqueMenu"
@@ -47,10 +47,9 @@ internal static class ShuraControls
 		new( "Move", FormatMoveBinds(), "Movement" ),
 		new( "Jump / Hold to Charge", FormatBind( "Jump" ), "Movement" ),
 		new( "Sprint", FormatBind( "Run" ), "Movement" ),
-		new( "Dash", FormatBind( "Dash" ), "Movement" ),
 		new( "Crouch", FormatBind( "Duck" ), "Movement" ),
-		new( "Melee Attack", FormatBind( "Attack1" ), "Combat" ),
-		new( "Quick Throw / Secondary", FormatBind( "Attack2" ), "Combat" ),
+		new( "Primary Attack (Projectile)", FormatBind( "Attack1" ), "Combat" ),
+		new( "Melee Attack", FormatBind( "Attack2" ), "Combat" ),
 		new( "Techniques 1–5", FormatSlotRange(), "Combat" ),
 		new( "Technique Workshop (Training)", FormatBind( "TechniqueMenu" ), "Training" )
 	};

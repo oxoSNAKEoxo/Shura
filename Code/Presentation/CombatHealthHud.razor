@@ -22,7 +22,7 @@
 			@if ( charge >= 0 )
 			{
 				<div class="jump-charge">
-					<span class="jump-label">Saut chargé</span>
+					<span class="jump-label">Charged Jump</span>
 					<div class="jump-track">
 						<div class="jump-fill" style=@($"width: {charge}%;")></div>
 					</div>
@@ -30,7 +30,7 @@
 			}
 			<div class="vitality-brush">
 				<div class="header">
-					<span class="label">VITALITÉ</span>
+					<span class="label">VITALITY</span>
 					<div class="value">
 						<span class="current @(low ? "low" : "")">@health.CurrentHealth</span>
 						<span class="maximum">/ @CombatHealth.MaxHealth</span>
@@ -42,7 +42,7 @@
 			</div>
 			@if ( health.IsKnockedOut )
 			{
-				<span class="knocked-out">KO · Réapparition…</span>
+				<span class="knocked-out">KO · Respawning…</span>
 			}
 		</div>
 	}

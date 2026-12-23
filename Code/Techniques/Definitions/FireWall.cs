@@ -6,7 +6,7 @@ internal static partial class TechniqueDefinitions
 
 	[SkipHotload]
 	internal static readonly TechniqueDefinition FireWall = new(
-		"Mur de feu", "Rideau de flammes qui brûle au passage", "Sur le sol visé", 8f,
+		"Fire Wall", "Curtain of flames that burns anyone crossing", "On targeted ground", 8f,
 		cast => CastElementalWall( cast, FireWallZone ) )
 	{
 		VisualPrefab = "vfx/fire/spells/fire-wall.prefab",

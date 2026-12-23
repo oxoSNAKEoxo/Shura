@@ -4,9 +4,9 @@ internal static partial class TechniqueDefinitions
 {
 	[SkipHotload]
 	internal static readonly TechniqueDefinition LightningBolt = new(
-		Name: "Trait de foudre",
-		Effect: "Un éclair relie le lanceur au premier point touché",
-		Trigger: "Au lancement, dégâts à la première cible sur la ligne",
+		Name: "Lightning Bolt",
+		Effect: "A lightning bolt connects the caster to the first point hit",
+		Trigger: "On cast, damages the first target along the line",
 		Cooldown: 2f,
 		Execute: CastLightningBolt )
 	{
