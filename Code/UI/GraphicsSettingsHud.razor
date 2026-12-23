@@ -1,3 +1,4 @@
+@using System.Linq
 @using Sandbox.Engine.Settings
 @using Sandbox.UI
 @namespace Shura
@@ -6,43 +7,261 @@
 <root>
 	@if ( IsOpen )
 	{
-		<div class="settings-backdrop">
-			<div class="settings-card">
+		var backdropClass = IsBrightnessPreview ? "settings-backdrop brightness-preview" : "settings-backdrop";
+		<div class="@backdropClass">
+			<div class="settings-card @(_page == MenuPage.Onboarding && _onboardingStep == OnboardingStep.HowToPlay ? "wide" : "")">
 				@if ( _page == MenuPage.Pause )
 				{
 					<h1>Pause</h1>
-					<button class="setting-row" onclick=@OpenSettingsFromPause>Paramètres</button>
-					<button class="setting-row" onclick=@ReturnToMainMenu>Retour au menu</button>
+					<div class="pause-actions">
+						<button class="setting-row" onclick=@CloseMenu>
+							<span>Resume</span>
+						</button>
+						<button class="setting-row" onclick=@(() => OpenSettingsFromPause( SettingsTab.Display ))>
+							<span>Settings</span>
+						</button>
+						<button class="setting-row" onclick=@(() => OpenSettingsFromPause( SettingsTab.HowToPlay ))>
+							<span>How to Play</span>
+						</button>
+						<button class="setting-row danger" onclick=@ReturnToMainMenu>
+							<span>Return to Main Menu</span>
+						</button>
+					</div>
 				}
-				else
+				else if ( _page == MenuPage.Onboarding )
 				{
-					<h1>@(_page == MenuPage.Guidance ? "Anti-aliasing setup" : "Paramètres")</h1>
-					<div class="recommendation">
-						<p>We strongly recommend using anti-aliasing. Without it, severe jagged edges and shimmering will significantly degrade the game's visual quality.</p>
-						<p>Choose NVIDIA DLAA in your graphics settings if available. Otherwise, choose AMD FSR 3. If you can't use either, enable Shura's built-in TAA below.</p>
+					<div class="step-header">
+						<span class="step-kicker">Step @((int)_onboardingStep + 1) of 3</span>
+						<h1>@OnboardingTitle</h1>
 					</div>
 
-					<button class="setting-row" onclick=@ToggleNativeTaa>
-						<span>Shura's built-in TAA</span>
-						<span class="setting-state @(PlayerGraphicsSettings.NativeTaaEnabled ? "on" : "")">@(PlayerGraphicsSettings.NativeTaaEnabled ? "On" : "Off")</span>
-					</button>
-
-					@if ( PlayerGraphicsSettings.NativeTaaEnabled && UsesExternalTemporalAa )
+					@if ( _onboardingStep == OnboardingStep.AntiAliasing )
 					{
-						<p class="notice">Shura's TAA is inactive while DLSS or FSR 3 is selected.</p>
+						<div class="recommendation">
+							<p>We strongly recommend using anti-aliasing. Without it, severe jagged edges and shimmering will significantly degrade the game's visual quality.</p>
+							<p>Choose NVIDIA DLAA in your graphics settings if available. Otherwise, choose AMD FSR 3. If you can't use either, enable Shura's built-in TAA below.</p>
+						</div>
+
+						<button class="setting-row" onclick=@ToggleNativeTaa>
+							<span>Shura's built-in TAA</span>
+							<span class="setting-state @(PlayerGraphicsSettings.NativeTaaEnabled ? "on" : "")">@(PlayerGraphicsSettings.NativeTaaEnabled ? "On" : "Off")</span>
+						</button>
+
+						@if ( PlayerGraphicsSettings.NativeTaaEnabled && UsesExternalTemporalAa )
+						{
+							<p class="notice">Shura's TAA is inactive while DLSS or FSR 3 is selected.</p>
+						}
+
+						<div class="settings-actions">
+							@if ( !Application.IsStandalone )
+							{
+								<button class="settings-link" onclick=@OpenPlatformGraphics>Open s&amp;box Graphics Settings</button>
+							}
+							<button class="close-button" onclick=@NextOnboardingStep>Next</button>
+						</div>
+					}
+					else if ( _onboardingStep == OnboardingStep.Brightness )
+					{
+						<div class="recommendation">
+							<p>Adjust the slider until the center emblem is barely visible against the black background.</p>
+							<p class="muted-note">Standard SDR displays can crush dark shadows on this night arena. Increasing exposure lifts shadow detail without washing out highlights.</p>
+						</div>
+
+						<div class="calibration-box">
+							<div class="calibration-sample">
+								<div class="calibration-emblem" style=@($"background-color: {BrightnessCalibration.EvaluateAcesSrgbCss( BrightnessCalibration.DeepShadowLinear, PlayerGraphicsSettings.ExposureOffset )};")></div>
+								<span class="calibration-label">Not visible</span>
+							</div>
+							<div class="calibration-sample">
+								<div class="calibration-emblem" style=@($"background-color: {BrightnessCalibration.EvaluateAcesSrgbCss( BrightnessCalibration.TargetShadowLinear, PlayerGraphicsSettings.ExposureOffset )};")></div>
+								<span class="calibration-label highlight">Barely visible</span>
+							</div>
+							<div class="calibration-sample">
+								<div class="calibration-emblem" style=@($"background-color: {BrightnessCalibration.EvaluateAcesSrgbCss( BrightnessCalibration.ClearShadowLinear, PlayerGraphicsSettings.ExposureOffset )};")></div>
+								<span class="calibration-label">Clearly visible</span>
+							</div>
+						</div>
+
+						<div class="brightness-controls">
+							<div class="brightness-header">
+								<span>Brightness / Exposure</span>
+								<span class="ev-value">@BrightnessCalibration.FormatExposureLabel( PlayerGraphicsSettings.ExposureOffset )</span>
+							</div>
+							<div class="brightness-slider-row">
+								<SliderControl class="brightness-slider"
+									Min=@PlayerGraphicsSettings.MinExposureOffset
+									Max=@PlayerGraphicsSettings.MaxExposureOffset
+									Step=@(0.05f)
+									Value=@PlayerGraphicsSettings.ExposureOffset
+									OnValueChanged=@SetExposureOffset
+									ShowRange=@false
+									ShowTextEntry=@false
+									ShowValueTooltip=@false />
+								<button class="settings-link" onclick=@ResetExposure>Reset</button>
+							</div>
+						</div>
+
+						<div class="settings-actions">
+							<button class="settings-link" onclick=@PreviousOnboardingStep>Back</button>
+							<button class="close-button" onclick=@NextOnboardingStep>Next</button>
+						</div>
+					}
+					else
+					{
+						<div class="howtoplay-section">
+							<p class="mode-summary">1v1 Capture Duel · Best of 9 (first to 5 rounds). Roles alternate every round.</p>
+							<div class="role-grid">
+								<div class="role-card attacker">
+									<span class="role-badge">Attacker</span>
+									<p>Capture the objective by holding the zone for 10 seconds, or knock out the Defender.</p>
+								</div>
+								<div class="role-card defender">
+									<span class="role-badge">Defender</span>
+									<p>Stop the capture by knocking out the Attacker, or hold the zone until the 75s timer expires.</p>
+								</div>
+							</div>
+						</div>
+
+						<div class="controls-preview">
+							<span class="section-kicker">Core Controls (customizable in Settings)</span>
+							<div class="controls-grid compact">
+								@foreach ( var entry in ShuraControls.GetEntries() )
+								{
+									<div class="control-item">
+										<span class="control-action">@entry.ActionLabel</span>
+										<span class="key-pill">@entry.BindDisplay</span>
+									</div>
+								}
+							</div>
+						</div>
+
+						<div class="settings-actions">
+							<button class="settings-link" onclick=@PreviousOnboardingStep>Back</button>
+							<button class="close-button" onclick=@FinishOnboarding>Start Playing</button>
+						</div>
 					}
 
 					@if ( _saveFailed )
 					{
-						<p class="notice">Your graphics settings could not be saved to this device.</p>
+						<p class="notice">Your settings could not be saved to this device.</p>
+					}
+				}
+				else
+				{
+					<div class="settings-header">
+						<h1>Settings</h1>
+						<div class="settings-tabs">
+							<button class="tab-button @(_settingsTab == SettingsTab.Display ? "active" : "")" onclick=@(() => _settingsTab = SettingsTab.Display)>Display</button>
+							<button class="tab-button @(_settingsTab == SettingsTab.Controls ? "active" : "")" onclick=@(() => _settingsTab = SettingsTab.Controls)>Controls</button>
+							<button class="tab-button @(_settingsTab == SettingsTab.HowToPlay ? "active" : "")" onclick=@(() => _settingsTab = SettingsTab.HowToPlay)>How to Play</button>
+						</div>
+					</div>
+
+					@if ( _settingsTab == SettingsTab.Display )
+					{
+						<div class="tab-content">
+							<div class="recommendation">
+								<p>Choose NVIDIA DLAA or AMD FSR 3 in s&amp;box graphics settings if available. Otherwise, enable Shura's built-in TAA below.</p>
+							</div>
+
+							<button class="setting-row" onclick=@ToggleNativeTaa>
+								<span>Shura's built-in TAA</span>
+								<span class="setting-state @(PlayerGraphicsSettings.NativeTaaEnabled ? "on" : "")">@(PlayerGraphicsSettings.NativeTaaEnabled ? "On" : "Off")</span>
+							</button>
+
+							@if ( PlayerGraphicsSettings.NativeTaaEnabled && UsesExternalTemporalAa )
+							{
+								<p class="notice">Shura's TAA is inactive while DLSS or FSR 3 is selected.</p>
+							}
+
+							<div class="calibration-box compact">
+								<div class="calibration-sample">
+									<div class="calibration-emblem" style=@($"background-color: {BrightnessCalibration.EvaluateAcesSrgbCss( BrightnessCalibration.DeepShadowLinear, PlayerGraphicsSettings.ExposureOffset )};")></div>
+									<span class="calibration-label">Not visible</span>
+								</div>
+								<div class="calibration-sample">
+									<div class="calibration-emblem" style=@($"background-color: {BrightnessCalibration.EvaluateAcesSrgbCss( BrightnessCalibration.TargetShadowLinear, PlayerGraphicsSettings.ExposureOffset )};")></div>
+									<span class="calibration-label highlight">Barely visible</span>
+								</div>
+								<div class="calibration-sample">
+									<div class="calibration-emblem" style=@($"background-color: {BrightnessCalibration.EvaluateAcesSrgbCss( BrightnessCalibration.ClearShadowLinear, PlayerGraphicsSettings.ExposureOffset )};")></div>
+									<span class="calibration-label">Clearly visible</span>
+								</div>
+							</div>
+
+							<div class="brightness-controls">
+								<div class="brightness-header">
+									<span>Brightness / Exposure</span>
+									<span class="ev-value">@BrightnessCalibration.FormatExposureLabel( PlayerGraphicsSettings.ExposureOffset )</span>
+								</div>
+								<div class="brightness-slider-row">
+									<SliderControl class="brightness-slider"
+										Min=@PlayerGraphicsSettings.MinExposureOffset
+										Max=@PlayerGraphicsSettings.MaxExposureOffset
+										Step=@(0.05f)
+										Value=@PlayerGraphicsSettings.ExposureOffset
+										OnValueChanged=@SetExposureOffset
+										ShowRange=@false
+										ShowTextEntry=@false
+										ShowValueTooltip=@false />
+									<button class="settings-link" onclick=@ResetExposure>Reset</button>
+								</div>
+							</div>
+
+							@if ( !Application.IsStandalone )
+							{
+								<div class="inline-actions">
+									<button class="settings-link" onclick=@OpenPlatformGraphics>Open s&amp;box Graphics Settings</button>
+								</div>
+							}
+						</div>
+					}
+					else if ( _settingsTab == SettingsTab.Controls )
+					{
+						<div class="tab-content">
+							<div class="controls-grid">
+								@foreach ( var entry in ShuraControls.GetEntries() )
+								{
+									<div class="control-item">
+										<span class="control-action">@entry.ActionLabel</span>
+										<span class="key-pill">@entry.BindDisplay</span>
+									</div>
+								}
+							</div>
+
+							<div class="inline-actions">
+								<button class="settings-link" onclick=@OpenKeybindsOverlay>Edit Keybinds</button>
+							</div>
+							<p class="muted-note">Keybind changes are saved automatically by s&amp;box.</p>
+						</div>
+					}
+					else
+					{
+						<div class="tab-content">
+							<p class="mode-summary">1v1 Capture Duel · Best of 9 (first to 5 rounds). Roles alternate every round.</p>
+							<div class="role-grid">
+								<div class="role-card attacker">
+									<span class="role-badge">Attacker</span>
+									<p>Hold the capture zone for 10 seconds to claim the round, or knock out the Defender.</p>
+								</div>
+								<div class="role-card defender">
+									<span class="role-badge">Defender</span>
+									<p>Eliminate the Attacker to stop the capture, or defend the zone until the 75s timer expires.</p>
+								</div>
+							</div>
+							<div class="inline-actions">
+								<button class="settings-link" onclick=@(() => _settingsTab = SettingsTab.Controls)>View Controls</button>
+							</div>
+						</div>
+					}
+
+					@if ( _saveFailed )
+					{
+						<p class="notice">Your settings could not be saved to this device.</p>
 					}
 
 					<div class="settings-actions">
-						@if ( !Application.IsStandalone )
-						{
-							<button class="settings-link" onclick=@OpenPlatformGraphics>Open s&amp;box graphics settings</button>
-						}
-						<button class="close-button" onclick=@ContinueOrBack>@(_page == MenuPage.Guidance ? "Continue" : "Retour")</button>
+						<button class="close-button" onclick=@CloseSettings>@(_settingsBackPage == MenuPage.Closed ? "Close" : "Back")</button>
 					</div>
 				}
 			</div>
@@ -51,20 +270,37 @@
 </root>
 
 @code {
-	private enum MenuPage { Closed, Pause, Settings, Guidance }
+	private enum MenuPage { Closed, Pause, Settings, Onboarding }
+	private enum OnboardingStep { AntiAliasing = 0, Brightness = 1, HowToPlay = 2 }
+	private enum SettingsTab { Display, Controls, HowToPlay }
 
 	[Property] public bool ShowPauseMenu { get; set; }
 	internal bool IsOpen => _page != MenuPage.Closed;
 
 	private MenuPage _page;
 	private MenuPage _settingsBackPage;
+	private OnboardingStep _onboardingStep;
+	private SettingsTab _settingsTab;
 	private bool _saveFailed;
 	private MouseVisibility _previousMouseVisibility;
 	private CameraComponent _camera;
 	private NativeTaaComponent _taa;
+	private Tonemapping _tonemapping;
+	private float _baseExposureCompensation;
 
 	private static bool UsesExternalTemporalAa =>
 		Application.RenderSettings?.UpscalerMode is UpscalerMode.DLSS or UpscalerMode.FSR3;
+
+	private bool IsBrightnessPreview =>
+		(_page == MenuPage.Onboarding && _onboardingStep == OnboardingStep.Brightness) ||
+		(_page == MenuPage.Settings && _settingsTab == SettingsTab.Display);
+
+	private string OnboardingTitle => _onboardingStep switch
+	{
+		OnboardingStep.AntiAliasing => "Anti-Aliasing Setup",
+		OnboardingStep.Brightness => "Brightness Calibration",
+		_ => "How to Play & Controls"
+	};
 
 	protected override void OnEnabled()
 	{
@@ -72,8 +308,11 @@
 			return;
 
 		GraphicsSettingsInput.Get( Scene ).Hud = this;
-		if ( !PlayerGraphicsSettings.GuidanceAcknowledged )
-			ShowPage( MenuPage.Guidance );
+		if ( PlayerGraphicsSettings.NeedsOnboarding )
+		{
+			_onboardingStep = OnboardingStep.AntiAliasing;
+			ShowPage( MenuPage.Onboarding );
+		}
 
 		ApplyCameraSetting();
 	}
@@ -94,11 +333,18 @@
 		// Consume Escape before s&box opens its own pause overlay.
 		Input.EscapePressed = false;
 		if ( _page == MenuPage.Closed )
+		{
+			_settingsTab = SettingsTab.Display;
 			ShowPage( ShowPauseMenu ? MenuPage.Pause : MenuPage.Settings );
+		}
 		else if ( _page == MenuPage.Settings )
+		{
 			ShowPage( _settingsBackPage );
+		}
 		else if ( _page == MenuPage.Pause )
+		{
 			ShowPage( MenuPage.Closed );
+		}
 	}
 
 	protected override void OnDisabled()
@@ -111,6 +357,11 @@
 			_taa.Enabled = false;
 		_taa = null;
 		_camera = null;
+
+		if ( _tonemapping.IsValid() )
+			_tonemapping.ExposureCompensation = _baseExposureCompensation;
+		_tonemapping = null;
+		_baseExposureCompensation = 0f;
 	}
 
 	public void Open()
@@ -119,14 +370,19 @@
 			return;
 
 		_settingsBackPage = MenuPage.Closed;
+		_settingsTab = SettingsTab.Display;
 		ShowPage( MenuPage.Settings );
 	}
 
-	private void OpenSettingsFromPause()
+	private void OpenSettingsFromPause( SettingsTab tab )
 	{
 		_settingsBackPage = MenuPage.Pause;
+		_settingsTab = tab;
 		ShowPage( MenuPage.Settings );
 	}
+
+	private void CloseMenu() => ShowPage( MenuPage.Closed );
+	private void CloseSettings() => ShowPage( _settingsBackPage );
 
 	private void ShowPage( MenuPage page )
 	{
@@ -148,19 +404,26 @@
 		_page = page;
 	}
 
-	private void ContinueOrBack()
+	private void NextOnboardingStep()
 	{
-		if ( _page == MenuPage.Guidance )
-		{
-			_saveFailed = !PlayerGraphicsSettings.AcknowledgeGuidance();
-			ShowPage( MenuPage.Closed );
-			return;
-		}
+		if ( _onboardingStep < OnboardingStep.HowToPlay )
+			_onboardingStep++;
+	}
 
-		ShowPage( _settingsBackPage );
+	private void PreviousOnboardingStep()
+	{
+		if ( _onboardingStep > OnboardingStep.AntiAliasing )
+			_onboardingStep--;
+	}
+
+	private void FinishOnboarding()
+	{
+		_saveFailed = !PlayerGraphicsSettings.AcknowledgeOnboarding();
+		ShowPage( MenuPage.Closed );
 	}
 
 	private void OpenPlatformGraphics() => Game.Overlay.ShowSettingsModal( "graphics" );
+	private void OpenKeybindsOverlay() => Game.Overlay.ShowBinds();
 
 	private void ReturnToMainMenu()
 	{
@@ -169,19 +432,35 @@
 	}
 
 	[ConCmd( "shura_reset_aa_setup" )]
-	private static void ResetAaSetup()
+	private static void ResetAaSetup() => ResetOnboardingSetup();
+
+	[ConCmd( "shura_reset_onboarding" )]
+	private static void ResetOnboardingSetup()
 	{
 		var hud = Game.ActiveScene?.GetAllComponents<GraphicsSettingsHud>().FirstOrDefault();
 		if ( !hud.IsValid() )
 			return;
 
-		hud._saveFailed = !PlayerGraphicsSettings.ResetGuidance();
-		hud.ShowPage( MenuPage.Guidance );
+		hud._saveFailed = !PlayerGraphicsSettings.ResetOnboarding();
+		hud._onboardingStep = OnboardingStep.AntiAliasing;
+		hud.ShowPage( MenuPage.Onboarding );
 	}
 
 	private void ToggleNativeTaa()
 	{
 		_saveFailed = !PlayerGraphicsSettings.SetNativeTaa( !PlayerGraphicsSettings.NativeTaaEnabled );
+		ApplyCameraSetting();
+	}
+
+	private void SetExposureOffset( float value )
+	{
+		_saveFailed = !PlayerGraphicsSettings.SetExposureOffset( value );
+		ApplyCameraSetting();
+	}
+
+	private void ResetExposure()
+	{
+		_saveFailed = !PlayerGraphicsSettings.ResetExposureOffset();
 		ApplyCameraSetting();
 	}
 
@@ -199,9 +478,40 @@
 
 		if ( _taa.IsValid() )
 			_taa.Enabled = PlayerGraphicsSettings.NativeTaaEnabled && !UsesExternalTemporalAa;
+
+		var tonemapping = Scene.GetAllComponents<Tonemapping>().FirstOrDefault( t => t.Enabled );
+		if ( _tonemapping != tonemapping )
+		{
+			if ( _tonemapping.IsValid() )
+				_tonemapping.ExposureCompensation = _baseExposureCompensation;
+
+			_tonemapping = tonemapping;
+			_baseExposureCompensation = _tonemapping.IsValid() ? _tonemapping.ExposureCompensation : 0f;
+		}
+
+		if ( _tonemapping.IsValid() )
+		{
+			_tonemapping.ExposureCompensation = _baseExposureCompensation +
+				(BrightnessCalibration.OverrideEnabled ? PlayerGraphicsSettings.ExposureOffset : 0f);
+		}
 	}
 
-	protected override int BuildHash() => System.HashCode.Combine(
-		_page, _saveFailed, IsOpen && PlayerGraphicsSettings.NativeTaaEnabled,
-		IsOpen && UsesExternalTemporalAa );
+	protected override int BuildHash()
+	{
+		var hash = new System.HashCode();
+		hash.Add( _page );
+		hash.Add( _onboardingStep );
+		hash.Add( _settingsTab );
+		hash.Add( _saveFailed );
+		if ( IsOpen )
+		{
+			hash.Add( PlayerGraphicsSettings.NativeTaaEnabled );
+			hash.Add( PlayerGraphicsSettings.ExposureOffset );
+			hash.Add( BrightnessCalibration.OverrideEnabled );
+			hash.Add( UsesExternalTemporalAa );
+			if ( _settingsTab == SettingsTab.Controls || _onboardingStep == OnboardingStep.HowToPlay )
+				hash.Add( ShuraControls.ComputeBindsHash() );
+		}
+		return hash.ToHashCode();
+	}
 }

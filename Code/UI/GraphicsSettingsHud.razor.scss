@@ -16,17 +16,25 @@ GraphicsSettingsHud {
 		justify-content: center;
 		background-color: rgba(8, 7, 6, 0.78);
 		pointer-events: all;
+
+		&.brightness-preview {
+			background-color: rgba(8, 7, 6, 0.42);
+		}
 	}
 
 	.settings-card {
-		width: 660px;
+		width: 680px;
 		max-width: 100%;
 		flex-direction: column;
-		gap: 22px;
+		gap: 20px;
 		padding: 32px;
 		border: 1px solid $ink-border-strong;
 		border-top: 3px solid $vermilion;
 		background-color: $ink-charcoal;
+
+		&.wide {
+			width: 760px;
+		}
 	}
 
 	h1 {
@@ -36,11 +44,73 @@ GraphicsSettingsHud {
 		font-weight: 700;
 	}
 
+	.step-header {
+		flex-direction: column;
+		gap: 4px;
+	}
+
+	.step-kicker,
+	.section-kicker {
+		font-size: 13px;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: $fire-soft;
+	}
+
+	.settings-header {
+		flex-direction: column;
+		gap: 14px;
+	}
+
+	.settings-tabs {
+		gap: 8px;
+		border-bottom: 1px solid $ink-border;
+		padding-bottom: 12px;
+	}
+
+	.tab-button {
+		padding: 8px 16px;
+		border: 1px solid $ink-border;
+		background-color: $ink-deep;
+		color: $parchment;
+		font-size: 16px;
+		font-weight: 600;
+
+		&:hover, &:focus {
+			border-color: $fire-soft;
+			color: $ivory;
+		}
+
+		&.active {
+			border-color: $vermilion;
+			background-color: $vermilion;
+			color: $ivory;
+		}
+	}
+
+	.tab-content,
+	.pause-actions {
+		flex-direction: column;
+		gap: 14px;
+	}
+
 	.recommendation {
 		flex-direction: column;
 		gap: 10px;
 		color: $parchment;
-		font-size: 18px;
+		font-size: 17px;
+	}
+
+	.muted-note {
+		color: $ash;
+		font-size: 15px;
+	}
+
+	.mode-summary {
+		color: $ivory;
+		font-size: 17px;
+		font-weight: 600;
 	}
 
 	p {
@@ -50,7 +120,7 @@ GraphicsSettingsHud {
 	button {
 		pointer-events: all;
 		cursor: pointer;
-		font-size: 18px;
+		font-size: 17px;
 		font-weight: 600;
 	}
 
@@ -63,6 +133,10 @@ GraphicsSettingsHud {
 
 		&:hover, &:focus {
 			border-color: $fire-soft;
+		}
+
+		&.danger:hover, &.danger:focus {
+			border-color: $vermilion-bright;
 		}
 	}
 
@@ -79,9 +153,182 @@ GraphicsSettingsHud {
 		}
 	}
 
+	.calibration-box {
+		padding: 24px 20px;
+		background-color: #000000;
+		border: 1px solid $ink-border-strong;
+		justify-content: space-around;
+		align-items: center;
+		gap: 16px;
+
+		&.compact {
+			padding: 16px 18px;
+		}
+	}
+
+	.calibration-sample {
+		flex-direction: column;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.calibration-emblem {
+		width: 44px;
+		height: 44px;
+		transform: rotate(45deg);
+	}
+
+	.calibration-box.compact .calibration-emblem {
+		width: 34px;
+		height: 34px;
+	}
+
+	.calibration-label {
+		font-size: 13px;
+		color: $ash;
+
+		&.highlight {
+			color: $parchment;
+			font-weight: 600;
+		}
+	}
+
+	.brightness-controls {
+		flex-direction: column;
+		gap: 10px;
+		padding: 14px 16px;
+		border: 1px solid $ink-border;
+		background-color: $ink-deep;
+	}
+
+	.brightness-header {
+		justify-content: space-between;
+		align-items: center;
+		font-size: 16px;
+		font-weight: 600;
+	}
+
+	.ev-value {
+		color: $fire-soft;
+		font-size: 15px;
+	}
+
+	.brightness-slider-row {
+		align-items: center;
+		gap: 12px;
+	}
+
+	.brightness-slider {
+		flex-grow: 1;
+		height: 24px;
+		align-items: center;
+		pointer-events: all;
+		cursor: pointer;
+
+		.track {
+			height: 6px;
+			background-color: $ink-charcoal;
+			border: 1px solid $ink-border-strong;
+		}
+
+		.track-active {
+			background-color: $vermilion;
+		}
+
+		.thumb {
+			width: 16px;
+			height: 16px;
+			background-color: $ivory;
+			border: 2px solid $vermilion;
+		}
+	}
+
+	.howtoplay-section {
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.role-grid {
+		gap: 12px;
+	}
+
+	.role-card {
+		flex: 1;
+		flex-direction: column;
+		gap: 8px;
+		padding: 14px 16px;
+		border: 1px solid $ink-border-strong;
+		background-color: $ink-deep;
+		color: $parchment;
+		font-size: 15px;
+
+		&.attacker {
+			border-top: 3px solid $team-b-color;
+
+			.role-badge {
+				color: $team-b-color;
+			}
+		}
+
+		&.defender {
+			border-top: 3px solid $team-a-color;
+
+			.role-badge {
+				color: $team-a-color;
+			}
+		}
+	}
+
+	.role-badge {
+		font-family: $font-display;
+		font-size: 18px;
+		font-weight: 700;
+	}
+
+	.controls-preview {
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.controls-grid {
+		flex-direction: column;
+		gap: 6px;
+
+		&.compact {
+			gap: 5px;
+		}
+	}
+
+	.control-item {
+		padding: 8px 12px;
+		justify-content: space-between;
+		align-items: center;
+		border: 1px solid $ink-border;
+		background-color: $ink-deep;
+		font-size: 15px;
+	}
+
+	.control-action {
+		color: $parchment;
+	}
+
+	.key-pill {
+		padding: 3px 10px;
+		border: 1px solid $ink-border-strong;
+		background-color: $ink-charcoal;
+		color: $ivory;
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	.inline-actions {
+		justify-content: flex-start;
+		gap: 12px;
+	}
+
 	.notice {
 		color: $fire-soft;
-		font-size: 16px;
+		font-size: 15px;
 	}
 
 	.settings-actions {
@@ -92,6 +339,7 @@ GraphicsSettingsHud {
 	.settings-link {
 		padding: 10px 16px;
 		border: 1px solid $ink-border-strong;
+		background-color: $ink-deep;
 		color: $parchment;
 
 		&:hover, &:focus {
