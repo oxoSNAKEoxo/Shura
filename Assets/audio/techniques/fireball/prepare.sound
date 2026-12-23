@@ -4,9 +4,58 @@
   "Pitch": "1",
   "Decibels": 70,
   "SelectionMode": "Random",
-  "DistanceAttenuation": true,
-  "Distance": 4096,
   "Sounds": [
-    "audio/techniques/fireball/prepare.vsnd"
-  ]
+    {
+      "Id": "f5dc4f31-e8c0-428a-96d4-9deb63b3767f",
+      "Path": "audio/techniques/fireball/prepare.vsnd"
+    }
+  ],
+  "OcclusionEnabled": true,
+  "Occlusion": true,
+  "ReverbEnabled": true,
+  "Reflections": true,
+  "AirAbsorption": true,
+  "Doppler": true,
+  "Transmission": true,
+  "OcclusionRadius": 64,
+  "DistanceAttenuation": true,
+  "Distance": 10000,
+  "FalloffMode": "Physical",
+  "MinDistance": 1000,
+  "Falloff": [
+    {
+      "x": 0,
+      "y": 1,
+      "in": 0,
+      "out": -1.8,
+      "mode": "Mirrored"
+    },
+    {
+      "x": 0.05,
+      "y": 0.22,
+      "in": 3.5,
+      "out": -3.5,
+      "mode": "Mirrored"
+    },
+    {
+      "x": 0.2,
+      "y": 0.04,
+      "in": 0.16,
+      "out": -0.16,
+      "mode": "Mirrored"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "in": 0,
+      "out": 0,
+      "mode": "Mirrored"
+    }
+  ],
+  "DefaultMixer": {
+    "Name": "unknown",
+    "Id": "00000000-0000-0000-0000-000000000000"
+  },
+  "__references": [],
+  "__version": 2
 }

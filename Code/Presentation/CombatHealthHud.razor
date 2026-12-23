@@ -42,7 +42,7 @@
 			</div>
 			@if ( health.IsKnockedOut )
 			{
-				<span class="knocked-out">KO · Respawning…</span>
+				<span class="knocked-out">@(IsCaptureMatch ? "Knocked Out" : "KO · Respawning…")</span>
 			}
 		</div>
 	}
@@ -51,8 +51,9 @@
 @code {
 	private CombatHealth LocalHealth => Scene.GetAllComponents<CombatHealth>().FirstOrDefault( x =>
 		!x.IsProxy && !x.Components.Get<PracticeTrainingBot>().IsValid() );
+	private bool IsCaptureMatch => Scene.GetAllComponents<CaptureMatch>().Any();
 	private int JumpCharge => LocalHealth?.Components.Get<PlayerMovement>()?.JumpChargePercent ?? -1;
 
 	protected override int BuildHash() =>
-		System.HashCode.Combine( LocalHealth?.CurrentHealth, JumpCharge, LocalHealth?.Components.Get<CombatFeedback>()?.Revision );
+		System.HashCode.Combine( LocalHealth?.CurrentHealth, JumpCharge, IsCaptureMatch, LocalHealth?.Components.Get<CombatFeedback>()?.Revision );
 }

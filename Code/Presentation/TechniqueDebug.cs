@@ -2,10 +2,10 @@ namespace Shura;
 
 public static class TechniqueDebug
 {
-	[ConVar( "shura_debug_techniques", Help = "Affiche les tracés de diagnostic des techniques sur ce client." )]
+	[ConVar( "shura_debug_techniques", Help = "Displays technique diagnostic traces on this client." )]
 	public static bool DrawTraces { get; set; }
 
-	[ConVar( "shura_debug_audio", Help = "Affiche les sons actifs et les sources audio dans Multiplayer Practice." )]
+	[ConVar( "shura_debug_audio", Help = "Displays active sounds and audio sources in Training." )]
 	public static bool ShowAudio { get; set; } = true;
 
 	internal static bool IsAvailable => Application.IsEditor;

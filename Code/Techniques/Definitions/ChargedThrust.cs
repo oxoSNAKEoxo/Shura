@@ -54,6 +54,7 @@ public sealed partial class TechniqueActions
 		var marker = profile.Marker;
 		_charge = TechniqueObject.Spawn( GameObject, WorldPosition + marker.FollowOffset, marker, end: forward, follow: Controller );
 		_lightningThrust = _charge.Components.Get<LightningThrustVfx>();
+		UpdateBusy();
 		return true;
 	}
 
@@ -68,6 +69,7 @@ public sealed partial class TechniqueActions
 		_charged = false;
 		_emberThrust = false;
 		_lightningThrust = null;
+		UpdateBusy();
 	}
 
 	private void TickCharge()

@@ -16,7 +16,8 @@ public sealed partial class TechniqueCaster : Component
 	private CombatHealth Health => Components.Get<CombatHealth>();
 	private TechniqueActions Actions => Components.Get<TechniqueActions>();
 	private bool IsPreparing => Scene.GetAllComponents<CombatProjectile>().Any( p => p.IsPreparingFor( GameObject ) ) ||
-		Scene.GetAllComponents<MeleeSwing>().Any( s => s.IsPreparingFor( GameObject ) );
+		Scene.GetAllComponents<MeleeSwing>().Any( s => s.IsPreparingFor( GameObject ) ) ||
+		Actions?.IsBusy == true;
 	private bool ActionLocked => Health?.IsKnockedOut != false ||
 		Components.Get<CombatStatusEffects>()?.IsStunned == true || Components.Get<PlayerMovement>()?.BlocksAttacks == true || IsPreparing;
 
@@ -67,6 +68,8 @@ public sealed partial class TechniqueCaster : Component
 			return false;
 		if ( ActionLocked )
 		{
+			if ( Scene.GetAllComponents<CaptureMatch>().FirstOrDefault() is { IsValid: true, Phase: MatchPhase.Waiting or MatchPhase.Finished } )
+				return true;
 			if ( Health?.IsKnockedOut == false )
 				SetFeedback( Components.Get<CombatStatusEffects>()?.IsStunned == true
 					? "Cannot act while stunned"
@@ -94,7 +97,7 @@ public sealed partial class TechniqueCaster : Component
 		var ray = camera.ScreenNormalToRay( new Vector3( 0.5f, 0.5f, 0f ) );
 		var aim = Scene.Trace.Ray( ray.Position, ray.Position + ray.Forward * 2400f )
 			.IgnoreGameObjectHierarchy( GameObject ).Run();
-		RequestTechnique( slot, selection, aim.EndPosition, ray.Forward, Input.Down( "Walk" ) );
+		RequestTechnique( slot, selection, aim.EndPosition, ray.Forward, false );
 		return true;
 	}
 
@@ -144,11 +147,15 @@ public sealed partial class TechniqueCaster : Component
 
 		var definition = TechniqueCatalog.Get( technique );
 		var direction = cameraForward.Normal;
-		BeginAction();
+		var previous = Actions?.CaptureActive();
 
 		var cast = new TechniqueCast( this, point, direction, alternate );
 		if ( definition.Execute?.Invoke( cast ) ?? cast.LaunchProjectile( technique ) )
 		{
+			if ( previous.HasValue )
+				Actions?.FinishCastTransition( previous.Value );
+			else
+				Actions?.BreakDisguise();
 			if ( definition.Audio.Any( sound => (sound.StartOn & TechniqueAudioEvent.Activation) != 0 ) )
 				PlayActivationAudio( technique, cast.Origin );
 			if ( Actions?.CanReactivate( technique ) != true )

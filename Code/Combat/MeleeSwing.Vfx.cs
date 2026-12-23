@@ -11,6 +11,7 @@ public sealed partial class MeleeSwing
 
 	protected override void OnStart()
 	{
+		_localArc = MakeArc( Reach, HalfAngle );
 		if ( Application.IsDedicatedServer )
 			return;
 
@@ -25,7 +26,6 @@ public sealed partial class MeleeSwing
 					_audio?.Signal( TechniqueAudioEvent.Preparation, WorldPosition );
 			}
 		}
-		_localArc = MakeArc( Reach, HalfAngle );
 		if ( !_arc.IsValid() )
 			return;
 		_windupWidth = CreateWidth( WindupWidth );

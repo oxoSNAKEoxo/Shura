@@ -43,6 +43,7 @@ public sealed partial class TechniqueActions
 	internal bool StartDragonBreath( TechniqueCast cast )
 	{
 		_dragonBreath = DragonBreath.Start( cast );
+		UpdateBusy();
 		return true;
 	}
 }

@@ -26,17 +26,20 @@ public sealed partial class PlayerMovement : Component, PlayerController.IEvents
 	private CaptureMatch _captureMatch;
 	private bool _lockedForWaiting;
 
-	private bool IsWaitingForMatch
+	private bool IsMatchLocked
 	{
 		get
 		{
 			if ( !_captureMatch.IsValid() )
 				_captureMatch = Scene?.GetAllComponents<CaptureMatch>().FirstOrDefault();
-			return _captureMatch.IsValid() && _captureMatch.Phase == MatchPhase.Waiting;
+			return _captureMatch.IsValid() && _captureMatch.Phase is MatchPhase.Waiting or MatchPhase.Finished;
 		}
 	}
 
-	internal bool BlocksAttacks => IsProxy ? (_hostMovementLock || IsWaitingForMatch || IsDashing) : IsWaitingForMatch || IsDashing || _travelSpeed > 0f || WantsSprint( Input.Down( SprintAction ) );
+	private bool IsTrainingMenuOpen => !IsProxy && Components.Get<TechniqueLoadout>()?.MenuOpen == true;
+	private bool IsMovementLocked => IsMatchLocked || IsTrainingMenuOpen;
+
+	internal bool BlocksAttacks => IsProxy ? (_hostMovementLock || IsMatchLocked || IsDashing) : IsMovementLocked || IsDashing || _travelSpeed > 0f || WantsSprint( Input.Down( SprintAction ) );
 	internal int JumpChargePercent => _chargingJump ? (int)MathF.Round( JumpCharge * 100f ) : -1;
 	internal TimeUntil DashRecharge => _nextDash;
 
@@ -73,7 +76,7 @@ public sealed partial class PlayerMovement : Component, PlayerController.IEvents
 		if ( !EnsureController() )
 			return;
 
-		if ( IsWaitingForMatch )
+		if ( IsMovementLocked )
 		{
 			ApplyWaitingLock();
 			return;
@@ -107,7 +110,7 @@ public sealed partial class PlayerMovement : Component, PlayerController.IEvents
 		if ( IsProxy || !EnsureController() )
 			return;
 
-		if ( IsWaitingForMatch )
+		if ( IsMovementLocked )
 		{
 			ApplyWaitingLock();
 			return;

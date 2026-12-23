@@ -202,6 +202,13 @@
 								<div class="control-row"><span class="key-pill">@entry.BindDisplay</span><span class="control-desc">@entry.ActionLabel</span></div>
 							}
 						</div>
+
+						@if ( !Application.IsStandalone )
+						{
+							<div class="play-secondary">
+								<button class="quiet-btn" onclick=@(() => Game.Overlay.ShowBinds())>Edit Keybinds</button>
+							</div>
+						}
 					</div>
 				}
 			</div>

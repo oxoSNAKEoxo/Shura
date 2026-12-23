@@ -68,29 +68,42 @@ public sealed class CombatStatusEffects : Component
 		return _description;
 	}
 
+	private bool IsBlockedByMatchPhase =>
+		Scene?.GetAllComponents<CaptureMatch>().FirstOrDefault() is { IsValid: true } match &&
+		match.Phase != MatchPhase.Playing;
+
 	internal void Grant( CombatStatus status, float duration ) =>
 		Grant( new StatusApplication( status, duration ) );
 
 	internal void Grant( StatusApplication application, bool report = true )
 	{
+		if ( IsBlockedByMatchPhase )
+			return;
+
 		var status = application.Status;
 		var newExpiry = Time.Now + application.Duration;
-		_expires[status] = _expires.TryGetValue( status, out var current ) ? MathF.Max( current, newExpiry ) : newExpiry;
+		var alreadyActive = _expires.TryGetValue( status, out var current ) && current > Time.Now;
+		_expires[status] = alreadyActive ? MathF.Max( current, newExpiry ) : newExpiry;
 
 		switch ( status )
 		{
 			case CombatStatus.Slow:
-				SlowScale = application.Multiplier ?? 0.55f;
+				var slowScale = application.Multiplier ?? 0.55f;
+				SlowScale = alreadyActive ? MathF.Min( SlowScale, slowScale ) : slowScale;
 				break;
 			case CombatStatus.Speed:
-				BoostScale = application.Multiplier ?? 1.3f;
+				var boostScale = application.Multiplier ?? 1.3f;
+				BoostScale = alreadyActive ? MathF.Max( BoostScale, boostScale ) : boostScale;
 				break;
 			case CombatStatus.Guard:
-				_guardScale = application.Multiplier ?? 0.45f;
-				_guardFacingDot = application.GuardFacingDot ?? 0.5f;
+				var guardScale = application.Multiplier ?? 0.45f;
+				var guardFacingDot = application.GuardFacingDot ?? 0.5f;
+				_guardScale = alreadyActive ? MathF.Min( _guardScale, guardScale ) : guardScale;
+				_guardFacingDot = alreadyActive ? MathF.Min( _guardFacingDot, guardFacingDot ) : guardFacingDot;
 				break;
 			case CombatStatus.Resistance:
-				_resistanceScale = application.Multiplier ?? 0.65f;
+				var resistanceScale = application.Multiplier ?? 0.65f;
+				_resistanceScale = alreadyActive ? MathF.Min( _resistanceScale, resistanceScale ) : resistanceScale;
 				break;
 			case CombatStatus.Shield:
 				ShieldPoints = Math.Max( ShieldPoints, application.ShieldPoints );
@@ -195,7 +208,7 @@ public sealed class CombatStatusEffects : Component
 		}
 		if ( origin.HasValue )
 			amount = Components.Get<TechniqueActions>()?.AbsorbWithElementalDefense( amount, origin.Value ) ?? amount;
-		if ( ShieldPoints > 0 )
+		if ( amount > 0 && ShieldPoints > 0 )
 		{
 			var absorbed = Math.Min( amount, ShieldPoints );
 			amount -= absorbed;
@@ -209,7 +222,7 @@ public sealed class CombatStatusEffects : Component
 
 	internal void ApplyDisplacement( Vector3 offset, bool pull = false, Knockback? knockback = null )
 	{
-		if ( Components.Get<CombatHealth>()?.IsKnockedOut == true )
+		if ( IsBlockedByMatchPhase || Components.Get<CombatHealth>()?.IsKnockedOut == true )
 			return;
 
 		var direction = offset.WithZ( 0f ).Normal;

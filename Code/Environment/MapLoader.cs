@@ -70,7 +70,21 @@ public sealed class MapLoader : Component, Component.ExecuteInEditor
 		var options = CreateLoadOptions();
 		if ( !Scene.Load( options ) )
 		{
-			Log.Warning( $"MapLoader failed to load additive map scene '{options.Target}'." );
+			var loadedFallback = false;
+			if ( MapScene.IsValid() &&
+				!string.IsNullOrWhiteSpace( FallbackScenePath ) &&
+				!string.Equals( MapScene.ResourcePath, FallbackScenePath, StringComparison.OrdinalIgnoreCase ) )
+			{
+				var fallbackOptions = new SceneLoadOptions
+				{
+					IsAdditive = true,
+					ShowLoadingScreen = false
+				};
+				fallbackOptions.SetScene( FallbackScenePath );
+				loadedFallback = Scene.Load( fallbackOptions );
+			}
+			if ( !loadedFallback )
+				Log.Warning( $"MapLoader failed to load additive map scene '{options.Target}'." );
 		}
 		Components.GetOrCreate<MapBoundaries>();
 	}

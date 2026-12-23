@@ -116,6 +116,7 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 
 	private void Spawn( Connection connection, int[] loadout = null )
 	{
+		Scene.GetAllComponents<MapLoader>().FirstOrDefault()?.EnsureLoaded();
 		if ( !_teams.TryGetValue( connection, out var team ) || !PlayerPrefab.IsValid() ) return;
 		var spawn = team == AttackingTeam ? AttackerSpawn : DefenderSpawn;
 		if ( !spawn.IsValid() ) return;
@@ -310,6 +311,7 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 	public void RequestRematch()
 	{
 		if ( Phase != MatchPhase.Finished ) return;
+		ClearRoundEntities();
 		RoundNumber = 1;
 		TeamAScore = 0;
 		TeamBScore = 0;

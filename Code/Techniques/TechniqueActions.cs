@@ -7,7 +7,10 @@ internal enum TechniqueRecast { None = 0, Wire = 1, Mark = 2, Puppet = 4, Swarm 
 
 public sealed partial class TechniqueActions : Component
 {
+	internal readonly record struct ActiveChannelSnapshot( float HealUntil, PlayerController Prisoner, TechniqueObject Charge, DragonBreath Breath );
+
 	[Sync( SyncFlags.FromHost )] private TechniqueRecast Recast { get; set; }
+	[Sync( SyncFlags.FromHost )] internal bool IsBusy { get; private set; }
 
 	private PlayerController Controller => Components.Get<PlayerController>();
 	private PlayerMovement Movement => Components.Get<PlayerMovement>();
@@ -49,6 +52,27 @@ public sealed partial class TechniqueActions : Component
 		Caster.StartCooldown( technique, TechniqueCatalog.Get( technique ).Cooldown );
 	}
 
+	private void UpdateBusy() => IsBusy = _charge.IsValid() || _dragonBreath.IsValid();
+
+	internal ActiveChannelSnapshot CaptureActive() => new( _healUntil, _prisoner, _charge, _dragonBreath );
+
+	internal void FinishCastTransition( ActiveChannelSnapshot previous )
+	{
+		BreakDisguise();
+		if ( previous.HealUntil > 0f && _healUntil == previous.HealUntil )
+			_healUntil = 0f;
+		if ( previous.Prisoner.IsValid() && previous.Prisoner == _prisoner )
+			StopPrison();
+		if ( previous.Charge.IsValid() && previous.Charge == _charge )
+			CancelCharge();
+		if ( previous.Breath.IsValid() && previous.Breath == _dragonBreath )
+		{
+			_dragonBreath.GameObject.Destroy();
+			_dragonBreath = null;
+		}
+		UpdateBusy();
+	}
+
 	internal bool Interrupt()
 	{
 		var interrupted = _healUntil > 0f || _prisoner.IsValid() || _charge.IsValid() || _dragonBreath.IsValid();
@@ -58,6 +82,7 @@ public sealed partial class TechniqueActions : Component
 		if ( _dragonBreath.IsValid() )
 			_dragonBreath.GameObject.Destroy();
 		_dragonBreath = null;
+		UpdateBusy();
 		return interrupted;
 	}
 
@@ -87,6 +112,7 @@ public sealed partial class TechniqueActions : Component
 		ExpirePlaced( _mark, TechniqueId.RecallMark );
 		ExpirePlaced( _puppet, TechniqueId.Puppet );
 		ExpirePlaced( _swarm, TechniqueId.Swarm );
+		UpdateBusy();
 	}
 
 	protected override void OnDestroy()

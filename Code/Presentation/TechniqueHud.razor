@@ -127,7 +127,7 @@
 										var preset = TechniqueCatalog.BuildPresets[index];
 										var emblem = TechniqueCatalog.ElementEmblemPath( preset.Folder );
 										<div class="entry preset @preset.Folder" onclick=@(() => loadout.ApplyPreset( entry ))>
-											<span class="key">@(loadout.AllowCustomEditing ? TechniqueLoadout.SlotCount + index + 1 : index + 1)</span>
+											<span class="key">@(loadout.AllowCustomEditing ? (TechniqueLoadout.SlotCount + index + 1).ToString() : ShuraControls.FormatBind( $"Slot{index + 1}" ))</span>
 											@if ( emblem is not null )
 											{
 												<div class="preset-crest" style=@($"background-image: url({emblem});")></div>

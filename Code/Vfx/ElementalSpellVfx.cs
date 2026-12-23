@@ -365,7 +365,8 @@ public sealed class ElementalSpellImpact : Component
 				GameObject.Destroy();
 			return;
 		}
-		if ( (_preview || Networking.IsHost) && _age >= 0.6f )
+		var maxAge = Application.IsDedicatedServer ? 2.5f : 0.6f;
+		if ( (_preview || Networking.IsHost) && _age >= maxAge )
 			GameObject.Destroy();
 	}
 }

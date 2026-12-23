@@ -42,6 +42,7 @@ public sealed class PracticeLobby : Component, Component.INetworkListener
 
 	private void Spawn( Connection connection, GameObject previousPlayer = null, int[] loadout = null )
 	{
+		Scene.GetAllComponents<MapLoader>().FirstOrDefault()?.EnsureLoaded();
 		var existingPlayer = Scene.GetAllComponents<PlayerController>().FirstOrDefault( x =>
 			x.GameObject != previousPlayer && !x.Components.Get<PracticeTrainingBot>().IsValid() );
 		var spawn = WestSpawn;
