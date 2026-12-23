@@ -229,3 +229,11 @@ Le shader et son binaire d’origine ont été restaurés après l’essai. Le l
 - **Exclusions.** `mi_rafflesia_01.vmat` et tous les troncs/écorces (`*_tr*.vmat`, `mi_deadtrunk.vmat`, `mi_fallentree.vmat`) utilisent `wet_bark.shader` et restent immobiles.
 - **Interrupteur A/B et invariants.** L’attribut global `ShuraWindStrength` (défaut `1.0`) permet de couper ou doser le vent sans modifier les matériaux. `MainPs` est inchangé (AA, découpe alpha, humidité, rugosité >= 0.51), `DithersLodFade` reste désactivé et `AnimatesVertices` n’est pas activé afin de préserver les réglages actuels de rendu ; les amplitudes restent faibles pour demeurer dans les marges de culling.
 
+
+
+## 12. Ombrage de la transmission solaire et recalibrage des herbes
+
+- **Confirmé (source).** Dans Borealis (`Exports/Borealis-20261209-001912/core/shaders/sbox/lighting.slangh`), `PrepareSunShadow` met en cache la visibilité d'ombre solaire dans `s_flSunShadow` pendant `PS_FinalCombinerDoLighting` (y compris sur les faces arrière lorsque `S_TRANSMISSIVE == 1`).
+- **Transmission ombrée (`wet_foliage_static.shader`).** `transDirect` (wrap + backlit solaire) reste évalué avant `PS_FinalCombinerDoLighting` pour contenir la pression VGPR, puis est multiplié par `s_flSunShadow` après l'appel afin de respecter les ombres portées sans échantillonnage d'ombre supplémentaire. L'attribut global `ShuraShadowedTransmission` (défaut `1.0`) sert d'interrupteur A/B (`0.0` rétablit l'ancien comportement non ombré).
+- **Confirmé (mesure).** Sur les pixels opaques (`alpha >= 0,3333`) de `mi_grass_01/color.png`, la luminance linéaire moyenne est passée de `0,0265` (`cb77068`) à `0,0575` (`4f1437f`), rendant excessifs les anciens boosts des 6 matériaux d'herbe (`mi_grass_01` à `05` et `mi_grasstall_01`). Les paramètres ont été recalibrés : `g_flAmbientBoost` `0.080 -> 0.000`, `g_flTransmissionScale` `2.000 -> 0.900`, `g_flWrapStrength` `0.500 -> 0.300`, `g_flGrassNormalUp` `0.850 -> 0.400`.
+- **À vérifier dans l'éditeur s&box.** La recompilation de `wet_foliage_static.shader`, l'absence d'erreur dans `sbox-dev.log` et le rendu visuel de l'herbe en scène restent à confirmer après ouverture de l'éditeur.

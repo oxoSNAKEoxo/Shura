@@ -14,6 +14,8 @@
 // - Tokuyoshi-Kaplanyan projected-space Geometric Specular AA (alpha^2 = r^4) evaluated before UV normal jitter and applied independently to wet lobe
 // - Mip-flattening variance compensation for normalMipFade + optional negative mip bias for TAA sharpness
 // - AlphaDistanceFadeStrength controls distance-based cutout threshold easing in Forward and Depth. At 0, the base threshold stays fixed.
+// - Sun transmission (transDirect: wrap + backlit) is modulated by Borealis cached s_flSunShadow (zero extra shadow samples),
+//   with global A/B switch via RenderAttributes float "ShuraShadowedTransmission" (default 1.0; set 0.0 to restore unshadowed transmission).
 //
 #include "sbox/pass.slangh"
 
@@ -199,6 +201,7 @@ struct PixelInput
 	float g_flShadowFadeEnd < Attribute( "ShuraShadowFadeEnd" ); Default( 0.0 ); >;
 	float g_flShadowUnshadowedDiffuse < Attribute( "ShuraShadowUnshadowedDiffuse" ); Default( 0.55 ); >;
 	float g_flGlobalSpecFillEnabled < Attribute( "ShuraGlobalSpecFillEnabled" ); Default( 0.0 ); >;
+	float g_flShadowedTransmission < Attribute( "ShuraShadowedTransmission" ); Default( 1.0 ); >;
 
 	// --- Helpers Pilier 1 ---
 
@@ -515,7 +518,8 @@ struct PixelInput
 				m.Emission += m.Albedo * g_flAmbientBoost;
 
 			// Transmissive + specFill évalués AVANT PS_FinalCombinerDoLighting pour libérer les VGPR
-			float3 extraDirect = 0.0;
+			float3 transDirect = 0.0;
+			float3 specFillDirect = 0.0;
 			if ( g_DirectionalLightEnabled )
 			{
 				#if ( S_TRANSMISSIVE )
@@ -538,7 +542,7 @@ struct PixelInput
 					}
 					if ( !isOrtho && g_flShadowFadeEnd > g_flShadowFadeStart )
 						transResult *= lerp( 1.0, 0.25, unshadowed );
-					extraDirect += transResult;
+					transDirect += transResult;
 				#endif
 
 				if ( g_flGlobalSpecFillEnabled > 0.5 && enableSpecular && specularScale > 0.01 )
@@ -550,7 +554,7 @@ struct PixelInput
 					float rough = saturate( m.Roughness * ( twoLobeRatio > 0.01 ? secondLobeRoughness : 1.0 ) );
 					float specPower = lerp( 48.0, 6.0, rough );
 					float spec = pow( ndh, specPower ) * ndlFill * 0.08 * specularScale;
-					extraDirect += float3( 0.82, 0.89, 1.0 ) * 0.15 * spec;
+					specFillDirect += float3( 0.82, 0.89, 1.0 ) * 0.15 * spec;
 				}
 			}
 
@@ -563,7 +567,8 @@ struct PixelInput
 
 			LightingTerms_t terms = InitLightingTerms();
 			PS_OUTPUT psOut = PS_FinalCombinerDoLighting( combinerInput, terms );
-			psOut.vColor.rgb += extraDirect;
+			float sunShadowMask = lerp( 1.0, s_flSunShadow, saturate( g_flShadowedTransmission ) );
+			psOut.vColor.rgb += transDirect * sunShadowMask + specFillDirect;
 
 			if ( !enableSpecular )
 			{
