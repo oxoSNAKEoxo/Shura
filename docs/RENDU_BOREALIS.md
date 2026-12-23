@@ -237,3 +237,24 @@ Le shader et son binaire d’origine ont été restaurés après l’essai. Le l
 - **Transmission ombrée (`wet_foliage_static.shader`).** `transDirect` (wrap + backlit solaire) reste évalué avant `PS_FinalCombinerDoLighting` pour contenir la pression VGPR, puis est multiplié par `s_flSunShadow` après l'appel afin de respecter les ombres portées sans échantillonnage d'ombre supplémentaire. L'attribut global `ShuraShadowedTransmission` (défaut `1.0`) sert d'interrupteur A/B (`0.0` rétablit l'ancien comportement non ombré).
 - **Confirmé (mesure).** Sur les pixels opaques (`alpha >= 0,3333`) de `mi_grass_01/color.png`, la luminance linéaire moyenne est passée de `0,0265` (`cb77068`) à `0,0575` (`4f1437f`), rendant excessifs les anciens boosts des 6 matériaux d'herbe (`mi_grass_01` à `05` et `mi_grasstall_01`). Les paramètres ont été recalibrés : `g_flAmbientBoost` `0.080 -> 0.000`, `g_flTransmissionScale` `2.000 -> 0.900`, `g_flWrapStrength` `0.500 -> 0.300`, `g_flGrassNormalUp` `0.850 -> 0.400`.
 - **À vérifier dans l'éditeur s&box.** La recompilation de `wet_foliage_static.shader`, l'absence d'erreur dans `sbox-dev.log` et le rendu visuel de l'herbe en scène restent à confirmer après ouverture de l'éditeur.
+
+## 13. Optimisation Clutter (distance culling) et désactivation DDGI (`capture-arena.scene`)
+
+*Statut : Confirmé (mesure, 23 décembre 2026) — s&box 26.12.18, Borealis, 2576 × 1409, DLSS, RTX 5070 Ti.*
+
+Trois changements appliqués et enregistrés dans `Assets/scenes/maps/capture-arena.scene` :
+- **`Clutter · grass`** (`ClutterRenderSettings`) : `EnableDistanceFade = true` (`FadeStartDistance = 1500`, `FadeEndDistance = 2500`).
+- **`Clutter · small-plants`** (`ClutterRenderSettings`) : `EnableDistanceFade = true` (`FadeStartDistance = 2000`, `FadeEndDistance = 3500`).
+- **`DDGI · Tuiles`** (9 tuiles `IndirectLightVolume`, `ProbeDensity = 3`) : GameObject désactivé (`Enabled = false`).
+
+*Note technique* : `ClutterRenderSettings.UpdateDistanceCulling()` effectue un culling binaire par tuile `SceneModelInstances` (512 × 512) au seuil `FadeEndDistance` (pas de fondu progressif alpha).
+
+### Mesures avant / après (éditeur)
+
+| Vue | Avant (GPU / Opaque Fwd) | Après (GPU / Opaque Fwd) | Gain FPS (GPU) | Instances (avant → après) | Triangles (avant → après) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **View A** (`1005.6, 5073.7, 711.8`) | 18,52 ms / 11,64 ms *(9,49 ms sans DDGI)* | **7,59 ms / 2,48 ms** | **~54 → ~132 FPS** | 83 354 → **11 509** (−86 %) | 4,98 M → **1,42 M** (−71 %) |
+| **View B** (`0, 0, 140`) | 11,10 ms / 5,89 ms *(7,31 ms sans DDGI)* | **5,21 ms / 1,20 ms** | **~90 → ~192 FPS** | 81 489 → **12 363** (−85 %) | 4,85 M → **1,29 M** (−73 %) |
+| **View C** (`988.2, -8349.3, 86.8`) | 18,37 ms / 11,21 ms | **6,42 ms / 2,17 ms** | **~54 → ~156 FPS** | 119 975 → **13 132** (−89 %) | 7,15 M → **1,20 M** (−83 %) |
+
+*Prochaine étape visuelle* : vérifier en jeu la distance de pop-in des tuiles d'herbe (2 500) et de plantes (3 500) ainsi que la luminosité des zones d'ombre sans DDGI (compensation éventuelle par la skybox / lumière directionnelle).

@@ -13,7 +13,8 @@ internal static partial class TechniqueDefinitions
 	internal static readonly MeleeProfile FrontalSwing = new( Windup: FrontalWindup, Reach: FrontalReach, HalfAngle: FrontalHalfAngle, Damage: FrontalDamage )
 	{
 		Appearance = MeleeAppearance.Standard,
-		PlayFrontalGesture = true
+		PlayFrontalGesture = true,
+		AudioTechnique = TechniqueId.Frontal
 	};
 
 	[SkipHotload]
@@ -22,7 +23,18 @@ internal static partial class TechniqueDefinitions
 		Effect: "Damage in a short frontal arc",
 		Trigger: "After preparation",
 		Cooldown: FrontalCooldown,
-		Shortcut: "Left Click" );
+		Shortcut: "Left Click" )
+	{
+		Audio =
+		[
+			new( Sound: "audio/techniques/melee/swing.sound",
+				StartOn: TechniqueAudioEvent.Launch,
+				Volume: 0.85f ),
+			new( Sound: "audio/techniques/melee/impact.sound",
+				StartOn: TechniqueAudioEvent.Impact,
+				Volume: 0.95f )
+		]
+	};
 }
 
 [Alias( "Shura.PracticeMeleeAttack" )]

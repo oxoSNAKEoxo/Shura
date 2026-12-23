@@ -16,16 +16,14 @@ public sealed partial class MeleeSwing
 			return;
 
 		_arc = Components.Get<LineRenderer>();
-		if ( LightningVisualTechnique.HasValue )
+		if ( !_preview && AudioTechnique is { } audioTechnique )
 		{
-			_lightningColors = ElementalSpellVfx.Colors( SpellElement.Lightning );
-			if ( !_preview )
-			{
-				_audio = TechniqueAudioPlayback.Create( LightningVisualTechnique.Value );
-				if ( Phase == SwingPhase.Windup )
-					_audio?.Signal( TechniqueAudioEvent.Preparation, WorldPosition );
-			}
+			_audio = TechniqueAudioPlayback.Create( audioTechnique );
+			if ( Phase == SwingPhase.Windup )
+				_audio?.Signal( TechniqueAudioEvent.Preparation, WorldPosition );
 		}
+		if ( LightningVisualTechnique.HasValue )
+			_lightningColors = ElementalSpellVfx.Colors( SpellElement.Lightning );
 		if ( !_arc.IsValid() )
 			return;
 		_windupWidth = CreateWidth( WindupWidth );
@@ -78,6 +76,8 @@ public sealed partial class MeleeSwing
 		{
 			_audioLaunched = true;
 			_audio?.Signal( TechniqueAudioEvent.Launch, WorldPosition );
+			if ( !LightningVisualTechnique.HasValue && Phase == SwingPhase.Hit )
+				_audio?.Signal( TechniqueAudioEvent.Impact, WorldPosition + WorldRotation.Forward * (Reach * 0.5f) );
 		}
 		var color = Phase switch
 		{

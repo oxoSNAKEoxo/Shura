@@ -175,7 +175,7 @@
               "OnComponentStart": null,
               "OnComponentUpdate": null,
               "ShadowBias": 0,
-              "ShadowCascadeCount": 4,
+              "ShadowCascadeCount": 2,
               "ShadowCascadeSplitRatio": 0.9,
               "ShadowHardness": 0.5,
               "Shadows": true,
@@ -514,7 +514,7 @@
               "__type": "Sandbox.AmbientOcclusion",
               "__guid": "d9625414-3342-4411-8a44-6a6c7ad19a62",
               "__enabled": true,
-              "Flags": 0,
+              "Flags": 512,
               "__version": 1,
               "FalloffRange": 1,
               "Intensity": 1,
@@ -524,7 +524,7 @@
               "OnComponentFixedUpdate": null,
               "OnComponentStart": null,
               "OnComponentUpdate": null,
-              "Radius": 128,
+              "Radius": 64,
               "ThinCompensation": 5
             }
           ],
@@ -994,65 +994,6 @@
                   "mode": "Mirrored"
                 }
               ]
-            }
-          ],
-          "Children": []
-        },
-        {
-          "__guid": "89d2d8ac-6307-4bda-b73b-8350f2fb6052",
-          "__version": 2,
-          "Flags": 0,
-          "Name": "Indirect Light Volume (DDGI)",
-          "Position": "0,0,0",
-          "Rotation": "0,0,0,1",
-          "Scale": "1,1,1",
-          "Tags": "",
-          "Enabled": false,
-          "NetworkMode": 2,
-          "NetworkFlags": 0,
-          "NetworkOrphaned": 0,
-          "NetworkTransmit": true,
-          "OwnerTransfer": 1,
-          "Components": [
-            {
-              "__type": "Sandbox.IndirectLightVolume",
-              "__guid": "fa7b9526-5634-4a00-84b2-f19fb01a3223",
-              "__enabled": true,
-              "Flags": 0,
-              "__version": 2,
-              "BakeVersion": 1,
-              "BlendDistance": 0,
-              "Bounds": {
-                "Mins": "-1000,-1000,-256",
-                "Maxs": "1000,1000,500"
-              },
-              "DistanceTexture": {
-                "Id": "dfb0e4bf-c116-4bdd-a45c-706224f45a1b",
-                "Path": "scenes/maps/capture-arena_scene_data/ddgi/xwlbbuuh/distance.vtex"
-              },
-              "InsideGeometry": "Relocate",
-              "IrradianceTexture": {
-                "Id": "aff7ab61-fe9b-4863-9e57-dad5e4654ba6",
-                "Path": "scenes/maps/capture-arena_scene_data/ddgi/xwlbbuuh/irradiance.vtex"
-              },
-              "NormalBias": 10,
-              "OnComponentDestroy": null,
-              "OnComponentDisabled": null,
-              "OnComponentEnabled": null,
-              "OnComponentFixedUpdate": null,
-              "OnComponentStart": null,
-              "OnComponentUpdate": null,
-              "ProbeDensity": 3,
-              "RelocationTexture": {
-                "Id": "bd93a184-876d-4fda-88bd-85ed081c32b6",
-                "Path": "scenes/maps/capture-arena_scene_data/ddgi/xwlbbuuh/relocation.vtex"
-              },
-              "RenderExcludeTags": "",
-              "RuntimeContrast": 1,
-              "RuntimeIntensity": 1,
-              "RuntimeSaturation": 1,
-              "RuntimeTint": "1,1,1,1",
-              "ViewBias": 20
             }
           ],
           "Children": []
@@ -1555,7 +1496,7 @@
           "Rotation": "0,0,0,1",
           "Scale": "1,1,1",
           "Tags": "",
-          "Enabled": true,
+          "Enabled": false,
           "NetworkMode": 2,
           "NetworkFlags": 0,
           "NetworkOrphaned": 0,
@@ -13524,9 +13465,9 @@
           "__guid": "c62c80ed-f1bb-4273-88ea-cb6a0b4ef26e",
           "__enabled": true,
           "Flags": 0,
-          "EnableDistanceFade": false,
-          "FadeEndDistance": 2500,
-          "FadeStartDistance": 1500,
+          "EnableDistanceFade": true,
+          "FadeEndDistance": 3500,
+          "FadeStartDistance": 2000,
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
           "OnComponentEnabled": null,
@@ -13587,7 +13528,7 @@
           "__guid": "6fe358c3-f7da-4989-bc1a-3728d595824d",
           "__enabled": true,
           "Flags": 0,
-          "EnableDistanceFade": false,
+          "EnableDistanceFade": true,
           "FadeEndDistance": 2500,
           "FadeStartDistance": 1500,
           "OnComponentDestroy": null,

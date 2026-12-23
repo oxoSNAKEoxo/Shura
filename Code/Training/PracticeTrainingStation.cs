@@ -22,7 +22,8 @@ public sealed class PracticeTrainingStation : Component
 		if ( !lobby.IsValid() || !lobby.PlayerPrefab.IsValid() )
 			return;
 
-		var home = WorldTransform.WithScale( 1 );
+		Scene.GetAllComponents<MapLoader>().FirstOrDefault()?.EnsureLoaded();
+		var home = PracticeLobby.SnapToGround( Scene, WorldTransform.WithScale( 1 ) );
 		_bot = lobby.PlayerPrefab.Clone( home, name: PracticeTrainingBot.LabelFor( Role ) );
 		var controller = _bot.Components.Get<PlayerController>();
 		controller.UseInputControls = false;

@@ -24,6 +24,7 @@ internal sealed record MeleeProfile( float Windup, float Reach, float HalfAngle,
 	internal float RootDuration { get; init; }
 	internal bool PlayFrontalGesture { get; init; }
 	internal TechniqueId? LightningVisualTechnique { get; init; }
+	internal TechniqueId? AudioTechnique { get; init; }
 	internal MeleeAppearance Appearance { get; init; } = MeleeAppearance.Standard;
 }
 
@@ -50,6 +51,7 @@ public sealed partial class MeleeSwing : Component
 	[Property] private float GestureWindup { get; set; }
 	[Property] private float GestureRecovery { get; set; }
 	[Property] private TechniqueId? LightningVisualTechnique { get; set; }
+	[Property] private TechniqueId? AudioTechnique { get; set; }
 
 	private PlayerController _attacker;
 	private MeleeProfile _profile;
@@ -94,6 +96,7 @@ public sealed partial class MeleeSwing : Component
 		swing.Reach = profile.Reach;
 		swing.HalfAngle = profile.HalfAngle;
 		swing.LightningVisualTechnique = profile.LightningVisualTechnique;
+		swing.AudioTechnique = profile.AudioTechnique ?? profile.LightningVisualTechnique;
 		swing._phaseEnds = profile.Windup;
 		var appearance = profile.Appearance;
 		swing.WindupWidth = appearance.WindupWidth;

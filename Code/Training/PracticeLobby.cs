@@ -54,12 +54,30 @@ public sealed class PracticeLobby : Component, Component.INetworkListener
 			spawn = EastSpawn;
 		}
 
-		var player = PlayerPrefab.Clone( spawn.WorldTransform.WithScale( 1 ), name: $"Player - {connection.Name}" );
+		var spawnTransform = SnapToGround( Scene, spawn.WorldTransform.WithScale( 1 ) );
+		var player = PlayerPrefab.Clone( spawnTransform, name: $"Player - {connection.Name}" );
 		player.Components.Create<TechniqueActions>();
 		var loadoutComponent = player.Components.Create<TechniqueLoadout>();
 		loadoutComponent.SetInGameEditing( true );
 		loadoutComponent.InitializeLoadout( loadout );
 		PlayerAvatar.ApplyToPlayer( player );
 		player.NetworkSpawn( connection );
+	}
+
+	internal static Transform SnapToGround( Scene scene, Transform transform )
+	{
+		if ( !scene.IsValid() )
+			return transform;
+
+		var trace = scene.Trace.Ray( transform.Position + Vector3.Up * 1000f, transform.Position - Vector3.Up * 1000f )
+			.WithoutTags( MapBoundaries.BoundaryTag );
+		foreach ( var player in scene.GetAllComponents<PlayerController>() )
+			trace = trace.IgnoreGameObjectHierarchy( player.GameObject );
+
+		var result = trace.Run();
+		if ( !result.Hit )
+			return transform;
+
+		return transform.WithPosition( new Vector3( transform.Position.x, transform.Position.y, result.EndPosition.z + 4f ) );
 	}
 }
