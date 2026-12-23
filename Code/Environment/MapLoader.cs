@@ -1,19 +1,64 @@
+using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace Shura;
 
 [Title( "Map Loader" )]
 [Category( "Environment" )]
-public sealed class MapLoader : Component
+public sealed class MapLoader : Component, Component.ExecuteInEditor
 {
 	public const string DefaultMapScene = "scenes/maps/capture-arena.scene";
 
 	[Property] public SceneFile MapScene { get; set; }
 	[Property] public string FallbackScenePath { get; set; } = DefaultMapScene;
+	[Property] public bool PreviewInEditor { get; set; } = true;
 
+	private readonly List<GameObject> _editorPreviewObjects = new();
+	private string _previewTarget;
 	private bool _loaded;
 
-	protected override void OnStart() => EnsureLoaded();
+	protected override void OnEnabled()
+	{
+		if ( Scene.IsEditor && PreviewInEditor )
+			RefreshEditorPreview();
+	}
+
+	protected override void OnUpdate()
+	{
+		if ( !Scene.IsEditor )
+			return;
+
+		if ( !PreviewInEditor )
+		{
+			if ( _editorPreviewObjects.Count > 0 || _previewTarget is not null )
+				ClearEditorPreview();
+			return;
+		}
+
+		var targetPath = ResolveTargetPath();
+		if ( !string.Equals( _previewTarget, targetPath, StringComparison.OrdinalIgnoreCase ) )
+			RefreshEditorPreview();
+	}
+
+	protected override void OnDisabled()
+	{
+		ClearEditorPreview();
+	}
+
+	protected override void OnDestroy()
+	{
+		ClearEditorPreview();
+	}
+
+	protected override void OnStart()
+	{
+		if ( Scene.IsEditor )
+			return;
+
+		ClearEditorPreview();
+		EnsureLoaded();
+	}
 
 	public void EnsureLoaded()
 	{
@@ -26,6 +71,71 @@ public sealed class MapLoader : Component
 		{
 			Log.Warning( $"MapLoader failed to load additive map scene '{options.Target}'." );
 		}
+		Components.GetOrCreate<MapBoundaries>();
+	}
+
+	[Button( "Rafraîchir l'aperçu" )]
+	public void RefreshEditorPreview()
+	{
+		ClearEditorPreview();
+
+		if ( !Scene.IsEditor || !PreviewInEditor || Scene is null )
+			return;
+
+		var targetPath = ResolveTargetPath();
+		if ( string.IsNullOrWhiteSpace( targetPath ) )
+			return;
+
+		if ( string.Equals( Scene.Source?.ResourcePath, targetPath, StringComparison.OrdinalIgnoreCase ) )
+			return;
+
+		var existingRoots = new HashSet<GameObject>( Scene.Children );
+		var options = CreateLoadOptions();
+		if ( !Scene.Load( options ) )
+		{
+			Log.Warning( $"MapLoader failed to load editor preview '{options.Target}'." );
+			return;
+		}
+
+		_previewTarget = targetPath;
+		foreach ( var child in Scene.Children )
+		{
+			if ( !child.IsValid() || existingRoots.Contains( child ) )
+				continue;
+
+			_editorPreviewObjects.Add( child );
+			child.Flags |= GameObjectFlags.Hidden;
+			MarkTransientRecursive( child );
+		}
+	}
+
+	private void ClearEditorPreview()
+	{
+		foreach ( var go in _editorPreviewObjects )
+		{
+			if ( go.IsValid() )
+				go.Destroy();
+		}
+		_editorPreviewObjects.Clear();
+		_previewTarget = null;
+	}
+
+	private static void MarkTransientRecursive( GameObject go )
+	{
+		go.Flags |= GameObjectFlags.NotSaved | GameObjectFlags.NotNetworked;
+		foreach ( var child in go.Children )
+		{
+			if ( child.IsValid() )
+				MarkTransientRecursive( child );
+		}
+	}
+
+	private string ResolveTargetPath()
+	{
+		if ( MapScene.IsValid() )
+			return MapScene.ResourcePath;
+
+		return string.IsNullOrWhiteSpace( FallbackScenePath ) ? DefaultMapScene : FallbackScenePath;
 	}
 
 	public SceneLoadOptions CreateLoadOptions()

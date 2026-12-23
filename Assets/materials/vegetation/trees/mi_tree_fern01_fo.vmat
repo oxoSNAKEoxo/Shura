@@ -18,4 +18,8 @@ Layer0
 	"g_flWetRoughness" "0.200"
 	"g_flWetDarkening" "0.070"
 	"g_flWetNormalSmoothing" "0.060"
+	F_WIND_MODE "2"
+	"g_flWindStrength" "2.200"
+	"g_flWindSpeed" "0.800"
+	"g_flWindFlutter" "0.950"
 }

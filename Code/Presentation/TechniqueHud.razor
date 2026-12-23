@@ -11,7 +11,7 @@
 		{
 			<div class="mist-screen"></div>
 		}
-		@if ( loadout.AllowInGameEditing && TechniqueDebug.ShowAudio )
+		@if ( loadout.AllowInGameEditing && TechniqueDebug.ShowAudioActive )
 		{
 			<div class="audio-debug">
 				<div class="audio-title">Debug audio</div>
@@ -80,12 +80,15 @@
 					<div class="menu-header">
 						<div class="menu-title">Atelier de techniques</div>
 						<div class="menu-actions">
-							<div class="menu-command" onclick=@TechniqueDebug.ToggleTraces>
-								Tracés · @(TechniqueDebug.DrawTraces ? "Activés" : "Désactivés")
-							</div>
-							<div class="menu-command" onclick=@TechniqueDebug.ToggleAudio>
-								Audio · @(TechniqueDebug.ShowAudio ? "Activé" : "Désactivé")
-							</div>
+							@if ( TechniqueDebug.IsAvailable )
+							{
+								<div class="menu-command" onclick=@TechniqueDebug.ToggleTraces>
+									Tracés · @(TechniqueDebug.DrawTraces ? "Activés" : "Désactivés")
+								</div>
+								<div class="menu-command" onclick=@TechniqueDebug.ToggleAudio>
+									Audio · @(TechniqueDebug.ShowAudio ? "Activé" : "Désactivé")
+								</div>
+							}
 							<div class="menu-command close" onclick=@loadout.ToggleMenu>B · Fermer</div>
 						</div>
 					</div>
@@ -200,7 +203,7 @@
 	protected override void OnUpdate()
 	{
 		_audioDebug.Update( Scene.Camera );
-		if ( !TechniqueDebug.ShowAudio )
+		if ( !TechniqueDebug.ShowAudioActive )
 			return;
 
 		foreach ( var sound in _audioDebug.Rows.Where( row => row.Active && row.Meters.HasValue ).Take( 4 ) )
@@ -234,8 +237,8 @@
 		hash.Add( loadout.Id );
 		hash.Add( loadout.AllowInGameEditing );
 		hash.Add( loadout.MenuOpen );
-		hash.Add( loadout.MenuOpen && TechniqueDebug.DrawTraces );
-		hash.Add( TechniqueDebug.ShowAudio );
+		hash.Add( loadout.MenuOpen && TechniqueDebug.DrawTracesActive );
+		hash.Add( TechniqueDebug.ShowAudioActive );
 		hash.Add( _audioDebug.Revision );
 		hash.Add( loadout.MenuSlot );
 		hash.Add( loadout.MenuApplication );

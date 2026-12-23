@@ -1,5 +1,12 @@
-// wet_foliage_static: standalone Borealis module for static foliage (no vertex animation -> full Hi-Z + meshlet culling,
-// no DithersLodFade -> clean 1-frame LOD switch without MSAA black-pixel cross-fade artifacts).
+// wet_foliage_static: standalone Borealis module for foliage (no DithersLodFade -> clean 1-frame LOD switch without MSAA black-pixel cross-fade artifacts).
+//
+// Wind animation (opt-in per material via F_WIND_MODE):
+// - F_WIND_MODE == 0 ("None"): static VS (billboards, dry branches, palm fruit).
+// - F_WIND_MODE == 1 ("Grass / Plant Sway"): root-anchored directional breeze + cross-wobble + tip flutter using object-space Z height.
+// - F_WIND_MODE == 2 ("Tree Canopy Flutter"): coherent slow canopy breath + localized leaf rustle (small amplitude to stay anchored to static wet_bark branches).
+// - Displaces identically in both Forward and Depth (shadow) passes via MainVs.
+// - Global A/B switch via RenderAttributes float "ShuraWindStrength" (default 1.0; set 0.0 to disable globally).
+// - Invariants: MainPs untouched (preserves AA, cutout, wetness, SSR roughness >= 0.51), DithersLodFade remains disabled, subtle amplitudes stay within culling bounds without forcing AnimatesVertices.
 //
 // Pillar 1 AA upgrades:
 // - Pre-clip screen derivatives + SampleGrad across all texture reads (clean quad mips on cutout edges)
@@ -19,11 +26,13 @@ Feature( F_USE_ALPHA_TEST, 0..1, "Rendering" );
 Feature( F_TRANSMISSIVE, 0..1, "Rendering" );
 Feature( F_GRAZING_FADE, 0..1, "Rendering" );
 Feature( F_RENDER_BACKFACES, 0..1, "Rendering" );
+Feature( F_WIND_MODE, 0..2 ( 0 = "None", 1 = "Grass / Plant Sway", 2 = "Tree Canopy Flutter" ), "Wind" );
 
 StaticCombo( S_ALPHA_TEST, F_USE_ALPHA_TEST, Sys( ALL ) );
 StaticCombo( S_RENDER_BACKFACES, F_RENDER_BACKFACES, Sys( ALL ) );
 StaticCombo( S_TRANSMISSIVE, F_TRANSMISSIVE, Sys( ALL ) );
 StaticCombo( S_GRAZING_FADE, F_GRAZING_FADE, Sys( ALL ) );
+StaticCombo( S_WIND_MODE, F_WIND_MODE, Sys( ALL ) );
 
 #define CUSTOM_MATERIAL_INPUTS
 #define S_TWO_LOBE_SPECULAR 1
@@ -45,9 +54,75 @@ struct PixelInput
 
 	#include "sbox/vertex.slangh"
 
+	float g_flWindStrength < Default( 2.0 ); Range( 0.0, 15.0 ); UiGroup( "Wind,80/10" ); >;
+	float g_flWindSpeed < Default( 1.0 ); Range( 0.0, 5.0 ); UiGroup( "Wind,80/20" ); >;
+	float g_flWindHeightScale < Default( 32.0 ); Range( 1.0, 200.0 ); UiGroup( "Wind,80/30" ); >;
+	float g_flWindFlutter < Default( 0.35 ); Range( 0.0, 5.0 ); UiGroup( "Wind,80/40" ); >;
+	float g_flGlobalWindStrength < Attribute( "ShuraWindStrength" ); Default( 1.0 ); >;
+
 	[shader( "vertex" )] PixelInput MainVs( VertexInput input )
 	{
-		return FinalizeVertex( ProcessVertex( input ) );
+		PixelInput output = ProcessVertex( input );
+
+		#if ( S_WIND_MODE != 0 )
+			float windAmp = g_flWindStrength * max( 0.0, g_flGlobalWindStrength );
+			float flutterAmp = g_flWindFlutter * max( 0.0, g_flGlobalWindStrength );
+			if ( windAmp > 0.0001 || flutterAmp > 0.0001 )
+			{
+				float2 rawWindDir = g_vWindDirection.xy;
+				float2 windDir = ( dot( rawWindDir, rawWindDir ) > 0.0001 ) ? normalize( rawWindDir ) : float2( 0.85, 0.52 );
+				float2 windPerp = float2( -windDir.y, windDir.x );
+				float3 worldPos = output.vPositionWs;
+				float3x4 matObjToWorld = GetTransformMatrix( input.nInstanceTransformID, input.nBoneIndex.x );
+				float3 objOrigin = mul( matObjToWorld, float4( 0.0, 0.0, 0.0, 1.0 ) );
+				float t = g_flTime * g_flWindSpeed;
+
+				#if ( S_WIND_MODE == 1 )
+					// Grass / Plants: root-anchored directional breeze wave + gentle cross-wobble + tip flutter
+					float heightT = saturate( max( input.vPositionOs.z, 0.0 ) / max( g_flWindHeightScale, 1.0 ) );
+					float bend = heightT * heightT;
+
+					float waveCoord = dot( worldPos.xy, windDir ) * 0.014 + dot( worldPos.xy, windPerp ) * 0.005;
+					float objPhase = frac( sin( dot( objOrigin.xy, float2( 12.9898, 78.233 ) ) ) * 43758.5453 ) * 6.283185;
+
+					float primary = sin( t * 1.45 - waveCoord ) * 0.65
+						+ sin( t * 0.73 - waveCoord * 0.55 + objPhase * 0.35 ) * 0.35;
+					float crossSway = sin( t * 1.95 - waveCoord * 0.8 + objPhase ) * 0.28;
+					float flutter = sin( t * 4.3 + dot( worldPos.xyz, float3( 0.13, 0.17, 0.11 ) ) ) * flutterAmp;
+
+					float2 horizOffset = windDir * ( ( primary + 0.25 ) * windAmp + flutter ) + windPerp * ( crossSway * windAmp );
+					float arcDrop = -length( horizOffset ) * 0.15;
+
+					output.vPositionWs.xy += horizOffset * bend;
+					output.vPositionWs.z += arcDrop * bend;
+				#elif ( S_WIND_MODE == 2 )
+					// Tree Canopy Leaves & Vines: coherent slow canopy breath + localized per-cluster leaf rustle
+					// Kept small so leaf cards stay anchored to static wet_bark branches.
+					float canopyWave = dot( worldPos.xy, windDir ) * 0.008 + dot( objOrigin.xy, float2( 0.013, 0.017 ) );
+					float breath = sin( t * 0.95 - canopyWave ) * 0.65
+						+ sin( t * 0.48 - canopyWave * 0.6 + objOrigin.z * 0.02 ) * 0.35;
+
+					float leafPhase1 = dot( worldPos.xyz, float3( 0.095, 0.115, 0.075 ) );
+					float leafPhase2 = dot( worldPos.xyz, float3( -0.070, 0.085, 0.120 ) );
+					float flutterA = sin( t * 3.2 + leafPhase1 );
+					float flutterB = cos( t * 2.45 + leafPhase2 );
+
+					float nLen = length( output.vNormalWs.xyz );
+					float3 nWs = ( nLen > 1e-5 ) ? ( output.vNormalWs.xyz / nLen ) : float3( 0.0, 0.0, 1.0 );
+
+					float3 offset = float3( 0.0, 0.0, 0.0 );
+					offset.xy += windDir * ( breath * windAmp ) + windPerp * ( flutterB * windAmp * 0.30 );
+					offset += nWs * ( flutterA * flutterAmp );
+					offset.z += ( flutterB * 0.45 + breath * 0.25 ) * flutterAmp;
+
+					output.vPositionWs += offset;
+				#endif
+
+				output.vPositionPs = Position3WsToPs( output.vPositionWs );
+			}
+		#endif
+
+		return FinalizeVertex( output );
 	}
 
 #endif // VS
@@ -75,6 +150,7 @@ struct PixelInput
 	BoolAttribute( SupportsMappingDimensions, true );
 
 	SamplerState g_sFoliage < Filter( ANISOTROPIC ); MaxAniso( 8 ); AddressU( WRAP ); AddressV( WRAP ); >;
+	SamplerState g_sFoliageTrilinear < Filter( TRILINEAR ); AddressU( WRAP ); AddressV( WRAP ); >;
 
 	float3 g_flTintColor < Default3( 1.0, 1.0, 1.0 ); UiType( Color ); UiGroup( "Material,10/90" ); >;
 
@@ -203,9 +279,11 @@ struct PixelInput
 		float3 dPosDx = ddx( input.vPositionWithOffsetWs.xyz );
 		float3 dPosDy = ddy( input.vPositionWithOffsetWs.xyz );
 
-		float3 unitInputNormal = NormalizeSafe( input.vNormalWs.xyz );
-		float3 dGeomNdx = ddx( unitInputNormal );
-		float3 dGeomNdy = ddy( unitInputNormal );
+		#if ( !S_MODE_DEPTH )
+			float3 unitInputNormal = NormalizeSafe( input.vNormalWs.xyz );
+			float3 dGeomNdx = ddx( unitInputNormal );
+			float3 dGeomNdy = ddy( unitInputNormal );
+		#endif
 
 		// Biais LOD optionnel (recommandé à -0.35..-0.5 uniquement une fois la Voie A / TAA active)
 		float mipBiasScale = ( !useMsaaA2C && !isOrtho ) ? exp2( g_flMipBias ) : 1.0;
@@ -314,184 +392,192 @@ struct PixelInput
 
 		#if ( S_MODE_DEPTH )
 			return float4( 0.0, 0.0, 0.0, adjustedAlpha );
-		#endif
+		#else
 
-		// Lectures post-clip avec dérivées précalculées (zéro artefact de quad sur bords découpés)
-		float4 normalSample = g_tNormal.SampleGrad( g_sFoliage, uv, dUVdx, dUVdy );
-		float4 rmaSample = g_tRma.SampleGrad( g_sFoliage, uv, dUVdx, dUVdy );
+			// Lectures post-clip avec dérivées précalculées (zéro artefact de quad sur bords découpés)
+			float4 normalSample = g_tNormal.SampleGrad( g_sFoliage, uv, dUVdx, dUVdy );
+			float4 rmaSample = g_tRma.SampleGrad( g_sFoliageTrilinear, uv, dUVdx, dUVdy );
 
-		Material m = Material::Init( input.vPositionWithOffsetWs.xyz, input.vPositionSs );
-		m.GeometricNormal = unitInputNormal * ( input.face ? 1.0 : -1.0 );
-		m.WorldTangentU = input.vTangentUWs;
-		m.WorldTangentV = input.vTangentVWs;
-		m.LightmapUV = input.vLightmapUV;
-		m.TextureCoords = uv;
+			Material m = Material::Init( input.vPositionWithOffsetWs.xyz, input.vPositionSs );
+			m.GeometricNormal = unitInputNormal * ( input.face ? 1.0 : -1.0 );
+			m.WorldTangentU = input.vTangentUWs;
+			m.WorldTangentV = input.vTangentVWs;
+			m.LightmapUV = input.vLightmapUV;
+			m.TextureCoords = uv;
+			m.Opacity = adjustedAlpha;
 
-		m.Albedo = color.rgb * g_flTintColor * input.vVertexColor.rgb;
-		m.Opacity = adjustedAlpha;
-		m.Metalness = rmaSample.g;
-		m.AmbientOcclusion = rmaSample.b;
-		m.TintMask = normalSample.a;
+			// Conserve primary roughness >= 0.51 pour que la classification SSR ignore le feuillage
+			float baseRoughness = max( rmaSample.r, max( g_flMinRoughness, 0.51 ) );
+			m.Roughness = baseRoughness;
 
-		// Conserve primary roughness >= 0.51 pour que la classification SSR ignore le feuillage
-		float baseRoughness = max( rmaSample.r, max( g_flMinRoughness, 0.51 ) );
-		m.Roughness = baseRoughness;
+			float3 rawNormalTs = DecodeNormal( normalSample.xyz );
+			float normalMipFade = saturate( flColorMip * 0.30 );
+			float3 normalTs = normalize( lerp( rawNormalTs, float3( 0.0, 0.0, 1.0 ), normalMipFade ) );
 
-		float3 rawNormalTs = DecodeNormal( normalSample.xyz );
-		float normalMipFade = saturate( flColorMip * 0.30 );
-		float3 normalTs = normalize( lerp( rawNormalTs, float3( 0.0, 0.0, 1.0 ), normalMipFade ) );
+			// Normale espace monde évaluée AVANT la discontinuité UV de g_flNormalVariation
+			float3 smoothWorldNormal = TransformNormal( normalTs, m.GeometricNormal, m.WorldTangentU, m.WorldTangentV );
+			smoothWorldNormal = normalize( lerp( smoothWorldNormal, float3( 0.0, 0.0, 1.0 ), g_flGrassNormalUp ) );
 
-		// Normale espace monde évaluée AVANT la discontinuité UV de g_flNormalVariation
-		float3 smoothWorldNormal = TransformNormal( normalTs, m.GeometricNormal, m.WorldTangentU, m.WorldTangentV );
-		smoothWorldNormal = normalize( lerp( smoothWorldNormal, float3( 0.0, 0.0, 1.0 ), g_flGrassNormalUp ) );
+			// Variance géométrique (pré-clip) + variance shading (normal map) + compensation d'aplatissement mip
+			float geomNormalVar = dot( dGeomNdx, dGeomNdx ) + dot( dGeomNdy, dGeomNdy );
+			float3 dNdx = ddx( smoothWorldNormal );
+			float3 dNdy = ddy( smoothWorldNormal );
+			float shadingNormalVar = dot( dNdx, dNdx ) + dot( dNdy, dNdy );
+			float mipFlattenVar = normalMipFade * dot( rawNormalTs.xy, rawNormalTs.xy ) * 0.5;
+			float totalNormalVariance = max( geomNormalVar, shadingNormalVar ) + mipFlattenVar;
 
-		// Variance géométrique (pré-clip) + variance shading (normal map) + compensation d'aplatissement mip
-		float geomNormalVar = dot( dGeomNdx, dGeomNdx ) + dot( dGeomNdy, dGeomNdy );
-		float3 dNdx = ddx( smoothWorldNormal );
-		float3 dNdy = ddy( smoothWorldNormal );
-		float shadingNormalVar = dot( dNdx, dNdx ) + dot( dNdy, dNdy );
-		float mipFlattenVar = normalMipFade * dot( rawNormalTs.xy, rawNormalTs.xy ) * 0.5;
-		float totalNormalVariance = max( geomNormalVar, shadingNormalVar ) + mipFlattenVar;
-
-		m.Normal = smoothWorldNormal;
-		if ( g_flNormalVariation > 0.0 )
-		{
-			float2 cell = floor( uv * 2.0 );
-			float angle = frac( sin( dot( cell, float2( 12.9898, 78.233 ) ) ) * 43758.5453 ) * 6.283;
-			m.Normal = normalize( m.Normal + m.WorldTangentU * cos( angle ) * g_flNormalVariation + m.WorldTangentV * sin( angle ) * g_flNormalVariation );
-		}
-
-		bool useGlobalWetness = g_flFoliageWetnessOverride > 0.5;
-		float wetResponse = useGlobalWetness ? ( g_flFoliageWetnessResponse * g_flWetnessResponse ) : g_flWetnessResponse;
-		float targetWetRoughness = useGlobalWetness ? g_flFoliageWetRoughness : max( g_flWetRoughness, g_flMinRoughness );
-		float wetDarkening = useGlobalWetness ? g_flFoliageWetDarkening : g_flWetDarkening;
-		float wetNormalSmooth = useGlobalWetness ? g_flFoliageWetNormalSmoothing : g_flWetNormalSmoothing;
-		float wetness = saturate( g_flSceneSurfaceWetness * wetResponse );
-
-		float twoLobeRatio = 0.0;
-		float rawSecondLobeR = baseRoughness;
-		float effectiveVariance = totalNormalVariance;
-
-		if ( wetness > 0.0 )
-		{
-			float3 baseNormal = normalize( lerp( m.GeometricNormal, float3( 0.0, 0.0, 1.0 ), g_flGrassNormalUp ) );
-			m.Albedo *= 1.0 - wetDarkening * wetness;
-			float waterFilm = smoothstep( 0.20, 0.68, wetness );
-			m.Normal = normalize( lerp( m.Normal, baseNormal, wetness * wetNormalSmooth ) );
-
-			// Le film d'eau atténue le micro-relief de la normal map mais conserve la courbure géométrique
-			effectiveVariance = lerp( totalNormalVariance, geomNormalVar, wetness * wetNormalSmooth );
-
-			if ( targetWetRoughness < 0.51 )
+			m.Normal = smoothWorldNormal;
+			if ( g_flNormalVariation > 0.0 )
 			{
-				twoLobeRatio = waterFilm * 0.55;
-				rawSecondLobeR = targetWetRoughness;
+				float2 cell = floor( uv * 2.0 );
+				float angle = frac( sin( dot( cell, float2( 12.9898, 78.233 ) ) ) * 43758.5453 ) * 6.283;
+				float s, c;
+				sincos( angle, s, c );
+				m.Normal = normalize( m.Normal + ( m.WorldTangentU * c + m.WorldTangentV * s ) * g_flNormalVariation );
 			}
-			else
+
+			bool useGlobalWetness = g_flFoliageWetnessOverride > 0.5;
+			float wetResponse = useGlobalWetness ? ( g_flFoliageWetnessResponse * g_flWetnessResponse ) : g_flWetnessResponse;
+			float targetWetRoughness = useGlobalWetness ? g_flFoliageWetRoughness : max( g_flWetRoughness, g_flMinRoughness );
+			float wetDarkening = useGlobalWetness ? g_flFoliageWetDarkening : g_flWetDarkening;
+			float wetNormalSmooth = useGlobalWetness ? g_flFoliageWetNormalSmoothing : g_flWetNormalSmoothing;
+			float wetness = saturate( g_flSceneSurfaceWetness * wetResponse );
+
+			float twoLobeRatio = 0.0;
+			float rawSecondLobeR = baseRoughness;
+			float effectiveVariance = totalNormalVariance;
+
+			if ( wetness > 0.0 )
 			{
-				m.Roughness = lerp( baseRoughness, max( targetWetRoughness, 0.51 ), waterFilm );
+				float3 baseNormal = normalize( lerp( m.GeometricNormal, float3( 0.0, 0.0, 1.0 ), g_flGrassNormalUp ) );
+				float waterFilm = smoothstep( 0.20, 0.68, wetness );
+				m.Normal = normalize( lerp( m.Normal, baseNormal, wetness * wetNormalSmooth ) );
+
+				// Le film d'eau atténue le micro-relief de la normal map mais conserve la courbure géométrique
+				effectiveVariance = lerp( totalNormalVariance, geomNormalVar, wetness * wetNormalSmooth );
+
+				if ( targetWetRoughness < 0.51 )
+				{
+					twoLobeRatio = waterFilm * 0.55;
+					rawSecondLobeR = targetWetRoughness;
+				}
+				else
+				{
+					m.Roughness = lerp( baseRoughness, max( targetWetRoughness, 0.51 ), waterFilm );
+				}
 			}
-		}
 
-		// Filtrage Tokuyoshi-Kaplanyan indépendant sur chaque lobe, puis calcul du ratio
-		m.Roughness = max( m.Roughness, ApplyGeometricSpecularAA( m.Roughness, effectiveVariance ) );
-		float secondLobeRoughness = 1.0;
-		if ( twoLobeRatio > 0.001 )
-		{
-			float filteredSecondLobeR = ApplyGeometricSpecularAA( rawSecondLobeR, effectiveVariance );
-			secondLobeRoughness = saturate( filteredSecondLobeR / max( m.Roughness, 0.001 ) );
-		}
+			// Filtrage Tokuyoshi-Kaplanyan sur le lobe principal
+			m.Roughness = max( m.Roughness, ApplyGeometricSpecularAA( m.Roughness, effectiveVariance ) );
+			float preFadeRoughness = m.Roughness;
 
-		float diffuseScale = 1.0;
-		float specularScale = 1.0;
-		bool enableSpecular = true;
-		float unshadowed = 0.0;
+			float diffuseScale = 1.0;
+			float specularScale = 1.0;
+			bool enableSpecular = true;
+			float unshadowed = 0.0;
 
-		if ( !isOrtho && g_flShadowFadeEnd > g_flShadowFadeStart )
-		{
-			unshadowed = saturate( ( horizDist - g_flShadowFadeStart ) / max( g_flShadowFadeEnd - g_flShadowFadeStart, 1.0 ) );
-			m.Roughness = lerp( m.Roughness, 1.0, unshadowed );
-			specularScale = lerp( 1.0, 0.0, unshadowed );
-			diffuseScale = lerp( 1.0, g_flShadowUnshadowedDiffuse, unshadowed );
-			if ( unshadowed >= 0.99 )
-				enableSpecular = false;
-		}
+			if ( !isOrtho && g_flShadowFadeEnd > g_flShadowFadeStart )
+			{
+				unshadowed = saturate( ( horizDist - g_flShadowFadeStart ) / max( g_flShadowFadeEnd - g_flShadowFadeStart, 1.0 ) );
+				m.Roughness = lerp( m.Roughness, 1.0, unshadowed );
+				specularScale = 1.0 - unshadowed;
+				diffuseScale = lerp( 1.0, g_flShadowUnshadowedDiffuse, unshadowed );
+				enableSpecular = ( unshadowed < 0.99 );
+			}
 
-		float3 viewDir = NormalizeSafe( -input.vPositionWithOffsetWs.xyz );
-		if ( g_flRimStrength > 0.0 && viewDist < g_flDetailFadeDistance * 10.0 )
-			m.Emission += m.Albedo * pow( 1.0 - saturate( dot( m.Normal, viewDir ) ), g_flRimPower ) * g_flRimStrength;
+			// Sortie anticipée DepthNormals avant albedo/transmissive/emission/lighting
+			if ( DepthNormals::WantsDepthNormals() )
+				return DepthNormals::Output( m.Normal, m.Roughness, m.Opacity );
 
-		if ( g_flAmbientBoost > 0.0 )
-			m.Emission += m.Albedo * g_flAmbientBoost;
-
-		Decals::Apply( m.WorldPosition, m );
-
-		if ( DepthNormals::WantsDepthNormals() )
-			return DepthNormals::Output( m.Normal, m.Roughness, m.Opacity );
-
-		#ifdef FORWARD_NORMALS_KEEP
-			ForwardNormalsKeep( m.Normal, m.Roughness );
-		#endif
-
-		s_bSpecularDropped = !enableSpecular;
-		CombinerInput combinerInput = ShadingModelStandard::MaterialToCombinerInput( m );
-		combinerInput.vDiffuseColor *= diffuseScale;
-		combinerInput.vSpecularColor *= specularScale;
-		combinerInput.vRoughness.y *= secondLobeRoughness;
-		combinerInput.flTwoLobeSpecularRatio = twoLobeRatio;
-
-		LightingTerms_t terms = InitLightingTerms();
-		PS_OUTPUT psOut = PS_FinalCombinerDoLighting( combinerInput, terms );
-
-		if ( g_DirectionalLightEnabled )
-		{
-			float3 sunDir = -g_DirectionalLightDirection.xyz;
-			float3 sunColor = g_DirectionalLightColor.rgb;
-
-			#if ( S_TRANSMISSIVE )
-				const float boost = 1.5;
-				float3 transResult = 0.0;
-				if ( g_flWrapStrength > 0.0 )
-				{
-					float ndl = dot( m.Normal, sunDir );
-					float wrapped = saturate( ( ndl + g_flWrapAmount ) / ( 1.0 + g_flWrapAmount ) );
-					transResult += m.Albedo * sunColor * max( wrapped - saturate( ndl ), 0.0 ) * g_flWrapStrength * boost;
-				}
-				{
-					float3 tint = g_tTransmissiveColor.SampleGrad( g_sFoliage, uv, dUVdx, dUVdy ).rgb;
-					float3 scatter = normalize( sunDir + m.Normal * 0.2 );
-					float backlit = pow( saturate( dot( viewDir, -scatter ) ), 3.0 );
-					transResult += m.Albedo * tint * sunColor * ( backlit + 0.1 ) * g_flTransmissionScale * boost;
-				}
-				if ( !isOrtho && g_flShadowFadeEnd > g_flShadowFadeStart )
-					transResult *= lerp( 1.0, 0.25, unshadowed );
-				psOut.vColor.rgb += transResult;
+			#ifdef FORWARD_NORMALS_KEEP
+				ForwardNormalsKeep( m.Normal, m.Roughness );
 			#endif
 
-			if ( g_flGlobalSpecFillEnabled > 0.5 && enableSpecular && specularScale > 0.01 )
+			float secondLobeRoughness = 1.0;
+			if ( twoLobeRatio > 0.001 )
 			{
-				float3 fillDir = NormalizeSafe( float3( 3300.0, 600.0, 4500.0 ) - m.WorldPosition );
-				float3 halfVec = NormalizeSafe( fillDir + viewDir );
-				float ndh = saturate( dot( m.Normal, halfVec ) );
-				float ndlFill = saturate( dot( m.Normal, fillDir ) );
-				float rough = saturate( m.Roughness * ( twoLobeRatio > 0.01 ? secondLobeRoughness : 1.0 ) );
-				float specPower = lerp( 48.0, 6.0, rough );
-				float spec = pow( ndh, specPower ) * ndlFill * 0.08 * specularScale;
-				psOut.vColor.rgb += float3( 0.82, 0.89, 1.0 ) * 0.15 * spec;
+				float filteredSecondLobeR = ApplyGeometricSpecularAA( rawSecondLobeR, effectiveVariance );
+				secondLobeRoughness = saturate( filteredSecondLobeR / max( preFadeRoughness, 0.001 ) );
 			}
-		}
 
-		if ( !enableSpecular )
-		{
-			psOut.vColor.rgb -= terms.vSpecular.rgb + terms.vIndirectSpecular.rgb;
-			terms.vSpecular = 0.0;
-			terms.vIndirectSpecular = 0.0;
-		}
+			m.Albedo = color.rgb * g_flTintColor * input.vVertexColor.rgb;
+			if ( wetness > 0.0 )
+				m.Albedo *= 1.0 - wetDarkening * wetness;
+			m.Metalness = 0.0;
+			m.AmbientOcclusion = rmaSample.b;
+			m.TintMask = normalSample.a;
 
-		psOut = PS_FinalCombinerDoPostProcessing( combinerInput, terms, psOut );
-		float4 outColor = psOut.vColor;
-		outColor.a = m.Opacity;
-		return outColor;
+			float3 viewDir = NormalizeSafe( -input.vPositionWithOffsetWs.xyz );
+			if ( g_flRimStrength > 0.0 && viewDist < g_flDetailFadeDistance * 10.0 )
+				m.Emission += m.Albedo * pow( 1.0 - saturate( dot( m.Normal, viewDir ) ), g_flRimPower ) * g_flRimStrength;
+
+			if ( g_flAmbientBoost > 0.0 )
+				m.Emission += m.Albedo * g_flAmbientBoost;
+
+			// Transmissive + specFill évalués AVANT PS_FinalCombinerDoLighting pour libérer les VGPR
+			float3 extraDirect = 0.0;
+			if ( g_DirectionalLightEnabled )
+			{
+				#if ( S_TRANSMISSIVE )
+					float3 sunDir = -g_DirectionalLightDirection.xyz;
+					float3 sunColor = g_DirectionalLightColor.rgb;
+					const float boost = 1.5;
+					float3 transResult = 0.0;
+					if ( g_flWrapStrength > 0.0 )
+					{
+						float ndl = dot( m.Normal, sunDir );
+						float wrapped = saturate( ( ndl + g_flWrapAmount ) / ( 1.0 + g_flWrapAmount ) );
+						transResult += m.Albedo * sunColor * max( wrapped - saturate( ndl ), 0.0 ) * g_flWrapStrength * boost;
+					}
+					{
+						float3 tint = g_tTransmissiveColor.SampleGrad( g_sFoliageTrilinear, uv, dUVdx, dUVdy ).rgb;
+						float3 scatter = normalize( sunDir + m.Normal * 0.2 );
+						float b = saturate( dot( viewDir, -scatter ) );
+						float backlit = b * b * b;
+						transResult += m.Albedo * tint * sunColor * ( backlit + 0.1 ) * g_flTransmissionScale * boost;
+					}
+					if ( !isOrtho && g_flShadowFadeEnd > g_flShadowFadeStart )
+						transResult *= lerp( 1.0, 0.25, unshadowed );
+					extraDirect += transResult;
+				#endif
+
+				if ( g_flGlobalSpecFillEnabled > 0.5 && enableSpecular && specularScale > 0.01 )
+				{
+					float3 fillDir = NormalizeSafe( float3( 3300.0, 600.0, 4500.0 ) - m.WorldPosition );
+					float3 halfVec = NormalizeSafe( fillDir + viewDir );
+					float ndh = saturate( dot( m.Normal, halfVec ) );
+					float ndlFill = saturate( dot( m.Normal, fillDir ) );
+					float rough = saturate( m.Roughness * ( twoLobeRatio > 0.01 ? secondLobeRoughness : 1.0 ) );
+					float specPower = lerp( 48.0, 6.0, rough );
+					float spec = pow( ndh, specPower ) * ndlFill * 0.08 * specularScale;
+					extraDirect += float3( 0.82, 0.89, 1.0 ) * 0.15 * spec;
+				}
+			}
+
+			s_bSpecularDropped = !enableSpecular;
+			CombinerInput combinerInput = ShadingModelStandard::MaterialToCombinerInput( m );
+			combinerInput.vDiffuseColor *= diffuseScale;
+			combinerInput.vSpecularColor *= specularScale;
+			combinerInput.vRoughness.y *= secondLobeRoughness;
+			combinerInput.flTwoLobeSpecularRatio = twoLobeRatio;
+
+			LightingTerms_t terms = InitLightingTerms();
+			PS_OUTPUT psOut = PS_FinalCombinerDoLighting( combinerInput, terms );
+			psOut.vColor.rgb += extraDirect;
+
+			if ( !enableSpecular )
+			{
+				psOut.vColor.rgb -= terms.vSpecular.rgb + terms.vIndirectSpecular.rgb;
+				terms.vSpecular = 0.0;
+				terms.vIndirectSpecular = 0.0;
+			}
+
+			psOut = PS_FinalCombinerDoPostProcessing( combinerInput, terms, psOut );
+			float4 outColor = psOut.vColor;
+			outColor.a = m.Opacity;
+			return outColor;
+
+		#endif
 	}
 
 #endif // PS

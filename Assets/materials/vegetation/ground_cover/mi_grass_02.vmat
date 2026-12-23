@@ -22,4 +22,9 @@ Layer0
 	"g_flWrapStrength" "0.500"
 	"g_flTransmissionScale" "2.000"
 	"g_flAmbientBoost" "0.080"
+	F_WIND_MODE "1"
+	"g_flWindStrength" "2.600"
+	"g_flWindSpeed" "1.000"
+	"g_flWindHeightScale" "28.000"
+	"g_flWindFlutter" "0.350"
 }

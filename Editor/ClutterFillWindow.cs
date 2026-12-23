@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using Sandbox.Clutter;
 
@@ -20,6 +21,12 @@ public sealed class ClutterFillConfig
 	[Title( "Espacement minimum (unités)" ), Range( 0f, 1000f ), Step( 5f )]
 	public float MinSpacing { get; set; } = 0f;
 
+	[Title( "Éviter les autres couches Clutter" )]
+	public bool AvoidOtherClutter { get; set; } = true;
+
+	[Title( "Rayon d’exclusion autres clutter (unités)" ), Range( 0f, 500f ), Step( 5f )]
+	public float OtherClutterClearance { get; set; } = 60f;
+
 	[Title( "Activer le regroupement par espèce" )]
 	public bool EnableSpeciesClustering { get; set; } = false;
 
@@ -31,6 +38,18 @@ public sealed class ClutterFillConfig
 
 	[Title( "Pente max (degrés)" ), Range( 0f, 89f ), Step( 1f )]
 	public float MaxSlopeDegrees { get; set; } = 35f;
+
+	[Title( "Adapter au relief (inclinaison sur pente)" )]
+	public bool AlignToSlope { get; set; } = true;
+
+	[Title( "Suivi de pente (0=vertical, 1=normale)" ), Range( 0f, 1f ), Step( 0.05f )]
+	public float SlopeAlignment { get; set; } = 0.7f;
+
+	[Title( "Inclinaison max (degrés)" ), Range( 0f, 60f ), Step( 1f )]
+	public float MaxTiltDegrees { get; set; } = 25f;
+
+	[Title( "Inclinaison aléatoire (± degrés)" ), Range( 0f, 25f ), Step( 0.5f )]
+	public float RandomTiltDegrees { get; set; } = 5f;
 
 	[Title( "Poids matériau minimum" ), Range( 0.05f, 1f ), Step( 0.05f )]
 	public float MinMaterialWeight { get; set; } = 0.5f;
@@ -49,6 +68,7 @@ public sealed class ClutterFillConfig
 
 	public string LastClutterPath { get; set; } = "";
 	public string LastMaterialName { get; set; } = "";
+	public List<string> UncheckedAvoidLayers { get; set; } = new();
 }
 
 [EditorApp( "Remplissage Clutter", "grass", "Pré-remplir une couche Clutter sur tout le terrain ou sur un matériau spécifique." )]
@@ -62,6 +82,8 @@ internal sealed class ClutterFillWindow : BaseWindow
 	private readonly ComboBox _defCombo;
 	private readonly ComboBox _matCombo;
 	private readonly Label _layerInfo;
+	private readonly Layout _avoidLayersLayout;
+	private readonly List<Widget> _avoidLayerWidgets = new();
 	private readonly Label _status;
 
 	private ClutterDefinition _selectedDef;
@@ -70,9 +92,10 @@ internal sealed class ClutterFillWindow : BaseWindow
 	public ClutterFillWindow()
 	{
 		_config = LoadConfig();
+		_config.UncheckedAvoidLayers ??= new();
 		WindowTitle = "Remplissage Clutter";
 		DeleteOnClose = true;
-		Size = new Vector2( 560, 680 );
+		Size = new Vector2( 560, 820 );
 
 		Layout = Layout.Column();
 		Layout.Margin = 14;
@@ -91,6 +114,10 @@ internal sealed class ClutterFillWindow : BaseWindow
 
 		_layerInfo = Layout.Add( new Label( "" ) { WordWrap = true } );
 
+		Layout.Add( new Label( "Couches à éviter :" ) );
+		_avoidLayersLayout = Layout.AddColumn();
+		_avoidLayersLayout.Spacing = 2;
+
 		var sheet = new ControlSheet();
 		var serialized = _config.GetSerialized();
 		foreach ( var propName in new[]
@@ -99,10 +126,16 @@ internal sealed class ClutterFillWindow : BaseWindow
 			nameof( ClutterFillConfig.CameraRadius ),
 			nameof( ClutterFillConfig.DensityMultiplier ),
 			nameof( ClutterFillConfig.MinSpacing ),
+			nameof( ClutterFillConfig.AvoidOtherClutter ),
+			nameof( ClutterFillConfig.OtherClutterClearance ),
 			nameof( ClutterFillConfig.EnableSpeciesClustering ),
 			nameof( ClutterFillConfig.SpeciesClustering ),
 			nameof( ClutterFillConfig.ClusterSize ),
 			nameof( ClutterFillConfig.MaxSlopeDegrees ),
+			nameof( ClutterFillConfig.AlignToSlope ),
+			nameof( ClutterFillConfig.SlopeAlignment ),
+			nameof( ClutterFillConfig.MaxTiltDegrees ),
+			nameof( ClutterFillConfig.RandomTiltDegrees ),
 			nameof( ClutterFillConfig.MinMaterialWeight ),
 			nameof( ClutterFillConfig.MinWorldZ ),
 			nameof( ClutterFillConfig.MaxWorldZ ),
@@ -178,6 +211,7 @@ internal sealed class ClutterFillWindow : BaseWindow
 				_selectedDef = def;
 				SaveConfig();
 				UpdateLayerInfo();
+				RefreshAvoidLayers();
 			}, null, match );
 		}
 		if ( _selectedDef is null )
@@ -200,6 +234,81 @@ internal sealed class ClutterFillWindow : BaseWindow
 		}
 
 		UpdateLayerInfo();
+		RefreshAvoidLayers();
+	}
+
+	private void RefreshAvoidLayers()
+	{
+		foreach ( var widget in _avoidLayerWidgets )
+		{
+			if ( widget.IsValid() )
+				widget.Destroy();
+		}
+		_avoidLayerWidgets.Clear();
+
+		var scene = SceneEditorSession.Active?.Scene;
+		if ( scene is null )
+		{
+			var empty = new Label( "Ouvre une scène pour lister les couches Clutter." );
+			_avoidLayersLayout.Add( empty );
+			_avoidLayerWidgets.Add( empty );
+			return;
+		}
+
+		var otherLayers = scene.GetAllComponents<ClutterComponent>()
+			.Where( c => c.IsValid() && c.Clutter is not null && !SameDefinition( c.Clutter, _selectedDef ) )
+			.GroupBy( c => AvoidLayerKey( c.Clutter ), StringComparer.OrdinalIgnoreCase )
+			.Select( g => g.First() )
+			.OrderBy( c => c.Clutter.ResourceName, StringComparer.OrdinalIgnoreCase )
+			.ToList();
+
+		if ( otherLayers.Count == 0 )
+		{
+			var none = new Label( "Aucune autre couche Clutter dans la scène." );
+			_avoidLayersLayout.Add( none );
+			_avoidLayerWidgets.Add( none );
+			return;
+		}
+
+		foreach ( var layer in otherLayers )
+		{
+			var def = layer.Clutter;
+			var key = AvoidLayerKey( def );
+			int count = (layer.Storage?.TotalCount ?? 0)
+				+ (layer.GameObject?.Children.Count( c => c.IsValid() && c.Tags.Has( PrefabTag ) ) ?? 0)
+				+ CountForestInstances( layer );
+			var cb = new Checkbox( $"{def.ResourceName} ({count:N0})" )
+			{
+				Value = !IsLayerUnchecked( def )
+			};
+			cb.Toggled = () =>
+			{
+				if ( cb.Value )
+					_config.UncheckedAvoidLayers.RemoveAll( k => string.Equals( k, key, StringComparison.OrdinalIgnoreCase ) );
+				else if ( !_config.UncheckedAvoidLayers.Any( k => string.Equals( k, key, StringComparison.OrdinalIgnoreCase ) ) )
+					_config.UncheckedAvoidLayers.Add( key );
+				SaveConfig();
+			};
+			_avoidLayersLayout.Add( cb );
+			_avoidLayerWidgets.Add( cb );
+		}
+	}
+
+	private static string AvoidLayerKey( ClutterDefinition def ) =>
+		string.IsNullOrEmpty( def?.ResourcePath ) ? (def?.ResourceName ?? "") : def.ResourcePath;
+
+	private bool IsLayerUnchecked( ClutterDefinition def )
+	{
+		var key = AvoidLayerKey( def );
+		return _config.UncheckedAvoidLayers.Any( k => string.Equals( k, key, StringComparison.OrdinalIgnoreCase ) );
+	}
+
+	private static bool SameDefinition( ClutterDefinition a, ClutterDefinition b )
+	{
+		if ( a is null || b is null )
+			return false;
+		return ReferenceEquals( a, b )
+			|| (!string.IsNullOrEmpty( a.ResourcePath ) && string.Equals( a.ResourcePath, b.ResourcePath, StringComparison.OrdinalIgnoreCase ));
 	}
 
 	private void UpdateLayerInfo()
@@ -214,9 +323,40 @@ internal sealed class ClutterFillWindow : BaseWindow
 		var layer = FindLayer( scene, _selectedDef );
 		int models = layer?.Storage?.TotalCount ?? 0;
 		int prefabs = layer?.GameObject?.Children.Count( c => c.IsValid() && c.Tags.Has( PrefabTag ) ) ?? 0;
+		int forest = CountForestInstances( layer );
 		var (density, scale, heightOffset, alignToNormal, _) = ReadScattererParams( _selectedDef );
-		_layerInfo.Text = $"Couche « Clutter · {_selectedDef.ResourceName} » : {models + prefabs:N0} instance(s) ({models:N0} modèles, {prefabs:N0} prefabs).\n"
+		string forestNote = forest > 0 ? $", {forest:N0} forêt instanciée" : "";
+		_layerInfo.Text = $"Couche « Clutter · {_selectedDef.ResourceName} » : {models + prefabs + forest:N0} instance(s) ({models:N0} modèles, {prefabs:N0} prefabs{forestNote}).\n"
 			+ $"Définition : Density={density:0.##}, Scale={scale.Min:0.##}–{scale.Max:0.##}, HeightOffset={heightOffset:0.##}, AlignToNormal={alignToNormal}";
+	}
+
+	private static int CountForestInstances( ClutterComponent layer )
+	{
+		var forest = layer?.GameObject?.Components.Get<InstancedTreeForest>( FindMode.EverythingInSelf );
+		if ( !forest.IsValid() || forest.Groups is null )
+			return 0;
+		return forest.Groups.Sum( g => g?.Instances?.Count ?? 0 );
+	}
+
+	private static bool LayerPrefabsHaveImpostors( ClutterComponent layer )
+	{
+		if ( layer?.GameObject is null )
+			return false;
+
+		foreach ( var child in layer.GameObject.Children )
+		{
+			if ( !child.IsValid() || child.IsDestroyed || !child.Tags.Has( PrefabTag ) )
+				continue;
+
+			var modelPath = child.Components.Get<ModelRenderer>( FindMode.EverythingInSelf )?.Model?.ResourcePath;
+			if ( string.IsNullOrEmpty( modelPath ) )
+				continue;
+
+			string stem = Path.GetFileNameWithoutExtension( modelPath );
+			if ( Model.Load( $"models/vegetation/impostors/{stem}_impostor.vmdl" ) is not null )
+				return true;
+		}
+		return false;
 	}
 
 	private static (float density, RangedFloat scale, float heightOffset, bool alignToNormal, bool randomYaw) ReadScattererParams( ClutterDefinition def )
@@ -263,6 +403,7 @@ internal sealed class ClutterFillWindow : BaseWindow
 		SaveConfig();
 		_status.Text = $"{removed:N0} instance(s) supprimée(s) de Clutter · {_selectedDef.ResourceName}.";
 		UpdateLayerInfo();
+		RefreshAvoidLayers();
 	}
 
 	private static int ClearLayerContents( ClutterComponent layer )
@@ -273,6 +414,13 @@ internal sealed class ClutterFillWindow : BaseWindow
 		{
 			child.DestroyImmediate();
 			removed++;
+		}
+		var forest = layer.GameObject.Components.Get<InstancedTreeForest>( FindMode.EverythingInSelf );
+		if ( forest.IsValid() && forest.Groups is not null )
+		{
+			removed += forest.Groups.Sum( g => g?.Instances?.Count ?? 0 );
+			forest.Groups.Clear();
+			forest.Rebuild();
 		}
 		return removed;
 	}
@@ -349,6 +497,12 @@ internal sealed class ClutterFillWindow : BaseWindow
 		if ( spatial is not null && !replaceExisting )
 			SeedExistingSpacing( layer, spatial, spacing );
 
+		float avoidClearance = _config.AvoidOtherClutter ? MathF.Max( 0f, _config.OtherClutterClearance ) : 0f;
+		float avoidClearanceSq = avoidClearance * avoidClearance;
+		Dictionary<Vector2Int, List<Vector2>> avoidSpatial = avoidClearance > 0f ? new() : null;
+		if ( avoidSpatial is not null )
+			SeedAvoidSpatial( scene, _selectedDef, avoidSpatial, avoidClearance, _config.UseCameraRadius, camCenter, _config.CameraRadius );
+
 		float minScale = MathF.Min( scaleRange.Min, scaleRange.Max );
 		float maxScale = MathF.Max( scaleRange.Min, scaleRange.Max );
 		float totalWeight = validEntries.Sum( e => e.Weight );
@@ -359,6 +513,7 @@ internal sealed class ClutterFillWindow : BaseWindow
 		float clustering = _config.EnableSpeciesClustering ? Math.Clamp( _config.SpeciesClustering, 0f, 1f ) : 0f;
 
 		int placed = 0;
+		int skippedByOtherClutter = 0;
 		bool hitCap = false;
 
 		using var scope = scene.Push();
@@ -409,14 +564,19 @@ internal sealed class ClutterFillWindow : BaseWindow
 					continue;
 			}
 
+			if ( avoidSpatial is not null && IsWithinDistance( avoidSpatial, new Vector2( wx, wy ), avoidClearance, avoidClearanceSq ) )
+			{
+				skippedByOtherClutter++;
+				continue;
+			}
+
 			if ( spatial is not null && !TryReserveSpacing( spatial, new Vector2( wx, wy ), spacing, spacingSq ) )
 				continue;
 
 			var entry = PickClusteredEntry( validEntries, totalWeight, wx, wy, clusterSize, clustering, clusterSeed, rng );
 			float scale = MathX.Lerp( minScale, maxScale, (float)rng.NextDouble() ) * entry.LocalScale;
-			var rot = randomYaw ? Rotation.FromYaw( (float)rng.NextDouble() * 360f ) : Rotation.Identity;
-			if ( alignToNormal )
-				rot = Rotation.FromToRotation( Vector3.Up, normal ) * rot;
+			var rot = ComputePlacementRotation( normal, randomYaw, _config.AlignToSlope,
+				_config.SlopeAlignment, _config.MaxTiltDegrees, _config.RandomTiltDegrees, rng );
 
 			var pos = new Vector3( wx, wy, wz + heightOffset );
 			if ( entry.Prefab is { } prefab )
@@ -435,14 +595,61 @@ internal sealed class ClutterFillWindow : BaseWindow
 			}
 		}
 
+		bool bakedImpostors = false;
+		if ( LayerPrefabsHaveImpostors( layer ) )
+		{
+			var forest = layer.GameObject.Components.GetOrCreate<InstancedTreeForest>();
+			forest.BakeChildTreePrefabs();
+			forest.AutoLinkImpostorModels();
+			bakedImpostors = true;
+		}
+
 		ClutterByDefinitionTool.RefreshLayer( layer );
 		ClutterSceneChanges.MarkModified( session );
 		SaveConfig();
 		sw.Stop();
 
+		string impostorNote = bakedImpostors ? " (converti en forêt instanciée + impostors)" : "";
+		string avoidNote = skippedByOtherClutter > 0 ? $" · {skippedByOtherClutter:N0} évité(s) sur autres clutter" : "";
 		string capNote = hitCap ? $" — PLAFOND {hardCap:N0} ATTEINT (augmente le plafond ou réduis la zone)" : "";
-		_status.Text = $"{placed:N0} instance(s) générée(s) (pas ~{cellSize:0.#} u) dans Clutter · {_selectedDef.ResourceName} en {sw.ElapsedMilliseconds} ms{capNote}.";
+		_status.Text = $"{placed:N0} instance(s) générée(s) (pas ~{cellSize:0.#} u) dans Clutter · {_selectedDef.ResourceName}{impostorNote} en {sw.ElapsedMilliseconds} ms{avoidNote}{capNote}.";
 		UpdateLayerInfo();
+		RefreshAvoidLayers();
+	}
+
+	private static Rotation ComputePlacementRotation( Vector3 terrainNormal, bool randomYaw, bool alignToSlope,
+		float slopeAlignment, float maxTiltDegrees, float randomTiltDegrees, Random rng )
+	{
+		var yawRot = randomYaw ? Rotation.FromYaw( (float)rng.NextDouble() * 360f ) : Rotation.Identity;
+		if ( !alignToSlope )
+			return yawRot;
+
+		var align = Math.Clamp( slopeAlignment, 0f, 1f );
+		var slopeRot = align > 0f
+			? Rotation.Slerp( Rotation.Identity, Rotation.FromToRotation( Vector3.Up, terrainNormal ), align )
+			: Rotation.Identity;
+		var up = (slopeRot * Vector3.Up).Normal;
+
+		if ( randomTiltDegrees > 0f )
+		{
+			float az = (float)rng.NextDouble() * MathF.PI * 2f;
+			var randomAxis = new Vector3( MathF.Cos( az ), MathF.Sin( az ), 0f );
+			float randDeg = (float)rng.NextDouble() * Math.Clamp( randomTiltDegrees, 0f, 45f );
+			if ( randDeg > 0.001f )
+				up = (Rotation.FromAxis( randomAxis, randDeg ) * up).Normal;
+		}
+
+		float maxTiltDeg = Math.Clamp( maxTiltDegrees, 0f, 89f );
+		float currentTiltDeg = MathF.Acos( Math.Clamp( up.z, -1f, 1f ) ) * (180f / MathF.PI);
+		if ( currentTiltDeg > maxTiltDeg )
+		{
+			var clampAxis = Vector3.Cross( Vector3.Up, up );
+			up = clampAxis.LengthSquared > 1e-8f
+				? (Rotation.FromAxis( clampAxis.Normal, maxTiltDeg ) * Vector3.Up).Normal
+				: Vector3.Up;
+		}
+
+		return Rotation.FromToRotation( Vector3.Up, up ) * yawRot;
 	}
 
 	private static ClutterEntry PickClusteredEntry( List<ClutterEntry> entries, float totalWeight, float wx, float wy, float clusterSize, float clustering, int clusterSeed, Random rng )
@@ -512,16 +719,104 @@ internal sealed class ClutterFillWindow : BaseWindow
 
 	private static void SeedExistingSpacing( ClutterComponent layer, Dictionary<Vector2Int, List<Vector2>> spatial, float spacing )
 	{
-		foreach ( var bucket in layer.Storage.GetAllInstances().Values )
+		if ( layer.Storage is not null )
 		{
-			foreach ( var inst in bucket )
-				AddToSpatial( spatial, new Vector2( inst.Position.x, inst.Position.y ), spacing );
+			foreach ( var bucket in layer.Storage.GetAllInstances().Values )
+			{
+				foreach ( var inst in bucket )
+					AddToSpatial( spatial, new Vector2( inst.Position.x, inst.Position.y ), spacing );
+			}
 		}
 		foreach ( var child in layer.GameObject.Children )
 		{
 			if ( child.IsValid() && child.Tags.Has( PrefabTag ) )
 				AddToSpatial( spatial, new Vector2( child.WorldPosition.x, child.WorldPosition.y ), spacing );
 		}
+		var forest = layer.GameObject.Components.Get<InstancedTreeForest>( FindMode.EverythingInSelf );
+		if ( forest.IsValid() && forest.Groups is not null )
+		{
+			foreach ( var g in forest.Groups )
+			{
+				if ( g?.Instances is null )
+					continue;
+				foreach ( var inst in g.Instances )
+					AddToSpatial( spatial, new Vector2( inst.Position.x, inst.Position.y ), spacing );
+			}
+		}
+	}
+
+	private void SeedAvoidSpatial( Scene scene, ClutterDefinition targetDef, Dictionary<Vector2Int, List<Vector2>> spatial,
+		float clearance, bool useCameraRadius, Vector2 camCenter, float cameraRadius )
+	{
+		float maxCamDist = cameraRadius + clearance;
+		float maxCamDistSq = maxCamDist * maxCamDist;
+
+		foreach ( var other in scene.GetAllComponents<ClutterComponent>() )
+		{
+			if ( !other.IsValid() || other.Clutter is null || SameDefinition( other.Clutter, targetDef ) || IsLayerUnchecked( other.Clutter ) )
+				continue;
+
+			if ( other.Storage is not null )
+			{
+				foreach ( var bucket in other.Storage.GetAllInstances().Values )
+				{
+					foreach ( var inst in bucket )
+					{
+						var p = new Vector2( inst.Position.x, inst.Position.y );
+						if ( useCameraRadius && p.DistanceSquared( camCenter ) > maxCamDistSq )
+							continue;
+						AddToSpatial( spatial, p, clearance );
+					}
+				}
+			}
+
+			foreach ( var child in other.GameObject.Children )
+			{
+				if ( !child.IsValid() || !child.Tags.Has( PrefabTag ) )
+					continue;
+				var p = new Vector2( child.WorldPosition.x, child.WorldPosition.y );
+				if ( useCameraRadius && p.DistanceSquared( camCenter ) > maxCamDistSq )
+					continue;
+				AddToSpatial( spatial, p, clearance );
+			}
+
+			var forest = other.GameObject.Components.Get<InstancedTreeForest>( FindMode.EverythingInSelf );
+			if ( forest.IsValid() && forest.Groups is not null )
+			{
+				foreach ( var g in forest.Groups )
+				{
+					if ( g?.Instances is null )
+						continue;
+					foreach ( var inst in g.Instances )
+					{
+						var p = new Vector2( inst.Position.x, inst.Position.y );
+						if ( useCameraRadius && p.DistanceSquared( camCenter ) > maxCamDistSq )
+							continue;
+						AddToSpatial( spatial, p, clearance );
+					}
+				}
+			}
+		}
+	}
+
+	private static bool IsWithinDistance( Dictionary<Vector2Int, List<Vector2>> spatial, Vector2 p, float radius, float radiusSq )
+	{
+		int cx = (int)MathF.Floor( p.x / radius );
+		int cy = (int)MathF.Floor( p.y / radius );
+		for ( int dx = -1; dx <= 1; dx++ )
+		{
+			for ( int dy = -1; dy <= 1; dy++ )
+			{
+				if ( !spatial.TryGetValue( new Vector2Int( cx + dx, cy + dy ), out var list ) )
+					continue;
+				for ( int i = 0; i < list.Count; i++ )
+				{
+					if ( list[i].DistanceSquared( p ) < radiusSq )
+						return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	private static bool TryReserveSpacing( Dictionary<Vector2Int, List<Vector2>> spatial, Vector2 p, float spacing, float spacingSq )

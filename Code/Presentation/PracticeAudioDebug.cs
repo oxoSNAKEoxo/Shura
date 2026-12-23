@@ -22,7 +22,7 @@ internal sealed class PracticeAudioDebug
 
 	internal void Update( CameraComponent camera )
 	{
-		if ( !TechniqueDebug.ShowAudio || !camera.IsValid() )
+		if ( !TechniqueDebug.ShowAudioActive || !camera.IsValid() )
 		{
 			_history.Clear();
 			if ( Rows.Length > 0 )

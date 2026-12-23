@@ -23,7 +23,8 @@ public sealed partial class TechniqueActions
 	{
 		var start = WorldPosition + Vector3.Up * 42f;
 		var wall = Caster.TraceTerrain( start, start + forward * range );
-		if ( !wall.Hit || MathF.Abs( wall.Normal.z ) > 0.25f || Effects.SpeedScale <= 0f )
+		if ( !wall.Hit || wall.GameObject?.Tags.Has( MapBoundaries.BoundaryTag ) == true ||
+			MathF.Abs( wall.Normal.z ) > 0.25f || Effects.SpeedScale <= 0f )
 			return false;
 		var basePoint = (wall.EndPosition + wall.Normal * (Controller.BodyRadius + 4f)).WithZ( WorldPosition.z + 2f );
 		var approach = Controller.TraceBody( WorldPosition + Vector3.Up * 2f, basePoint );

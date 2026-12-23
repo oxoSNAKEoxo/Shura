@@ -20,4 +20,9 @@ Layer0
 	"g_flWetNormalSmoothing" "0.045"
 	"g_flClutterFadeStart" "2500"
 	"g_flClutterFadeEnd" "4000"
+	F_WIND_MODE "1"
+	"g_flWindStrength" "2.400"
+	"g_flWindSpeed" "0.850"
+	"g_flWindHeightScale" "45.000"
+	"g_flWindFlutter" "0.400"
 }

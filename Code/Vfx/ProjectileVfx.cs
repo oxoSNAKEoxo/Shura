@@ -112,7 +112,7 @@ internal sealed partial class ProjectileVfx
 		foreach ( var line in _strokes )
 		{
 			if ( line.GameObject.Tags.Has( DebugStrokeTag ) )
-				line.Enabled = TechniqueDebug.DrawTraces;
+				line.Enabled = TechniqueDebug.DrawTracesActive;
 			SetStrokeColor( line, alpha );
 		}
 	}
@@ -258,7 +258,7 @@ internal sealed partial class ProjectileVfx
 		if ( debugOnly )
 		{
 			obj.Tags.Add( DebugStrokeTag );
-			line.Enabled = TechniqueDebug.DrawTraces;
+			line.Enabled = TechniqueDebug.DrawTracesActive;
 		}
 		SetStrokeColor( line, 1f );
 		obj.Enabled = true;

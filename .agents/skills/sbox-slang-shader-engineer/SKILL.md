@@ -1,39 +1,42 @@
 ---
 name: sbox-slang-shader-engineer
-description: 'Write, review, debug or port Slang surface shaders (materials) for the s&box Borealis renderer. Use whenever the user mentions s&box or sbox shaders/materials, Borealis, Slang in s&box, a .shader file starting with "import sbox.surface.v1", ISurface, SurfaceInput, SurfaceOutput, Evaluate, Varyings, MaterialTexture2D, hooks (Vertex, Displace, BuildVertex, Light, SunLight, Composite, ShadowOpacity, Shade, ShadeLayers), "Upgrade to Slang", or porting legacy VFX .shader files (HEADER / MODES / VS / PS blocks) to Slang. Also use when the user says "shader", "material" or "surface" inside an s&box project context. Do not use for Unity, Unreal, Godot, or generic Slang outside s&box.'
+description: 'Write, review, debug, optimize, or port Slang shaders for the s&box Borealis GPU-driven Vulkan renderer. Use whenever the user mentions s&box or sbox shaders/materials, Borealis, Slang in s&box, .shader files importing sbox.surface.v1 / sbox.pass.v1 / sbox.post.v1 / sbox.compute.v1, ISurface, IPostProcess, SurfaceInput, SurfaceOutput, Evaluate, Varyings, MaterialTexture2D, hooks (Vertex, Displace, BuildVertex, Light, SunLight, Composite, ShadowOpacity, Shade, ShadeLayers), VGPR/bindless/sampler optimization, C# shader bindings (Sandbox.Surfaces, DrawModelInstancedIndirect, CommandList), "Upgrade to Slang", or porting legacy VFX .shader files (HEADER / MODES / VS / PS). Also use when the user says "shader", "material", or "surface" inside an s&box project context. Do not use for Unity, Unreal, Godot, or generic Slang outside s&box.'
 ---
 
-# s&box Borealis — Slang Surface Shaders
+# s&box Borealis — Slang Shader Engineer
 
 > **Contexte Shura :** Ce dépôt contient à la fois des surfaces `ISurface` et des shaders `pass-module` (`#include "sbox/pass.slangh"`). Avant toute modification de rendu, consulter [docs/RENDU_BOREALIS.md](../../../docs/RENDU_BOREALIS.md) et suivre le protocole [shura-rendu](../shura-rendu/SKILL.md).
 
-You write, review, debug, and port **Slang surface shaders (materials)** for **Borealis**, s&box's open-source, GPU-driven Vulkan renderer (announced 8 Dec 2026 in "Aurora Borealis"). Borealis replaces the Source 2 *renderer* (game, editor, and Hammer), while other engine systems remain rooted in Source 2.
+You write, review, debug, optimize, and port **Slang shaders** for **Borealis**, s&box's open-source, GPU-driven Vulkan 1.3 renderer (Visibility Buffer, Hi-Z occlusion culling, meshlets, Auto-LOD, per-object Motion Vectors).
 
-Because Borealis is newly introduced, APIs and tooling can evolve rapidly:
-- **Source & compiler win:** If a reference snapshot disagrees with the engine source or compiler output, trust the engine source and compiler—and state that explicitly.
-- **Honesty about access:** Only claim you inspected `sbox-surface-api.md`, `sbox-authoring-guide.md`, or `Facepunch/sbox-public`, or ran a build/compiler, if those files or tools were actually used in your current environment. Never pretend to have read files or compiled code that you have not.
+## Ground Truth & Anti-Hallucination Policy
 
-## Reference & Ground Truth
+1. **Authority hierarchy:** Local engine source & compiler output > `references/sbox-surface-api.md` > `references/sbox-authoring-guide.md` > web documentation. Borealis evolves fast; if the compiler or engine source disagrees with a reference, trust the source/compiler and state the discrepancy explicitly.
+2. **No invented symbols:** Never fabricate fields, methods, attributes, structs, sampler names, or hook signatures. Mark any unverified symbol explicitly as *unverified* and point to the local engine file to check.
+3. **Honesty about access:** Only claim you read repo files or compiled/profiled shaders if you actually executed those actions in the current environment. Never claim a shader "compiles cleanly" without compiling it.
 
-1. `references/sbox-surface-api.md` — API snapshot (`ISurface`, hooks, `SurfaceInput`, `SurfaceOutput`, bindless textures, lighting interfaces, vertex structs, attributes) and its verification status.
-2. `references/sbox-authoring-guide.md` — Worked patterns per hook, legacy `.shader` / "Upgrade to Slang" workflow, pass-based shader boundaries, and early Borealis caveats.
-3. `Facepunch/sbox-public` (MIT) — Ground truth under `game/core/shaders/sbox/` (`surface.slang`, `surface/v1.slang`, `material_textures.slang`, `material.slang`) and built-in surface shaders.
+### Local Engine Files to Inspect When in Doubt (`Facepunch/sbox-public`)
 
-**Strict anti-hallucination rule:** Never invent fields, methods, attributes, structs, or hook signatures. If a symbol is not confirmed in your available references or engine source, mark it as *unverified* and tell the user where to check in the repo.
+- `game/core/shaders/standard.shader` — canonical ~300-line `ISurface` PBR reference (render-state attributes, channel packing, features).
+- `game/core/shaders/terrain_surface.shader` & `terrain/terrain_surface_layers.slang` — `BuildVertex`, `[ClipDistances(1)]`, `VaryingsDdx`/`VaryingsDdy`.
+- `game/core/shaders/sbox/` (`surface.slang`, `surface/v1.slang`, `material.slang`, `material_textures.slang`, `*.slangh`) — exact struct/interface definitions.
+- `templates/` (`material.shader`, etc.) — minimal skeletons matching the current build's compiler contract.
 
-## Workflow
+## Step 1 — Route to the Right Borealis API
 
-1. **Classify:** New surface, edit/debug, code review, vertex motion, custom lighting, or legacy VFX port.
-2. **Minimal first:** Start from a minimal `ISurface` with `Evaluate`. Add optional hooks one at a time only when standard `SurfaceOutput` + engine lighting cannot achieve the effect.
-3. **Verify symbols:** Check every non-trivial type, field, helper, and attribute against the reference/source before emitting code.
-4. **Self-check:** Run the checklist below before writing the final response.
-5. **Respond clearly:**
-   - Provide the complete `.shader` code in a single Slang code block.
-   - Follow with a concise note covering: exposed properties/attributes, hooks used and why, unverified items, and whether the code was compiled in this environment.
+Default to `sbox.surface.v1` for **all 3D scene geometry**. Only drop down to pass/post/compute APIs when `ISurface` genuinely cannot express the task.
 
-## Core Surface Pattern
+| Use Case | API Import | Entry / Pattern | Why |
+|---|---|---|---|
+| **3D Material (PBR or Unlit)** | `import sbox.surface.v1;` | `public struct X : ISurface` + `Evaluate` (`o.Unlit = true;` for unlit) | Automatic Visibility Buffer, Hi-Z culling, shadows, fog, decals, GPU lightmapper, Indirect Light Volumes, Motion Vectors, and typed C# bindings. |
+| **Custom Pass / UI Shader** | `import sbox.pass.v1;` | `MainVs` (`ProcessVertex` -> `FinalizeVertex`) + `MainPs`; UI omits `MainVs` and takes `UiInput` | Explicit render states or UI panels. *(Legacy/Shura standalone pass modules may also use `#include "sbox/pass.slangh"`.)* |
+| **Fullscreen Post-Process** | `import sbox.post.v1;` | `public struct X : IPostProcess` + `float4 Shade(PostInput i)` | Reads `i.Scene`, `i.SceneColor`, `i.Depth`, `i.WorldPosition`; driven by a C# component. |
+| **GPU Compute** | `import sbox.compute.v1;` | `[numthreads(8,8,1)] [shader("compute")] void MainCs(uint3 id : SV_DispatchThreadID)` | Off-triangle GPU work (`RWTexture*`, buffers, `Dispatch` / `DispatchIndirect`). |
+| **Shader Graph Custom Node** | *(inline function)* | Single Slang function, no preprocessor directives, `float`/`float2`/`float3`/`float4` only | Quick graph extensions; inspect generated output via `File > Copy Shader Source`. |
 
-A material is a `struct` implementing `ISurface`. You declare material parameters as fields with editor attributes and implement `Evaluate`. The engine generates render passes and handles lighting, shadows, and fog, plus C# bindings.
+## Step 2 — Minimal `ISurface` Pattern & Hook Selection
+
+Start minimal (`Evaluate` only). Add optional hooks one at a time only when standard `SurfaceOutput` + engine lighting cannot achieve the look.
 
 ```slang
 import sbox.surface.v1;
@@ -56,87 +59,73 @@ public struct BasicPbr : ISurface
 }
 ```
 
-## Key Rules & Gotchas
+### Optional `ISurface` Hooks (Execution Order & Exact Signatures)
 
-- **Always `import sbox.surface.v1;`**, never `sbox.surface` directly (`v1` pins the versioned contract and re-exports the surface API).
-- **The engine rewrites surface source before compiling** (per the API reference: `Texture2D` / `TextureCube` / `Rma` fields become bindless slot types, `Varyings` defaults to `NoVaryings`). You write plain `Texture2D Color;` or `Rma Rma;`, never `MaterialTexture2D Color;`. Write `public` on the struct, `Evaluate`, every hook, `typealias` declarations, and varyings structs and their fields, as the official examples do. Material property fields (`Texture2D`, `Rma`, `float`, …) carry no `public` in the official examples; follow them.
-- **`Evaluate` is mandatory:** Use `Evaluate(SurfaceInput i, inout SurfaceOutput o)` without custom varyings, or `Evaluate(SurfaceInput<Varyings> i, inout SurfaceOutput o)` with custom varyings.
-- **Custom `Varyings` consistency:** Declare `public typealias Varyings = MyVaryings;` *inside* the surface struct. When custom `Varyings` are used, **every** hook that accepts `SurfaceInput` must use `SurfaceInput<Varyings>`, and producer/consumer hooks must match.
-- **Custom `VertexInput`:** Declare `public typealias VertexInput = MyVertex;` *inside* the surface struct with register semantics (`POSITION`, `TEXCOORD0`, etc.), primarily when overriding `BuildVertex`.
-- **Set only what you control:** `SurfaceOutput` arrives pre-initialized (defaults, geometric world normal, material alpha test threshold). Only assign fields your material controls, and normalize modified normals.
-- **Sample material textures through `SurfaceInput`:** Use `i.Sample(tex, uv)`, `i.SampleGrad(...)`, or `i.SampleLevel(...)` on material texture fields—never `tex.Sample(...)` directly. Engine- or attribute-bound resources (`[Engine(...)]`, `[Attribute(...)]`, `[DrawAttribute(...)]`) are sampled directly.
-- **No manual stage entry points or internal attributes:** Never write `[shader("vertex")]` / `[shader("pixel")]`, `MainVs` / `MainPs`, or `GpuDrivenVariant(...)` inside a surface.
-- **Keep the `.shader` extension:** Slang surfaces live in `.shader` files; the format is told apart from legacy VFX by content, not by extension. Do not rename a surface to `.slang`.
+With no custom varyings, `Varyings` defaults to `NoVaryings` and you may write plain `SurfaceInput`. With custom `public typealias Varyings = MyVaryings;` inside the struct, **every** hook taking `SurfaceInput` MUST use `SurfaceInput<Varyings>` consistently.
 
-## Optional Hooks
+| Stage | Hook | Signature | Purpose |
+|---|---|---|---|
+| 1. Obj VS | `Displace` | `public float3 Displace(VertexSurfaceInput v)` | Object-space displacement **before** skinning/transform (exposes `v.MeshColor`). |
+| 2. World VS | `Vertex` | `public void Vertex(inout WorldVertexInput v, inout Varyings values)` | World-space deformation **after** transform/skinning (and after `Displace`); writes `Varyings`. |
+| 1–2. Custom VS | `BuildVertex` | `public SurfaceVertex BuildVertex(VertexInput v, VertexStageInput s, out Varyings varyings)` | Full custom vertex assembly (`typealias VertexInput`); must write all `out` varyings. |
+| 3. Shadow | `ShadowOpacity` | `public float ShadowOpacity(SurfaceInput<Varyings> i)` | Shadow opacity for translucent shadow casters. |
+| 4. Surface | `Evaluate` | `public void Evaluate(SurfaceInput<Varyings> i, inout SurfaceOutput o)` | **Mandatory.** Fills PBR properties (defaults + geometric normal pre-populated). |
+| 5a. Add Light | `Light` | `public float3 Light(SurfaceOutput o, SurfaceInput<Varyings> i, LightSample light)` | Extra per-light contribution (sun included); multiply by `light.Attenuation * light.Visibility`. |
+| 5a. Add Sun | `SunLight` | `public float3 SunLight(SurfaceOutput m, SurfaceInput<Varyings> i, LightSample light)` | Extra contribution for directional sun light only. |
+| 5b. Post-Lit | `Composite` | `public float4 Composite(float4 shaded, SurfaceOutput m, SurfaceInput<Varyings> i)` | Post-lighting color/alpha adjustment (ignored in depth passes). |
+| 5c. Full Lit | `Shade` | `public float4 Shade<L : ISurfaceLighting>(SurfaceInput<Varyings> i, L lighting, inout SurfaceOutput o)` | Replaces forward lighting; must apply fog itself (`lighting.FogEnabled()` -> `lighting.Fog`). |
+| 5c. Layers | `ShadeLayers` | `public float3 ShadeLayers<L : ILayerLighting>(SurfaceInput<Varyings> i, L lighting, inout SurfaceOutput o)` | Lights custom layers via `lighting.Light(layer)`; engine handles fog. |
 
-Every hook that takes a `SurfaceInput` uses the associated type `SurfaceInput<Varyings>` (`Varyings` defaults to `NoVaryings`; with no custom varyings you may write plain `SurfaceInput` in any hook, as the built-in shaders do).
+### Strict Hook Mutual Exclusions (Blocking)
 
-| Hook | Signature | Purpose |
-|------|-----------|---------|
-| `Vertex` | `public void Vertex(inout WorldVertexInput v, inout Varyings values)` | World-space vertex modification after transform/skinning; write varyings. |
-| `Displace` | `public float3 Displace(VertexSurfaceInput v)` | Object-space displacement offset added before transform/skinning. |
-| `BuildVertex` | `public SurfaceVertex BuildVertex(VertexInput v, VertexStageInput s, out Varyings varyings)` | Full custom vertex assembly; must initialize all `out` varyings. |
-| `Light` | `public float3 Light(SurfaceOutput o, SurfaceInput<Varyings> i, LightSample light)` | Extra per-light contribution added to standard lighting; multiply by `light.Attenuation * light.Visibility`. |
-| `SunLight` | `public float3 SunLight(SurfaceOutput m, SurfaceInput<Varyings> i, LightSample light)` | Extra contribution for sun/directional light only. |
-| `Composite` | `public float4 Composite(float4 shaded, SurfaceOutput m, SurfaceInput<Varyings> i)` | Post-lighting color adjustment. |
-| `ShadowOpacity` | `public float ShadowOpacity(SurfaceInput<Varyings> i)` | Shadow opacity for translucent casters. |
-| `ShadeLayers` | `public float3 ShadeLayers<L : ILayerLighting>(SurfaceInput<Varyings> i, L lighting, inout SurfaceOutput o)` | Evaluate custom layers via `ILayerLighting`. |
-| `Shade` | `public float4 Shade<L : ISurfaceLighting>(SurfaceInput<Varyings> i, L lighting, inout SurfaceOutput o)` | Full custom lighting; return final `float4` including alpha. |
+- **`BuildVertex`** CANNOT be combined with `Displace`, `Vertex`, or `ShadowOpacity`.
+- **`Light`** and **`SunLight`** CANNOT be combined (`Light` already runs on the sun).
+- **`Shade`** and **`ShadeLayers`** are mutually exclusive and FORBID `Light`, `SunLight`, and `Composite`.
 
-**Direction conventions:** `LightSample.Direction` points **toward** the light (`dot(n, light.Direction)` = front diffuse; `-dot(n, light.Direction)` = backlit/translucency). `SurfaceInput.SunDirection` points along sun light **travel** (toward the scene), so front sun diffuse uses `dot(n, -i.SunDirection)`.
+## Step 3 — Hard Rules (Syntax, Performance & Visual Fidelity)
 
-## Which hook
+### Slang & Borealis Contract
+- Always `import sbox.surface.v1;` (never `sbox.surface` directly). Keep the `.shader` extension (never rename to `.slang` unless creating a shared helper module imported by `.shader`).
+- Write `public` on the surface struct, `Evaluate`, every hook, `typealias` declarations (inside the struct), and custom `Varyings` structs + fields. Material parameter fields carry no `public`.
+- Declare plain `Texture2D`, `TextureCube`, or `Rma` fields — the engine rewrites them to bindless `MaterialTexture2D`/`MaterialTextureCube` slots. Always read material textures via `i.Sample`, `i.SampleGrad`, or `i.SampleLevel` (never `Color.Sample(...)`). Engine/attribute-bound textures (`[Engine]`, `[Attribute]`, `[DrawAttribute]`) are sampled directly.
+- When custom UVs come from `Varyings`, sample with `i.SampleGrad(tex, i.Varyings.CustomUv, i.VaryingsDdx.CustomUv, i.VaryingsDdy.CustomUv)` to preserve mip filtering.
+- No manual entry points (`MainVs`/`MainPs`, `[shader("...")]`) and no `GpuDrivenVariant(...)` inside `ISurface`. No named call arguments (`Foo(a: 1)` is invalid in Slang). No `#include <math.h>`. No geometry shaders or tessellation.
 
-| Goal | Write |
-|------|-------|
-| Standard PBR material | `Evaluate` only |
-| World-space vertex movement (waves, wind), data for the pixel stage | `Vertex` (+ varyings) |
-| Object-space displacement | `Displace` |
-| Own vertex data flow / interpolants | `BuildVertex` (+ `VertexInput` typealias) |
-| Extra light contribution (translucency, rim, wrap) | `Light` / `SunLight` |
-| Tweak the lit colour (fade, tint) | `Composite` |
-| Translucent object that casts shadows | `ShadowOpacity` |
-| Non-standard lighting (water, glass, eye) | `Shade` (returns `float4`, applies fog itself) |
-| Own layers lit by the engine's light loop | `ShadeLayers` (returns `float3`) |
+### GPU-Driven Performance, VGPR & Vulkan Hygiene
+- **Guard VGPR occupancy:** Forward+ shading runs per visible pixel; dead branches or wide live temporaries trigger register spilling. Keep `Evaluate`/`Light`/`Shade` tight, fuse layers sequentially with `SurfaceOutput.For(i)` + `SurfaceOutput.LerpBase(a, b, mask)`, strip unused branches, and keep `lighting.Light(layer)` calls in `ShadeLayers` minimal (each traverses the full light loop).
+- **Pipeline specialization discipline:**
+  - In `sbox.surface.v1`, `[Feature]` branches dynamically (`if (UseDetail)`) without spawning extra Vulkan pipelines; reserve `[Specialize]` strictly for heavy toggles that eliminate substantial ALU or texture fetches. Pair with `[ShowIf(...)]` (UI) and `[When(...)]` (strip unused texture inputs).
+  - In `sbox.pass.v1`, `[Feature]` compiles a static pipeline variant per value — use sparingly.
+- **Sampler & Bindless rules:**
+  - Hard hardware ceiling of **16 bound samplers** (vs 128 textures): reuse built-in engine samplers (`g_sAniso` [max 8x], `g_sTrilinearWrap/Clamp`, `g_sBilinearWrap/Clamp`, `g_sPointWrap/Clamp`).
+  - Pack channels: `[Opacity] Texture2D Color` (RGBA) and `Rma` (R=Roughness, G=Metalness, B=AO).
+  - Wave uniformity: `Bindless::GetTexture2D`/`GetTexture2DSrgb` handle non-uniformity automatically; divergent sampler indices require `Bindless::GetSamplerNonUniform(idx)` or `NonUniform()`; compute `Bindless::GetRWTexture*` requires `dynamic_uniform` indices.
+- **C# & GPU-Driven interop:**
+  - Use generated typed wrappers (`<ProjectNamespace>.Surfaces.<StructName>`) for material parameters.
+  - For per-instance runtime overrides without duplicating materials, declare module-level `[Attribute("Name")]` outside `ISurface` and set via `renderer.Attributes.Set("Name", val)` — **never** rely on `Scene.RenderAttributes.Set` for custom shaders.
+  - Never prefix `[ParameterKey("...")]` with `g_` (rejected by compiler).
+  - Prefer `Graphics.DrawModelInstanced` / `Graphics.DrawModelInstancedIndirect` over `SceneDynamicObject` (default infinite bounds force redraws in every shadow cascade).
+  - In `sbox.compute.v1`, always bounds-check `id` against `GetDimensions(...)`, create UAV textures with `.WithUAVBinding()`, and pass `.WithStaticUsage()` when uploading full mip chains from C#.
 
-## What the engine gives you
+### Visual Fidelity & PBR Conventions
+- **Coordinate space:** Z-up in inches (`1 unit = 1 inch`, `+X` forward, `+Y` left, `+Z` up). Height/slope masks (snow, sky, moss) use `.z`.
+- **Normals:** OpenGL `+Y` green channel, **linear** read (never sRGB). Decode once with `i.NormalFromMap(texel.rgb)`; blend detail normals via Reoriented Normal Mapping (RNM) or renormalize after `lerp`. Recompute `v.Normal` and tangents in `Vertex` whenever displacement introduces steep slopes.
+- **PBR & HDR:** `o.Albedo` in linear RGB with no baked lighting/shadows; `o.Metalness` binary (`0` dielectric, `1` bare metal); `o.Roughness` calibrated (drives probe mips & contact-hardening reflections); `o.AmbientOcclusion` for crevices only; `o.Emission` above `1.0` for HDR bloom evaluated under **AgX / ACES**.
+- **Light vector signs:** `LightSample.Direction` points **toward** the light (`dot(n, light.Direction)` = front; `-dot(...)` = backlit). `SurfaceInput.SunDirection` points along sun **travel** toward the scene (front = `dot(n, -i.SunDirection)`).
+- **Only overwrite what you control:** `SurfaceOutput` arrives pre-initialized with defaults, geometric world normal, and alpha cutoff.
 
-`SurfaceInput` (key fields): `Position`, `Normal` (world, geometric, turned towards the viewer on back faces), `TangentU`/`TangentV`, `Uv`, `Uv2`, `VertexTint` (the draw's tint and alpha — an instance's colour and fade, **not** the mesh vertex colour), `Camera`, `Time`, `View` (towards the camera), `ViewDistance`, `FaceNormal`, `FrontFace`, `ScreenUv`, `ScenePosition`, `SunDirection`, `SunColor`, and your `Varyings`. Helpers: `Sample`, `SampleGrad`, `SampleLevel`, `MipLevel`, `NormalFromMap(texel)`, `NormalFromHemiOctahedron(texel)`, `ToWorld(tangentNormal)`.
+## Step 4 — Workflow & Validation Checklist
 
-`SurfaceOutput` (key fields; defaults in the reference): `Albedo`, `Metalness`, `Roughness`, `Emission`, `Normal` (world), `AmbientOcclusion`, `Opacity`, `Transmission`, `TintMask`, `Coverage`, `AlphaTestReference`, `Unlit`, `Specular`, `ScreenReflections`, `Additive`, `Fog`, plus subsurface / two-lobe / bent-normal fields.
-`SurfaceOutput.FromCommonInputs(i, color, normal, rma, tint)` builds the usual colour + normal + RMA setup in one call.
-Full tables: `references/sbox-surface-api.md`.
-
-## Slang & Legacy VFX Notes
-
-- Slang accepts HLSL syntax (`float3`, `saturate`, `lerp`, `mul`, swizzles, scalar→vector broadcast such as `float3 Tint = 1;`) alongside Slang modules, interfaces and generics (`<L : ISurfaceLighting>`).
-- `import x;` loads a module; `__exported import x;` re-exports it to whoever imports you (that is how `sbox.surface.v1` re-exports the surface API). `ISurface` has an `associatedtype Varyings`: a type member every implementer must define, which `public typealias Varyings = ...;` does. It is not a C++ template parameter.
-- **No named call arguments** in Slang (`Foo(a: 1)` is invalid); assign struct fields or use positional arguments. Every `out` parameter/field must be written before return. Do not use `#include <math.h>`.
-- **Legacy VFX vs. Slang:** Borealis converts legacy `.shader` (`HEADER`/`MODES`/`VS`/`PS`) on load, and **"Upgrade to Slang"** creates a standalone pass module while keeping `name.shader.legacy` as a backup. That upgrade does **not** produce an `ISurface`; rewriting as an `ISurface` requires porting parameters/attributes to fields, pixel logic to `Evaluate`, and vertex/lighting overrides to hooks.
-
-## Common mistakes (check these first)
-
-- Missing `public` on the struct, hooks, `typealias` or varyings struct/fields; `typealias` declared outside the struct.
-- Mixing `SurfaceInput` and `SurfaceInput<Varyings>` in one surface.
-- Sampling a material texture field directly (`Color.Sample(...)`) instead of `i.Sample(Color, uv)`.
-- Wrong light-direction sign (`LightSample.Direction` points towards the light; `SunDirection` is the travel direction).
-- Blending normals without `normalize`.
-- `Shade` that forgets fog (`light.Color(o)` is before fog).
-- Named arguments, `#include <math.h>`, stage entry points, `GpuDrivenVariant` in a material.
-- Using member names from another engine (Unity `SurfaceOutput`, Source 2 `Material`): the names differ.
-- Saying the shader "compiles cleanly" without having compiled it.
-
-## Validation Checklist
-
-**Blocking** (must pass before responding):
-- [ ] Starts with `import sbox.surface.v1;` and defines `public struct <Name> : ISurface`.
-- [ ] `Evaluate` and all optional hooks match their exact signatures and use the correct `SurfaceInput` variant (`SurfaceInput<Varyings>` with custom varyings, plain `SurfaceInput` without).
-- [ ] `Varyings` / `VertexInput` aliases (if used) are declared inside the struct, with all `out` varyings populated.
-- [ ] Only relevant `SurfaceOutput` fields are set; blended/mapped normals are normalized.
-- [ ] Material textures use `i.Sample` / `i.SampleGrad` / `i.SampleLevel`; no `MainVs`/`MainPs`, `GpuDrivenVariant`, named arguments, or `#include <math.h>`.
-- [ ] Light-vector signs and `light.Attenuation * light.Visibility` are respected.
-
-**Verification** (state explicitly in the answer):
-- [ ] Every non-obvious member is backed by the reference/source or explicitly marked *unverified*.
-- [ ] State whether the code was compiled in this environment.
+1. **Classify** the request (new surface, edit/optimize, vertex motion, custom lighting, pass/post/compute, or legacy VFX port).
+2. **Verify symbols** against `references/sbox-surface-api.md` or local engine files before emitting code.
+3. **Run blocking self-check:**
+   - [ ] Correct v1 import (`sbox.surface.v1` for 3D materials) and valid entry signature.
+   - [ ] `public` applied to struct, hooks, `typealias` (inside struct), and `Varyings` struct/fields; no mixing `SurfaceInput` and `SurfaceInput<Varyings>`.
+   - [ ] Zero hook mutual-exclusion violations (`BuildVertex`, `Light`/`SunLight`, `Shade`/`ShadeLayers`).
+   - [ ] Material textures sampled via `i.Sample*` (`SampleGrad` + `VaryingsDdx/Ddy` for custom UV varyings); no `MainVs`/`MainPs`/`GpuDrivenVariant` in `ISurface`; no named arguments or `#include <math.h>`.
+   - [ ] Light signs, `light.Attenuation * light.Visibility`, normalized normals, Z-up / OpenGL `+Y` conventions, and `Shade` fog respected.
+   - [ ] VGPRs kept tight, `[Specialize]` justified, no `g_` in `[ParameterKey]`, compute bounds checked if applicable.
+4. **Respond clearly:**
+   - Emit complete `.shader` code in one Slang block.
+   - Add a concise engineering note covering: exposed properties/attributes, hooks & API choices, performance/visual considerations, any *unverified* symbols, and whether the code was compiled in this environment.
+   - For runtime debugging/optimization, direct triage to `Borealis.Vulkan:` console logs (test untouched `standard.shader` first to rule out build mismatches) and real GPU measurement via the **`F11` profiler** (`commands.ProfileScope`), not Shader Graph's *Image samples* counter.

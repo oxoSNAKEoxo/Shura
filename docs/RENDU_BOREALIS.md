@@ -127,3 +127,104 @@ Le composant `NativeTaaComponent` est installé et désactivé sur les caméras 
 - **Clipping HDR.** Le resolve comprime les couleurs du 3×3 et l'historique déjà rééchantillonné avant le calcul des moments et le clipping YCoCg. Il décompresse l'historique corrigé avant le mélange. `HdrVarianceGamma` vaut 1,25 par défaut pour ce chemin. Désactiver `CompressHdrClipping` rétablit le clipping linéaire et son `VarianceGamma` de 1,15 par défaut. Ce réglage s'applique à tout le resolve.
 - **Netteté.** Les objets Sharpen sont désactivés dans `capture-arena.scene` et `visual-study-environment.scene`. Le biais `g_flMipBias` de `wet_foliage_static.shader` est à 0 par défaut, sans surcharge dans les matériaux examinés. La scène de test distincte `minimal.scene` possède un Sharpen actif. En mode final, `taa_cas` lit la même capture non accentuée que la copie d'historique et dessine ensuite sur le framebuffer. `CasStrength` vaut 0,35, est plafonné à 0,5 et désactive la passe à zéro. Le filtre limite sa sortie aux extrema locaux HDR.
 - **À vérifier dans Borealis.** La disponibilité de `BorealisObjectMotionOn` à cette passe et la reprojection d'une skybox 3D contenant de la géométrie restent à établir. La classe stockée dans l'historique détecte les transitions fond/géométrie. Le rejet des désocclusions entre deux surfaces géométriques demande une profondeur précédente.
+
+## 10. Coût d’Opaque Forward dans l’éditeur
+
+*Confirmé (mesure, 22 décembre 2026).* Les mesures `perf_gpu` portent sur le segment principal d’**Opaque Forward** dans `capture-arena`, hors mode jeu, sous s&box 26.12.18. La RTX 5070 Ti rend le viewport à 2576 × 1409, en DLAA et sans MSAA. La caméra est à `(-7828,54 ; -4421,10 ; 110,87)`, orientée à `(3,10° ; -34,20° ; 0°)`, avec un champ de vision de 80°. Chaque valeur est une moyenne du profiler sur une fenêtre d’environ deux secondes.
+
+| Essai à caméra fixe | Segment principal |
+| --- | ---: |
+| `29c7b3b`, première mesure | 7,42 ms |
+| `29c7b3b`, fenêtres successives pendant les essais | 6,3 à 8,8 ms |
+| Shader et binaire de `wet_foliage_static` au `cb77068`, décor actuel | 8,0 à 8,5 ms |
+| Shader et ressources de décor modifiées remis temporairement au `cb77068` | 6,9 à 7,6 ms |
+| Matériaux et textures historiques des arbres seuls, shader actuel | 8,0 ms |
+| Arbres instanciés et imposteurs masqués temporairement | 3,5 à 4,2 ms |
+| `ImpostorStartDistance` à 3 500, 5 000 ou 8 000 unités | 6,9 à 7,7 ms |
+| Filtrage anisotrope du feuillage à 4× après compilation | 7,7 ms |
+
+Après réactivation des arbres, le segment principal est remonté à 6,3–6,6 ms. Le second segment **Opaque Forward** est passé de 0,45–0,50 ms pendant le masquage à 0,06–0,11 ms après réactivation. Le masquage isole le coût de la forêt dans cette vue. Les essais de distance ont conservé la forêt visible, sans gain stable par rapport aux 7,0–7,2 ms mesurés après restauration du seuil initial de 13 420 unités.
+
+Le shader `wet_foliage_static` à 8× a donné 6,8–7,0 ms avant l’essai du filtrage à 4× et 6,9–7,1 ms après restauration. Le filtrage à 8× a été rétabli.
+
+*Confirmé (source).* La scène `capture-arena` et le code de visibilité de la végétation ont le même contenu au `cb77068` et au `29c7b3b`. `InstancedTreeForest.UpdatePartition` sélectionne le modèle détaillé ou l’imposteur selon `ImpostorStartDistance`. La propriété `ImpostorEndDistance` est restée à 14 920 pendant l’essai et ne participe pas à cette décision. Le commit `4f1437f` modifie le shader partagé, les matériaux et les textures de végétation. `82fc678` retouche les atlas et les limites des imposteurs. Le TAA de Shura est attaché aux caméras de jeu et aucune passe TAA de Shura n’apparaît dans cette capture du viewport.
+
+La valeur historique de 3–4 ms vient d’une observation sans relevé de cadrage ni de configuration associé. Les essais historiques ont remplacé sur disque les ressources modifiées dans Git. Les ajouts ultérieurs sont restés présents et le rechargement individuel de chaque ressource n’a pas été vérifié. Dans ces conditions, les mesures avec la forêt affichée sont restées au-dessus de 3–4 ms. L’écart observé recoupe la plage de variation de la révision actuelle et ne suffit pas à attribuer la régression à un commit précis.
+
+### Mesure par famille sur la version actuelle
+
+*Confirmé (mesure).* Même résolution, caméra éditeur à `(988,16 ; -8349,32 ; 86,77)`, orientation `(5,40° ; 48,00° ; 0°)`, champ de 80°. Chaque famille a été exclue temporairement par un tag de caméra. La colonne contient la somme des segments Opaque Forward visibles dans `perf_gpu`, arrondie au dixième de milliseconde.
+
+| Famille exclue | Opaque Forward |
+| --- | ---: |
+| Aucune, références intercalées | 6,7 à 7,5 ms |
+| Arbres détaillés | 3,8 à 4,0 ms |
+| Imposteurs | 6,7 à 6,9 ms |
+| Herbes, plantes et buissons bas | 5,8 à 5,9 ms |
+| Objet de rendu du terrain | 6,5 à 6,6 ms |
+
+À 7,08 ms sur le segment principal de la première mesure, le profiler détaillait 0,29 ms de compactage et culling GPU. Le reste du segment est groupé. Les écarts de masquage dépendent de la géométrie révélée derrière les objets exclus et des changements d’occlusion. Ils permettent de classer les familles dans ce cadrage. Les essais ont retiré leurs tags après chaque mesure et la scène est restée en état enregistré.
+
+### Capture RenderDoc du même viewport
+
+*Confirmé (mesure en replay Vulkan, RenderDoc 1.47).* Capture `Shura_Editor_OpaqueForward_frame3281.rdc`, caméra et résolution de la mesure par famille. Une seule instance s&box tournait lors de la capture. L’éditeur était fermé pendant le replay.
+
+- Les 20 draws Opaque Forward les plus longs dans le relevé analysé utilisent le pipeline `wet_foliage_static.shader_c Forward`. Les 24 draws qui lancent le plus d’invocations du shader de pixels utilisent également ce pipeline.
+- Le draw le plus lourd du relevé dure 0,84 ms en replay et lance environ 1,42 million d’invocations du shader de pixels pour 2 132 invocations de sommets. Le second dure 0,52 ms pour 794 000 invocations du shader de pixels. Ces compteurs identifient le travail par fragment du feuillage comme cible de mesure.
+- Les durées par draw du replay d’une commande indirecte ne constituent pas une ventilation additive des millisecondes du viewport. Le profiler de l’éditeur reste la mesure de référence pour valider un gain sur la passe entière. Le relevé par pipeline ne donne pas les matériaux exacts de chaque draw bindless ni le coût individuel de la découpe alpha, des lectures de texture ou de l’éclairage.
+
+#### Ventilation du travail par pipeline
+
+Les compteurs des sous-draws ont été regroupés par commande Vulkan. L’état du pipeline a été contrôlé au premier draw, au dernier et au draw qui lance le plus d’invocations du shader de pixels. Les deux commandes indirectes de feuillage représentent respectivement 4,54 et 4,63 millions d’invocations du shader de pixels. Les compteurs ci-dessous proviennent du même replay et couvrent les deux segments Opaque Forward.
+
+| Pipeline | Invocations pixel | Invocations sommet | Échantillons passés |
+| --- | ---: | ---: | ---: |
+| `wet_foliage_static` | 9 164 130 | 126 695 | 1 541 823 |
+| `WetBark` | 63 521 | 6 337 | 63 521 |
+| `terrain_surface_detail` | 24 471 | 122 500 | 24 471 |
+| `TreeImpostor` | 3 | 8 | 3 |
+
+Le feuillage représente 99,0 % des invocations pixel relevées. Son rapport d’environ 5,9 invocations par échantillon passé caractérise la quantité de travail réalisée dans cette vue. Les compteurs agrègent les rejets et l’activité de rasterisation. Ils ne mesurent pas la part imputable au seul `clip` alpha.
+
+Le chemin source lit d’abord l’albédo et le masque de découpe ensemble, avec leurs gradients. Après le test de découpe, il lit la normale et les données de surface, calcule la normale et la rugosité filtrée, puis évalue l’éclairage. La transmission du soleil peut ajouter une quatrième lecture de texture de matériau. Le chemin MSAA n’était pas actif dans le viewport capturé. Les matériaux de feuillage et de lianes du dossier des arbres définissent explicitement `g_flHashedAlphaEnabled` à zéro.
+
+#### Essais d’effets en direct dans le viewport
+
+Deux désactivations temporaires ont été répétées avec une référence avant et après chacune, au même cadrage. Les valeurs sont les écarts du total Opaque Forward par rapport à la moyenne des deux références adjacentes. Un écart négatif indique un gain. Les références couvrent 6,08 à 6,42 ms pour cette session.
+
+| Effet désactivé | Écart au premier essai | Écart au second essai |
+| --- | ---: | ---: |
+| Spéculaire d’appoint de `wet_foliage_static` | +0,22 ms | −0,14 ms |
+| Réponse à l’humidité de la végétation, troncs compris | +0,35 ms | −0,07 ms |
+
+Les deux mesures changent de signe entre répétitions. Aucun gain stable ne se détache pour ces effets. Les attributs ont été relus pendant les essais, puis les valeurs initiales ont été restaurées. Aucun shader ni réglage de scène n’a été enregistré pendant cette série.
+
+#### Découpe, préparation de surface et éclairage du feuillage détaillé
+
+*Confirmé (mesure, caméra éditeur).* Une variante temporaire de `wet_foliage_static` a conservé la géométrie, le test alpha et le chemin Depth d’origine. Un réglage de diagnostic a sélectionné une sortie juste après la découpe, une sortie après la préparation de surface ou le rendu normal privé de la seule transmission solaire ajoutée par le shader. Le premier rechargement à chaud n’a pas activé la variante dans le viewport. Après redémarrage, la sortie après découpe a changé de plus de 10 niveaux au moins un canal RGB sur 41 % d’une capture de contrôle à 512 × 280. Deux captures en mode normal autour de cet essai ne différaient de cette façon que sur 0,01 % de l’image. Seules les mesures après cette vérification figurent ci-dessous.
+
+| Variante temporaire | Opaque Forward, forêt affichée | Opaque Forward, arbres détaillés masqués |
+| --- | ---: | ---: |
+| Shader complet dans le binaire de diagnostic | 7,19 à 11,51 ms | 6,01 à 6,76 ms |
+| Transmission solaire propre au feuillage désactivée | 9,24 à 9,57 ms | 6,43 ms |
+| Préparation de surface conservée, éclairage et traitement final du shader contournés | 1,92 à 2,29 ms | 2,57 ms |
+| Sortie juste après le test alpha | 1,49 à 1,81 ms | 2,30 ms |
+
+La série avec forêt conserve 1 928 629 triangles à chaque mesure. Le contournement de l’éclairage réduit beaucoup plus le coût observé que le contournement supplémentaire de la préparation de surface. Les fenêtres avec le shader complet varient fortement, ce qui empêche de donner un budget précis par bloc ou de conclure à un gain propre à la transmission solaire. La mesure concerne toute la famille `wet_foliage_static`. Masquer les arbres change aussi la profondeur et le travail des surfaces exposées derrière eux, donc les colonnes ne se soustraient pas pour calculer un coût indépendant des feuilles d’arbres.
+
+*Confirmé (audit des sources et mesure sur FBX).* Sur les cinq modèles tropicaux instanciés, les feuilles conservent environ 38–40 % de la surface des triangles portant leur masque, pondérée par l’aire 3D et échantillonnée en UV0 au seuil du matériau. Les lianes conservent environ 38–52 % selon le modèle et le LOD. Le masque source du feuillage tropical entier couvre 24,9 % de l’atlas à son seuil de 0,40. Ces chiffres décrivent la géométrie et les textures sources, avec échantillonnage au mip 0. Ils ne mesurent pas la couverture à l’écran, ni la proportion de fragments rejetée par le GPU.
+
+Le shader et son binaire d’origine ont été restaurés après l’essai. Le levier prioritaire à vérifier est un éclairage Forward plus léger pour la canopée qui conserve la découpe. L’export moteur montre que `PS_FinalCombinerDoLighting` regroupe le calcul d’éclairage direct, indirect et l’occlusion. La sonde coupe ce bloc avec le traitement final qui suit. Elle ne répartit pas les millisecondes entre ces sous-calculs.
+
+## 11. Animation de vent dans `wet_foliage_static.shader`
+
+*Statut : Confirmé (source) pour le contrat vertex Borealis ; compilation en jeu à vérifier dans l’éditeur s&box.*
+
+- **Pipeline VS partagé.** Dans un shader `pass.slangh` (`Mode( Forward )` et `Mode( Depth, S_MODE_DEPTH )`), `MainVs` appelle `ProcessVertex( input )`, déplace `output.vPositionWs`, recalcule `output.vPositionPs = Position3WsToPs( output.vPositionWs );` puis appelle `FinalizeVertex( output )` (confirmé dans `Exports/Borealis-20261209-001912/core/shaders/sbox/vertex_processing.slangh` et `Assets/shaders/water_floor.shader`). Les passes Forward et Depth (ombres) reçoivent ainsi le même déplacement. `g_flTime`, `g_vWindDirection` et `GetTransformMatrix( input.nInstanceTransformID, input.nBoneIndex.x )` sont disponibles en VS.
+- **Modes (`F_WIND_MODE`) :**
+  - `0` (*None*, défaut) : VS statique sans surcoût (billboards, `mi_branchdry_01`, `mi_tree_palm_fruit`).
+  - `1` (*Grass / Plant Sway*, 24 matériaux : herbes, trèfles, fougères, plantes hors Rafflesia, buissons) : balancement ancré à la racine via la hauteur locale `input.vPositionOs.z / g_flWindHeightScale`, onde directionnelle lente, léger roulis transverse et frémissement des pointes.
+  - `2` (*Tree Canopy Flutter*, 10 matériaux : feuillages d’arbres et lianes) : respiration lente et cohérente de la canopée + frémissement localisé des feuilles le long de la normale monde, avec faible amplitude pour rester arrimé aux troncs et branches statiques (`wet_bark.shader`).
+- **Exclusions.** `mi_rafflesia_01.vmat` et tous les troncs/écorces (`*_tr*.vmat`, `mi_deadtrunk.vmat`, `mi_fallentree.vmat`) utilisent `wet_bark.shader` et restent immobiles.
+- **Interrupteur A/B et invariants.** L’attribut global `ShuraWindStrength` (défaut `1.0`) permet de couper ou doser le vent sans modifier les matériaux. `MainPs` est inchangé (AA, découpe alpha, humidité, rugosité >= 0.51), `DithersLodFade` reste désactivé et `AnimatesVertices` n’est pas activé afin de préserver les réglages actuels de rendu ; les amplitudes restent faibles pour demeurer dans les marges de culling.
+
