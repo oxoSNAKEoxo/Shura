@@ -6,12 +6,21 @@ public sealed partial class MeleeSwing
 {
 	private LightningRibbonEmitter _lightningSweepTrail;
 	private bool _sweepTrailStarted;
+	private List<VfxLightEffect> _phaseLights = [];
 
 	protected override void OnStart()
 	{
 		_arc = Components.Get<LineRenderer>();
 		if ( LightningVisualTechnique.HasValue && !Application.IsDedicatedServer )
+		{
 			_lightningColors = ElementalSpellVfx.Colors( SpellElement.Lightning );
+			if ( !_preview )
+			{
+				_audio = TechniqueAudioPlayback.Create( LightningVisualTechnique.Value );
+				if ( Phase == SwingPhase.Windup )
+					_audio?.Signal( TechniqueAudioEvent.Preparation, WorldPosition );
+			}
+		}
 		_localArc = MakeArc( Reach, HalfAngle );
 		if ( !_arc.IsValid() )
 			return;
@@ -24,6 +33,7 @@ public sealed partial class MeleeSwing
 
 	protected override void OnUpdate()
 	{
+		_audio?.MoveSource( WorldPosition );
 		if ( !Application.IsDedicatedServer && GestureActor.IsValid() )
 		{
 			_gesture ??= new FrontalGesture( GestureActor, GestureWindup, GestureRecovery );
@@ -41,6 +51,17 @@ public sealed partial class MeleeSwing
 
 	protected override void OnDisabled()
 	{
+		if ( _audio is not null )
+		{
+			if ( !_audioLaunched && Phase == SwingPhase.Windup )
+				_audio.Signal( TechniqueAudioEvent.Cancelled, WorldPosition );
+			_audio.Signal( TechniqueAudioEvent.End, WorldPosition );
+			_audio = null;
+		}
+		foreach ( var light in _phaseLights )
+			if ( light.IsValid() )
+				light.Stop();
+		_phaseLights.Clear();
 		_gesture?.Stop();
 		_gesture = null;
 		ElementalSpellVfx.Stop( _lightningSweepTrail );
@@ -49,6 +70,11 @@ public sealed partial class MeleeSwing
 	private void RefreshArc()
 	{
 		_visualPhaseAge = 0f;
+		if ( Phase != SwingPhase.Windup && !_audioLaunched )
+		{
+			_audioLaunched = true;
+			_audio?.Signal( TechniqueAudioEvent.Launch, WorldPosition );
+		}
 		var color = Phase switch
 		{
 			SwingPhase.Windup => WindupTint,
@@ -78,6 +104,14 @@ public sealed partial class MeleeSwing
 				_arc.Width = CreateWidth( width );
 			}
 			_lightningColors = part.Tint( SpellElement.Lightning );
+			foreach ( var light in _phaseLights )
+				if ( light.IsValid() )
+					light.Stop();
+			_phaseLights.Clear();
+			var lightPose = Phase == SwingPhase.Windup
+				? new Transform( WorldPosition, WorldRotation )
+				: new Transform( WorldPosition + WorldRotation.Forward * (Reach * 0.5f), WorldRotation );
+			_phaseLights = part.CloneLights( Scene, lightPose );
 		}
 		_renderedPhase = Phase;
 	}
@@ -95,6 +129,14 @@ public sealed partial class MeleeSwing
 			if ( body.IsValid() && body.TryGetBoneTransform( "hand_R", out var bone ) )
 				hand = bone.Position;
 			var radius = 7f - 3.5f * Math.Clamp( age / MathF.Max( GestureWindup, 0.01f ), 0f, 1f );
+			var chargeLevel = 0.35f + 0.65f * Math.Clamp( age / MathF.Max( GestureWindup, 0.01f ), 0f, 1f );
+			foreach ( var light in _phaseLights )
+			{
+				if ( !light.IsValid() )
+					continue;
+				light.WorldPosition = hand;
+				light.IntensityScale = chargeLevel;
+			}
 			_arc.VectorPoints = Enumerable.Range( 0, 15 ).Select( step =>
 			{
 				var phase = step * 0.68f - age * 28f;

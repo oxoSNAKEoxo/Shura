@@ -26,6 +26,27 @@ internal static partial class TechniqueDefinitions
 		"Percée foudroyante", "Ruée électrique suivie d’une salve au contact", "Après charge du bras, jusqu’à 9,3 m", 5f,
 		cast => cast.Actions?.PrepareThrust( cast.FlatForward, LightningThrustProfile ) == true )
 	{
-		VisualPrefab = "vfx/lightning/spells/lightning-thrust.prefab"
+		VisualPrefab = "vfx/lightning/spells/lightning-thrust.prefab",
+		Audio =
+		[
+			new( Sound: "audio/techniques/lightning/cast.sound",
+				StartOn: TechniqueAudioEvent.Preparation,
+				StopOn: TechniqueAudioEvent.Launch | TechniqueAudioEvent.Cancelled | TechniqueAudioEvent.End,
+				FollowUntil: TechniqueAudioEvent.Launch,
+				FadeOut: 0.08f,
+				Volume: 0.75f,
+				Pitch: 1.25f ),
+			new( Sound: "audio/techniques/lightning/cast.sound",
+				StartOn: TechniqueAudioEvent.Launch,
+				StopOn: TechniqueAudioEvent.Impact | TechniqueAudioEvent.End,
+				FollowUntil: TechniqueAudioEvent.End,
+				FadeOut: 0.12f,
+				Volume: 0.95f,
+				Pitch: 0.9f ),
+			new( Sound: "audio/techniques/lightning/impact.sound",
+				StartOn: TechniqueAudioEvent.Impact,
+				Volume: 1f,
+				Pitch: 0.92f )
+		]
 	};
 }

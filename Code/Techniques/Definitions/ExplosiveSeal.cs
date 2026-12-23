@@ -38,7 +38,27 @@ internal static partial class TechniqueDefinitions
 		Cooldown: 4f,
 		Execute: CastExplosiveSeal )
 	{
-		VisualPrefab = "vfx/fire/spells/explosive-seal.prefab"
+		VisualPrefab = "vfx/fire/spells/explosive-seal.prefab",
+		Audio =
+		[
+			new( Sound: "audio/techniques/fireball/prepare.sound",
+				StartOn: TechniqueAudioEvent.Preparation,
+				StopOn: TechniqueAudioEvent.Impact | TechniqueAudioEvent.End,
+				MaxDuration: 0.5f,
+				FadeOut: 0.12f,
+				Volume: 0.55f,
+				Pitch: 1.2f ),
+			new( Sound: "audio/techniques/fireball/prepare.sound",
+				StartOn: TechniqueAudioEvent.Launch,
+				MaxDuration: 0.35f,
+				FadeOut: 0.1f,
+				Volume: 0.65f,
+				Pitch: 1.55f ),
+			new( Sound: "audio/techniques/fireball/impact.sound",
+				StartOn: TechniqueAudioEvent.Impact,
+				Volume: 0.95f,
+				Pitch: 0.92f )
+		]
 	};
 
 	private static bool CastExplosiveSeal( TechniqueCast cast )

@@ -27,11 +27,18 @@ public sealed class VfxLightEffect : Component
 	[Property, Group( "Curves" )] public Curve FadeInCurve { get; set; } = VfxCurves.SmoothIn;
 	/// <summary>Intensité relative pendant l’extinction. L’axe horizontal va de 0 au début à 1 à la fin de Fade Out.</summary>
 	[Property, Group( "Curves" )] public Curve FadeOutCurve { get; set; } = VfxCurves.SmoothOut;
+	/// <summary>Amplitude du vacillement ou scintillement de la lumière (0 = fixe).</summary>
+	[Property] public float FlickerAmplitude { get; set; } = 0f;
+	/// <summary>Vitesse du vacillement ou scintillement.</summary>
+	[Property] public float FlickerSpeed { get; set; } = 18f;
+
+	internal float IntensityScale { get; set; } = 1f;
 
 	private PointLight _light;
 	private float _elapsed;
 	private float _stoppedAt;
 	private float _stopLevel;
+	private float _flickerPhase;
 
 	private float ReleaseStart => Math.Min( _stoppedAt,
 		HoldUntilStopped ? float.PositiveInfinity : Math.Max( 0f, FadeIn ) + Math.Max( 0f, HoldDuration ) );
@@ -41,6 +48,7 @@ public sealed class VfxLightEffect : Component
 		_elapsed = 0f;
 		_stoppedAt = float.PositiveInfinity;
 		_stopLevel = 1f;
+		_flickerPhase = Random.Shared.NextSingle() * MathF.Tau;
 		_light = new GameObject( GameObject, true, "VFX Point Light" ).Components.Create<PointLight>();
 		_light.Shadows = false;
 		UpdateLight();
@@ -91,7 +99,11 @@ public sealed class VfxLightEffect : Component
 		_light.LightColor = LightColor;
 		_light.Radius = Math.Max( 0.01f, Radius );
 		_light.Attenuation = Math.Max( 0f, Attenuation );
-		_light.Intensity = Math.Max( 0f, Intensity ) * Math.Max( 0f, envelope );
+		var flicker = FlickerAmplitude > 0f
+			? 1f + FlickerAmplitude * (0.6f * MathF.Sin( _elapsed * FlickerSpeed + _flickerPhase )
+				+ 0.4f * MathF.Sin( _elapsed * FlickerSpeed * 2.37f + _flickerPhase * 1.7f ))
+			: 1f;
+		_light.Intensity = Math.Max( 0f, Intensity * IntensityScale * flicker ) * Math.Max( 0f, envelope );
 	}
 
 	private static float NormalizedTime( float time, float duration ) =>

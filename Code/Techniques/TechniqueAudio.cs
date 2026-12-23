@@ -23,7 +23,9 @@ internal sealed record TechniqueSound(
 	TechniqueAudioEvent StopOn = TechniqueAudioEvent.None,
 	TechniqueAudioEvent? FollowUntil = null,
 	float? MaxDuration = null,
-	float FadeOut = 0.06f );
+	float FadeOut = 0.06f,
+	float Volume = 1f,
+	float Pitch = 1f );
 
 internal sealed class TechniqueAudioPlayback( IReadOnlyList<TechniqueSound> sounds )
 {
@@ -74,9 +76,38 @@ internal sealed class TechniqueAudioPlayback( IReadOnlyList<TechniqueSound> soun
 		if ( string.IsNullOrWhiteSpace( sound.Sound ) )
 			return null;
 		var handle = Sound.Play( sound.Sound, position );
-		if ( handle is not null && sound.MaxDuration is { } duration )
-			_ = StopAfter( handle, duration, sound.FadeOut );
+		if ( handle is not null )
+		{
+			if ( sound.Volume != 1f )
+				handle.Volume *= sound.Volume;
+			if ( sound.Pitch != 1f )
+				handle.Pitch *= sound.Pitch;
+			if ( sound.MaxDuration is { } duration )
+				_ = StopAfter( handle, duration, sound.FadeOut );
+		}
 		return handle;
+	}
+
+	internal static TechniqueAudioPlayback Create( TechniqueId technique )
+	{
+		if ( Application.IsDedicatedServer )
+			return null;
+		var sounds = TechniqueCatalog.Find( (int)technique )?.Audio;
+		return sounds is { Count: > 0 } ? new TechniqueAudioPlayback( sounds ) : null;
+	}
+
+	internal static void PlayPhase( TechniqueId technique, TechniqueAudioEvent phase, Vector3 position )
+	{
+		if ( Application.IsDedicatedServer )
+			return;
+		var sounds = TechniqueCatalog.Find( (int)technique )?.Audio;
+		if ( sounds is null )
+			return;
+		foreach ( var sound in sounds )
+		{
+			if ( (sound.StartOn & phase) != 0 )
+				Play( sound, position );
+		}
 	}
 
 	private static async Task StopAfter( SoundHandle handle, float duration, float fade )

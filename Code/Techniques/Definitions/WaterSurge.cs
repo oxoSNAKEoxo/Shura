@@ -23,6 +23,22 @@ internal static partial class TechniqueDefinitions
 			return true;
 		} )
 	{
-		VisualPrefab = "vfx/water/spells/water-surge.prefab"
+		VisualPrefab = "vfx/water/spells/water-surge.prefab",
+		Audio =
+		[
+			new( Sound: "audio/techniques/water/cast.sound",
+				StartOn: TechniqueAudioEvent.Launch,
+				StopOn: TechniqueAudioEvent.End,
+				FollowUntil: TechniqueAudioEvent.End,
+				FadeOut: 0.15f,
+				Volume: 0.95f,
+				Pitch: 0.8f ),
+			new( Sound: "audio/techniques/water/impact.sound",
+				StartOn: TechniqueAudioEvent.Impact,
+				MaxDuration: 0.9f,
+				FadeOut: 0.18f,
+				Volume: 0.85f,
+				Pitch: 1.15f )
+		]
 	};
 }

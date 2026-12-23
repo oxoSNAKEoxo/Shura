@@ -3,6 +3,7 @@ namespace Shura;
 public sealed class FireWallVfx : Component
 {
 	private readonly List<CascadeFireballEmitter> _columns = [];
+	private List<VfxLightEffect> _lights = [];
 
 	internal static void Attach( GameObject wall, SpellVfxPart part )
 	{
@@ -18,6 +19,7 @@ public sealed class FireWallVfx : Component
 
 	private void StartLayers( SpellVfxPart part )
 	{
+		_lights = part.CloneLights( Scene, WorldTransform );
 		var columns = part.Layers<CascadeFireballEmitter>().ToArray();
 		for ( var i = 0; i < columns.Length; i++ )
 		{
@@ -42,6 +44,10 @@ public sealed class FireWallVfx : Component
 
 	protected override void OnDisabled()
 	{
+		foreach ( var light in _lights )
+			if ( light.IsValid() )
+				light.Stop();
+		_lights.Clear();
 		foreach ( var emitter in _columns )
 			ElementalSpellVfx.Stop( emitter );
 		_columns.Clear();

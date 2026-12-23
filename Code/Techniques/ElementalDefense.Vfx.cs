@@ -12,6 +12,11 @@ public sealed partial class ElementalDefense
 		_part = SpellVfx.Part( Spell, SpellVfxPhase.Main, Scene );
 		if ( Application.IsDedicatedServer )
 			return;
+		if ( !_preview )
+		{
+			_audio = TechniqueAudioPlayback.Create( Spell );
+			_audio?.Signal( TechniqueAudioEvent.Launch, Actor.IsValid() ? Actor.WorldPosition : WorldPosition );
+		}
 		_colors = _part.Tint( Element );
 		if ( Element == SpellElement.Water )
 		{
@@ -47,6 +52,7 @@ public sealed partial class ElementalDefense
 		else
 		{
 			MakeLines( _part?.UsesLayers == true ? _part.Layers<SpellStrokeLayer>().Count() : 4, 1.03f );
+			_lights = _part.CloneLights( Scene, new Transform( WorldPosition + Vector3.Up * 40f ) );
 			var layers = _part?.Layers<LightningAuraBoltEmitter>().ToArray() ?? [];
 			_controller ??= Actor?.Components.Get<PlayerController>();
 			var facing = _controller.IsValid() ? Facing : WorldRotation;
@@ -68,6 +74,16 @@ public sealed partial class ElementalDefense
 
 	protected override void OnUpdate()
 	{
+		var sourcePos = Actor.IsValid() ? Actor.WorldPosition : WorldPosition;
+		_audio?.MoveSource( sourcePos );
+		foreach ( var light in _lights )
+			if ( light.IsValid() )
+				light.WorldPosition = sourcePos + Vector3.Up * 40f;
+		if ( Broken && !_audioEnded )
+		{
+			_audioEnded = true;
+			_audio?.Signal( TechniqueAudioEvent.End, sourcePos );
+		}
 		_controller ??= Actor?.Components.Get<PlayerController>();
 		if ( !_controller.IsValid() || (_lines.Length == 0 && _wristBolts.Count == 0) )
 			return;
@@ -177,11 +193,24 @@ public sealed partial class ElementalDefense
 		}
 	}
 
-	protected override void OnDisabled() => StopEmitters();
+	protected override void OnDisabled()
+	{
+		if ( _audio is not null )
+		{
+			if ( !_audioEnded )
+				_audio.Signal( TechniqueAudioEvent.End, Actor.IsValid() ? Actor.WorldPosition : WorldPosition );
+			_audio = null;
+		}
+		StopEmitters();
+	}
 	protected override void OnDestroy() => _veilMaterial?.ReleaseCopy();
 
 	private void StopEmitters()
 	{
+		foreach ( var light in _lights )
+			if ( light.IsValid() )
+				light.Stop();
+		_lights.Clear();
 		foreach ( var effect in _emitters )
 			ElementalSpellVfx.Stop( effect );
 		_emitters.Clear();

@@ -10,7 +10,20 @@ internal static partial class TechniqueDefinitions
 		"Frappe de braise", $"Le prochain coup de mêlée inflige {EmberStrikeBonusDamage} dégâts supplémentaires à sa première cible",
 		$"À l’impact, dans les {EmberStrikeDuration:0} s suivant l’activation", 6f, CastEmberStrike )
 	{
-		VisualPrefab = "vfx/fire/spells/ember-strike.prefab"
+		VisualPrefab = "vfx/fire/spells/ember-strike.prefab",
+		Audio =
+		[
+			new( Sound: "audio/techniques/fireball/prepare.sound",
+				StartOn: TechniqueAudioEvent.Activation,
+				MaxDuration: 0.45f,
+				FadeOut: 0.12f,
+				Volume: 0.65f,
+				Pitch: 1.35f ),
+			new( Sound: "audio/techniques/fireball/impact.sound",
+				StartOn: TechniqueAudioEvent.Impact,
+				Volume: 0.72f,
+				Pitch: 1.25f )
+		]
 	};
 
 	private static bool CastEmberStrike( TechniqueCast cast )

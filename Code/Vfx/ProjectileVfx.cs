@@ -18,6 +18,7 @@ internal sealed partial class ProjectileVfx
 	private GameObject _head;
 	private VfxReviewEffect _travel;
 	private readonly List<(VfxReviewEffect Effect, Transform Local, bool DestroyOnExit)> _travelLayers = [];
+	private VfxLightEffect _chargeLight;
 	private VfxLightEffect _travelLight;
 	private float _age;
 	private SpellVfxPart _part;
@@ -82,6 +83,8 @@ internal sealed partial class ProjectileVfx
 					beginCharge( this, pose );
 				else
 					CreateHead( pose );
+				if ( _part?.UsesLayers == true && _part.Layers<VfxLightEffect>().Any() )
+					_chargeLight = Light( pose, true );
 				break;
 			case SpellVfxPhase.Flight:
 				if ( _composition.IsValid() )
@@ -104,6 +107,11 @@ internal sealed partial class ProjectileVfx
 			updateCharge( this, pose, charge );
 		else
 			SetHeadPose( pose, _composition.IsValid() ? _composition.ChargeScale.Evaluate( charge ) : 0.2f + 0.8f * charge );
+		if ( _chargeLight.IsValid() )
+		{
+			_chargeLight.WorldPosition = pose.Position;
+			_chargeLight.IntensityScale = 0.25f + 0.75f * Math.Clamp( charge, 0f, 1f );
+		}
 	}
 
 	private void UpdateImpact()
@@ -134,6 +142,9 @@ internal sealed partial class ProjectileVfx
 					layer.Effect.StopEmission();
 			}
 		_travelLayers.Clear();
+		if ( _chargeLight.IsValid() )
+			_chargeLight.Stop();
+		_chargeLight = null;
 		if ( _travelLight.IsValid() )
 			_travelLight.Stop();
 		_travelLight = null;

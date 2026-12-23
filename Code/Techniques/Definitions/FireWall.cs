@@ -9,6 +9,23 @@ internal static partial class TechniqueDefinitions
 		"Mur de feu", "Rideau de flammes qui brûle au passage", "Sur le sol visé", 8f,
 		cast => CastElementalWall( cast, FireWallZone ) )
 	{
-		VisualPrefab = "vfx/fire/spells/fire-wall.prefab"
+		VisualPrefab = "vfx/fire/spells/fire-wall.prefab",
+		Audio =
+		[
+			new( Sound: "audio/techniques/fireball/cast.sound",
+				StartOn: TechniqueAudioEvent.Launch,
+				Volume: 0.7f,
+				Pitch: 0.85f ),
+			new( Sound: "audio/techniques/fireball/flight.sound",
+				StartOn: TechniqueAudioEvent.Launch,
+				StopOn: TechniqueAudioEvent.End,
+				FadeOut: 0.25f,
+				Volume: 0.65f,
+				Pitch: 0.82f ),
+			new( Sound: "audio/techniques/fireball/impact.sound",
+				StartOn: TechniqueAudioEvent.Impact,
+				Volume: 0.65f,
+				Pitch: 1.3f )
+		]
 	};
 }

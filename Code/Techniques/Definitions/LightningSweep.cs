@@ -20,6 +20,24 @@ internal static partial class TechniqueDefinitions
 			return true;
 		} )
 	{
-		VisualPrefab = "vfx/lightning/spells/lightning-sweep.prefab"
+		VisualPrefab = "vfx/lightning/spells/lightning-sweep.prefab",
+		Audio =
+		[
+			new( Sound: "audio/techniques/lightning/cast.sound",
+				StartOn: TechniqueAudioEvent.Preparation,
+				StopOn: TechniqueAudioEvent.Launch | TechniqueAudioEvent.Cancelled | TechniqueAudioEvent.End,
+				FollowUntil: TechniqueAudioEvent.Launch,
+				FadeOut: 0.06f,
+				Volume: 0.6f,
+				Pitch: 1.3f ),
+			new( Sound: "audio/techniques/lightning/impact.sound",
+				StartOn: TechniqueAudioEvent.Launch,
+				Volume: 0.8f,
+				Pitch: 1.25f ),
+			new( Sound: "audio/techniques/lightning/impact.sound",
+				StartOn: TechniqueAudioEvent.Impact,
+				Volume: 0.9f,
+				Pitch: 1f )
+		]
 	};
 }

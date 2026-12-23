@@ -27,6 +27,8 @@ public sealed class ExplosiveSealVfx : Component
 	private bool _previewDetonation;
 	private SpellVfxPart _arming;
 	private SpellVfxPart _impact;
+	private TechniqueAudioPlayback _audio;
+	private bool _armed;
 
 	internal float PreviewArmingProgress { get; set; }
 
@@ -47,6 +49,11 @@ public sealed class ExplosiveSealVfx : Component
 			return;
 
 		_field = Components.Get<TechniqueField>();
+		if ( !_preview )
+		{
+			_audio = TechniqueAudioPlayback.Create( TechniqueId.ExplosiveSeal );
+			_audio?.Signal( TechniqueAudioEvent.Preparation, WorldPosition );
+		}
 		_arming = SpellVfx.Part( TechniqueId.ExplosiveSeal, SpellVfxPhase.Main, Scene );
 		_impact = SpellVfx.Part( TechniqueId.ExplosiveSeal, SpellVfxPhase.Contact, Scene );
 		var palette = ResourceLibrary.Get<VfxPalette>( "vfx/fire/fire-palette.vfxpal" );
@@ -70,6 +77,11 @@ public sealed class ExplosiveSealVfx : Component
 		if ( !_warning.IsValid() )
 			CreateWarning();
 
+		if ( !_preview && !_armed && _field.ArmingProgress >= 1f )
+		{
+			_armed = true;
+			_audio?.Signal( TechniqueAudioEvent.Launch, WorldPosition );
+		}
 		UpdateArmingPulse( _preview ? PreviewArmingProgress : _field.ArmingProgress );
 	}
 
@@ -91,6 +103,8 @@ public sealed class ExplosiveSealVfx : Component
 
 	protected override void OnDisabled()
 	{
+		_audio?.Signal( TechniqueAudioEvent.End, WorldPosition );
+		_audio = null;
 		RemoveWarning();
 		_field = null;
 	}
@@ -126,7 +140,7 @@ public sealed class ExplosiveSealVfx : Component
 		var radius = _preview ? TechniqueDefinitions.ExplosiveSealField.Radius : _field.EffectRadius;
 		SpawnLight( position, radius * 1.4f );
 		if ( !_preview )
-			Sound.Play( "audio/techniques/fireball/impact.sound", position );
+			_audio?.Signal( TechniqueAudioEvent.Impact, position );
 	}
 
 	private VfxLightEffect SpawnLight( Vector3 position, float radius, bool hold = false, GameObject parent = null )

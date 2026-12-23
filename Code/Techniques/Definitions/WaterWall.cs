@@ -12,6 +12,21 @@ internal static partial class TechniqueDefinitions
 		"Mur d’eau", "Nappe descendante qui ralentit à la traversée", "Sur le sol visé", 8f,
 		cast => CastElementalWall( cast, WaterWallZone ) )
 	{
-		VisualPrefab = "vfx/water/spells/water-wall.prefab"
+		VisualPrefab = "vfx/water/spells/water-wall.prefab",
+		Audio =
+		[
+			new( Sound: "audio/techniques/water/cast.sound",
+				StartOn: TechniqueAudioEvent.Launch,
+				StopOn: TechniqueAudioEvent.End,
+				FadeOut: 0.25f,
+				Volume: 0.8f,
+				Pitch: 0.78f ),
+			new( Sound: "audio/techniques/water/impact.sound",
+				StartOn: TechniqueAudioEvent.Impact,
+				MaxDuration: 0.8f,
+				FadeOut: 0.18f,
+				Volume: 0.75f,
+				Pitch: 1.2f )
+		]
 	};
 }

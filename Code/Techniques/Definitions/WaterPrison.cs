@@ -19,7 +19,23 @@ internal static partial class TechniqueDefinitions
 		Cooldown: 5f,
 		Execute: CastWaterPrison )
 	{
-		VisualPrefab = "vfx/water/spells/water-prison.prefab"
+		VisualPrefab = "vfx/water/spells/water-prison.prefab",
+		Audio =
+		[
+			new( Sound: "audio/techniques/water/cast.sound",
+				StartOn: TechniqueAudioEvent.Launch,
+				StopOn: TechniqueAudioEvent.End,
+				FollowUntil: TechniqueAudioEvent.End,
+				FadeOut: 0.15f,
+				Volume: 0.8f,
+				Pitch: 0.82f ),
+			new( Sound: "audio/techniques/water/impact.sound",
+				StartOn: TechniqueAudioEvent.End,
+				MaxDuration: 1.1f,
+				FadeOut: 0.2f,
+				Volume: 0.85f,
+				Pitch: 1f )
+		]
 	};
 
 	internal static WaterPrisonVfx CreateWaterPrisonVisual( GameObject gameObject, float radius )

@@ -34,6 +34,7 @@ public sealed class LightningStrikeVfx : Component
 		if ( Application.IsDedicatedServer )
 			return;
 		var part = SpellVfx.Part( TechniqueId.LightningBolt, SpellVfxPhase.Main, Scene );
+		part.CloneLights( Scene, new Transform( (WorldPosition + Endpoint) * 0.5f ) );
 		_colors = part.Tint( SpellElement.Lightning );
 		var width = part?.StrokeWidth ?? 1f;
 		if ( width <= 0f )

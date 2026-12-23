@@ -15,6 +15,7 @@ public sealed class WaterPrisonVfx : Component
 	private (Color Outer, Color Inner) _colors;
 	private TimeSince _age;
 	private SpellVfxPart _part;
+	private TechniqueAudioPlayback _audio;
 
 	protected override void OnStart()
 	{
@@ -22,6 +23,11 @@ public sealed class WaterPrisonVfx : Component
 			return;
 
 		_age = 0f;
+		if ( GameObject.NetworkMode != NetworkMode.Never )
+		{
+			_audio = TechniqueAudioPlayback.Create( TechniqueId.WaterPrison );
+			_audio?.Signal( TechniqueAudioEvent.Launch, WorldPosition );
+		}
 		_part = SpellVfx.Part( TechniqueId.WaterPrison, SpellVfxPhase.Main, Scene );
 		_colors = _part.Tint( SpellElement.Water );
 		_surface = ElementalSpellVfx.Mesh( Scene, GameObject, "Surface de la bulle",
@@ -34,6 +40,7 @@ public sealed class WaterPrisonVfx : Component
 
 	protected override void OnUpdate()
 	{
+		_audio?.MoveSource( WorldPosition );
 		if ( !_surface.IsValid() )
 			return;
 		var age = (float)_age;
@@ -63,6 +70,12 @@ public sealed class WaterPrisonVfx : Component
 				ringRadius, ringRadius * 0.92f );
 			ElementalSpellVfx.SetColor( _currents[i], _colors, i == 0 ? 0.73f : 0.45f * rise );
 		}
+	}
+
+	protected override void OnDisabled()
+	{
+		_audio?.Signal( TechniqueAudioEvent.End, WorldPosition );
+		_audio = null;
 	}
 
 	protected override void OnDestroy() => _surfaceMaterial?.ReleaseCopy();

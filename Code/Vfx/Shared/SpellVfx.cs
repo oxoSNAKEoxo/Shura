@@ -118,6 +118,37 @@ internal static class SpellVfx
 		return obj;
 	}
 
+	internal static List<VfxLightEffect> CloneLights( this SpellVfxPart part, Scene scene, Transform pose, GameObject parent = null, bool enable = true )
+	{
+		var lights = new List<VfxLightEffect>();
+		if ( part is null || !part.UsesLayers )
+			return lights;
+
+		using var scope = scene.Push();
+		foreach ( var layer in part.Layers<VfxLightEffect>() )
+		{
+			var template = layer?.GameObject;
+			if ( !layer.IsValid() || !layer.Enabled || !template.Enabled || !Visible( scene, template ) )
+				continue;
+
+			var clone = template.Clone( global::Transform.Zero, parent ?? scene, false );
+			clone.NetworkMode = NetworkMode.Never;
+			var local = template.LocalTransform;
+			clone.WorldTransform = new Transform( pose.PointToWorld( local.Position * part.AssemblyScale ),
+				pose.Rotation * local.Rotation, pose.Scale * local.Scale );
+			var light = clone.Components.Get<VfxLightEffect>( FindMode.EverythingInSelf );
+			if ( !light.IsValid() )
+			{
+				clone.Destroy();
+				continue;
+			}
+			if ( enable )
+				clone.Enabled = true;
+			lights.Add( light );
+		}
+		return lights;
+	}
+
 	internal static void PlayBurst<T>( this SpellVfxPart part, Scene scene, string fallback, Transform pose,
 		Action<T> legacy = null ) where T : VfxReviewEffect
 	{

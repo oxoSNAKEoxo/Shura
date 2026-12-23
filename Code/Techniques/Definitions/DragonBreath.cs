@@ -18,7 +18,23 @@ internal static partial class TechniqueDefinitions
 		Cooldown: 5f,
 		Execute: cast => cast.Actions?.StartDragonBreath( cast ) == true )
 	{
-		VisualPrefab = "vfx/fire/spells/dragon-breath.prefab"
+		VisualPrefab = "vfx/fire/spells/dragon-breath.prefab",
+		Audio =
+		[
+			new( Sound: "audio/techniques/fireball/cast.sound",
+				StartOn: TechniqueAudioEvent.Launch,
+				StopOn: TechniqueAudioEvent.End,
+				FollowUntil: TechniqueAudioEvent.End,
+				Volume: 0.8f,
+				Pitch: 1.15f ),
+			new( Sound: "audio/techniques/fireball/flight.sound",
+				StartOn: TechniqueAudioEvent.Launch,
+				StopOn: TechniqueAudioEvent.End,
+				FollowUntil: TechniqueAudioEvent.End,
+				FadeOut: 0.18f,
+				Volume: 0.95f,
+				Pitch: 1.08f )
+		]
 	};
 }
 

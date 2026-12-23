@@ -24,12 +24,14 @@ public sealed class DragonBreath : Component
 	private static readonly Vector2[] Lanes = [Vector2.Zero, new( -0.78f, 0.12f ), new( 0.78f, 0.12f ),
 		new( -0.41f, -0.53f ), new( 0.41f, -0.53f ), new( 0f, 0.62f )];
 	private readonly List<(CascadeFireballEmitter Emitter, Transform LocalPose, Vector2 Speed, float Reach)> _flames = [];
+	private List<VfxLightEffect> _lights = [];
 	private Rotation _relativeAim;
 	private PlayerController _actor;
 	private TechniqueCaster _caster;
 	private TimeSince _age;
 	private TimeUntil _nextPulse;
 	private bool _preview;
+	private TechniqueAudioPlayback _audio;
 
 	internal static DragonBreath Start( TechniqueCast cast )
 	{
@@ -74,8 +76,14 @@ public sealed class DragonBreath : Component
 		_nextPulse = 0f;
 		if ( Application.IsDedicatedServer )
 			return;
+		if ( !_preview )
+		{
+			_audio = TechniqueAudioPlayback.Create( TechniqueId.DragonBreath );
+			_audio?.Signal( TechniqueAudioEvent.Launch, WorldPosition );
+		}
 
 		var part = SpellVfx.Part( TechniqueId.DragonBreath, SpellVfxPhase.Main, Scene );
+		_lights = part.CloneLights( Scene, WorldTransform );
 		if ( part?.UsesLayers == true )
 		{
 			var templates = part.Layers<CascadeFireballEmitter>().ToArray();
@@ -159,6 +167,15 @@ public sealed class DragonBreath : Component
 
 	protected override void OnUpdate()
 	{
+		_audio?.MoveSource( WorldPosition );
+		if ( _lights.Count > 0 )
+		{
+			var reach = Clearance( WorldTransform, Range ) * Math.Clamp( (float)_age / MathF.Max( FrontTravelSeconds, 0.01f ), 0.2f, 1f );
+			var lightPos = WorldPosition + WorldRotation.Forward * (reach * 0.55f);
+			foreach ( var light in _lights )
+				if ( light.IsValid() )
+					light.WorldPosition = lightPos;
+		}
 		foreach ( var lane in _flames )
 		{
 			var flame = lane.Emitter;
@@ -204,6 +221,12 @@ public sealed class DragonBreath : Component
 
 	protected override void OnDisabled()
 	{
+		_audio?.Signal( TechniqueAudioEvent.End, WorldPosition );
+		_audio = null;
+		foreach ( var light in _lights )
+			if ( light.IsValid() )
+				light.Stop();
+		_lights.Clear();
 		foreach ( var flame in _flames )
 			ElementalSpellVfx.Stop( flame.Emitter );
 		_flames.Clear();

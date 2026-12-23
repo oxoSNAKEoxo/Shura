@@ -60,6 +60,9 @@ public sealed partial class MeleeSwing : Component
 	private FrontalGesture _gesture;
 	private TimeSince _visualPhaseAge;
 	private (Color Outer, Color Inner) _lightningColors;
+	private bool _preview;
+	private TechniqueAudioPlayback _audio;
+	private bool _audioLaunched;
 
 	internal static void StartSwing( PlayerController attacker, Rotation facing, MeleeProfile profile )
 	{
@@ -71,6 +74,7 @@ public sealed partial class MeleeSwing : Component
 	internal static void Preview( PlayerController attacker, Rotation facing, MeleeProfile profile, bool striking )
 	{
 		var swing = Create( attacker, facing, profile );
+		swing._preview = true;
 		if ( striking )
 			swing.Phase = SwingPhase.Missed;
 		ElementalSpellVfx.Activate( swing.GameObject, preview: true );

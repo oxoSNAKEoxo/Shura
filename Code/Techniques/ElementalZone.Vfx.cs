@@ -10,6 +10,11 @@ public sealed partial class ElementalZone
 		_previousPosition = WorldPosition;
 		if ( Application.IsDedicatedServer )
 			return;
+		if ( !_preview )
+		{
+			_audio = TechniqueAudioPlayback.Create( Spell );
+			_audio?.Signal( TechniqueAudioEvent.Launch, WorldPosition );
+		}
 
 		_part = SpellVfx.Part( Spell, SpellVfxPhase.Main, Scene );
 		_colors = _part.Tint( Element );
@@ -18,6 +23,7 @@ public sealed partial class ElementalZone
 			case SpellElement.Fire: FireWallVfx.Attach( GameObject, _part ); break;
 			case SpellElement.Lightning:
 				CreateStrokes( 14, 1.4f );
+				_lights = _part.CloneLights( Scene, WorldTransform );
 				var layers = _part?.Layers<LightningSpriteEmitter>().Count() ?? 0;
 				for ( var i = 0; i < layers; i++ )
 				{
@@ -94,12 +100,22 @@ public sealed partial class ElementalZone
 
 	protected override void OnUpdate()
 	{
+		_audio?.MoveSource( WorldPosition );
+		if ( Breaking && !_audioEnded )
+		{
+			_audioEnded = true;
+			_audio?.Signal( TechniqueAudioEvent.End, WorldPosition );
+		}
 		if ( _strokes.Length == 0 )
 			return;
 		if ( Breaking && !_sawBreak )
 		{
 			_sawBreak = true;
 			_breakAge = 0f;
+			foreach ( var light in _lights )
+				if ( light.IsValid() )
+					light.Stop();
+			_lights.Clear();
 			foreach ( var effect in _emitters )
 				ElementalSpellVfx.Stop( effect );
 		}
@@ -184,6 +200,16 @@ public sealed partial class ElementalZone
 
 	protected override void OnDisabled()
 	{
+		if ( _audio is not null )
+		{
+			if ( !_audioEnded )
+				_audio.Signal( TechniqueAudioEvent.End, WorldPosition );
+			_audio = null;
+		}
+		foreach ( var light in _lights )
+			if ( light.IsValid() )
+				light.Stop();
+		_lights.Clear();
 		foreach ( var effect in _emitters )
 			ElementalSpellVfx.Stop( effect );
 		_emitters.Clear();

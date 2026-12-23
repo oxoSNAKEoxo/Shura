@@ -29,12 +29,16 @@ public sealed partial class ElementalZone : Component
 	private HashSet<Guid> _occupiedNow = new();
 	private readonly Dictionary<Guid, float> _nextHit = new();
 	private readonly List<VfxReviewEffect> _emitters = [];
+	private List<VfxLightEffect> _lights = [];
 	private LineRenderer[] _strokes = [];
 	private ModelRenderer _sheet;
 	private Material _sheetMaterial;
 	private (Color Outer, Color Inner) _colors;
 	private Vector3 _meshSize;
 	private SpellVfxPart _part;
+	private bool _preview;
+	private TechniqueAudioPlayback _audio;
+	private bool _audioEnded;
 	private Vector3 VisualSize => Size * (_part?.VisualScale ?? 1f);
 
 	internal static void Place( TechniqueCaster caster, Vector3 position, Rotation facing, ElementalZoneProfile profile )
@@ -48,6 +52,7 @@ public sealed partial class ElementalZone : Component
 	internal static ElementalZone Preview( Scene scene, Vector3 position, Rotation facing, ElementalZoneProfile profile, bool breaking )
 	{
 		var zone = Create( scene, position, facing, profile );
+		zone._preview = true;
 		zone.Breaking = breaking;
 		zone.GameObject.NetworkMode = NetworkMode.Never;
 		zone.GameObject.Enabled = true;

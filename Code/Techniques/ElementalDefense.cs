@@ -23,10 +23,13 @@ public sealed partial class ElementalDefense : Component
 	private int _lastContact;
 	private bool _sawBreak;
 	private bool _preview;
+	private TechniqueAudioPlayback _audio;
+	private bool _audioEnded;
 	private ModelRenderer _veil;
 	private Material _veilMaterial;
 	private LineRenderer[] _lines = [];
 	private readonly List<VfxReviewEffect> _emitters = [];
+	private List<VfxLightEffect> _lights = [];
 	private (Color Outer, Color Inner) _colors;
 	private const float ScreenWidth = 150f / 2.54f;
 	private const float ScreenHeight = 170f / 2.54f;

@@ -10,7 +10,18 @@ internal static partial class TechniqueDefinitions
 		Cooldown: 2f,
 		Execute: CastLightningBolt )
 	{
-		VisualPrefab = "vfx/lightning/spells/lightning-bolt.prefab"
+		VisualPrefab = "vfx/lightning/spells/lightning-bolt.prefab",
+		Audio =
+		[
+			new( Sound: "audio/techniques/lightning/impact.sound",
+				StartOn: TechniqueAudioEvent.Activation,
+				Volume: 0.9f,
+				Pitch: 1.15f ),
+			new( Sound: "audio/techniques/lightning/impact.sound",
+				StartOn: TechniqueAudioEvent.Impact,
+				Volume: 0.8f,
+				Pitch: 0.95f )
+		]
 	};
 
 	private static bool CastLightningBolt( TechniqueCast cast )

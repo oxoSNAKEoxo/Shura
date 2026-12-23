@@ -219,6 +219,8 @@ public sealed class ElementalSpellImpact : Component
 		_age = 0f;
 		if ( Application.IsDedicatedServer )
 			return;
+		if ( !_preview && SourceSpell >= 0 && Kind != SpellImpactKind.Burst )
+			TechniqueAudioPlayback.PlayPhase( (TechniqueId)SourceSpell, TechniqueAudioEvent.Impact, WorldPosition );
 
 		var part = SpellVfx.Part( (TechniqueId)SourceSpell, Kind == SpellImpactKind.Burst ? SpellVfxPhase.Release : SpellVfxPhase.Contact, Scene );
 		_colors = part.Tint( Element );
@@ -228,6 +230,8 @@ public sealed class ElementalSpellImpact : Component
 		var axis = MathF.Abs( normal.z ) > 0.9f ? Vector3.Left : Vector3.Up;
 		_plane = Rotation.LookAt( Vector3.Cross( axis, normal ).Normal, normal );
 		var pose = new Transform( WorldPosition, _plane );
+		if ( part?.UsesLayers == true && Kind != SpellImpactKind.Burst )
+			part.CloneLights( Scene, pose );
 		switch ( Element )
 		{
 			case SpellElement.Fire:
