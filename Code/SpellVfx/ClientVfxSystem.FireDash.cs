@@ -24,6 +24,14 @@ public sealed partial class ClientVfxSystem
 		public float Duration;
 		public float EmberCredit;
 		public float SparkCredit;
+		public float WakeLife;
+		public float WakeTextureLength;
+		public float Distance;
+		public float LastMovementTime;
+		public float WakeCredit;
+		public int WakeStart;
+		public int WakeCount;
+		public SpellVfxDistanceTier WakeTier;
 	}
 
 	/// <summary>Samples an already moving target. Its controller owns movement and collision.</summary>
@@ -45,7 +53,11 @@ public sealed partial class ClientVfxSystem
 			if ( isLayerEnabled is not null && !isLayerEnabled( layer.Id ) ) continue;
 			switch ( layer.Kind )
 			{
-				case SpellVfxLayerKind.FireDashHalo: dash.Halo = layer; break;
+				case SpellVfxLayerKind.FireDashHalo:
+					dash.Halo = layer;
+					dash.WakeLife = Math.Clamp( layer.TrailLifetimeSeconds, 0f, 0.8f );
+					dash.WakeTextureLength = Math.Max( 40f, spell.DashDistanceUnits );
+					break;
 				case SpellVfxLayerKind.FireDashEmbers: dash.Embers = layer; break;
 				case SpellVfxLayerKind.FireDashSparks: dash.Sparks = layer; break;
 			}
@@ -53,21 +65,27 @@ public sealed partial class ClientVfxSystem
 		if ( dash.Halo is null && dash.Embers is null && dash.Sparks is null ) return;
 
 		int freeIndex = -1;
+		int previousIndex = -1;
 		for ( int i = 0; i < _fireDashes.Length; i++ )
 		{
 			ref FireDashSlot existing = ref _fireDashes[i];
 			if ( existing.Target == target )
-			{
-				if ( existing.Halo is not null && dash.Halo is null ) EndDashAura( target );
-				freeIndex = i;
-				break;
-			}
-			if ( !existing.Target.IsValid() && freeIndex < 0 ) freeIndex = i;
+				previousIndex = i;
+			if ( !existing.Target.IsValid() && existing.WakeCount == 0 && freeIndex < 0 ) freeIndex = i;
 		}
+		if ( freeIndex < 0 ) freeIndex = previousIndex;
 		if ( freeIndex < 0 ) return;
 
+		if ( previousIndex >= 0 )
+		{
+			ref FireDashSlot previous = ref _fireDashes[previousIndex];
+			if ( previous.Halo is not null && dash.Halo is null ) EndDashAura( target );
+			previous.Target = null;
+		}
 		_fireDashes[freeIndex] = dash;
 		if ( dash.Halo is not null ) BeginDashAura( target, localAnchor, dash.Halo );
+		if ( dash.WakeLife > 0f )
+			RecordDashWakePoint( ref _fireDashes[freeIndex], freeIndex, new DashWakePoint( dash.PreviousPosition, 0f, 0f ) );
 	}
 
 	/// <summary>Stops sampling on the next step, after collecting the target's final position.</summary>
@@ -86,31 +104,43 @@ public sealed partial class ClientVfxSystem
 		for ( int i = 0; i < _fireDashes.Length; i++ )
 		{
 			ref FireDashSlot dash = ref _fireDashes[i];
-			if ( !dash.Target.IsValid() )
+			if ( !dash.Target.IsValid() && dash.WakeCount == 0 ) continue;
+			dash.Age += dt;
+			if ( dash.Target.IsValid() )
+			{
+				bool sampling = dash.Target.Active && SampleFireDash( ref dash, i, dt );
+				if ( !sampling || dash.Age >= dash.Duration )
+				{
+					if ( dash.Halo is not null ) EndDashAura( dash.Target );
+					dash.Target = null;
+				}
+			}
+			if ( !dash.Target.IsValid() && (dash.Distance < 0.01f || dash.Age >= dash.LastMovementTime + dash.WakeLife) )
 			{
 				dash = default;
 				continue;
 			}
-			dash.Age += dt;
-			bool sampleIsContinuous = false;
-			if ( dash.Target.Active )
+			if ( dash.WakeCount > 0 && dash.Distance > 0.01f )
 			{
-				Vector3 position = dash.Target.WorldTransform.PointToWorld( dash.LocalAnchor );
-				sampleIsContinuous = SampleFireDash( ref dash, position );
+				DashWakePoint tail = GetDashWakePoint( in dash, i, 0 );
+				float length = dash.Distance - tail.Distance;
+				dash.WakeTier = EvaluateCulling( (dash.PreviousPosition + tail.Position) * 0.5f, length * 0.5f + 36f, out _ );
 			}
-			if ( sampleIsContinuous && dash.Age < dash.Duration ) continue;
-			if ( dash.Halo is not null ) EndDashAura( dash.Target );
-			dash = default;
 		}
 	}
 
-	private bool SampleFireDash( ref FireDashSlot dash, Vector3 position )
+	private bool SampleFireDash( ref FireDashSlot dash, int index, float dt )
 	{
+		Vector3 position = dash.Target.WorldTransform.PointToWorld( dash.LocalAnchor );
 		Vector3 start = dash.PreviousPosition;
 		Vector3 delta = position - start;
 		float distance = delta.Length;
 		if ( distance < 0.01f ) return true;
 		if ( distance > DashDiscontinuity || !float.IsFinite( distance ) ) return false;
+		if ( dash.WakeLife > 0f )
+			RecordDashWakeSegment( ref dash, index, start, delta, distance, dt );
+		dash.Distance += distance;
+		dash.LastMovementTime = dash.Age;
 		dash.PreviousPosition = position;
 
 		SpellVfxDistanceTier tier = EvaluateCulling( start + delta * 0.5f, distance * 0.5f + 36f, out _ );

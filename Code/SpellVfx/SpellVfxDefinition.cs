@@ -61,6 +61,7 @@ public sealed class SpellVfxLayerDef
 	public float EmissionDuration { get; set; }
 	public float RampFalloffStart01 { get; set; }
 	public float DistancePerParticleCm { get; set; }
+	public float TrailLifetimeSeconds { get; set; }
 
 	public float LifetimeMin { get; set; }
 	public float LifetimeMax { get; set; }

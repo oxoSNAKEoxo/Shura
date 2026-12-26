@@ -8,7 +8,8 @@ public sealed partial class ClientVfxSystem
 {
 	private const int HaloSegments = 36;
 	private readonly Vertex[] _fireAuraHaloVertices = new Vertex[
-		(MaxFireAuraTargets * BodyHaloParts.Length * BodyHaloSegments + HaloSegments) * 6];
+		(MaxFireAuraTargets * BodyHaloParts.Length * BodyHaloSegments + HaloSegments) * 6
+		+ MaxFireDashes * DashWakePointsPerSlot * DashWakeVerticesPerSegment];
 
 	private void DrawFireAuraHalos()
 	{
@@ -56,6 +57,7 @@ public sealed partial class ClientVfxSystem
 				2f, 0f, 2f, 3f, false, cameraPosition, forward, ref count );
 		}
 
+		AppendFireDashWakes( cameraPosition, forward, ref count );
 		if ( count > 0 )
 			Graphics.Draw( _fireAuraHaloVertices.AsSpan( 0, count ), count, material, null, Graphics.PrimitiveType.Triangles );
 	}

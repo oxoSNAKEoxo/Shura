@@ -378,9 +378,11 @@ Le déclenchement direct a donné un flash, neuf flammes et vingt-cinq étincell
 
 `fire-dash.svfx` règle un essai de 220 unités (5,59 m) en 0,24 s sur le personnage du pilote. Le contrôleur du pilote pose le personnage à chaque pas de la chronologie. `BeginFireDash` lit un point d'attache sur la cible et l'échantillonne en espace monde. `EndFireDash` termine l'émission à la dernière position enregistrée lorsque le déplacement s'arrête plus tôt. Le preset ne pilote aucun déplacement de gameplay.
 
-Le dash réutilise le suivi à 0,15 s et le contour articulé de l’aura. La ruée étire davantage le bord extérieur dans le sens du retard. Elle renforce le halo si la cible porte déjà une aura et l’affiche temporairement sinon. L’étirement supplémentaire redescend en 0,22 s à la fin de la ruée. Les braises (0,33–0,74 s) et les étincelles (0,14–0,27 s) restent semées en espace monde par distance dans les pools Core et Sparks. Le palier intermédiaire réduit les braises et coupe les étincelles. Au loin, le halo se réduit à une silhouette atténuée. Les émissions sont coupées hors champ.
+Le dash réutilise le suivi à 0,15 s et le contour articulé de l’aura. La ruée renforce le halo existant ou l’affiche temporairement. L’étirement du halo redescend en 0,22 s après le déplacement. Deux voiles prolongent ce contour à hauteur du torse et des hanches. Ils réutilisent le masque et le lot de rendu du halo. Le sillage enregistre un point monde tous les 7 pouces entre les positions successives, avec 56 points préalloués par emplacement de dash. Chaque point s’efface en 0,46 s. Le sillage peut subsister après un arrêt ou pendant une seconde ruée.
 
-Le déclenchement direct sur 220 unités en 4, 7 ou 14 pas a donné le même retard maximal de 16 pouces, 55 braises et 6 étincelles. Une aura continue conserve sa génération et ses particules après la ruée, y compris lors d’un arrêt anticipé. Les trois couches sont isolables dans le pilote. Le coût en foule reste à mesurer.
+Les braises (0,48–0,83 s) et les étincelles (0,18–0,31 s) sont semées par distance dans les pools Core et Sparks. Au palier intermédiaire, seul le voile haut est dessiné, les braises sont réduites et les étincelles coupées. Au loin, le halo se réduit à une silhouette atténuée. Les émissions sont coupées hors champ.
+
+Le déclenchement direct sur 220 unités en 4, 7 ou 14 pas a donné 32 points de sillage, 85 braises et 10 à 11 étincelles encore visibles à l’arrivée. Un arrêt anticipé suivi d’une seconde ruée dans une autre direction a donné deux sillages distincts jusqu’à l’extinction. Les trois couches sont isolables dans le pilote. Le coût en foule reste à mesurer.
 
 ### Mesures avant / après (éditeur)
 
