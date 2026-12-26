@@ -547,7 +547,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		bool isContact = CurrentSpell?.IsContactImpact == true;
 		bool isDash = CurrentSpell?.IsDash == true;
 		_focusCenter = new Vector3( 0f, 0f, isZone ? 18f : isAura || isDash ? 36f : 52f );
-		_yaw = isAura ? 180f : isDash ? -104f : DefaultYaw;
+		_yaw = isAura ? 180f : isDash ? -144f : DefaultYaw;
 		_pitch = isZone ? ZonePitch : isAura || isDash ? 7f : DefaultPitch;
 		_orbitDistance = isAura ? 192f : isContact ? 145f : isDash ? Math.Max( 230f, CurrentSpell.DashDistanceUnits * 1.12f ) : DefaultDistance;
 		UpdateCameraTransform();

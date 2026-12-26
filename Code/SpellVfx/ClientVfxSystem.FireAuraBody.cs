@@ -73,7 +73,6 @@ public sealed partial class ClientVfxSystem
 				&& (aura.Halo is not null || aura.DashHalo is not null) )
 				UpdateAuraBody( i, ref aura );
 		}
-		CaptureDashWakeShapes();
 	}
 
 	private void UpdateAuraBody( int index, ref FireAuraSlot aura )

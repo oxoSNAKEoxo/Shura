@@ -9,7 +9,7 @@ public sealed partial class ClientVfxSystem
 	private const int HaloSegments = 36;
 	private readonly Vertex[] _fireAuraHaloVertices = new Vertex[
 		(MaxFireAuraTargets * BodyHaloParts.Length * BodyHaloSegments + HaloSegments) * 6
-		+ (MaxFireDashes * DashWakePointsPerSlot + MaxArticulatedDashEchoes * BodyHaloParts.Length) * DashEchoSegments * 6];
+		+ MaxDashWakeVertices];
 
 	private void DrawFireAuraHalos()
 	{

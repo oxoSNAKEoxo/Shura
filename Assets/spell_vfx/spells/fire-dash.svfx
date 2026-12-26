@@ -3,7 +3,7 @@
   "Element": "Fire",
   "DashDistanceUnits": 220,
   "DashDurationSeconds": 0.24,
-  "Summary": "L’aura garde le contour du personnage dans le sillage. Des braises et des étincelles sont éjectées vers l’arrière à la vitesse de la ruée.",
+  "Summary": "L’aura forme un sillage continu dont la section reprend la silhouette vue de dos. Les braises et les étincelles sont éjectées vers l’arrière à la vitesse de la ruée.",
   "Layers": [
     {
       "Id": "dash_ribbon",
@@ -16,7 +16,7 @@
       "LifetimeMax": 0.22,
       "SizeMin": 3.8,
       "SizeMax": 7.3,
-      "DirectionSummary": "Empreintes du halo articulé le long du passage, étirées vers l’arrière puis dissipées.",
+      "DirectionSummary": "Un volume continu relie les sections du contour transversal. Sa forme se lit en suivant l’axe de la ruée.",
       "TrailLifetimeSeconds": 0.46
     },
     {

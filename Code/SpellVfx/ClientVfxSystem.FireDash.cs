@@ -25,7 +25,6 @@ public sealed partial class ClientVfxSystem
 		public float EmberCredit;
 		public float SparkCredit;
 		public float WakeLife;
-		public SkinnedModelRenderer WakeRenderer;
 		public float WakeScale;
 		public float Distance;
 		public float LastMovementTime;
@@ -84,11 +83,7 @@ public sealed partial class ClientVfxSystem
 		}
 		if ( dash.Halo is not null ) BeginDashAura( target, localAnchor, dash.Halo );
 		if ( dash.WakeLife > 0f )
-		{
-			dash.WakeRenderer = target.Components.Get<SkinnedModelRenderer>();
 			dash.WakeScale = MathF.Max( MathF.Abs( target.WorldScale.x ), MathF.Abs( target.WorldScale.y ) );
-			BindAuraBodyLinks( dash.WakeRenderer, _dashWakeBones.AsSpan( freeIndex * BodyHaloParts.Length, BodyHaloParts.Length ) );
-		}
 		_fireDashes[freeIndex] = dash;
 		if ( dash.WakeLife > 0f )
 			RecordDashWakePoint( ref _fireDashes[freeIndex], freeIndex, new DashWakePoint( dash.PreviousPosition, 0f, 0f ) );
@@ -130,7 +125,7 @@ public sealed partial class ClientVfxSystem
 			{
 				DashWakePoint tail = GetDashWakePoint( in dash, i, 0 );
 				float length = dash.Distance - tail.Distance;
-				dash.WakeTier = EvaluateCulling( (dash.PreviousPosition + tail.Position) * 0.5f, length * 0.5f + 36f, out _ );
+				dash.WakeTier = EvaluateCulling( (dash.PreviousPosition + tail.Position) * 0.5f, length * 0.5f + 44f * dash.WakeScale, out _ );
 			}
 		}
 	}
