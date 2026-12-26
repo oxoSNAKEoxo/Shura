@@ -8,7 +8,7 @@ public sealed partial class ClientVfxSystem
 {
 	private const int HaloSegments = 36;
 	private readonly Vertex[] _fireAuraHaloVertices = new Vertex[
-		(MaxFireAuraTargets * BodyHaloParts.Length * BodyHaloSegments + HaloSegments + MaxFireDashes * DashPointsPerSlot) * 6];
+		(MaxFireAuraTargets * BodyHaloParts.Length * BodyHaloSegments + HaloSegments) * 6];
 
 	private void DrawFireAuraHalos()
 	{
@@ -21,11 +21,17 @@ public sealed partial class ClientVfxSystem
 		for ( int i = 0; i < _fireAuras.Length; i++ )
 		{
 			ref readonly FireAuraSlot aura = ref _fireAuras[i];
-			if ( !aura.Visible || aura.Halo is null || !aura.Target.IsValid() || !aura.Target.Active )
+			if ( !aura.Visible || !aura.Target.IsValid() || !aura.Target.Active )
 				continue;
-			if ( aura.HasBodyHalo )
+			bool near = aura.DistanceTier == SpellVfxDistanceTier.NearFull;
+			SpellVfxLayerDef halo = (near ? aura.Halo : null) ?? aura.DashHalo;
+			if ( halo is null ) continue;
+			float opacity = near && aura.Halo is not null ? 1f : aura.DashHaloStrength;
+			if ( !near ) opacity *= aura.DistanceTier == SpellVfxDistanceTier.MidReduced ? 0.63f : 0.32f;
+			if ( opacity <= 0f ) continue;
+			if ( near && aura.HasBodyHalo )
 			{
-				AppendAuraBody( i, in aura, cameraPosition, forward, ref count );
+				AppendAuraBody( i, in aura, halo, opacity, cameraPosition, forward, ref count );
 				continue;
 			}
 
@@ -37,10 +43,10 @@ public sealed partial class ClientVfxSystem
 			Vector3 bladeCurve = aura.BladeHalo
 				? aura.Pose.Rotation * Vector3.Cross( Vector3.Forward, (aura.End - aura.Start).Normal ).Normal * 1.6f
 				: Vector3.Zero;
-			AppendFireAuraHalo( start, end, radius, aura.HaloTime, aura.Halo.SizeMin,
-				aura.Halo.SizeMax, aura.HumanoidHalo, cameraPosition, forward, ref count,
+			AppendFireAuraHalo( start, end, radius, aura.HaloTime, halo.SizeMin,
+				halo.SizeMax, aura.HumanoidHalo, cameraPosition, forward, ref count,
 				GetAuraHaloWake( in aura, start, 3f ), GetAuraHaloWake( in aura, end, 3f ),
-				blade: aura.BladeHalo, curvature: bladeCurve );
+				intensity: opacity, blade: aura.BladeHalo, curvature: bladeCurve );
 		}
 
 		if ( _warmupFramesRemaining > 0 )
@@ -50,7 +56,6 @@ public sealed partial class ClientVfxSystem
 				2f, 0f, 2f, 3f, false, cameraPosition, forward, ref count );
 		}
 
-		AppendFireDashRibbons( cameraPosition, forward, ref count );
 		if ( count > 0 )
 			Graphics.Draw( _fireAuraHaloVertices.AsSpan( 0, count ), count, material, null, Graphics.PrimitiveType.Triangles );
 	}
@@ -148,5 +153,9 @@ public sealed partial class ClientVfxSystem
 	}
 
 	private static Vector3 GetAuraHaloWake( in FireAuraSlot aura, Vector3 world, float limit )
-		=> LimitAuraOffset( (aura.FollowPose.PointToWorld( aura.Pose.PointToLocal( world ) ) - world) * 0.45f, limit );
+	{
+		Vector3 lag = aura.FollowPose.PointToWorld( aura.Pose.PointToLocal( world ) ) - world;
+		float dash = aura.DashHaloStrength;
+		return LimitAuraOffset( lag * Blend( 0.45f, 1.25f, dash ), limit * Blend( 1f, 4.5f, dash ) );
+	}
 }

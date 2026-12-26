@@ -38,7 +38,8 @@ public enum SpellVfxLayerKind
 	FireHitFlash = 19,
 	FireHitFlames = 20,
 	FireHitSparks = 21,
-	FireDashRibbon = 22,
+	FireDashHalo = 22,
+	FireDashRibbon = FireDashHalo,
 	FireDashEmbers = 23,
 	FireDashSparks = 24
 }

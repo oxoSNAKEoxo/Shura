@@ -3,20 +3,20 @@
   "Element": "Fire",
   "DashDistanceUnits": 220,
   "DashDurationSeconds": 0.24,
-  "Summary": "Ruée continue du personnage. Un voile orange s'étire sur le trajet, puis laisse des braises et quelques étincelles.",
+  "Summary": "L’aura s’étire autour du personnage pendant la ruée. Les braises et quelques étincelles restent sur son passage.",
   "Layers": [
     {
       "Id": "dash_ribbon",
-      "DisplayName": "Voile de chaleur",
+      "DisplayName": "Aura étirée",
       "Phase": "Dash",
-      "Kind": "FireDashRibbon",
+      "Kind": "FireDashHalo",
       "Enabled": true,
-      "RenderMode": "Additif · Ruban texturé",
+      "RenderMode": "Additif · Halo articulé",
       "MaterialOrAsset": "spell_vfx/materials/m_spell_fire_aura_halo.vmat",
-      "LifetimeMax": 0.31,
-      "SizeMin": 9,
-      "SizeMax": 23,
-      "DirectionSummary": "Masque de l’aura étiré sur le trajet, dissipation du départ vers l’arrivée."
+      "LifetimeMax": 0.22,
+      "SizeMin": 3.8,
+      "SizeMax": 7.3,
+      "DirectionSummary": "Le bord extérieur du halo s’étire vers la pose retardée de l’aura et revient progressivement sur la silhouette."
     },
     {
       "Id": "dash_embers",

@@ -38,6 +38,7 @@ public sealed partial class ClientVfxSystem
 
 	private void BindAuraBody( int index, SkinnedModelRenderer renderer )
 	{
+		_fireAuras[index].BodyRenderer = renderer;
 		if ( !renderer.IsValid() || renderer.Model is null ) return;
 		for ( int i = 0; i < BodyHaloParts.Length; i++ )
 		{
@@ -59,7 +60,8 @@ public sealed partial class ClientVfxSystem
 		for ( int i = 0; i < _fireAuras.Length; i++ )
 		{
 			ref FireAuraSlot aura = ref _fireAuras[i];
-			if ( aura.Visible && aura.HumanoidHalo && aura.Halo is not null )
+			if ( aura.Visible && aura.DistanceTier == SpellVfxDistanceTier.NearFull && aura.HumanoidHalo
+				&& (aura.Halo is not null || aura.DashHalo is not null) )
 				UpdateAuraBody( i, ref aura );
 		}
 	}
@@ -80,7 +82,8 @@ public sealed partial class ClientVfxSystem
 		aura.HasBodyHalo = true;
 	}
 
-	private void AppendAuraBody( int index, in FireAuraSlot aura, Vector3 cameraPosition, Vector3 forward, ref int count )
+	private void AppendAuraBody( int index, in FireAuraSlot aura, SpellVfxLayerDef halo, float opacity,
+		Vector3 cameraPosition, Vector3 forward, ref int count )
 	{
 		float scale = MathF.Max( MathF.Abs( aura.Pose.Scale.x ), MathF.Abs( aura.Pose.Scale.y ) );
 		for ( int i = 0; i < BodyHaloParts.Length; i++ )
@@ -90,9 +93,9 @@ public sealed partial class ClientVfxSystem
 			Vector3 direction = (link.End - link.Start).Normal;
 			Vector3 end = link.End + direction * (part.Extension * scale);
 			AppendFireAuraHalo( link.Start, end, part.StartRadius * scale, aura.HaloTime + i * 0.31f,
-				aura.Halo.SizeMin, aura.Halo.SizeMax, false, cameraPosition, forward, ref count,
+				halo.SizeMin, halo.SizeMax, false, cameraPosition, forward, ref count,
 				GetAuraHaloWake( in aura, link.Start, 3.5f * scale ), GetAuraHaloWake( in aura, end, 3.5f * scale ),
-				BodyHaloSegments, part.EndRadius / part.StartRadius, part.Opacity, bodyPart: true );
+				BodyHaloSegments, part.EndRadius / part.StartRadius, part.Opacity * opacity, bodyPart: true );
 		}
 	}
 }

@@ -360,7 +360,7 @@ Trois changements appliqués et enregistrés dans `Assets/scenes/maps/capture-ar
 
 Le halo du personnage utilise des rubans courts sur des liaisons du squelette. Les ancres sont résolues à l’attache et les poses sont lues en `OnPreRender` via `BoneWorldTransforms`. Le pilote peut ainsi se déplacer sur sa chronologie sans que le contour garde les positions d’une image précédente. La lame conserve un ruban unique avec une courbure légère et une variation de largeur près de la garde. Le matériau, les pools et le lot de rendu du halo restent partagés. Le profil de corps est une approximation de la silhouette du modèle Citizen.
 
-La pose suivie a une constante de réponse de 0,15 s. Le bord extérieur du halo s’étire légèrement vers cette pose, et le décalage des braises augmente avec leur âge. Un repositionnement important resynchronise le suivi. En déplacement direct à 36 pouces/s, le retard mesuré est de 4,9 pouces après 0,5 s et s’annule à l’arrêt. Le Dash de Feu conserve son propre sillage et n’active pas l’aura.
+La pose suivie a une constante de réponse de 0,15 s. Le bord extérieur du halo s’étire légèrement vers cette pose, et le décalage des braises augmente avec leur âge. Un repositionnement important resynchronise le suivi. En déplacement direct à 36 pouces/s, le retard mesuré est de 4,9 pouces après 0,5 s et s’annule à l’arrêt. Le Dash de Feu amplifie l’étirement du même halo.
 
 ### Pilote Feu — Fire Hit de contact
 
@@ -378,9 +378,9 @@ Le déclenchement direct a donné un flash, neuf flammes et vingt-cinq étincell
 
 `fire-dash.svfx` règle un essai de 220 unités (5,59 m) en 0,24 s sur le personnage du pilote. Le contrôleur du pilote pose le personnage à chaque pas de la chronologie. `BeginFireDash` lit un point d'attache sur la cible et l'échantillonne en espace monde. `EndFireDash` termine l'émission à la dernière position enregistrée lorsque le déplacement s'arrête plus tôt. Le preset ne pilote aucun déplacement de gameplay.
 
-Le ruban échantillonne la distance tous les 7 pouces et conserve jusqu'à 40 points par dash. Son masque et son matériau sont ceux du halo de l'aura, dans le même lot de triangles. La largeur varie le long du trajet et l'intensité décroît selon l'âge de chaque point (0,31 s). Les braises (0,33–0,74 s) et les étincelles (0,14–0,27 s) sont également semées par distance dans les pools Core et Sparks. Les 24 emplacements et leur géométrie sont préalloués. Le palier intermédiaire réduit les braises et coupe les étincelles. Au loin, seul le ruban aminci subsiste. Les émissions sont coupées hors champ.
+Le dash réutilise le suivi à 0,15 s et le contour articulé de l’aura. La ruée étire davantage le bord extérieur dans le sens du retard. Elle renforce le halo si la cible porte déjà une aura et l’affiche temporairement sinon. L’étirement supplémentaire redescend en 0,22 s à la fin de la ruée. Les braises (0,33–0,74 s) et les étincelles (0,14–0,27 s) restent semées en espace monde par distance dans les pools Core et Sparks. Le palier intermédiaire réduit les braises et coupe les étincelles. Au loin, le halo se réduit à une silhouette atténuée. Les émissions sont coupées hors champ.
 
-Dans le pilote, les trois couches ont été vérifiées en solo, puis ensemble à l'image 18. Le déclenchement direct a émis 55 braises et 6 étincelles sur 220 unités, avec les mêmes quantités sur 7 ou 14 pas. Le palier intermédiaire donne 25 braises et le palier lointain conserve le ruban. Un arrêt anticipé fixe le bout du sillage à la dernière position parcourue. À l'image 66, les trois couches sont éteintes. Le contrôle de régression du catalogue Shura donne 60/60 pour le feu et 119/121 au total avec les deux échecs `Floor` existants. Le coût en foule reste à mesurer.
+Le déclenchement direct sur 220 unités en 4, 7 ou 14 pas a donné le même retard maximal de 16 pouces, 55 braises et 6 étincelles. Une aura continue conserve sa génération et ses particules après la ruée, y compris lors d’un arrêt anticipé. Les trois couches sont isolables dans le pilote. Le coût en foule reste à mesurer.
 
 ### Mesures avant / après (éditeur)
 

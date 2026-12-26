@@ -1,6 +1,5 @@
 using System;
 using Sandbox;
-using Sandbox.Rendering;
 
 namespace SpellVfx;
 
@@ -9,50 +8,36 @@ public sealed partial class ClientVfxSystem
 	public const string FireDashDefinitionPath = "spell_vfx/spells/fire-dash.svfx";
 	private const int FireDashSequence = -3;
 	private const int MaxFireDashes = 24;
-	private const int DashPointsPerSlot = 40;
-	private const float DashPointSpacing = 7f;
 	private const float DashDiscontinuity = 384f;
 
 	private readonly FireDashSlot[] _fireDashes = new FireDashSlot[MaxFireDashes];
-	private readonly DashPoint[] _fireDashPoints = new DashPoint[MaxFireDashes * DashPointsPerSlot];
-
-	private readonly record struct DashPoint( Vector3 Position, float Time, float Distance );
 
 	private struct FireDashSlot
 	{
-		public bool Active;
 		public GameObject Target;
 		public Vector3 LocalAnchor;
-		public SpellVfxLayerDef Ribbon;
+		public SpellVfxLayerDef Halo;
 		public SpellVfxLayerDef Embers;
 		public SpellVfxLayerDef Sparks;
-		public DashPoint Head;
+		public Vector3 PreviousPosition;
 		public float Age;
 		public float Duration;
-		public float RibbonLife;
-		public float TextureLength;
 		public float EmberCredit;
 		public float SparkCredit;
-		public float RibbonCredit;
-		public int FirstPoint;
-		public int PointCount;
-		public SpellVfxDistanceTier RibbonTier;
 	}
 
 	/// <summary>Samples an already moving target. Its controller owns movement and collision.</summary>
 	public void BeginFireDash( GameObject target, SpellVfxDefinition spell, Vector3 localAnchor,
 		Func<string, bool> isLayerEnabled = null )
 	{
-		if ( Application.IsHeadless || !_poolsInitialized || !target.IsValid() || spell?.Layers is null ) return;
+		if ( Application.IsHeadless || !_poolsInitialized || !target.IsValid() || target.Scene != Scene || spell?.Layers is null ) return;
 
 		FireDashSlot dash = new()
 		{
-			Active = true,
 			Target = target,
 			LocalAnchor = localAnchor,
-			Head = new DashPoint( target.WorldTransform.PointToWorld( localAnchor ), 0f, 0f ),
-			Duration = Math.Clamp( spell.DashDurationSeconds, 0.04f, 1f ),
-			TextureLength = Math.Max( 32f, spell.DashDistanceUnits )
+			PreviousPosition = target.WorldTransform.PointToWorld( localAnchor ),
+			Duration = Math.Clamp( spell.DashDurationSeconds, 0.04f, 1f )
 		};
 		foreach ( SpellVfxLayerDef layer in spell.Layers )
 		{
@@ -60,28 +45,29 @@ public sealed partial class ClientVfxSystem
 			if ( isLayerEnabled is not null && !isLayerEnabled( layer.Id ) ) continue;
 			switch ( layer.Kind )
 			{
-				case SpellVfxLayerKind.FireDashRibbon:
-					dash.Ribbon = layer;
-					dash.RibbonLife = Math.Clamp( layer.LifetimeMax, 0.04f, 1f );
-					break;
+				case SpellVfxLayerKind.FireDashHalo: dash.Halo = layer; break;
 				case SpellVfxLayerKind.FireDashEmbers: dash.Embers = layer; break;
 				case SpellVfxLayerKind.FireDashSparks: dash.Sparks = layer; break;
 			}
 		}
-		if ( dash.Ribbon is null && dash.Embers is null && dash.Sparks is null ) return;
+		if ( dash.Halo is null && dash.Embers is null && dash.Sparks is null ) return;
 
 		int freeIndex = -1;
 		for ( int i = 0; i < _fireDashes.Length; i++ )
 		{
 			ref FireDashSlot existing = ref _fireDashes[i];
-			if ( existing.Target == target ) existing.Target = null;
-			if ( !existing.Active && freeIndex < 0 ) freeIndex = i;
+			if ( existing.Target == target )
+			{
+				if ( existing.Halo is not null && dash.Halo is null ) EndDashAura( target );
+				freeIndex = i;
+				break;
+			}
+			if ( !existing.Target.IsValid() && freeIndex < 0 ) freeIndex = i;
 		}
 		if ( freeIndex < 0 ) return;
 
 		_fireDashes[freeIndex] = dash;
-		if ( dash.Ribbon is not null )
-			AddDashPoint( ref _fireDashes[freeIndex], freeIndex, dash.Head );
+		if ( dash.Halo is not null ) BeginDashAura( target, localAnchor, dash.Halo );
 	}
 
 	/// <summary>Stops sampling on the next step, after collecting the target's final position.</summary>
@@ -100,73 +86,41 @@ public sealed partial class ClientVfxSystem
 		for ( int i = 0; i < _fireDashes.Length; i++ )
 		{
 			ref FireDashSlot dash = ref _fireDashes[i];
-			if ( !dash.Active ) continue;
-			dash.Age += dt;
-			if ( dash.Target.IsValid() && dash.Target.Active )
-			{
-				Vector3 position = dash.Target.WorldTransform.PointToWorld( dash.LocalAnchor );
-				SampleFireDash( ref dash, i, position, dt );
-				if ( dash.Age >= dash.Duration ) dash.Target = null;
-			}
-			else
-			{
-				dash.Target = null;
-			}
-			if ( dash.Target is null && (dash.Ribbon is null || dash.Age >= dash.Head.Time + dash.RibbonLife) )
+			if ( !dash.Target.IsValid() )
 			{
 				dash = default;
+				continue;
 			}
-			else if ( dash.Ribbon is not null && dash.PointCount > 0 )
+			dash.Age += dt;
+			bool sampleIsContinuous = false;
+			if ( dash.Target.Active )
 			{
-				DashPoint tail = _fireDashPoints[i * DashPointsPerSlot + dash.FirstPoint];
-				float pathLength = dash.Head.Distance - tail.Distance;
-				dash.RibbonTier = EvaluateCulling( (dash.Head.Position + tail.Position) * 0.5f, pathLength * 0.5f + 32f, out _ );
+				Vector3 position = dash.Target.WorldTransform.PointToWorld( dash.LocalAnchor );
+				sampleIsContinuous = SampleFireDash( ref dash, position );
 			}
+			if ( sampleIsContinuous && dash.Age < dash.Duration ) continue;
+			if ( dash.Halo is not null ) EndDashAura( dash.Target );
+			dash = default;
 		}
 	}
 
-	private void SampleFireDash( ref FireDashSlot dash, int index, Vector3 position, float dt )
+	private bool SampleFireDash( ref FireDashSlot dash, Vector3 position )
 	{
-		Vector3 delta = position - dash.Head.Position;
+		Vector3 start = dash.PreviousPosition;
+		Vector3 delta = position - start;
 		float distance = delta.Length;
-		if ( distance < 0.01f ) return;
-		if ( distance > DashDiscontinuity || !float.IsFinite( distance ) )
-		{
-			dash.Target = null;
-			return;
-		}
-
-		Vector3 start = dash.Head.Position;
-		float distanceAtStart = dash.Head.Distance;
-		if ( dash.Ribbon is not null )
-		{
-			for ( float traveled = DashPointSpacing - dash.RibbonCredit; traveled <= distance; traveled += DashPointSpacing )
-			{
-				float fraction = traveled / distance;
-				AddDashPoint( ref dash, index, new DashPoint( start + delta * fraction,
-					dash.Age - dt * (1f - fraction), distanceAtStart + traveled ) );
-			}
-			dash.RibbonCredit = (dash.RibbonCredit + distance) % DashPointSpacing;
-		}
-		dash.Head = new DashPoint( position, dash.Age, distanceAtStart + distance );
+		if ( distance < 0.01f ) return true;
+		if ( distance > DashDiscontinuity || !float.IsFinite( distance ) ) return false;
+		dash.PreviousPosition = position;
 
 		SpellVfxDistanceTier tier = EvaluateCulling( start + delta * 0.5f, distance * 0.5f + 36f, out _ );
-		if ( tier >= SpellVfxDistanceTier.FarSilhouette ) return;
+		if ( tier >= SpellVfxDistanceTier.FarSilhouette ) return true;
 		float density = _scalability.GlobalParticleDensity;
 		if ( tier == SpellVfxDistanceTier.MidReduced ) density *= 0.45f;
 		EmitDashParticles( dash.Embers, _coreParticlePool, start, delta, distance, density, false, ref dash.EmberCredit );
 		if ( tier == SpellVfxDistanceTier.NearFull )
 			EmitDashParticles( dash.Sparks, _sparkParticlePool, start, delta, distance, density, true, ref dash.SparkCredit );
-	}
-
-	private void AddDashPoint( ref FireDashSlot dash, int index, DashPoint point )
-	{
-		int writeIndex = (dash.FirstPoint + dash.PointCount) % DashPointsPerSlot;
-		_fireDashPoints[index * DashPointsPerSlot + writeIndex] = point;
-		if ( dash.PointCount < DashPointsPerSlot )
-			dash.PointCount++;
-		else
-			dash.FirstPoint = (dash.FirstPoint + 1) % DashPointsPerSlot;
+		return true;
 	}
 
 	private void EmitDashParticles( SpellVfxLayerDef layer, ParticleEffect pool, Vector3 start, Vector3 delta,
@@ -230,63 +184,5 @@ public sealed partial class ClientVfxSystem
 			float twinkle = 0.83f + MathF.Sin( p.HitTime * 31f + p.HitNormal.x ) * 0.17f;
 			p.Alpha = Math.Min( 1f, age / 0.08f ) * Math.Min( 1f, (1f - age) / 0.6f ) * twinkle;
 		}
-	}
-
-	private void AppendFireDashRibbons( Vector3 cameraPosition, Vector3 forward, ref int count )
-	{
-		for ( int i = 0; i < _fireDashes.Length; i++ )
-		{
-			ref readonly FireDashSlot dash = ref _fireDashes[i];
-			if ( !dash.Active || dash.Ribbon is null || dash.Head.Distance < 0.1f ) continue;
-
-			int startIndex = i * DashPointsPerSlot;
-			DashPoint previous = _fireDashPoints[startIndex + dash.FirstPoint];
-			if ( dash.RibbonTier == SpellVfxDistanceTier.Culled ) continue;
-			float lod = dash.RibbonTier == SpellVfxDistanceTier.FarSilhouette ? 0.45f : 1f;
-
-			for ( int j = 1; j <= dash.PointCount; j++ )
-			{
-				DashPoint next = j == dash.PointCount ? dash.Head
-					: _fireDashPoints[startIndex + (dash.FirstPoint + j) % DashPointsPerSlot];
-				if ( dash.Age - next.Time < dash.RibbonLife )
-				{
-					Vector3 axis = (next.Position - previous.Position).Normal;
-					Vector3 toCamera = (cameraPosition - (previous.Position + next.Position) * 0.5f).Normal;
-					Vector3 across = Vector3.Cross( toCamera, axis );
-					if ( across.LengthSquared > 0.001f )
-					{
-						across = across.Normal;
-						BuildDashRibbonEdge( in dash, previous, across, cameraPosition, forward, lod, out Vertex a, out Vertex b );
-						BuildDashRibbonEdge( in dash, next, across, cameraPosition, forward, lod, out Vertex c, out Vertex d );
-						_fireAuraHaloVertices[count++] = a;
-						_fireAuraHaloVertices[count++] = b;
-						_fireAuraHaloVertices[count++] = c;
-						_fireAuraHaloVertices[count++] = c;
-						_fireAuraHaloVertices[count++] = b;
-						_fireAuraHaloVertices[count++] = d;
-					}
-				}
-				previous = next;
-			}
-		}
-	}
-
-	private static void BuildDashRibbonEdge( in FireDashSlot dash, DashPoint point, Vector3 across, Vector3 cameraPosition,
-		Vector3 forward, float lod, out Vertex a, out Vertex b )
-	{
-		float freshness = Math.Clamp( 1f - (dash.Age - point.Time) / dash.RibbonLife, 0f, 1f );
-		float wave = MathF.Sin( point.Distance * 0.068f - dash.Age * 12f );
-		float flicker = MathF.Sin( point.Distance * 0.127f + dash.Age * 9f + wave );
-		float halfWidth = Math.Clamp( Blend( dash.Ribbon.SizeMin, dash.Ribbon.SizeMax, wave * 0.5f + 0.5f ), 0.4f, 26f )
-			* Blend( 0.35f, 1f, freshness ) * lod * 0.5f;
-		float alpha = freshness * freshness * Math.Min( 1f, point.Distance / 19f ) * (0.66f + 0.23f * flicker) * lod;
-		// Flip the facing axis toward world up so the mask stays oriented when orbiting.
-		if ( Vector3.Dot( across, Vector3.Up ) < 0f ) across = -across;
-		Vector3 center = point.Position + Vector3.Up * (wave * 4.5f + flicker * 1.6f + (1f - freshness) * 6f);
-		float depth = Vector3.Dot( center - cameraPosition, forward );
-		float uv = point.Distance / dash.TextureLength;
-		Vector4 channels = new( 1.2f, Blend( 0.22f, 0.82f, freshness ), 2f * halfWidth / Math.Max( 1f, depth ), depth );
-		a = new Vertex( center - across * halfWidth ) { TexCoord0 = new Vector4( 0f, uv, alpha, 0f ), TexCoord1 = channels };
-		b = new Vertex( center + across * halfWidth ) { TexCoord0 = new Vector4( 1f, uv, alpha, 0f ), TexCoord1 = channels };
 	}
 }

@@ -21,6 +21,9 @@ public sealed partial class ClientVfxSystem
 		public bool BladeHalo;
 		public bool PoseInitialized;
 		public bool HasBodyHalo;
+		public bool DashHaloActive;
+		public float DashHaloStrength;
+		public SpellVfxDistanceTier DistanceTier;
 		public Transform Pose;
 		public Transform FollowPose;
 		public Vector3 Start;
@@ -33,6 +36,7 @@ public sealed partial class ClientVfxSystem
 		public SpellVfxLayerDef Embers;
 		public SpellVfxLayerDef Sparks;
 		public SpellVfxLayerDef Halo;
+		public SpellVfxLayerDef DashHalo;
 	}
 
 	private readonly FireAuraSlot[] _fireAuras = new FireAuraSlot[MaxFireAuraTargets];
@@ -58,36 +62,82 @@ public sealed partial class ClientVfxSystem
 			if ( layer.Kind == SpellVfxLayerKind.AuraHalo ) halo = layer;
 		}
 
-		DetachFireAura( target );
-		if ( embers is null && sparks is null && halo is null ) return false;
-		for ( int i = 0; i < _fireAuras.Length; i++ )
+		if ( embers is null && sparks is null && halo is null )
 		{
-			if ( _fireAuras[i].Target.IsValid() ) continue;
-			_fireAuraGeneration = (_fireAuraGeneration % 16_000_000) + 1;
-			_fireAuras[i] = new FireAuraSlot
-			{
-				Target = target, Skeleton = skeleton, BoneIndex = boneIndex, Generation = _fireAuraGeneration,
-				Tier0 = true, Start = start, End = end, Radius = radius, Density = Math.Clamp( density, 0f, 1f ),
-				Embers = embers, Sparks = sparks, Halo = halo, HumanoidHalo = humanoidHalo, BladeHalo = bladeHalo
-			};
-			if ( humanoidHalo && halo is not null )
-			{
-				var renderer = skeleton.IsValid() ? skeleton : target.Components.Get<SkinnedModelRenderer>();
-				_fireAuras[i].BodyRenderer = renderer;
-				BindAuraBody( i, renderer );
-			}
-			return true;
+			DetachFireAura( target );
+			return false;
 		}
-
-		return false;
+		int index = FindAuraSlot( target, allowFreeSlot: true );
+		if ( index < 0 ) return false;
+		ref FireAuraSlot aura = ref _fireAuras[index];
+		FireAuraSlot previous = aura.Target == target ? aura : default;
+		aura = new FireAuraSlot
+		{
+			Target = target, Skeleton = skeleton, BoneIndex = boneIndex, Generation = NextAuraGeneration(),
+			Tier0 = true, Start = start, End = end, Radius = radius, Density = Math.Clamp( density, 0f, 1f ),
+			Embers = embers, Sparks = sparks, Halo = halo, HumanoidHalo = humanoidHalo, BladeHalo = bladeHalo,
+			DashHalo = previous.DashHalo, DashHaloActive = previous.DashHaloActive, DashHaloStrength = previous.DashHaloStrength,
+			Pose = previous.Pose, FollowPose = previous.FollowPose, PoseInitialized = previous.PoseInitialized
+		};
+		if ( humanoidHalo && (halo is not null || aura.DashHalo is not null) )
+			BindAuraBody( index, skeleton.IsValid() ? skeleton : target.Components.Get<SkinnedModelRenderer>() );
+		return true;
 	}
 
 	public void DetachFireAura( GameObject target )
 	{
+		int index = FindAuraSlot( target );
+		if ( index < 0 ) return;
+		ref FireAuraSlot aura = ref _fireAuras[index];
+		if ( aura.DashHalo is null )
+		{
+			aura = default;
+			return;
+		}
+		aura.Halo = null;
+		aura.Embers = null;
+		aura.Sparks = null;
+		aura.Generation = NextAuraGeneration();
+	}
+
+	private int NextAuraGeneration() => _fireAuraGeneration = (_fireAuraGeneration % 16_000_000) + 1;
+
+	private int FindAuraSlot( GameObject target, bool allowFreeSlot = false )
+	{
+		if ( !target.IsValid() ) return -1;
+		int available = -1;
 		for ( int i = 0; i < _fireAuras.Length; i++ )
 		{
-			if ( _fireAuras[i].Target == target ) _fireAuras[i] = default;
+			if ( _fireAuras[i].Target == target ) return i;
+			if ( allowFreeSlot && available < 0 && !_fireAuras[i].Target.IsValid() ) available = i;
 		}
+		return available;
+	}
+
+	private void BeginDashAura( GameObject target, Vector3 anchor, SpellVfxLayerDef halo )
+	{
+		int index = FindAuraSlot( target, allowFreeSlot: true );
+		if ( index < 0 ) return;
+		ref FireAuraSlot aura = ref _fireAuras[index];
+		if ( aura.Target != target )
+		{
+			aura = new FireAuraSlot
+			{
+				Target = target, BoneIndex = -1, Generation = NextAuraGeneration(),
+				Tier0 = true, Start = anchor - Vector3.Up * 28f, End = anchor + Vector3.Up * 24f,
+				Radius = 14f, HumanoidHalo = true
+			};
+		}
+		if ( aura.HumanoidHalo && !aura.BodyRenderer.IsValid() )
+			BindAuraBody( index, target.Components.Get<SkinnedModelRenderer>() );
+		aura.DashHalo = halo;
+		aura.DashHaloActive = true;
+	}
+
+	private void EndDashAura( GameObject target )
+	{
+		int index = FindAuraSlot( target );
+		if ( index >= 0 ) _fireAuras[index].DashHaloActive = false;
 	}
 
 	public void SetFireAuraTier0( GameObject target, bool isTier0 )
@@ -115,6 +165,20 @@ public sealed partial class ClientVfxSystem
 				aura = default;
 				continue;
 			}
+			if ( aura.DashHalo is not null )
+			{
+				float fadeOut = Math.Clamp( aura.DashHalo.LifetimeMax, 0.06f, 0.6f );
+				aura.DashHaloStrength = Math.Clamp( aura.DashHaloStrength + dt * (aura.DashHaloActive ? 25f : -1f / fadeOut), 0f, 1f );
+				if ( !aura.DashHaloActive && aura.DashHaloStrength == 0f )
+				{
+					aura.DashHalo = null;
+					if ( aura.Halo is null && aura.Embers is null && aura.Sparks is null )
+					{
+						aura = default;
+						continue;
+					}
+				}
+			}
 			if ( !aura.Target.Active || !aura.Tier0 || cap == 0 )
 			{
 				aura.PoseInitialized = false;
@@ -135,7 +199,9 @@ public sealed partial class ClientVfxSystem
 			float bounds = ((aura.End - aura.Start).Length * 0.5f + aura.Radius + 24f) * largestScale;
 			UpdateAuraFollowPose( ref aura, pose, dt, largestScale );
 			aura.Pose = pose;
-			if ( EvaluateCulling( center, bounds, out float distanceSq ) != SpellVfxDistanceTier.NearFull )
+			aura.DistanceTier = EvaluateCulling( center, bounds, out float distanceSq );
+			if ( aura.DistanceTier == SpellVfxDistanceTier.Culled ||
+				(aura.DistanceTier != SpellVfxDistanceTier.NearFull && aura.DashHalo is null) )
 				continue;
 			int index = candidates++;
 			while ( index > 0 && distance[index - 1] > distanceSq )
@@ -154,15 +220,18 @@ public sealed partial class ClientVfxSystem
 			ref FireAuraSlot aura = ref _fireAuras[index];
 			aura.Visible = true;
 			aura.HaloTime += dt;
-			EmitAuraLayer( index, in aura, aura.Embers, _coreParticlePool, dt, ref aura.EmberCredit );
-			EmitAuraLayer( index, in aura, aura.Sparks, _sparkParticlePool, dt, ref aura.SparkCredit );
+			if ( aura.DistanceTier == SpellVfxDistanceTier.NearFull )
+			{
+				EmitAuraLayer( index, in aura, aura.Embers, _coreParticlePool, dt, ref aura.EmberCredit );
+				EmitAuraLayer( index, in aura, aura.Sparks, _sparkParticlePool, dt, ref aura.SparkCredit );
+			}
 		}
 	}
 
 	private static void UpdateAuraFollowPose( ref FireAuraSlot aura, Transform pose, float dt, float scale )
 	{
 		Vector3 jump = pose.Position - aura.Pose.Position;
-		float snapDistance = 48f * scale;
+		float snapDistance = aura.DashHaloActive ? DashDiscontinuity : 48f * scale;
 		if ( !aura.PoseInitialized || jump.LengthSquared > snapDistance * snapDistance )
 		{
 			aura.PoseInitialized = true;
@@ -272,6 +341,7 @@ public sealed partial class ClientVfxSystem
 		float weight = Math.Clamp( p.HitTime / 0.22f, 0f, 1f );
 		position += LimitAuraOffset( lag, 18f ) * weight;
 		velocity = aura.Pose.Rotation * (p.Velocity * aura.Pose.Scale);
-		return aura.Visible && aura.Generation == (int)p.HitNormal.y && aura.Target.IsValid() && aura.Target.Active;
+		return aura.Visible && aura.DistanceTier == SpellVfxDistanceTier.NearFull
+			&& aura.Generation == (int)p.HitNormal.y && aura.Target.IsValid() && aura.Target.Active;
 	}
 }
