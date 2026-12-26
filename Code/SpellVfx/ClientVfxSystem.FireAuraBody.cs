@@ -39,13 +39,22 @@ public sealed partial class ClientVfxSystem
 	private void BindAuraBody( int index, SkinnedModelRenderer renderer )
 	{
 		_fireAuras[index].BodyRenderer = renderer;
-		if ( !renderer.IsValid() || renderer.Model is null ) return;
+		BindAuraBodyLinks( renderer, _auraBodyLinks.AsSpan( index * BodyHaloParts.Length, BodyHaloParts.Length ) );
+	}
+
+	private static void BindAuraBodyLinks( SkinnedModelRenderer renderer, Span<BodyHaloLink> links )
+	{
+		if ( !renderer.IsValid() || renderer.Model is null )
+		{
+			links.Fill( new BodyHaloLink { From = -1, To = -1 } );
+			return;
+		}
 		for ( int i = 0; i < BodyHaloParts.Length; i++ )
 		{
 			BodyHaloPart part = BodyHaloParts[i];
 			var from = renderer.Model.Bones.GetBone( part.From );
 			var to = renderer.Model.Bones.GetBone( part.To );
-			_auraBodyLinks[index * BodyHaloParts.Length + i] = new BodyHaloLink
+			links[i] = new BodyHaloLink
 			{
 				From = from?.Index ?? -1,
 				To = to?.Index ?? -1
@@ -64,6 +73,7 @@ public sealed partial class ClientVfxSystem
 				&& (aura.Halo is not null || aura.DashHalo is not null) )
 				UpdateAuraBody( i, ref aura );
 		}
+		CaptureDashWakeShapes();
 	}
 
 	private void UpdateAuraBody( int index, ref FireAuraSlot aura )
@@ -71,15 +81,20 @@ public sealed partial class ClientVfxSystem
 		aura.HasBodyHalo = false;
 		SkinnedModelRenderer renderer = aura.BodyRenderer;
 		if ( !renderer.IsValid() ) return;
-		ReadOnlySpan<Transform> bones = renderer.BoneWorldTransforms;
+		aura.HasBodyHalo = ReadAuraBodyLinks( renderer.BoneWorldTransforms,
+			_auraBodyLinks.AsSpan( index * BodyHaloParts.Length, BodyHaloParts.Length ) );
+	}
+
+	private static bool ReadAuraBodyLinks( ReadOnlySpan<Transform> bones, Span<BodyHaloLink> links )
+	{
 		for ( int i = 0; i < BodyHaloParts.Length; i++ )
 		{
-			ref BodyHaloLink link = ref _auraBodyLinks[index * BodyHaloParts.Length + i];
-			if ( (uint)link.From >= bones.Length || (uint)link.To >= bones.Length ) return;
+			ref BodyHaloLink link = ref links[i];
+			if ( (uint)link.From >= bones.Length || (uint)link.To >= bones.Length ) return false;
 			link.Start = bones[link.From].Position;
 			link.End = bones[link.To].Position;
 		}
-		aura.HasBodyHalo = true;
+		return true;
 	}
 
 	private void AppendAuraBody( int index, in FireAuraSlot aura, SpellVfxLayerDef halo, float opacity,

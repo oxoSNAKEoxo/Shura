@@ -3,7 +3,7 @@
   "Element": "Fire",
   "DashDistanceUnits": 220,
   "DashDurationSeconds": 0.24,
-  "Summary": "L’aura s’étire et laisse deux voiles orange dans le sillage de la ruée. Les braises et les étincelles dessinent le trajet.",
+  "Summary": "L’aura garde le contour du personnage dans le sillage. Des braises et des étincelles sont éjectées vers l’arrière à la vitesse de la ruée.",
   "Layers": [
     {
       "Id": "dash_ribbon",
@@ -16,7 +16,7 @@
       "LifetimeMax": 0.22,
       "SizeMin": 3.8,
       "SizeMax": 7.3,
-      "DirectionSummary": "Le halo s’étire derrière le personnage et laisse deux voiles texturés qui se dissipent le long du passage.",
+      "DirectionSummary": "Empreintes du halo articulé le long du passage, étirées vers l’arrière puis dissipées.",
       "TrailLifetimeSeconds": 0.46
     },
     {
@@ -30,17 +30,17 @@
       "DistancePerParticleCm": 6.5,
       "LifetimeMin": 0.48,
       "LifetimeMax": 0.83,
-      "SpeedMin": 13,
-      "SpeedMax": 34,
-      "DragMin": 1.9,
-      "DragMax": 3.1,
+      "SpeedMin": 50,
+      "SpeedMax": 98,
+      "DragMin": 3,
+      "DragMax": 4.7,
       "BuoyancyUp": 34,
       "CurlStrength": 52,
       "SizeMin": 0.64,
       "SizeMax": 1.28,
       "SpawnRadiusMin": 4,
       "SpawnRadiusMax": 13,
-      "DirectionSummary": "Braises semées au fil du trajet, avec un léger recul puis une montée."
+      "DirectionSummary": "Impulsion vers l’arrière et sur les côtés, puis freinage et légère remontée."
     },
     {
       "Id": "dash_sparks",
@@ -53,16 +53,16 @@
       "DistancePerParticleCm": 45,
       "LifetimeMin": 0.18,
       "LifetimeMax": 0.31,
-      "SpeedMin": 53,
-      "SpeedMax": 103,
-      "DragMin": 4.7,
-      "DragMax": 6.4,
+      "SpeedMin": 92,
+      "SpeedMax": 160,
+      "DragMin": 5,
+      "DragMax": 7.1,
       "GravityDown": 58,
       "SizeMin": 0.43,
       "SizeMax": 0.75,
       "SpawnRadiusMin": 4,
       "SpawnRadiusMax": 13,
-      "DirectionSummary": "Éclats brefs projetés vers l’arrière et légèrement sur les côtés."
+      "DirectionSummary": "Éjection rapide vers l’arrière, étirement selon la vitesse puis disparition."
     }
   ],
   "__references": [],

@@ -25,7 +25,8 @@ public sealed partial class ClientVfxSystem
 		public float EmberCredit;
 		public float SparkCredit;
 		public float WakeLife;
-		public float WakeTextureLength;
+		public SkinnedModelRenderer WakeRenderer;
+		public float WakeScale;
 		public float Distance;
 		public float LastMovementTime;
 		public float WakeCredit;
@@ -56,7 +57,6 @@ public sealed partial class ClientVfxSystem
 				case SpellVfxLayerKind.FireDashHalo:
 					dash.Halo = layer;
 					dash.WakeLife = Math.Clamp( layer.TrailLifetimeSeconds, 0f, 0.8f );
-					dash.WakeTextureLength = Math.Max( 40f, spell.DashDistanceUnits );
 					break;
 				case SpellVfxLayerKind.FireDashEmbers: dash.Embers = layer; break;
 				case SpellVfxLayerKind.FireDashSparks: dash.Sparks = layer; break;
@@ -82,8 +82,14 @@ public sealed partial class ClientVfxSystem
 			if ( previous.Halo is not null && dash.Halo is null ) EndDashAura( target );
 			previous.Target = null;
 		}
-		_fireDashes[freeIndex] = dash;
 		if ( dash.Halo is not null ) BeginDashAura( target, localAnchor, dash.Halo );
+		if ( dash.WakeLife > 0f )
+		{
+			dash.WakeRenderer = target.Components.Get<SkinnedModelRenderer>();
+			dash.WakeScale = MathF.Max( MathF.Abs( target.WorldScale.x ), MathF.Abs( target.WorldScale.y ) );
+			BindAuraBodyLinks( dash.WakeRenderer, _dashWakeBones.AsSpan( freeIndex * BodyHaloParts.Length, BodyHaloParts.Length ) );
+		}
+		_fireDashes[freeIndex] = dash;
 		if ( dash.WakeLife > 0f )
 			RecordDashWakePoint( ref _fireDashes[freeIndex], freeIndex, new DashWakePoint( dash.PreviousPosition, 0f, 0f ) );
 	}
@@ -147,14 +153,15 @@ public sealed partial class ClientVfxSystem
 		if ( tier >= SpellVfxDistanceTier.FarSilhouette ) return true;
 		float density = _scalability.GlobalParticleDensity;
 		if ( tier == SpellVfxDistanceTier.MidReduced ) density *= 0.45f;
-		EmitDashParticles( dash.Embers, _coreParticlePool, start, delta, distance, density, false, ref dash.EmberCredit );
+		float travelSpeed = distance / MathF.Max( dt, 0.001f );
+		EmitDashParticles( dash.Embers, _coreParticlePool, start, delta, distance, travelSpeed, density, false, ref dash.EmberCredit );
 		if ( tier == SpellVfxDistanceTier.NearFull )
-			EmitDashParticles( dash.Sparks, _sparkParticlePool, start, delta, distance, density, true, ref dash.SparkCredit );
+			EmitDashParticles( dash.Sparks, _sparkParticlePool, start, delta, distance, travelSpeed, density, true, ref dash.SparkCredit );
 		return true;
 	}
 
 	private void EmitDashParticles( SpellVfxLayerDef layer, ParticleEffect pool, Vector3 start, Vector3 delta,
-		float distance, float density, bool spark, ref float credit )
+		float distance, float travelSpeed, float density, bool spark, ref float credit )
 	{
 		if ( layer is null || !pool.IsValid() || layer.DistancePerParticleCm <= 0f ) return;
 
@@ -168,9 +175,10 @@ public sealed partial class ClientVfxSystem
 			float spread = SampleRange( layer.SpawnRadiusMin, layer.SpawnRadiusMax );
 			Vector3 position = start + direction * traveled + across * (spread * SampleRange( -1f, 1f ))
 				+ Vector3.Up * (spread * SampleRange( -0.85f, 0.85f ));
-			float speed = SampleRange( layer.SpeedMin, layer.SpeedMax );
-			Vector3 velocity = -direction * (speed * SampleRange( 0.45f, 0.95f ))
-				+ across * (speed * SampleRange( -0.42f, 0.42f )) + Vector3.Up * (speed * SampleRange( 0.18f, 0.70f ));
+			float carriedSpeed = Math.Min( travelSpeed * 0.16f, spark ? 135f : 95f );
+			float speed = (SampleRange( layer.SpeedMin, layer.SpeedMax ) + carriedSpeed) * SampleRange( 0.72f, 1f );
+			Vector3 velocity = -direction * speed + across * (speed * SampleRange( -0.60f, 0.60f ))
+				+ Vector3.Up * (speed * SampleRange( -0.14f, 0.42f ));
 			float life = Math.Clamp( SampleRange( layer.LifetimeMin, layer.LifetimeMax ), 0.03f, 1.15f );
 			float size = Math.Max( 0.05f, SampleRange( layer.SizeMin, layer.SizeMax ) );
 			Particle p = pool.Emit( position, SampleRange( 0f, 1f ) );
@@ -206,11 +214,14 @@ public sealed partial class ClientVfxSystem
 
 		if ( spark )
 		{
-			p.Size = new Vector3( p.Color.r * (1f - 0.5f * age), p.Color.r * SampleLut( SparkLengthLut, age ) * 0.85f, 1f );
+			float stretch = Math.Clamp( p.Velocity.Length / 110f, 0.7f, 2.2f );
+			p.Size = new Vector3( p.Color.r * (1f - 0.5f * age), p.Color.r * SampleLut( SparkLengthLut, age ) * stretch, 1f );
 			p.Alpha = SampleLut( SparkOpacityLut, age ) * 1.4f;
 		}
 		else
 		{
+			float stretch = 1f + Math.Clamp( p.Velocity.Length / 90f, 0f, 1.6f ) * Math.Max( 0f, 1f - age * 1.8f );
+			p.Size = new Vector3( p.Color.r, p.Color.r * stretch, 1f );
 			float twinkle = 0.83f + MathF.Sin( p.HitTime * 31f + p.HitNormal.x ) * 0.17f;
 			p.Alpha = Math.Min( 1f, age / 0.08f ) * Math.Min( 1f, (1f - age) / 0.6f ) * twinkle;
 		}

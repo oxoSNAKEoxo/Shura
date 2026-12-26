@@ -2639,7 +2639,8 @@ public sealed partial class ClientVfxSystem : Component
 				right = cameraRot.Right;
 			Vector3 up = Vector3.Cross( toCamera, right ).Normal;
 
-			Vector3 projectedVelocity = isFireHit && isFlame ? p.Velocity - toCamera * Vector3.Dot( toCamera, p.Velocity ) : Vector3.Zero;
+			bool alignWithVelocity = (isFireHit && isFlame) || p.Sequence == FireDashSequence;
+			Vector3 projectedVelocity = alignWithVelocity ? p.Velocity - toCamera * Vector3.Dot( toCamera, p.Velocity ) : Vector3.Zero;
 			if ( projectedVelocity.LengthSquared > 0.001f )
 			{
 				up = projectedVelocity.Normal;
