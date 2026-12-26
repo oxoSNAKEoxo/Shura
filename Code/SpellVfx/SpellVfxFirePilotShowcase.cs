@@ -571,7 +571,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 			VfxSystem.AttachFireAura( AuraAvatar, CurrentSpell, new Vector3( 0f, 0f, 12f ), new Vector3( 0f, 0f, 64f ),
 				14f, isLayerEnabled: IsLayerActiveInStudio, humanoidHalo: true );
 			VfxSystem.AttachFireAura( AuraWeapon, CurrentSpell, new Vector3( -4f, 18.5f, -24f ), new Vector3( -11f, -19f, 24f ),
-				3.2f, density: 0.65f, isLayerEnabled: IsLayerActiveInStudio );
+				3.2f, density: 0.65f, isLayerEnabled: IsLayerActiveInStudio, bladeHalo: true );
 			return;
 		}
 
@@ -878,7 +878,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		float phase = time * (MathF.Tau / 8f);
 		if ( AuraAvatar.IsValid() )
 		{
-			AuraAvatar.WorldPosition = _avatarStart.Position + Vector3.Left * (MathF.Sin( phase ) * 7f);
+			AuraAvatar.WorldPosition = _avatarStart.Position + Vector3.Left * (MathF.Sin( phase * 2f ) * 15f);
 			AuraAvatar.WorldRotation = _avatarStart.Rotation * Rotation.FromYaw( MathF.Sin( phase ) * 28f );
 			if ( _auraAvatarRenderer.IsValid() )
 			{
@@ -889,7 +889,8 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		}
 		if ( AuraWeapon.IsValid() )
 		{
-			AuraWeapon.WorldPosition = _weaponStart.Position + Vector3.Up * (MathF.Sin( phase * 2f ) * 4f);
+			AuraWeapon.WorldPosition = _weaponStart.Position + Vector3.Up * (MathF.Sin( phase * 2f ) * 8f)
+				+ Vector3.Right * (MathF.Sin( phase * 2f ) * 6f);
 			AuraWeapon.WorldRotation = _weaponStart.Rotation * Rotation.From( new Angles( 0f, MathF.Sin( phase ) * 32f, MathF.Sin( phase * 2f ) * 16f ) );
 		}
 	}

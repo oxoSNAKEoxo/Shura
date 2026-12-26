@@ -1,7 +1,7 @@
 {
   "DisplayName": "Aura de Feu",
   "Element": "Fire",
-  "Summary": "Voile orange autour de la silhouette, braises montantes et étincelles attachées à la cible.",
+  "Summary": "Voile orange ajusté au personnage ou à la lame, avec un léger sillage quand la cible bouge.",
   "Layers": [
     {
       "Id": "aura_halo",
@@ -14,7 +14,7 @@
       "SizeMin": 3.8,
       "SizeMax": 7.3,
       "DirectionSummary": "Variation ascendante autour de la silhouette",
-      "Notes": "Bande étroite avec bords doux, ajustée au diamètre de la cible."
+      "Notes": "Contour articulé sur le personnage, profil effilé sur la lame. Le bord extérieur s’étire vers la pose précédente."
     },
     {
       "Id": "aura_embers",
@@ -31,7 +31,7 @@
       "SpeedMax": 42,
       "SizeMin": 0.28,
       "SizeMax": 0.62,
-      "DirectionSummary": "Montée le long de la silhouette, légère dérive latérale + curl 3D",
+      "DirectionSummary": "Montée autour de la silhouette, dérive latérale et retard progressif avec l’âge.",
       "Notes": "Cellules compactes 0..5 · look global Ember1/2 (fire-slash-trail-loop)"
     },
     {

@@ -12,12 +12,17 @@ public sealed partial class ClientVfxSystem
 	{
 		public GameObject Target;
 		public SkinnedModelRenderer Skeleton;
+		public SkinnedModelRenderer BodyRenderer;
 		public int BoneIndex;
 		public int Generation;
 		public bool Tier0;
 		public bool Visible;
 		public bool HumanoidHalo;
+		public bool BladeHalo;
+		public bool PoseInitialized;
+		public bool HasBodyHalo;
 		public Transform Pose;
+		public Transform FollowPose;
 		public Vector3 Start;
 		public Vector3 End;
 		public float Radius;
@@ -36,7 +41,7 @@ public sealed partial class ClientVfxSystem
 	/// <summary>Attaches a capsule in model or bone space. Call once when the aura is enabled.</summary>
 	public bool AttachFireAura( GameObject target, SpellVfxDefinition spell, Vector3 start, Vector3 end,
 		float radius, float density = 1f, Func<string, bool> isLayerEnabled = null,
-		SkinnedModelRenderer skeleton = null, int boneIndex = -1, bool humanoidHalo = false )
+		SkinnedModelRenderer skeleton = null, int boneIndex = -1, bool humanoidHalo = false, bool bladeHalo = false )
 	{
 		if ( Application.IsHeadless || !target.IsValid() || target.Scene != Scene || spell?.IsAura != true || radius <= 0f )
 			return false;
@@ -63,8 +68,14 @@ public sealed partial class ClientVfxSystem
 			{
 				Target = target, Skeleton = skeleton, BoneIndex = boneIndex, Generation = _fireAuraGeneration,
 				Tier0 = true, Start = start, End = end, Radius = radius, Density = Math.Clamp( density, 0f, 1f ),
-				Embers = embers, Sparks = sparks, Halo = halo, HumanoidHalo = humanoidHalo
+				Embers = embers, Sparks = sparks, Halo = halo, HumanoidHalo = humanoidHalo, BladeHalo = bladeHalo
 			};
+			if ( humanoidHalo && halo is not null )
+			{
+				var renderer = skeleton.IsValid() ? skeleton : target.Components.Get<SkinnedModelRenderer>();
+				_fireAuras[i].BodyRenderer = renderer;
+				BindAuraBody( i, renderer );
+			}
 			return true;
 		}
 
@@ -105,7 +116,10 @@ public sealed partial class ClientVfxSystem
 				continue;
 			}
 			if ( !aura.Target.Active || !aura.Tier0 || cap == 0 )
+			{
+				aura.PoseInitialized = false;
 				continue;
+			}
 
 			Transform pose = aura.Target.WorldTransform;
 			if ( aura.BoneIndex >= 0 )
@@ -119,10 +133,10 @@ public sealed partial class ClientVfxSystem
 			Vector3 scale = pose.Scale;
 			float largestScale = MathF.Max( MathF.Abs( scale.x ), MathF.Max( MathF.Abs( scale.y ), MathF.Abs( scale.z ) ) );
 			float bounds = ((aura.End - aura.Start).Length * 0.5f + aura.Radius + 24f) * largestScale;
+			UpdateAuraFollowPose( ref aura, pose, dt, largestScale );
+			aura.Pose = pose;
 			if ( EvaluateCulling( center, bounds, out float distanceSq ) != SpellVfxDistanceTier.NearFull )
 				continue;
-
-			aura.Pose = pose;
 			int index = candidates++;
 			while ( index > 0 && distance[index - 1] > distanceSq )
 			{
@@ -144,6 +158,27 @@ public sealed partial class ClientVfxSystem
 			EmitAuraLayer( index, in aura, aura.Sparks, _sparkParticlePool, dt, ref aura.SparkCredit );
 		}
 	}
+
+	private static void UpdateAuraFollowPose( ref FireAuraSlot aura, Transform pose, float dt, float scale )
+	{
+		Vector3 jump = pose.Position - aura.Pose.Position;
+		float snapDistance = 48f * scale;
+		if ( !aura.PoseInitialized || jump.LengthSquared > snapDistance * snapDistance )
+		{
+			aura.PoseInitialized = true;
+			aura.FollowPose = pose;
+			return;
+		}
+
+		// Exponential response keeps the delay stable across render and studio step rates.
+		float follow = 1f - MathF.Exp( -dt / 0.15f );
+		Vector3 lag = (aura.FollowPose.Position - pose.Position) * (1f - follow);
+		aura.FollowPose = new Transform( pose.Position + LimitAuraOffset( lag, 16f * scale ),
+			Rotation.Slerp( aura.FollowPose.Rotation, pose.Rotation, follow ), pose.Scale );
+	}
+
+	private static Vector3 LimitAuraOffset( Vector3 offset, float limit )
+		=> offset.LengthSquared > limit * limit ? offset.Normal * limit : offset;
 
 	private void EmitAuraLayer( int index, in FireAuraSlot aura, SpellVfxLayerDef layer, ParticleEffect pool, float dt, ref float credit )
 	{
@@ -233,6 +268,9 @@ public sealed partial class ClientVfxSystem
 		}
 		ref FireAuraSlot aura = ref _fireAuras[index];
 		position = aura.Pose.PointToWorld( p.Position );
+		Vector3 lag = aura.FollowPose.PointToWorld( p.Position ) - position;
+		float weight = Math.Clamp( p.HitTime / 0.22f, 0f, 1f );
+		position += LimitAuraOffset( lag, 18f ) * weight;
 		velocity = aura.Pose.Rotation * (p.Velocity * aura.Pose.Scale);
 		return aura.Visible && aura.Generation == (int)p.HitNormal.y && aura.Target.IsValid() && aura.Target.Active;
 	}
