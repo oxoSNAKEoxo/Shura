@@ -1,0 +1,55 @@
+Layer0
+{
+	shader "spell_vfx/shaders/master_spell_vfx_cutout.shader"
+	g_tNoiseMask "spell_vfx/textures/t_spell_vfx_master_noise_rgba.png"
+
+	g_vPrimaryChannelWeights "[0.65 0 0.35 0]"
+	g_vSecondaryChannelWeights "[0.15 0 0.85 0]"
+	g_flSecondaryBlend "0.45"
+
+	g_vPrimaryUvScale "[1 1]"
+	g_vPrimaryScrollSpeed "[0.12 -0.85]"
+	g_vSecondaryUvScale "[1.8 1.4]"
+	g_vSecondaryScrollSpeed "[-0.08 -1.35]"
+	g_flTimeQuantizeSteps "0"
+
+	g_vDistortionChannelWeights "[1 0 0 0]"
+	g_vDistortionUvScale "[1.6 1.2]"
+	g_vDistortionScrollSpeed "[0.1 -0.6]"
+	g_flDistortionStrength "0.08"
+
+	g_flErosion "0.28"
+	g_flFrequencyDamping "2.5"
+	g_flEdgeWidth "0.09"
+	g_flEdgeHdrDistanceDamping "4.0"
+	g_flTailErosionBias "0.2"
+
+	g_vBodyColor "[0.03 0.08 0.12 1]"
+	g_flBodyRoughness "0.06"
+	g_flBodyMetalness "0"
+	g_flBodyEmissionStrength "0"
+	g_flNormalPerturbStrength "1.4"
+
+	g_vMidColor "[0.08 0.18 0.24 1]"
+	g_flMidEmissionStrength "0"
+	g_vCoreColor "[0.78 0.85 0.90 1]"
+	g_flCoreEmissionStrength "0.18"
+	g_flBlendStart "0.45"
+	g_flBlendEnd "0.95"
+	g_flFresnelPower "2.2"
+	g_flFresnelCoreBoost "-0.45"
+
+	g_vEdgeColor "[0.84 0.88 0.90 1]"
+	g_flEdgeEmissionStrength "0.25"
+	g_flEdgeRoughness "0.88"
+
+	g_flCorruptionLevel "0"
+	g_vVeinChannelWeights "[0 0 1 0]"
+	g_vVeinColor "[0.75 0.86 0.94 1]"
+	g_flVeinEmissionStrength "0"
+	g_flVeinThreshold "0.75"
+
+	g_flVertexOffsetAmplitude "0.35"
+	g_flVertexOffsetFrequency "1.8"
+	g_flVertexOffsetSpeed "4.5"
+}

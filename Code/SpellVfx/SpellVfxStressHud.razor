@@ -1,0 +1,168 @@
+@using System
+@using Sandbox
+@using Sandbox.UI
+@namespace SpellVfx
+@inherits PanelComponent
+
+@if ( Application.IsHeadless )
+{
+	return;
+}
+
+<root class="stress-hud">
+	<div class="panel">
+		<div class="title">SPELL VFX — STRESS TEST (1080p / 80-20)</div>
+
+		<div class="section">
+			<div class="row">
+				<span class="lbl">Frame / Avg</span>
+				<span class="val @FrameClass( _stats.LastFrameMs )">@($"{_stats.LastFrameMs:F2} ms / {_stats.AvgFrameMs:F2} ms")</span>
+			</div>
+			<div class="row">
+				<span class="lbl">1% Low (p99)</span>
+				<span class="val @FrameClass( _stats.OnePercentLowMs )">@($"{_stats.OnePercentLowMs:F2} ms")</span>
+			</div>
+			<div class="row">
+				<span class="lbl">Max Spike</span>
+				<span class="val @FrameClass( _stats.MaxSpikeMs )">@($"{_stats.MaxSpikeMs:F2} ms")</span>
+			</div>
+			<div class="row">
+				<span class="lbl">Dispatch CPU</span>
+				<span class="val @CpuClass( _stats.DispatchCpuMs )">@($"{_stats.DispatchCpuMs:F3} ms")</span>
+			</div>
+		</div>
+
+		<div class="divider"></div>
+
+		<div class="section">
+			<div class="row">
+				<span class="lbl">Crowd / Loop</span>
+				<span class="val">@($"{_stats.AvatarCount} avatars / {_stats.LoopingSpellCopies}x")</span>
+			</div>
+			<div class="row">
+				<span class="lbl">Meshes Cutout</span>
+				<span class="val">@($"{_metrics.ActiveMeshes} / {ClientVfxSystem.MaxPooledMeshes}")</span>
+			</div>
+			<div class="row">
+				<span class="lbl">Opaque Particles</span>
+				<span class="val">@($"{_metrics.OpaqueParticles} / {ClientVfxSystem.MaxOpaqueParticles}")</span>
+			</div>
+			<div class="row">
+				<span class="lbl">Additive Particles</span>
+				<span class="val">@($"{_metrics.AdditiveParticles} / {ClientVfxSystem.MaxAdditiveParticles}")</span>
+			</div>
+			<div class="row">
+				<span class="lbl">Smoke (capped)</span>
+				<span class="val">@($"{_metrics.SmokeParticles} / {ClientVfxSystem.MaxSmokeParticles}")</span>
+			</div>
+			<div class="row">
+				<span class="lbl">PointLights</span>
+				<span class="val">@($"{_metrics.ActiveLights} / {ClientVfxSystem.MaxPointLights}")</span>
+			</div>
+			<div class="row">
+				<span class="lbl">Decals (ring)</span>
+				<span class="val">@($"{_metrics.ActiveDecals} / {ClientVfxSystem.MaxDecals}")</span>
+			</div>
+			<div class="row">
+				<span class="lbl">Culled / Warmup</span>
+				<span class="val">@($"{_metrics.LastFrameCulledEvents} / {_metrics.WarmupFramesRemaining}")</span>
+			</div>
+		</div>
+
+		<div class="divider"></div>
+
+		<div class="controls">
+			<button class="btn @(_stats.EnableStressLoop ? "active" : "")" onclick=@ToggleLoop>
+				@(_stats.EnableStressLoop ? "Loop: ON" : "Loop: OFF")
+			</button>
+			<button class="btn" onclick=@ResetStats>Reset 1%</button>
+			<button class="btn" onclick=@ReWarmup>PSO 1f</button>
+		</div>
+
+		<div class="controls">
+			<button class="btn @(_stats.CycleAllElements ? "active" : "")" onclick=@CycleAll>All</button>
+			<button class="btn @ElementBtnClass( SpellElementId.Arcane )" onclick=@(() => SelectElement( SpellElementId.Arcane ))>Arc</button>
+			<button class="btn @ElementBtnClass( SpellElementId.Fire )" onclick=@(() => SelectElement( SpellElementId.Fire ))>Fire</button>
+			<button class="btn @ElementBtnClass( SpellElementId.Water )" onclick=@(() => SelectElement( SpellElementId.Water ))>Wat</button>
+			<button class="btn @ElementBtnClass( SpellElementId.Lightning )" onclick=@(() => SelectElement( SpellElementId.Lightning ))>Lgt</button>
+			<button class="btn @ElementBtnClass( SpellElementId.Corruption )" onclick=@(() => SelectElement( SpellElementId.Corruption ))>Cor</button>
+		</div>
+
+		<div class="hint">Console: overlay_gpu 1 | F11 ProfileScope</div>
+	</div>
+</root>
+
+@code
+{
+	private ClientVfxSystem _vfx;
+	private SpellVfxStressTestHarness _harness;
+	private SpellVfxMetrics _metrics;
+	private SpellVfxStressStats _stats;
+	private int _uiTick;
+
+	protected override void OnUpdate()
+	{
+		if ( Application.IsHeadless ) return;
+
+		ResolveRefs();
+		if ( _vfx.IsValid() ) _metrics = _vfx.Metrics;
+		if ( _harness.IsValid() ) _stats = _harness.Stats;
+
+		_uiTick++;
+	}
+
+	private void ResolveRefs()
+	{
+		if ( Scene is null ) return;
+
+		if ( !_vfx.IsValid() )
+		{
+			foreach ( var c in Scene.GetAllComponents<ClientVfxSystem>() )
+			{
+				if ( c.IsValid() ) { _vfx = c; break; }
+			}
+		}
+
+		if ( !_harness.IsValid() )
+		{
+			foreach ( var h in Scene.GetAllComponents<SpellVfxStressTestHarness>() )
+			{
+				if ( h.IsValid() ) { _harness = h; break; }
+			}
+		}
+	}
+
+	private void ToggleLoop() => _harness?.ToggleLoop();
+	private void ResetStats() => _harness?.ResetStats();
+	private void ReWarmup() => _harness?.TriggerReWarmup();
+	private void CycleAll() => _harness?.EnableCycleAll();
+	private void SelectElement( SpellElementId element ) => _harness?.SelectElement( element );
+
+	private string ElementBtnClass( SpellElementId element ) =>
+		!_stats.CycleAllElements && _stats.SelectedElement == element ? "active" : "";
+
+	private static string FrameClass( float ms )
+	{
+		if ( ms <= 5.0f ) return "ok";
+		if ( ms <= 16.6f ) return "warn";
+		return "bad";
+	}
+
+	private static string CpuClass( float ms )
+	{
+		if ( ms <= 0.3f ) return "ok";
+		if ( ms <= 1.0f ) return "warn";
+		return "bad";
+	}
+
+	protected override int BuildHash()
+	{
+		// Throttle Razor rebuilds to ~10 Hz to avoid HUD overhead during stress measurements.
+		return HashCode.Combine(
+			_uiTick / 6,
+			_stats.EnableStressLoop,
+			_stats.CycleAllElements,
+			_stats.SelectedElement
+		);
+	}
+}

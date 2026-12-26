@@ -1,0 +1,57 @@
+{
+  "DisplayName": "Aura de Feu",
+  "Element": "Fire",
+  "Summary": "Voile orange autour de la silhouette, braises montantes et étincelles attachées à la cible.",
+  "Layers": [
+    {
+      "Id": "aura_halo",
+      "DisplayName": "Halo coloré",
+      "Phase": "Aura",
+      "Kind": "AuraHalo",
+      "Enabled": true,
+      "RenderMode": "Additif · Ruban texturé",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_fire_aura_halo.vmat",
+      "SizeMin": 3.8,
+      "SizeMax": 7.3,
+      "DirectionSummary": "Variation ascendante autour de la silhouette",
+      "Notes": "Bande étroite avec bords doux, ajustée au diamètre de la cible."
+    },
+    {
+      "Id": "aura_embers",
+      "DisplayName": "Braises montantes",
+      "Phase": "Aura",
+      "Kind": "AuraEmbers",
+      "Enabled": true,
+      "RenderMode": "Additif · Octogone",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_fire_core.vmat",
+      "EmissionRate": 150,
+      "LifetimeMin": 0.55,
+      "LifetimeMax": 0.95,
+      "SpeedMin": 18,
+      "SpeedMax": 42,
+      "SizeMin": 0.28,
+      "SizeMax": 0.62,
+      "DirectionSummary": "Montée le long de la silhouette, légère dérive latérale + curl 3D",
+      "Notes": "Cellules compactes 0..5 · look global Ember1/2 (fire-slash-trail-loop)"
+    },
+    {
+      "Id": "aura_sparks",
+      "DisplayName": "Étincelles fines",
+      "Phase": "Aura",
+      "Kind": "AuraSparks",
+      "Enabled": true,
+      "RenderMode": "Additif · Traits",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_fire_spark.vmat",
+      "EmissionRate": 12,
+      "LifetimeMin": 0.12,
+      "LifetimeMax": 0.23,
+      "SpeedMin": 16,
+      "SpeedMax": 38,
+      "SizeMin": 0.24,
+      "SizeMax": 0.54,
+      "DirectionSummary": "Éclats brefs vers l’extrémité, avec une légère ouverture"
+    }
+  ],
+  "__references": [],
+  "__version": 0
+}

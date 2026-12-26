@@ -1,0 +1,369 @@
+@using System
+@using System.Collections.Generic
+@using Sandbox
+@using Sandbox.UI
+@namespace SpellVfx
+@inherits PanelComponent
+
+@if ( Application.IsHeadless )
+{
+	return;
+}
+
+<root class="studio-hud">
+	<div class="panel left-panel">
+		<div class="title">SPELL VFX STUDIO — @((_spell?.DisplayName ?? "AUCUN SORT").ToUpperInvariant())</div>
+
+		@if ( _availableSpells.Count > 1 )
+		{
+			<div class="label">Sort (.svfx)</div>
+			<div class="controls">
+				@foreach ( var sp in _availableSpells )
+				{
+					<button class="btn @(sp == _spell ? "active" : "")" onclick=@(() => SelectSpell( sp ))>@sp.DisplayName</button>
+				}
+			</div>
+		}
+
+		@if ( _spell?.IsGroundZone != true && _spell?.IsAura != true && _spell?.IsContactImpact != true && _spell?.IsDash != true )
+		{
+			<div class="label">Vues</div>
+			<div class="controls">
+				<button class="btn @ModeClass( StudioViewMode.Full )" onclick=@(() => SetMode( StudioViewMode.Full ))>Complet</button>
+				<button class="btn @ModeClass( StudioViewMode.Flight )" onclick=@(() => SetMode( StudioViewMode.Flight ))>Vol</button>
+				<button class="btn @ModeClass( StudioViewMode.Explosion )" onclick=@(() => SetMode( StudioViewMode.Explosion ))>Explosion</button>
+				<button class="btn @ModeClass( StudioViewMode.Meshes )" onclick=@(() => SetMode( StudioViewMode.Meshes ))>Meshes</button>
+			</div>
+		}
+
+		@if ( !string.IsNullOrEmpty( _isolatedId ) )
+		{
+			<div class="solo-banner">
+				<span class="solo-text">SOLO : @GetIsolatedName()</span>
+				<button class="btn btn-sm active" onclick=@(() => SetIsolated( null ))>Quitter solo</button>
+			</div>
+		}
+
+		<div class="label">Éclairage & Caméra</div>
+		<div class="controls">
+			<button class="btn @LightClass( StudioLightingMode.Dark )" onclick=@(() => SetLighting( StudioLightingMode.Dark ))>Sombre</button>
+			<button class="btn @LightClass( StudioLightingMode.Dusk )" onclick=@(() => SetLighting( StudioLightingMode.Dusk ))>Crépuscule</button>
+			<button class="btn @LightClass( StudioLightingMode.Day )" onclick=@(() => SetLighting( StudioLightingMode.Day ))>Jour</button>
+			<button class="btn" onclick=@ResetCamera>Reset Cam</button>
+		</div>
+
+		<div class="divider"></div>
+
+		<div class="metrics">
+			<div class="row">
+				<span class="lbl">Meshes Cutout</span>
+				<span class="val">@($"{_metrics.ActiveMeshes} / {ClientVfxSystem.MaxPooledMeshes}")</span>
+			</div>
+			<div class="row">
+				<span class="lbl">Sparks (pool)</span>
+				<span class="val">@($"{_metrics.SparkParticles} / {ClientVfxSystem.MaxAdditiveParticles}")</span>
+			</div>
+			<div class="row">
+				<span class="lbl">DustFire (octo)</span>
+				<span class="val">@($"{_metrics.FlameParticles} / {ClientVfxSystem.MaxFlameParticles}")</span>
+			</div>
+			<div class="row">
+				<span class="lbl">Core (octo)</span>
+				<span class="val">@($"{_metrics.CoreParticles} / {ClientVfxSystem.MaxAdditiveParticles}")</span>
+			</div>
+			<div class="row">
+				<span class="lbl">Smoke (flipbook)</span>
+				<span class="val">@($"{_metrics.SmokeParticles} / {ClientVfxSystem.MaxSmokeParticles}")</span>
+			</div>
+			<div class="row">
+				<span class="lbl">Lights / Decals</span>
+				<span class="val">@($"{_metrics.ActiveLights}/{ClientVfxSystem.MaxPointLights} · {_metrics.ActiveDecals}/{ClientVfxSystem.MaxDecals}")</span>
+			</div>
+			<div class="row">
+				<span class="lbl">Frame / Dist</span>
+				<span class="val">@($"{_frameMs:F1} ms / {_orbitDist:F0} u")</span>
+			</div>
+		</div>
+
+		<div class="hint">A/D : orbiter | W/S ou Molette : zoomer | Espace : rejouer</div>
+	</div>
+
+	<div class="panel timeline-panel">
+		<div class="timeline-header">
+			<span class="title">@TimelineTitle()</span>
+			<span class="timeline-time">@($"{_currentTime:F2} s / {_duration:F2} s  (img {_currentFrame} / {_endFrame})")</span>
+		</div>
+		<SliderControl class="timeline-slider" Min=@(0f) Max=@((float)Math.Max( 1, _endFrame ))
+			Step=@(1f) Value=@((float)_currentFrame) OnValueChanged=@OnTimelineSeek
+			ShowRange=@false ShowTextEntry=@false ShowValueTooltip=@false />
+		<div class="timeline-controls">
+			<div class="controls">
+				<button class="btn action" onclick=@Restart>Rejouer</button>
+				<button class="btn @(_isPaused ? "active" : "")" onclick=@TogglePause>@(_isPaused ? "Lecture" : "Pause")</button>
+				<button class="btn" onclick=@(() => StepFrame( -5 ))>−5</button>
+				<button class="btn" onclick=@(() => StepFrame( -1 ))>−1 img</button>
+				<button class="btn" onclick=@(() => StepFrame( 1 ))>+1 img</button>
+				<button class="btn" onclick=@(() => StepFrame( 5 ))>+5</button>
+			</div>
+			<div class="controls">
+				<button class="btn @SpeedClass( 0.1f )" onclick=@(() => SetSpeed( 0.1f ))>0.1x</button>
+				<button class="btn @SpeedClass( 0.25f )" onclick=@(() => SetSpeed( 0.25f ))>0.25x</button>
+				<button class="btn @SpeedClass( 0.5f )" onclick=@(() => SetSpeed( 0.5f ))>0.5x</button>
+				<button class="btn @SpeedClass( 1.0f )" onclick=@(() => SetSpeed( 1.0f ))>1x</button>
+			</div>
+		</div>
+	</div>
+
+	<div class="panel right-panel">
+		<div class="header-row">
+			<div class="title">COMPOSITION — @($"{CompositionLabel()} ({_visibleLayers.Count})")</div>
+			@if ( !string.IsNullOrEmpty( _isolatedId ) )
+			{
+				<button class="btn btn-sm active" onclick=@(() => SetIsolated( null ))>Tout afficher</button>
+			}
+		</div>
+		<div class="source-path">@(_studio?.CurrentSpellPath ?? "Aucun fichier .svfx")</div>
+
+		<div class="layers-list">
+			@foreach ( var layer in _visibleLayers )
+			{
+				var isSolo = IsSolo( layer.Id );
+				var isMuted = IsMuted( layer.Id );
+				var cardClass = isSolo ? "solo" : (isMuted || !layer.Enabled ? "muted" : "");
+
+				<div class="layer-card @cardClass">
+					<div class="layer-top">
+						<div class="layer-name-wrap">
+							<span class="layer-name">@layer.DisplayName</span>
+							<span class="badge">@layer.RenderMode</span>
+						</div>
+						<div class="layer-actions">
+							<button class="btn btn-sm @(isSolo ? "active" : "")" onclick=@(() => SetIsolated( layer.Id ))>Solo</button>
+							<button class="btn btn-sm @(!isMuted && layer.Enabled ? "on" : "")" onclick=@(() => ToggleMute( layer.Id ))>@(!isMuted && layer.Enabled ? "On" : "Off")</button>
+						</div>
+					</div>
+
+					<div class="layer-meta">
+						<div class="meta-row">
+							<span class="k">Émission</span>
+							<span class="v">@FormatEmission( layer )</span>
+						</div>
+						@if ( layer.LifetimeMax > 0f )
+						{
+							<div class="meta-row">
+								<span class="k">Vie</span>
+								<span class="v">@FormatRange( layer.LifetimeMin, layer.LifetimeMax, "s" )</span>
+							</div>
+						}
+						<div class="meta-row">
+							<span class="k">Vit. / Dir.</span>
+							<span class="v">@FormatMotion( layer )</span>
+						</div>
+						@if ( HasForcesOrSize( layer ) )
+						{
+							<div class="meta-row">
+								<span class="k">Forces / Taille</span>
+								<span class="v">@FormatForcesAndSize( layer )</span>
+							</div>
+						}
+						<div class="meta-row">
+							<span class="k">Asset</span>
+							<span class="v dim">@FormatAssetAndNotes( layer )</span>
+						</div>
+					</div>
+				</div>
+			}
+		</div>
+	</div>
+</root>
+
+@code
+{
+	private SpellVfxFirePilotShowcase _studio;
+	private ClientVfxSystem _vfx;
+	private SpellVfxMetrics _metrics;
+	private SpellVfxDefinition _spell;
+	private IReadOnlyList<SpellVfxDefinition> _availableSpells = Array.Empty<SpellVfxDefinition>();
+	private IReadOnlyList<SpellVfxLayerDef> _visibleLayers = Array.Empty<SpellVfxLayerDef>();
+	private StudioViewMode _mode;
+	private StudioLightingMode _lighting;
+	private string _isolatedId;
+	private bool _isPaused;
+	private float _speed = 1.0f;
+	private float _frameMs;
+	private float _orbitDist = 240f;
+	private int _currentFrame;
+	private int _endFrame = 168;
+	private float _currentTime;
+	private float _duration = 2.8f;
+	private int _stateVersion;
+	private MouseVisibility _previousMouseVisibility;
+
+	protected override void OnStart()
+	{
+		if ( Application.IsHeadless ) return;
+		_previousMouseVisibility = Mouse.Visibility;
+		Mouse.Visibility = MouseVisibility.Visible;
+	}
+
+	protected override void OnDestroy()
+	{
+		if ( !Application.IsHeadless )
+		{
+			Mouse.Visibility = _previousMouseVisibility;
+		}
+		base.OnDestroy();
+	}
+
+	protected override void OnUpdate()
+	{
+		base.OnUpdate();
+		if ( Application.IsHeadless ) return;
+
+		ResolveRefs();
+		if ( _vfx.IsValid() )
+		{
+			_metrics = _vfx.Metrics;
+		}
+		if ( _studio.IsValid() )
+		{
+			_spell = _studio.CurrentSpell;
+			_availableSpells = _studio.AvailableSpells;
+			_visibleLayers = _studio.VisibleLayers;
+			_mode = _studio.CurrentMode;
+			_lighting = _studio.CurrentLighting;
+			_isolatedId = _studio.IsolatedLayerId;
+			_isPaused = _studio.IsPaused;
+			_speed = _studio.PlaybackSpeed;
+			_frameMs = _studio.LastFrameMs;
+			_orbitDist = _studio.OrbitDistance;
+			_currentFrame = _studio.CurrentFrame;
+			_endFrame = _studio.EndFrame;
+			_currentTime = _studio.CurrentTimeSeconds;
+			_duration = _studio.DurationSeconds;
+			_stateVersion = _studio.StateVersion;
+		}
+	}
+
+	protected override int BuildHash() => System.HashCode.Combine(
+		System.HashCode.Combine( _spell, _availableSpells.Count, _mode, _lighting, _isolatedId, _isPaused, _speed, _stateVersion ),
+		System.HashCode.Combine( _currentFrame, _endFrame, _visibleLayers.Count, (int)_orbitDist, (int)(_frameMs * 10f) ),
+		System.HashCode.Combine( _metrics.ActiveMeshes, _metrics.SparkParticles, _metrics.FlameParticles, _metrics.CoreParticles, _metrics.SmokeParticles, _metrics.ActiveLights, _metrics.ActiveDecals ),
+		Screen.Size );
+
+	private void ResolveRefs()
+	{
+		if ( Scene is null ) return;
+
+		if ( !_studio.IsValid() )
+		{
+			foreach ( var s in Scene.GetAllComponents<SpellVfxFirePilotShowcase>() )
+			{
+				if ( s.IsValid() ) { _studio = s; break; }
+			}
+		}
+
+		if ( !_vfx.IsValid() )
+		{
+			foreach ( var v in Scene.GetAllComponents<ClientVfxSystem>() )
+			{
+				if ( v.IsValid() ) { _vfx = v; break; }
+			}
+		}
+	}
+
+	private void SelectSpell( SpellVfxDefinition sp ) => _studio?.SelectSpell( sp );
+	private void SetMode( StudioViewMode mode ) => _studio?.SetMode( mode );
+	private void SetIsolated( string layerId ) => _studio?.SetIsolatedLayer( layerId );
+	private void ToggleMute( string layerId ) => _studio?.ToggleLayerMute( layerId );
+	private void SetLighting( StudioLightingMode mode ) => _studio?.SetLightingMode( mode );
+	private void SetSpeed( float speed ) => _studio?.SetPlaybackSpeed( speed );
+	private void TogglePause() => _studio?.TogglePause();
+	private void Restart() => _studio?.Restart( newSeed: true );
+	private void StepFrame( int delta ) => _studio?.StepFrame( delta );
+	private void OnTimelineSeek( float value )
+	{
+		int target = (int)MathF.Round( value );
+		if ( target != _currentFrame )
+		{
+			_studio?.SeekFrame( target, pauseOnSeek: true );
+		}
+	}
+	private void ResetCamera() => _studio?.ResetCamera();
+
+	private string TimelineTitle() => !string.IsNullOrEmpty( _isolatedId ) ? $"SOLO — {GetIsolatedName()}" : CompositionLabel();
+	private string CompositionLabel() => _spell?.IsAura == true ? "Personnage et arme"
+		: _spell?.IsGroundZone == true ? "Zone au sol"
+		: _spell?.IsContactImpact == true ? "Impact de contact"
+		: _spell?.IsDash == true ? "Ruée du personnage" : ModeLabel( _mode );
+
+	private bool IsSolo( string id ) => !string.IsNullOrEmpty( _isolatedId ) && string.Equals( _isolatedId, id, StringComparison.OrdinalIgnoreCase );
+	private bool IsMuted( string id ) => _studio.IsValid() && _studio.IsLayerMuted( id );
+	private string GetIsolatedName() => _studio?.GetIsolatedLayer()?.DisplayName ?? _isolatedId;
+
+	private string ModeClass( StudioViewMode mode ) => string.IsNullOrEmpty( _isolatedId ) && _mode == mode ? "active" : "";
+	private string LightClass( StudioLightingMode mode ) => _lighting == mode ? "active" : "";
+	private string SpeedClass( float speed ) => !_isPaused && MathF.Abs( _speed - speed ) < 0.02f ? "active" : "";
+
+	private static string ModeLabel( StudioViewMode mode ) => mode switch
+	{
+		StudioViewMode.Full => "Complet",
+		StudioViewMode.Flight => "Vol",
+		StudioViewMode.Explosion => "Explosion",
+		StudioViewMode.Meshes => "Meshes",
+		_ => mode.ToString()
+	};
+
+	private static string FormatRange( float min, float max, string unit )
+	{
+		if ( MathF.Abs( max - min ) < 0.005f )
+			return $"{max:0.##} {unit}";
+		return $"{min:0.##}–{max:0.##} {unit}";
+	}
+
+	private static string FormatEmission( SpellVfxLayerDef layer )
+	{
+		var parts = new List<string>( 4 );
+		if ( layer.DelaySeconds > 0f ) parts.Add( $"+{layer.DelaySeconds:0.##}s" );
+		if ( layer.BurstCount > 0 ) parts.Add( $"burst {layer.BurstCount}" );
+		if ( layer.EmissionRate > 0f )
+		{
+			parts.Add( layer.EmissionDuration > 0f ? $"{layer.EmissionRate:0.#}/s ({layer.EmissionDuration:0.##}s)" : $"{layer.EmissionRate:0.#}/s" );
+		}
+		if ( layer.DistancePerParticleCm > 0f ) parts.Add( $"1/{layer.DistancePerParticleCm:0.#}cm" );
+		return parts.Count > 0 ? string.Join( " · ", parts ) : "—";
+	}
+
+	private static string FormatMotion( SpellVfxLayerDef layer )
+	{
+		if ( layer.SpeedMax <= 0f )
+			return string.IsNullOrEmpty( layer.DirectionSummary ) ? "Fixe" : layer.DirectionSummary;
+		return $"{FormatRange( layer.SpeedMin, layer.SpeedMax, "u/s" )} · {layer.DirectionSummary}";
+	}
+
+	private static bool HasForcesOrSize( SpellVfxLayerDef layer ) =>
+		layer.DragMax > 0f || layer.GravityDown > 0f || layer.BuoyancyUp > 0f || layer.CurlStrength > 0f ||
+		layer.SizeMax > 0f || layer.LightRadius > 0f || layer.DecalDepth > 0f || layer.DistanceFadeEndCm > 0f;
+
+	private static string FormatForcesAndSize( SpellVfxLayerDef layer )
+	{
+		var parts = new List<string>( 5 );
+		if ( layer.DragMax > 0f ) parts.Add( $"drag {FormatRange( layer.DragMin, layer.DragMax, "s⁻¹" )}" );
+		if ( layer.GravityDown > 0f ) parts.Add( $"grav -{layer.GravityDown:0}" );
+		if ( layer.BuoyancyUp > 0f ) parts.Add( $"up +{layer.BuoyancyUp:0}" );
+		if ( layer.CurlStrength > 0f ) parts.Add( $"curl {layer.CurlStrength:0}" );
+		if ( layer.SizeMax > 0f ) parts.Add( $"taille {FormatRange( layer.SizeMin, layer.SizeMax, "u" )}" );
+		if ( layer.SpawnRadiusMax > 0f ) parts.Add( $"r {FormatRange( layer.SpawnRadiusMin, layer.SpawnRadiusMax, "u" )}" );
+		if ( layer.DistanceFadeEndCm > 0f ) parts.Add( $"fade {layer.DistanceFadeStartCm:0}-{layer.DistanceFadeEndCm:0}cm" );
+		if ( layer.LightRadius > 0f ) parts.Add( $"R {layer.LightRadius:0} u · I {layer.LightIntensity:0.#}" );
+		if ( layer.DecalDepth > 0f ) parts.Add( $"prof {layer.DecalDepth:0} u" );
+		return string.Join( " · ", parts );
+	}
+
+	private static string FormatAssetAndNotes( SpellVfxLayerDef layer )
+	{
+		if ( string.IsNullOrEmpty( layer.Notes ) ) return layer.MaterialOrAsset;
+		if ( string.IsNullOrEmpty( layer.MaterialOrAsset ) ) return layer.Notes;
+		return $"{layer.MaterialOrAsset} · {layer.Notes}";
+	}
+}

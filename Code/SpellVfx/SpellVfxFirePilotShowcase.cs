@@ -1,0 +1,1000 @@
+using System;
+using System.Collections.Generic;
+using Sandbox;
+
+namespace SpellVfx;
+
+public enum StudioViewMode
+{
+	Full = 0,
+	Flight = 1,
+	Explosion = 2,
+	Meshes = 3
+}
+
+public enum StudioLightingMode
+{
+	Dark = 0,
+	Dusk = 1,
+	Day = 2
+}
+
+/// <summary>
+/// Data-driven VFX inspection studio reading SpellVfxDefinition (.svfx) files automatically.
+/// - Lists every layer composing the active view (Full / Flight / Explosion / Meshes).
+/// - Supports muting (On/Off) or soloing (Solo) any individual layer directly from the HUD,
+///   even if it has no hardcoded studio mode.
+/// - Interactive orbit camera (A/D orbit, W/S or wheel zoom, Reset Cam).
+/// - Time controls (Pause, 0.1x / 0.25x / 0.5x / 1x slow-mo, Space trigger).
+/// - Lighting backdrop toggle (Dark / Dusk / Day).
+/// </summary>
+[Title( "Spell VFX Fire Pilot Showcase" ), Category( "Spell VFX" )]
+public sealed class SpellVfxFirePilotShowcase : Component
+{
+	public const int TimelineFps = 60;
+	private const float StepDt = 1f / TimelineFps;
+	private const string DefaultSpellPath = ClientVfxSystem.FireballDefinitionPath;
+	private const float InchesPerCm = 1f / 2.54f;
+	private const float DashAnticipation = 0.10f;
+	private const string PreviewIdleSequence = "AvatarMenu_Idle_01";
+	private const string PreviewSprintSequence = "Sprint_N_m";
+
+	[Property] public ClientVfxSystem VfxSystem { get; set; }
+	[Property] public SpellVfxDefinition SpellAsset { get; set; }
+	[Property] public string InitialSpellPath { get; set; } = DefaultSpellPath;
+	[Property] public StudioViewMode InitialMode { get; set; } = StudioViewMode.Full;
+	[Property] public StudioLightingMode InitialLighting { get; set; } = StudioLightingMode.Dark;
+	[Property] public GameObject AuraAvatar { get; set; }
+	[Property] public GameObject AuraWeapon { get; set; }
+
+	public StudioViewMode CurrentMode { get; private set; }
+	public StudioLightingMode CurrentLighting { get; private set; }
+	public SpellVfxDefinition CurrentSpell { get; private set; }
+	public string CurrentSpellPath => CurrentSpell is not null && _spellPaths.TryGetValue( CurrentSpell, out string p ) ? p : CurrentSpell?.ResourcePath;
+	public IReadOnlyList<SpellVfxDefinition> AvailableSpells => _availableSpells;
+	public IReadOnlyList<SpellVfxLayerDef> VisibleLayers => _visibleLayers;
+	public string IsolatedLayerId { get; private set; }
+	public bool IsPaused { get; private set; }
+	public float PlaybackSpeed { get; private set; } = 1.0f;
+	public int CurrentFrame { get; private set; }
+	public int EndFrame { get; private set; } = 168;
+	public float CurrentTimeSeconds => CurrentFrame * StepDt;
+	public float DurationSeconds => EndFrame * StepDt;
+	public float OrbitDistance => _orbitDistance;
+	public float LastFrameMs { get; private set; }
+	public int PulseCount { get; private set; }
+	public int StateVersion { get; private set; }
+
+	private Vector3 _focusCenter = new( 0f, 0f, 52f );
+	private const float DefaultYaw = -90f;
+	private const float DefaultPitch = 10f;
+	private const float ZonePitch = 26f;
+	private const float DefaultDistance = 240f;
+	private const string FireZoneSpellPath = "spell_vfx/spells/fire-zone.svfx";
+
+	private readonly List<SpellVfxDefinition> _availableSpells = new();
+	private readonly Dictionary<SpellVfxDefinition, string> _spellPaths = new();
+	private readonly List<SpellVfxLayerDef> _visibleLayers = new();
+	private readonly HashSet<string> _mutedLayerIds = new( StringComparer.OrdinalIgnoreCase );
+	private readonly Dictionary<string, float> _flightTimeAccumulators = new( StringComparer.OrdinalIgnoreCase );
+	private readonly Dictionary<string, float> _flightDistanceCreditsCm = new( StringComparer.OrdinalIgnoreCase );
+
+	private GameObject _showcaseRoot;
+	private GameObject _meshDisplayGroup;
+	private GameObject _headDisplayObject;
+	private GameObject _trailDisplayObject;
+	private DirectionalLight _sun;
+	private SkyBox2D _skybox;
+	private CameraComponent _camera;
+
+	private float _yaw = DefaultYaw;
+	private float _pitch = DefaultPitch;
+	private float _orbitDistance = DefaultDistance;
+	private float _frameRemainder;
+	private int _timelineSeed = 20261225;
+	private float _pendingExplosionTimer = -1f;
+	private Transform _avatarStart;
+	private Transform _weaponStart;
+	private SkinnedModelRenderer _auraAvatarRenderer;
+	private bool _auraPreviewRegistered;
+	private bool _dashPreviewRegistered;
+
+	protected override void OnEnabled()
+	{
+		if ( Application.IsHeadless ) return;
+
+		ResolveSceneReferences();
+		if ( AuraAvatar.IsValid() )
+		{
+			_avatarStart = AuraAvatar.WorldTransform;
+			_auraAvatarRenderer = AuraAvatar.Components.Get<SkinnedModelRenderer>();
+			if ( _auraAvatarRenderer.IsValid() )
+			{
+				_auraAvatarRenderer.UseAnimGraph = false;
+				_auraAvatarRenderer.Sequence.Name = PreviewIdleSequence;
+				_auraAvatarRenderer.Sequence.PlaybackRate = 0f;
+			}
+		}
+		if ( AuraWeapon.IsValid() ) _weaponStart = AuraWeapon.WorldTransform;
+		SpellVfxMeshLibrary.EnsureInitialized();
+		RefreshAvailableSpells();
+		SelectSpellInternal( SpellAsset ?? FindDefaultSpell() );
+
+		CurrentMode = InitialMode;
+		IsolatedLayerId = null;
+		RebuildVisibleLayers();
+
+		SetLightingMode( InitialLighting );
+		ResetCamera();
+		BuildStaticDisplay();
+		ApplyModeVisibility();
+
+		if ( CurrentSpell is null )
+		{
+			Log.Warning( $"[SpellVfxStudio] Aucun SpellVfxDefinition trouve ({DefaultSpellPath})." );
+		}
+		else
+		{
+			Log.Info( $"[SpellVfxStudio] Loaded spell='{CurrentSpell.DisplayName}' layers={CurrentSpell.Layers?.Count ?? 0} mode={CurrentMode}" );
+		}
+
+		if ( VfxSystem.IsValid() )
+		{
+			VfxSystem.SetManualSimulation( true );
+		}
+
+		PulseCount = 0;
+		Restart( newSeed: false );
+	}
+
+	protected override void OnDisabled()
+	{
+		if ( Application.IsHeadless ) return;
+
+		if ( VfxSystem.IsValid() )
+		{
+			VfxSystem.SetManualSimulation( false );
+		}
+
+		if ( _showcaseRoot.IsValid() )
+		{
+			_showcaseRoot.Destroy();
+		}
+		_showcaseRoot = null;
+		_meshDisplayGroup = null;
+		_headDisplayObject = null;
+		_trailDisplayObject = null;
+	}
+
+	protected override void OnUpdate()
+	{
+		if ( Application.IsHeadless ) return;
+
+		LastFrameMs = Time.Delta > 0f ? Time.Delta * 1000f : LastFrameMs;
+
+		ResolveSceneReferences();
+		if ( CurrentSpell is null )
+		{
+			RefreshAvailableSpells();
+			SpellVfxDefinition found = SpellAsset ?? FindDefaultSpell();
+			if ( found is not null )
+			{
+				SelectSpellInternal( found );
+				ResetCamera();
+				RebuildVisibleLayers();
+				ApplyModeVisibility();
+				Restart( newSeed: false );
+			}
+		}
+
+		if ( VfxSystem.IsValid() && !VfxSystem.ManualSimulation )
+		{
+			VfxSystem.SetManualSimulation( true );
+			Restart( newSeed: false );
+		}
+
+		HandleInput();
+		UpdateCameraTransform();
+
+		if ( !VfxSystem.IsValid() || IsPaused )
+			return;
+
+		_frameRemainder += Time.Delta * PlaybackSpeed * TimelineFps;
+		int steps = Math.Min( (int)_frameRemainder, 8 );
+		if ( steps <= 0 )
+			return;
+
+		_frameRemainder -= steps;
+		for ( int i = 0; i < steps; i++ )
+		{
+			if ( CurrentFrame >= EndFrame )
+			{
+				if ( CurrentSpell?.IsAura == true )
+				{
+					// Loop the subjects' motion without clearing a persistent aura.
+					CurrentFrame = 0;
+					AdvanceOneFrame();
+					continue;
+				}
+				ResetToFrameZero();
+			}
+			else
+			{
+				AdvanceOneFrame();
+			}
+		}
+	}
+
+	public void Restart( bool newSeed = true )
+	{
+		if ( newSeed ) _timelineSeed++;
+		EndFrame = ComputeEndFrame();
+		ResetToFrameZero();
+		IsPaused = false;
+		StateVersion++;
+	}
+
+	public void SeekFrame( int targetFrame, bool pauseOnSeek = true )
+	{
+		if ( Application.IsHeadless || !VfxSystem.IsValid() )
+			return;
+
+		int clamped = Math.Clamp( targetFrame, 0, Math.Max( 1, EndFrame ) );
+		if ( pauseOnSeek ) IsPaused = true;
+		StateVersion++;
+
+		if ( clamped == CurrentFrame )
+			return;
+
+		if ( clamped < CurrentFrame )
+		{
+			ResetToFrameZero();
+		}
+
+		while ( CurrentFrame < clamped )
+		{
+			AdvanceOneFrame();
+		}
+	}
+
+	public void StepFrame( int deltaFrames )
+	{
+		SeekFrame( CurrentFrame + deltaFrames, pauseOnSeek: true );
+	}
+
+	private void ResetToFrameZero()
+	{
+		CurrentFrame = 0;
+		_frameRemainder = 0f;
+		_pendingExplosionTimer = -1f;
+		ResetFlightAccumulators();
+		UpdateAuraPreviewPose( 0f );
+		_auraPreviewRegistered = false;
+		UpdateDashPreviewPose( 0f );
+		_dashPreviewRegistered = false;
+
+		if ( !VfxSystem.IsValid() ) return;
+
+		VfxSystem.ResetSimulation( _timelineSeed );
+		if ( CurrentSpell?.IsAura != true && CurrentSpell?.IsDash != true ) TriggerAction();
+	}
+
+	private void AdvanceOneFrame()
+	{
+		if ( !VfxSystem.IsValid() ) return;
+
+		UpdateAuraPreviewPose( (CurrentFrame + 1) * StepDt );
+		if ( CurrentSpell?.IsDash == true )
+		{
+			if ( !_dashPreviewRegistered && (CurrentFrame + 1) * StepDt > DashAnticipation ) TriggerAction();
+			UpdateDashPreviewPose( (CurrentFrame + 1) * StepDt );
+		}
+		if ( CurrentSpell?.IsAura == true && !_auraPreviewRegistered )
+		{
+			// Start at the first simulation step, once both scene targets can be registered.
+			TriggerAction();
+		}
+		if ( _pendingExplosionTimer >= 0f )
+		{
+			_pendingExplosionTimer -= StepDt;
+			if ( _pendingExplosionTimer <= 0f )
+			{
+				_pendingExplosionTimer = -1f;
+				if ( CurrentSpell is not null && CurrentSpell.Layers is { Count: > 0 } )
+				{
+					VfxSystem.TriggerExplosionFromDefinition( CurrentSpell, _focusCenter, IsLayerActiveInStudio );
+				}
+				else
+				{
+					VfxSystem.TriggerFireballExplosion( _focusCenter, emitLightAndDecal: true );
+				}
+			}
+		}
+
+		SpellVfxLayerDef isolated = GetIsolatedLayer();
+		if ( isolated is not null )
+		{
+			if ( isolated.Kind is SpellVfxLayerKind.FlightFlames or SpellVfxLayerKind.FlightSmoke )
+			{
+				EmitContinuousFlightLayer( isolated, StepDt );
+			}
+		}
+		else if ( CurrentMode == StudioViewMode.Flight )
+		{
+			EmitFlightLoopLayers( StepDt );
+		}
+
+		VfxSystem.StepSimulation( StepDt );
+		CurrentFrame++;
+	}
+
+	private int ComputeEndFrame()
+	{
+		if ( CurrentSpell?.IsAura == true ) return TimelineFps * 8;
+		if ( CurrentSpell?.IsContactImpact == true ) return TimelineFps * 3 / 2;
+		if ( CurrentSpell?.IsDash == true )
+			return (int)MathF.Ceiling( (DashAnticipation + CurrentSpell.DashDurationSeconds + 1.15f) * TimelineFps );
+
+		SpellVfxLayerDef isolated = GetIsolatedLayer();
+		if ( isolated is not null )
+		{
+			if ( isolated.Kind is SpellVfxLayerKind.ProjectileHeadMesh or SpellVfxLayerKind.ProjectileTrailMesh or
+				SpellVfxLayerKind.FlightFlames or SpellVfxLayerKind.FlightSmoke )
+				return 120;
+
+			return Math.Clamp( (int)MathF.Ceiling( ComputeLayerCycleInterval( isolated ) * TimelineFps ), 60, 510 );
+		}
+
+		if ( CurrentSpell?.IsGroundZone == true )
+		{
+			return (int)MathF.Ceiling( ComputeZoneDurationSeconds() * TimelineFps );
+		}
+
+		return CurrentMode switch
+		{
+			StudioViewMode.Full => ComputeFullModeEndFrame(),
+			StudioViewMode.Explosion => (int)MathF.Ceiling( ComputeExplosionDurationSeconds() * TimelineFps ),
+			StudioViewMode.Flight => 120,
+			StudioViewMode.Meshes => 120,
+			_ => 168
+		};
+	}
+
+	private float ComputeZoneDurationSeconds()
+	{
+		float maxEnd = 0f;
+		if ( CurrentSpell?.Layers is { Count: > 0 } layers )
+		{
+			for ( int i = 0; i < layers.Count; i++ )
+			{
+				SpellVfxLayerDef layer = layers[i];
+				if ( layer is null || layer.Phase != SpellVfxPhase.Zone || !layer.Enabled )
+					continue;
+				float end = MathF.Max( 0f, layer.DelaySeconds ) + MathF.Max( 0f, layer.EmissionDuration ) + MathF.Max( 0f, layer.LifetimeMax );
+				if ( end > maxEnd )
+					maxEnd = end;
+			}
+		}
+
+		return maxEnd > 0.1f ? Math.Clamp( maxEnd + 0.25f, 2.0f, 8.5f ) : 6.0f;
+	}
+
+	private float ComputeExplosionDurationSeconds()
+	{
+		float maxEnd = 0f;
+		if ( CurrentSpell?.Layers is { Count: > 0 } layers )
+		{
+			for ( int i = 0; i < layers.Count; i++ )
+			{
+				SpellVfxLayerDef layer = layers[i];
+				if ( layer is null || layer.Phase != SpellVfxPhase.Explosion || !layer.Enabled )
+					continue;
+				float end = MathF.Max( 0f, layer.DelaySeconds ) + MathF.Max( 0f, layer.EmissionDuration ) + MathF.Max( 0f, layer.LifetimeMax );
+				if ( end > maxEnd )
+					maxEnd = end;
+			}
+		}
+
+		return maxEnd > 0.1f ? Math.Clamp( maxEnd + 0.20f, 1.5f, 5.5f ) : 4.6f;
+	}
+
+	private int ComputeFullModeEndFrame()
+	{
+		SpellElementId element = CurrentSpell?.Element ?? SpellElementId.Fire;
+		float speed = CurrentSpell is not null && CurrentSpell.ProjectileSpeedUnits > 1f
+			? CurrentSpell.ProjectileSpeedUnits
+			: SpellProjectilePresets.Get( element ).SpeedUnits;
+		float distance = CurrentSpell is not null && CurrentSpell.FlightDistanceUnits > 1f
+			? CurrentSpell.FlightDistanceUnits
+			: 280f;
+		float flightDuration = speed > 1f ? distance / speed : 0.45f;
+		return (int)MathF.Ceiling( (flightDuration + ComputeExplosionDurationSeconds()) * TimelineFps );
+	}
+
+	public void SelectSpell( SpellVfxDefinition spell )
+	{
+		if ( spell is null ) return;
+		SelectSpellInternal( spell );
+		IsolatedLayerId = null;
+		_mutedLayerIds.Clear();
+		ResetCamera();
+		RebuildVisibleLayers();
+		ApplyModeVisibility();
+		Restart( newSeed: false );
+	}
+
+	public void SetMode( StudioViewMode mode )
+	{
+		CurrentMode = mode;
+		IsolatedLayerId = null;
+		RebuildVisibleLayers();
+		ApplyModeVisibility();
+		Restart( newSeed: false );
+	}
+
+	public void SetIsolatedLayer( string layerId )
+	{
+		if ( string.IsNullOrEmpty( layerId ) || string.Equals( IsolatedLayerId, layerId, StringComparison.OrdinalIgnoreCase ) )
+		{
+			IsolatedLayerId = null;
+		}
+		else
+		{
+			IsolatedLayerId = layerId;
+		}
+
+		ApplyModeVisibility();
+		Restart( newSeed: false );
+	}
+
+	public bool IsLayerMuted( string layerId ) =>
+		!string.IsNullOrEmpty( layerId ) && _mutedLayerIds.Contains( layerId );
+
+	public bool IsLayerActiveInStudio( string layerId )
+	{
+		if ( string.IsNullOrEmpty( layerId ) ) return false;
+		if ( !string.IsNullOrEmpty( IsolatedLayerId ) )
+			return string.Equals( IsolatedLayerId, layerId, StringComparison.OrdinalIgnoreCase );
+		return !_mutedLayerIds.Contains( layerId );
+	}
+
+	public void ToggleLayerMute( string layerId )
+	{
+		if ( string.IsNullOrEmpty( layerId ) ) return;
+
+		if ( !_mutedLayerIds.Add( layerId ) )
+		{
+			_mutedLayerIds.Remove( layerId );
+		}
+
+		if ( !string.IsNullOrEmpty( IsolatedLayerId ) && string.Equals( IsolatedLayerId, layerId, StringComparison.OrdinalIgnoreCase ) )
+		{
+			IsolatedLayerId = null;
+		}
+
+		ApplyModeVisibility();
+		int keepFrame = CurrentFrame;
+		ResetToFrameZero();
+		while ( CurrentFrame < keepFrame )
+		{
+			AdvanceOneFrame();
+		}
+		StateVersion++;
+	}
+
+	public SpellVfxLayerDef GetIsolatedLayer() =>
+		string.IsNullOrEmpty( IsolatedLayerId ) ? null : CurrentSpell?.FindLayer( IsolatedLayerId );
+
+	public void SetLightingMode( StudioLightingMode mode )
+	{
+		CurrentLighting = mode;
+		ResolveSceneReferences();
+
+		Color bg;
+		float sunIntensity;
+		Color sunColor;
+		Color skyTint;
+
+		switch ( mode )
+		{
+			case StudioLightingMode.Dark:
+				bg = new Color( 0.03f, 0.035f, 0.045f, 1f );
+				sunIntensity = 0.22f;
+				sunColor = new Color( 0.72f, 0.80f, 0.96f, 1f );
+				skyTint = new Color( 0.08f, 0.09f, 0.12f, 1f );
+				break;
+			case StudioLightingMode.Dusk:
+				bg = new Color( 0.14f, 0.11f, 0.13f, 1f );
+				sunIntensity = 0.65f;
+				sunColor = new Color( 1.0f, 0.78f, 0.62f, 1f );
+				skyTint = new Color( 0.36f, 0.28f, 0.32f, 1f );
+				break;
+			default:
+				bg = new Color( 0.42f, 0.48f, 0.56f, 1f );
+				sunIntensity = 1.8f;
+				sunColor = new Color( 0.96f, 0.97f, 1.0f, 1f );
+				skyTint = Color.White;
+				break;
+		}
+
+		if ( _camera.IsValid() ) _camera.BackgroundColor = bg;
+		if ( _sun.IsValid() )
+		{
+			_sun.Intensity = sunIntensity;
+			_sun.LightColor = sunColor;
+		}
+		if ( _skybox.IsValid() ) _skybox.Tint = skyTint;
+		StateVersion++;
+	}
+
+	public void SetPlaybackSpeed( float speed )
+	{
+		PlaybackSpeed = Math.Clamp( speed, 0.05f, 2.0f );
+		IsPaused = false;
+		StateVersion++;
+	}
+
+	public void TogglePause()
+	{
+		IsPaused = !IsPaused;
+		StateVersion++;
+	}
+
+	public void ResetCamera()
+	{
+		bool isZone = CurrentSpell?.IsGroundZone == true;
+		bool isAura = CurrentSpell?.IsAura == true;
+		bool isContact = CurrentSpell?.IsContactImpact == true;
+		bool isDash = CurrentSpell?.IsDash == true;
+		_focusCenter = new Vector3( 0f, 0f, isZone ? 18f : isAura || isDash ? 36f : 52f );
+		_yaw = isAura ? 180f : isDash ? -104f : DefaultYaw;
+		_pitch = isZone ? ZonePitch : isAura || isDash ? 7f : DefaultPitch;
+		_orbitDistance = isAura ? 192f : isContact ? 145f : isDash ? Math.Max( 230f, CurrentSpell.DashDistanceUnits * 1.12f ) : DefaultDistance;
+		UpdateCameraTransform();
+	}
+
+	public void TriggerAction()
+	{
+		if ( Application.IsHeadless || !VfxSystem.IsValid() )
+			return;
+
+		PulseCount++;
+		if ( CurrentSpell?.IsDash == true )
+		{
+			_dashPreviewRegistered = true;
+			VfxSystem.BeginFireDash( AuraAvatar, CurrentSpell, new Vector3( 0f, 0f, 40f ), IsLayerActiveInStudio );
+			return;
+		}
+		if ( CurrentSpell?.IsAura == true )
+		{
+			_auraPreviewRegistered = true;
+			VfxSystem.AttachFireAura( AuraAvatar, CurrentSpell, new Vector3( 0f, 0f, 12f ), new Vector3( 0f, 0f, 64f ),
+				14f, isLayerEnabled: IsLayerActiveInStudio, humanoidHalo: true );
+			VfxSystem.AttachFireAura( AuraWeapon, CurrentSpell, new Vector3( -4f, 18.5f, -24f ), new Vector3( -11f, -19f, 24f ),
+				3.2f, density: 0.65f, isLayerEnabled: IsLayerActiveInStudio );
+			return;
+		}
+
+		SpellVfxLayerDef isolated = GetIsolatedLayer();
+		if ( isolated is not null )
+		{
+			if ( isolated.Kind is SpellVfxLayerKind.ProjectileHeadMesh or SpellVfxLayerKind.ProjectileTrailMesh or
+				SpellVfxLayerKind.FlightFlames or SpellVfxLayerKind.FlightSmoke )
+				return;
+
+			float scale = CurrentSpell is not null ? CurrentSpell.ImpactScale : 1.0f;
+			Vector3 origin = isolated.Phase == SpellVfxPhase.Zone ? Vector3.Zero : _focusCenter;
+			float zoneRadius = isolated.Phase == SpellVfxPhase.Zone && CurrentSpell is not null ? CurrentSpell.ZoneRadiusUnits : 0f;
+			VfxSystem.TriggerSingleLayer( isolated, origin, Vector3.Forward, scale, zoneRadius );
+			return;
+		}
+
+		if ( CurrentSpell?.IsGroundZone == true )
+		{
+			VfxSystem.TriggerGroundZoneFromDefinition( CurrentSpell, Vector3.Zero, IsLayerActiveInStudio );
+			return;
+		}
+
+		if ( CurrentSpell?.IsContactImpact == true )
+		{
+			VfxSystem.TriggerContactImpactFromDefinition( CurrentSpell, _focusCenter, IsLayerActiveInStudio );
+			return;
+		}
+
+		switch ( CurrentMode )
+		{
+			case StudioViewMode.Full:
+			{
+				SpellElementId element = CurrentSpell?.Element ?? SpellElementId.Fire;
+				float speed = CurrentSpell is not null && CurrentSpell.ProjectileSpeedUnits > 1f
+					? CurrentSpell.ProjectileSpeedUnits
+					: SpellProjectilePresets.Get( element ).SpeedUnits;
+				float distance = CurrentSpell is not null && CurrentSpell.FlightDistanceUnits > 1f
+					? CurrentSpell.FlightDistanceUnits
+					: 280f;
+				Vector3 startPos = _focusCenter - Vector3.Forward * distance;
+				float flightDuration = speed > 1f ? distance / speed : 0.45f;
+				// heavyImpact: false so explosion is triggered via TriggerExplosionFromDefinition respecting muted layers.
+				VfxSystem.SpawnProjectile( element, startPos, Vector3.Forward, heavyImpact: false, lifetimeOverride: flightDuration );
+				_pendingExplosionTimer = flightDuration;
+				break;
+			}
+			case StudioViewMode.Explosion:
+				if ( CurrentSpell is not null )
+				{
+					VfxSystem.TriggerExplosionFromDefinition( CurrentSpell, _focusCenter, IsLayerActiveInStudio );
+				}
+				else
+				{
+					VfxSystem.TriggerFireballExplosion( _focusCenter, emitLightAndDecal: true );
+				}
+				break;
+			case StudioViewMode.Flight:
+			case StudioViewMode.Meshes:
+				break;
+		}
+	}
+
+	private void EmitFlightLoopLayers( float dt )
+	{
+		if ( CurrentSpell?.Layers is null ) return;
+
+		for ( int i = 0; i < CurrentSpell.Layers.Count; i++ )
+		{
+			SpellVfxLayerDef layer = CurrentSpell.Layers[i];
+			if ( layer is null || layer.Phase != SpellVfxPhase.Flight || !layer.Enabled || !IsLayerActiveInStudio( layer.Id ) )
+				continue;
+
+			if ( layer.Kind is SpellVfxLayerKind.FlightFlames or SpellVfxLayerKind.FlightSmoke )
+			{
+				EmitContinuousFlightLayer( layer, dt );
+			}
+		}
+	}
+
+	private void EmitContinuousFlightLayer( SpellVfxLayerDef layer, float dt )
+	{
+		if ( layer is null || !VfxSystem.IsValid() ) return;
+
+		int toEmit = 0;
+		if ( layer.EmissionRate > 0f )
+		{
+			float acc = _flightTimeAccumulators.TryGetValue( layer.Id, out float prev ) ? prev : 0f;
+			acc += layer.EmissionRate * dt;
+			int n = (int)acc;
+			if ( n > 0 )
+			{
+				acc -= n;
+				toEmit += n;
+			}
+			_flightTimeAccumulators[layer.Id] = acc;
+		}
+
+		if ( layer.DistancePerParticleCm > 0f )
+		{
+			float speedUnits = CurrentSpell is not null && CurrentSpell.ProjectileSpeedUnits > 0f
+				? CurrentSpell.ProjectileSpeedUnits
+				: 850f;
+			float credit = _flightDistanceCreditsCm.TryGetValue( layer.Id, out float prevDist ) ? prevDist : 0f;
+			credit += speedUnits * dt / InchesPerCm;
+			while ( credit >= layer.DistancePerParticleCm )
+			{
+				credit -= layer.DistancePerParticleCm;
+				toEmit++;
+			}
+			_flightDistanceCreditsCm[layer.Id] = credit;
+		}
+
+		if ( toEmit <= 0 ) return;
+
+		if ( layer.Kind == SpellVfxLayerKind.FlightFlames )
+		{
+			VfxSystem.EmitFlightFlames( _focusCenter, Vector3.Forward, toEmit );
+		}
+		else if ( layer.Kind == SpellVfxLayerKind.FlightSmoke )
+		{
+			VfxSystem.EmitFlightSmoke( _focusCenter, Vector3.Forward, toEmit );
+		}
+	}
+
+	private void ResetFlightAccumulators()
+	{
+		_flightTimeAccumulators.Clear();
+		_flightDistanceCreditsCm.Clear();
+	}
+
+	private static float ComputeLayerCycleInterval( SpellVfxLayerDef layer )
+	{
+		if ( layer is null ) return 2.0f;
+		float active = layer.DelaySeconds + layer.EmissionDuration + MathF.Max( layer.LifetimeMax, 0.5f );
+		return Math.Clamp( active + 0.35f, 1.4f, 8.5f );
+	}
+
+	private void RefreshAvailableSpells()
+	{
+		_availableSpells.Clear();
+		_spellPaths.Clear();
+		TryAddSpellByPath( DefaultSpellPath );
+		TryAddSpellByPath( FireZoneSpellPath );
+		TryAddSpellByPath( ClientVfxSystem.FireAuraDefinitionPath );
+		TryAddSpellByPath( ClientVfxSystem.FireHitDefinitionPath );
+		TryAddSpellByPath( ClientVfxSystem.FireDashDefinitionPath );
+
+		foreach ( SpellVfxDefinition def in ResourceLibrary.GetAll<SpellVfxDefinition>() )
+		{
+			if ( def is not null && !_availableSpells.Contains( def ) )
+			{
+				string path = def.ResourcePath;
+				if ( !string.IsNullOrEmpty( path ) )
+				{
+					def.EnsureLoadedFromJson( path );
+					_spellPaths[def] = path;
+				}
+				_availableSpells.Add( def );
+			}
+		}
+	}
+
+	private void TryAddSpellByPath( string path )
+	{
+		SpellVfxDefinition def = SpellVfxDefinition.LoadFromPath( path );
+
+		if ( def is not null && !_availableSpells.Contains( def ) )
+		{
+			_spellPaths[def] = path;
+			_availableSpells.Add( def );
+		}
+	}
+
+	private SpellVfxDefinition FindDefaultSpell()
+	{
+		foreach ( SpellVfxDefinition spell in _availableSpells )
+		{
+			if ( _spellPaths.TryGetValue( spell, out string path ) && string.Equals( path, InitialSpellPath, StringComparison.OrdinalIgnoreCase ) )
+				return spell;
+		}
+		return _availableSpells.Count > 0 ? _availableSpells[0] : null;
+	}
+
+	private void SelectSpellInternal( SpellVfxDefinition spell )
+	{
+		if ( spell is not null )
+		{
+			string path = _spellPaths.TryGetValue( spell, out string mapped ) && !string.IsNullOrEmpty( mapped )
+				? mapped
+				: (string.IsNullOrEmpty( spell.ResourcePath ) ? DefaultSpellPath : spell.ResourcePath);
+			spell.EnsureLoadedFromJson( path );
+		}
+		CurrentSpell = spell;
+		if ( spell is not null && !_availableSpells.Contains( spell ) )
+		{
+			_availableSpells.Add( spell );
+		}
+	}
+
+	private void RebuildVisibleLayers()
+	{
+		_visibleLayers.Clear();
+		if ( CurrentSpell?.Layers is null ) return;
+
+		for ( int i = 0; i < CurrentSpell.Layers.Count; i++ )
+		{
+			SpellVfxLayerDef layer = CurrentSpell.Layers[i];
+			if ( layer is null ) continue;
+
+			bool include = CurrentSpell.IsAura ? layer.Phase == SpellVfxPhase.Aura
+				: CurrentSpell.IsDash ? layer.Phase == SpellVfxPhase.Dash
+				: CurrentSpell.IsContactImpact ? layer.Phase == SpellVfxPhase.Contact
+				: CurrentSpell.IsGroundZone
+				? layer.Phase == SpellVfxPhase.Zone
+				: CurrentMode switch
+				{
+					StudioViewMode.Full => true,
+					StudioViewMode.Flight => layer.Phase == SpellVfxPhase.Flight,
+					StudioViewMode.Explosion => layer.Phase == SpellVfxPhase.Explosion,
+					StudioViewMode.Meshes => layer.Kind is SpellVfxLayerKind.ProjectileHeadMesh or SpellVfxLayerKind.ProjectileTrailMesh,
+					_ => true
+				};
+
+			if ( include )
+			{
+				_visibleLayers.Add( layer );
+			}
+		}
+	}
+
+	private void HandleInput()
+	{
+		float dt = Time.Delta > 0f ? Time.Delta : 0.016f;
+		if ( Input.Down( "Left" ) ) _yaw += 75f * dt;
+		if ( Input.Down( "Right" ) ) _yaw -= 75f * dt;
+		if ( Input.Down( "Forward" ) ) _orbitDistance = Math.Clamp( _orbitDistance - 160f * dt, 45f, 480f );
+		if ( Input.Down( "Backward" ) ) _orbitDistance = Math.Clamp( _orbitDistance + 160f * dt, 45f, 480f );
+
+		float wheel = Input.MouseWheel.y;
+		if ( MathF.Abs( wheel ) > 0.01f )
+		{
+			_orbitDistance = Math.Clamp( _orbitDistance - wheel * 16f, 45f, 480f );
+		}
+
+		if ( Input.Pressed( "Jump" ) )
+		{
+			Restart( newSeed: true );
+		}
+	}
+
+	private void UpdateCameraTransform()
+	{
+		if ( !_camera.IsValid() ) return;
+
+		float yawRad = _yaw * (MathF.PI / 180f);
+		float pitchRad = _pitch * (MathF.PI / 180f);
+		float cosP = MathF.Cos( pitchRad );
+		Vector3 offset = new(
+			MathF.Cos( yawRad ) * cosP * _orbitDistance,
+			MathF.Sin( yawRad ) * cosP * _orbitDistance,
+			MathF.Sin( pitchRad ) * _orbitDistance );
+
+		_camera.WorldPosition = _focusCenter + offset;
+		Vector3 lookDir = (_focusCenter - _camera.WorldPosition).Normal;
+		_camera.WorldRotation = Rotation.LookAt( lookDir, Vector3.Up );
+	}
+
+	private void ApplyModeVisibility()
+	{
+		bool isAura = CurrentSpell?.IsAura == true;
+		bool isDash = CurrentSpell?.IsDash == true;
+		if ( AuraAvatar.IsValid() ) AuraAvatar.Enabled = isAura || isDash;
+		if ( AuraWeapon.IsValid() ) AuraWeapon.Enabled = isAura;
+		if ( !_meshDisplayGroup.IsValid() ) return;
+
+		if ( isAura || isDash )
+		{
+			_meshDisplayGroup.Enabled = false;
+			return;
+		}
+
+		SpellVfxLayerDef isolated = GetIsolatedLayer();
+		if ( isolated is not null )
+		{
+			bool showHead = isolated.Kind == SpellVfxLayerKind.ProjectileHeadMesh;
+			bool showTrail = isolated.Kind == SpellVfxLayerKind.ProjectileTrailMesh;
+			_meshDisplayGroup.Enabled = showHead || showTrail;
+			if ( _headDisplayObject.IsValid() ) _headDisplayObject.Enabled = showHead;
+			if ( _trailDisplayObject.IsValid() ) _trailDisplayObject.Enabled = showTrail;
+			return;
+		}
+
+		bool showMeshes = CurrentSpell?.IsGroundZone != true && CurrentSpell?.IsContactImpact != true
+			&& CurrentMode is StudioViewMode.Flight or StudioViewMode.Meshes;
+		_meshDisplayGroup.Enabled = showMeshes;
+		if ( _headDisplayObject.IsValid() ) _headDisplayObject.Enabled = showMeshes && IsLayerKindActive( SpellVfxLayerKind.ProjectileHeadMesh );
+		if ( _trailDisplayObject.IsValid() ) _trailDisplayObject.Enabled = showMeshes && IsLayerKindActive( SpellVfxLayerKind.ProjectileTrailMesh );
+	}
+
+	private void UpdateAuraPreviewPose( float time )
+	{
+		if ( CurrentSpell?.IsAura != true ) return;
+		float phase = time * (MathF.Tau / 8f);
+		if ( AuraAvatar.IsValid() )
+		{
+			AuraAvatar.WorldPosition = _avatarStart.Position + Vector3.Left * (MathF.Sin( phase ) * 7f);
+			AuraAvatar.WorldRotation = _avatarStart.Rotation * Rotation.FromYaw( MathF.Sin( phase ) * 28f );
+			if ( _auraAvatarRenderer.IsValid() )
+			{
+				if ( _auraAvatarRenderer.Sequence.Name != PreviewIdleSequence )
+					_auraAvatarRenderer.Sequence.Name = PreviewIdleSequence;
+				_auraAvatarRenderer.Sequence.Time = time % MathF.Max( 0.01f, _auraAvatarRenderer.Sequence.Duration );
+			}
+		}
+		if ( AuraWeapon.IsValid() )
+		{
+			AuraWeapon.WorldPosition = _weaponStart.Position + Vector3.Up * (MathF.Sin( phase * 2f ) * 4f);
+			AuraWeapon.WorldRotation = _weaponStart.Rotation * Rotation.From( new Angles( 0f, MathF.Sin( phase ) * 32f, MathF.Sin( phase * 2f ) * 16f ) );
+		}
+	}
+
+	private void UpdateDashPreviewPose( float time )
+	{
+		if ( CurrentSpell?.IsDash != true || !AuraAvatar.IsValid() ) return;
+		float duration = Math.Clamp( CurrentSpell.DashDurationSeconds, 0.04f, 1f );
+		float elapsed = time - DashAnticipation;
+		float progress = Math.Clamp( elapsed / duration, 0f, 1f );
+		float travel = progress * progress * (3f - 2f * progress);
+		float lean = MathF.Sin( progress * MathF.PI );
+		AuraAvatar.WorldPosition = new Vector3( (travel - 0.5f) * CurrentSpell.DashDistanceUnits, 0f, _avatarStart.Position.z );
+		AuraAvatar.WorldRotation = Rotation.FromPitch( lean * 10f );
+		if ( !_auraAvatarRenderer.IsValid() ) return;
+
+		bool moving = elapsed > 0f && elapsed < duration + 0.08f;
+		string sequence = moving ? PreviewSprintSequence : PreviewIdleSequence;
+		if ( _auraAvatarRenderer.Sequence.Name != sequence ) _auraAvatarRenderer.Sequence.Name = sequence;
+		_auraAvatarRenderer.Sequence.Time = (moving ? elapsed * 1.45f : time) % MathF.Max( 0.01f, _auraAvatarRenderer.Sequence.Duration );
+	}
+
+	private bool IsLayerKindActive( SpellVfxLayerKind kind )
+	{
+		if ( CurrentSpell?.Layers is null ) return true;
+		for ( int i = 0; i < CurrentSpell.Layers.Count; i++ )
+		{
+			SpellVfxLayerDef layer = CurrentSpell.Layers[i];
+			if ( layer is not null && layer.Kind == kind )
+				return layer.Enabled && IsLayerActiveInStudio( layer.Id );
+		}
+		return true;
+	}
+
+	private void ResolveSceneReferences()
+	{
+		if ( Scene is null ) return;
+
+		if ( !VfxSystem.IsValid() )
+		{
+			VfxSystem = Components.Get<ClientVfxSystem>();
+			if ( !VfxSystem.IsValid() )
+			{
+				foreach ( var c in Scene.GetAllComponents<ClientVfxSystem>() )
+				{
+					if ( c.IsValid() ) { VfxSystem = c; break; }
+				}
+			}
+		}
+
+		if ( !_camera.IsValid() ) _camera = Scene.Camera;
+
+		if ( !_sun.IsValid() )
+		{
+			foreach ( var s in Scene.GetAllComponents<DirectionalLight>() )
+			{
+				if ( s.IsValid() ) { _sun = s; break; }
+			}
+		}
+
+		if ( !_skybox.IsValid() )
+		{
+			foreach ( var sky in Scene.GetAllComponents<SkyBox2D>() )
+			{
+				if ( sky.IsValid() ) { _skybox = sky; break; }
+			}
+		}
+	}
+
+	private void BuildStaticDisplay()
+	{
+		if ( _showcaseRoot.IsValid() ) _showcaseRoot.Destroy();
+
+		_showcaseRoot = new GameObject( GameObject, false, "FirePilotDisplay" );
+		_showcaseRoot.Enabled = true;
+
+		Material headMat = VfxSystem.IsValid()
+			? VfxSystem.Manifest.GetElementMaterial( SpellElementId.Fire )
+			: Material.Load( SpellVfxManifest.FireMaterialPath );
+		Material trailMat = VfxSystem.IsValid()
+			? VfxSystem.Manifest.FireTrailMaterial ?? headMat
+			: Material.Load( SpellVfxManifest.FireTrailMaterialPath ) ?? headMat;
+
+		_meshDisplayGroup = new GameObject( _showcaseRoot, false, "FireballStaticMeshes" );
+		_meshDisplayGroup.WorldPosition = _focusCenter;
+		_meshDisplayGroup.Enabled = false;
+
+		_headDisplayObject = CreateMeshPart( _meshDisplayGroup, "FireballHead", SpellVfxMeshLibrary.FireballHeadLod0, headMat, _focusCenter, Rotation.Identity, Vector3.One );
+		_trailDisplayObject = CreateMeshPart( _meshDisplayGroup, "FireballTrail", SpellVfxMeshLibrary.FireballTrailLod0, trailMat, _focusCenter, Rotation.Identity, Vector3.One );
+	}
+
+	private static GameObject CreateMeshPart( GameObject parent, string name, Model model, Material material, Vector3 pos, Rotation rot, Vector3 scale )
+	{
+		if ( model is null || material is null ) return null;
+
+		var go = new GameObject( parent, true, name );
+		go.WorldPosition = pos;
+		go.WorldRotation = rot;
+		go.LocalScale = scale;
+
+		var renderer = go.Components.Create<ModelRenderer>();
+		renderer.Model = model;
+		renderer.MaterialOverride = material;
+		renderer.RenderType = ModelRenderer.ShadowRenderType.Off;
+		renderer.Enabled = true;
+		return go;
+	}
+}

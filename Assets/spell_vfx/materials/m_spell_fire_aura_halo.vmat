@@ -1,0 +1,22 @@
+Layer0
+{
+	shader "spell_vfx/shaders/master_spell_vfx_fire_sprite.shader"
+	TextureAtlas "spell_vfx/textures/t_spell_fire_aura_halo.png"
+
+	g_vGrid "[1 1]"
+	g_flEmissionIntensity "1.65"
+	g_flMaskPower "0.85"
+	g_flHdrKnee "0.8"
+	g_flHdrShoulder "0.75"
+
+	g_vLowColor "[0.90 0.015 0.0]"
+	g_vCoreColor "[1.000000 0.458229 0.038793 0.000000]"
+	g_flCoreStart "0.28"
+	g_flCoreEnd "0.96"
+	g_flRadialBias "0"
+
+	g_flCameraFadeNear "44.0"
+	g_flApparentSizeFadeMin "0.52"
+	g_flApparentSizeFadeMax "0.95"
+	g_flSoftDepthRangeCm "7.0"
+}
