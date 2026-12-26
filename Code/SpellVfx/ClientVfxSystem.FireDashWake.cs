@@ -162,21 +162,33 @@ public sealed partial class ClientVfxSystem
 	{
 		Vector3 axis = Vector3.Cross( section.Side, section.Up );
 		float axial = Math.Clamp( (-Vector3.Dot( axis, (camera - section.Center).Normal ) - 0.32f) / 0.68f, 0f, 1f );
-		float alpha = section.OpeningOpacity * axial * axial * 0.82f;
+		float alpha = section.OpeningOpacity * axial * axial * 0.58f;
 		if ( alpha <= 0.01f ) return;
 
 		Span<Vertex> inner = stackalloc Vertex[DashWakeContour.Length];
 		Span<Vertex> outer = stackalloc Vertex[DashWakeContour.Length];
+		float phase = section.Uv * 29f;
 		for ( int i = 0; i < DashWakeContour.Length; i += stride )
 		{
 			DashWakeContourPoint profile = DashWakeContour[i];
 			Vector3 position = section.Center + (section.Side * profile.Position.x + section.Up * profile.Position.y) * section.Scale;
 			Vector3 n = (section.Side * profile.Normal.x + section.Up * profile.Normal.y) * section.Scale;
 			float v = i / (float)DashWakeContour.Length;
-			inner[i] = MakeDashWakeVertex( position - n * 1.1f, camera, cameraForward, section.Scale, 0f, v, alpha );
-			outer[i] = MakeDashWakeVertex( position + n * 2.2f, camera, cameraForward, section.Scale, 1f, v, alpha );
+			float angle = v * MathF.Tau;
+			float drift = MathF.Sin( angle * 6f + phase );
+			float ripple = MathF.Sin( angle * 11f - phase * 0.8f + drift * 0.65f );
+			float veil = Math.Clamp( 0.68f + 0.40f * drift + 0.26f * ripple, 0f, 1f );
+			Vector2 before = DashWakeContour[(i + DashWakeContour.Length - stride) % DashWakeContour.Length].Normal;
+			Vector2 after = DashWakeContour[(i + stride) % DashWakeContour.Length].Normal;
+			float bend = Math.Clamp( Vector2.Dot( before, after ), 0f, 1f );
+			float width = Blend( 3.6f, 5.6f, 0.5f + 0.5f * ripple ) * Blend( 0.35f, 1f, bend );
+			position += n * (drift * 1.1f * bend) + axis * ((3.0f + 1.4f * drift) * section.Scale);
+			// Widen the existing soft mask and erode its coverage in patches along the opening.
+			float opacity = alpha * veil * veil * Blend( 0.14f, 1f, bend );
+			inner[i] = MakeDashWakeVertex( position - n * (width * 0.58f), camera, cameraForward, section.Scale, 0f, v, opacity );
+			outer[i] = MakeDashWakeVertex( position + n * width, camera, cameraForward, section.Scale, 1f, v, opacity );
 		}
-		AppendDashWakeStrip( inner, outer, stride, ref count );
+		AppendDashWakeStrip( inner, outer, stride, ref count, wrapUv: true );
 	}
 
 	private static Vertex MakeDashWakeVertex( Vector3 position, Vector3 camera, Vector3 cameraForward, float scale, float u, float v, float alpha )
@@ -189,17 +201,25 @@ public sealed partial class ClientVfxSystem
 		};
 	}
 
-	private void AppendDashWakeStrip( ReadOnlySpan<Vertex> first, ReadOnlySpan<Vertex> second, int stride, ref int count )
+	private void AppendDashWakeStrip( ReadOnlySpan<Vertex> first, ReadOnlySpan<Vertex> second, int stride, ref int count,
+		bool wrapUv = false )
 	{
 		for ( int i = 0; i < DashWakeContour.Length; i += stride )
 		{
 			int next = (i + stride) % DashWakeContour.Length;
+			Vertex firstNext = first[next];
+			Vertex secondNext = second[next];
+			if ( wrapUv && next == 0 )
+			{
+				firstNext.TexCoord0.y = 1f;
+				secondNext.TexCoord0.y = 1f;
+			}
 			_fireAuraHaloVertices[count++] = first[i];
-			_fireAuraHaloVertices[count++] = first[next];
+			_fireAuraHaloVertices[count++] = firstNext;
 			_fireAuraHaloVertices[count++] = second[i];
 			_fireAuraHaloVertices[count++] = second[i];
-			_fireAuraHaloVertices[count++] = first[next];
-			_fireAuraHaloVertices[count++] = second[next];
+			_fireAuraHaloVertices[count++] = firstNext;
+			_fireAuraHaloVertices[count++] = secondNext;
 		}
 	}
 }

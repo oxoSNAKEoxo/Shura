@@ -382,6 +382,8 @@ Le dash réutilise le suivi à 0,15 s et le contour articulé de l’aura sur le
 
 Les braises (0,48–0,83 s) et les étincelles (0,18–0,31 s) sont semées par distance dans les pools Core et Sparks. Leur impulsion part vers l’arrière et vers les côtés et augmente avec la vitesse de déplacement jusqu’à un plafond. Le freinage réduit leur déplacement et leur allongement au cours de leur vie. Au palier intermédiaire, le sillage utilise un profil moins détaillé, les braises sont réduites et les étincelles coupées. Au loin, le halo se réduit à une silhouette atténuée. Les émissions sont coupées hors champ.
 
+L’ouverture arrière du sillage utilise le même masque sur une bande plus large et à opacité irrégulière. La largeur et la couverture diminuent dans les virages serrés du contour pour limiter les recouvrements entre la tête, les bras et les jambes. La jonction UV ferme le masque au sommet de la silhouette. La comparaison de dos à l’image 21 montre une trace diffuse qui s’efface par zones.
+
 Après 0,10 s de simulation supplémentaire, un test à 950 pouces/s a donné un recul moyen de 14 à 17 pouces pour les braises et de 21 à 22 pouces pour les étincelles présentes. Les braises et les étincelles s’éteignent après leur durée de vie. Les trois couches sont isolables dans le pilote. Le coût en foule reste à mesurer.
 
 ### Mesures avant / après (éditeur)
