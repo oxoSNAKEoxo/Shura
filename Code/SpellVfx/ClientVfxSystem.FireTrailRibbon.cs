@@ -201,7 +201,7 @@ public sealed partial class ClientVfxSystem
 				Vector4 tc1 = new( noiseScale, lifetimeFade, apparent, viewDepth );
 				Vertex v0 = new( center + halfRight * OctagonOffsets[0].x + halfUp * OctagonOffsets[0].y )
 				{
-					TexCoord0 = new Vector4( OctagonUvs[0].x, OctagonUvs[0].y, p.Alpha, _fireTrailSimTime ),
+					TexCoord0 = new Vector4( OctagonUvs[0].x, OctagonUvs[0].y, p.Alpha, _fireVfxSimTime ),
 					TexCoord1 = tc1
 				};
 
@@ -212,12 +212,12 @@ public sealed partial class ClientVfxSystem
 					_fireTrailFlameVertices[count++] = v0;
 					_fireTrailFlameVertices[count++] = new Vertex( center + halfRight * o1.x + halfUp * o1.y )
 					{
-						TexCoord0 = new Vector4( OctagonUvs[k].x, OctagonUvs[k].y, p.Alpha, _fireTrailSimTime ),
+						TexCoord0 = new Vector4( OctagonUvs[k].x, OctagonUvs[k].y, p.Alpha, _fireVfxSimTime ),
 						TexCoord1 = tc1
 					};
 					_fireTrailFlameVertices[count++] = new Vertex( center + halfRight * o2.x + halfUp * o2.y )
 					{
-						TexCoord0 = new Vector4( OctagonUvs[k + 1].x, OctagonUvs[k + 1].y, p.Alpha, _fireTrailSimTime ),
+						TexCoord0 = new Vector4( OctagonUvs[k + 1].x, OctagonUvs[k + 1].y, p.Alpha, _fireVfxSimTime ),
 						TexCoord1 = tc1
 					};
 				}

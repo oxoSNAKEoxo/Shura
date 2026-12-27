@@ -15,7 +15,7 @@ public sealed partial class ClientVfxSystem
 	private static Vector3 _fireTrailFlameCurlOffset = new( 1280f, 340f, 920f );
 	private static Vector3 _fireTrailEmber1CurlOffset = new( 2140f, 510f, 1390f );
 	private static Vector3 _fireTrailEmber2CurlOffset = new( 860f, 1920f, 430f );
-	private float _fireTrailSimTime;
+	private float _fireVfxSimTime;
 
 	// Exact Shura FireParticleCurves.cs LUTs (zero alloc static arrays).
 	private static readonly float[] TrailFlameScaleLut =
@@ -150,7 +150,7 @@ public sealed partial class ClientVfxSystem
 	private void ClearFireTrails()
 	{
 		Array.Clear( _fireTrails );
-		_fireTrailSimTime = 0f;
+		_fireVfxSimTime = 0f;
 		_fireTrailFlameCurlOffset = new Vector3( 0.65f, 0.125f, 0.37f ) * (4096f * (float)_rng.NextDouble());
 		_fireTrailEmber1CurlOffset = new Vector3( 0.65f, 0.125f, 0.37f ) * (4096f * (float)_rng.NextDouble());
 		_fireTrailEmber2CurlOffset = new Vector3( 0.65f, 0.125f, 0.37f ) * (4096f * (float)_rng.NextDouble());
@@ -158,7 +158,6 @@ public sealed partial class ClientVfxSystem
 
 	private void SimulateFireTrails( float dt )
 	{
-		_fireTrailSimTime += dt;
 		for ( int i = 0; i < _fireTrails.Length; i++ )
 		{
 			ref FireTrailSlot trail = ref _fireTrails[i];
@@ -359,27 +358,9 @@ public sealed partial class ClientVfxSystem
 			if ( p.HitNormal.z > 0f )
 			{
 				// Exact Shura FireSlashTrailEffect.cs world-space Curl 3D (shared offset, freq 16, Unreal Y-flip).
-				Vector3 posCm = new( p.Position.x, -p.Position.y, p.Position.z );
-				posCm /= InchesPerCm;
-				Vector3 curlOffset;
-				Vector3 curlScroll;
-				if ( isFlame )
-				{
-					curlOffset = _fireTrailFlameCurlOffset;
-					curlScroll = Vector3.One;
-				}
-				else if ( p.Angles.pitch < 0.5f )
-				{
-					curlOffset = _fireTrailEmber1CurlOffset;
-					curlScroll = Vector3.One;
-				}
-				else
-				{
-					curlOffset = _fireTrailEmber2CurlOffset;
-					curlScroll = new Vector3( 0f, -1f, 1f );
-				}
-				Vector3 curl = SpellVfxCurlField.Sample( posCm, curlOffset, 16f, curlScroll, p.BornTime + p.HitTime );
-				curl.y = -curl.y;
+				bool secondary = !isFlame && p.Angles.pitch >= 0.5f;
+				Vector3 seed = isFlame ? _fireTrailFlameCurlOffset : secondary ? _fireTrailEmber2CurlOffset : _fireTrailEmber1CurlOffset;
+				Vector3 curl = SampleFireWakeCurl( p.Position, seed, secondary, p.BornTime + p.HitTime );
 				acceleration += curl * p.HitNormal.z;
 			}
 			p.Velocity += acceleration * step;
@@ -405,5 +386,14 @@ public sealed partial class ClientVfxSystem
 			float twinkle = 0.78f + 0.22f * MathF.Sin( p.HitTime * 16f + p.HitNormal.x );
 			p.Alpha = Math.Clamp( fadeIn * fadeOut * twinkle, 0f, 1f );
 		}
+	}
+
+	private static Vector3 SampleFireWakeCurl( Vector3 position, Vector3 seed, bool secondary, float elapsed )
+	{
+		Vector3 posCm = new Vector3( position.x, -position.y, position.z ) / InchesPerCm;
+		Vector3 scroll = secondary ? new Vector3( 0f, -1f, 1f ) : Vector3.One;
+		Vector3 curl = SpellVfxCurlField.Sample( posCm, seed, 16f, scroll, elapsed );
+		curl.y = -curl.y;
+		return curl;
 	}
 }

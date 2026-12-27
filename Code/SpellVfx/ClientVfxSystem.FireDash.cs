@@ -7,10 +7,15 @@ public sealed partial class ClientVfxSystem
 {
 	public const string FireDashDefinitionPath = "spell_vfx/spells/fire-dash.svfx";
 	private const int FireDashSequence = -3;
+	private const int FireAuraWakeSequence = -5;
 	private const int MaxFireDashes = 24;
 	private const float DashDiscontinuity = 384f;
 
 	private readonly FireDashSlot[] _fireDashes = new FireDashSlot[MaxFireDashes];
+	private static readonly Vector3 FireWakeCurlPrimary = new( 2140f, 510f, 1390f );
+	private static readonly Vector3 FireWakeCurlSecondary = new( 860f, 1920f, 430f );
+
+	private static bool IsFireWakeEmber( Particle p ) => p.Sequence is FireDashSequence or FireAuraWakeSequence;
 
 	private struct FireDashSlot
 	{
@@ -168,7 +173,8 @@ public sealed partial class ClientVfxSystem
 		for ( ; traveled <= distance && pool.ParticleCount < pool.MaxParticles; traveled += spacing )
 		{
 			float spread = SampleRange( layer.SpawnRadiusMin, layer.SpawnRadiusMax );
-			Vector3 position = start + direction * traveled + across * (spread * SampleRange( -1f, 1f ))
+			float edge = spark ? SampleRange( -1f, 1f ) : SampleRange( 0.65f, 1f ) * (_rng.Next( 0, 2 ) == 0 ? -1f : 1f);
+			Vector3 position = start + direction * traveled + across * (spread * edge)
 				+ Vector3.Up * (spread * SampleRange( -0.85f, 0.85f ));
 			float carriedSpeed = Math.Min( travelSpeed * 0.16f, spark ? 135f : 95f );
 			float speed = (SampleRange( layer.SpeedMin, layer.SpeedMax ) + carriedSpeed) * SampleRange( 0.72f, 1f );
@@ -176,21 +182,28 @@ public sealed partial class ClientVfxSystem
 				+ Vector3.Up * (speed * SampleRange( -0.14f, 0.42f ));
 			float life = Math.Clamp( SampleRange( layer.LifetimeMin, layer.LifetimeMax ), 0.03f, 1.15f );
 			float size = Math.Max( 0.05f, SampleRange( layer.SizeMin, layer.SizeMax ) );
-			Particle p = pool.Emit( position, SampleRange( 0f, 1f ) );
-			p.Sequence = FireDashSequence;
-			p.StartPosition = position;
-			p.Velocity = velocity;
-			p.DeathTime = p.BornTime + life;
-			p.HitTime = 0f;
-			p.HitPos = new Vector3( life, Math.Max( 0f, SampleRange( layer.DragMin, layer.DragMax ) ), _rng.Next( 0, 6 ) );
-			p.HitNormal = new Vector3( SampleRange( 0f, MathF.Tau ), layer.BuoyancyUp - layer.GravityDown, layer.CurlStrength );
-			p.Color = new Color( size, SampleRange( 0.68f, 1f ), 0f, 1f );
-			p.Size = new Vector3( size, size, 1f );
-			p.Alpha = 0f;
+			EmitMovingFireParticle( layer, pool, position, velocity, life, size, FireDashSequence );
 		}
 	}
 
-	private static void ApplyFireDashParticleStep( Particle p, bool spark )
+	private void EmitMovingFireParticle( SpellVfxLayerDef layer, ParticleEffect pool, Vector3 position,
+		Vector3 velocity, float life, float size, int sequence )
+	{
+		Particle p = pool.Emit( position, SampleRange( 0f, 1f ) );
+		p.Sequence = sequence;
+		p.StartPosition = position;
+		p.Velocity = velocity;
+		p.DeathTime = p.BornTime + life;
+		p.HitTime = 0f;
+		p.HitPos = new Vector3( life, Math.Max( 0f, SampleRange( layer.DragMin, layer.DragMax ) ), _rng.Next( 0, 6 ) );
+		p.HitNormal = new Vector3( SampleRange( 0f, MathF.Tau ), layer.BuoyancyUp - layer.GravityDown, layer.CurlStrength );
+		p.Color = new Color( size, SampleRange( 0.68f, 1f ), _fireVfxSimTime, 1f );
+		p.Angles = new Angles( _rng.Next( 0, 2 ), 0f, 0f );
+		p.Size = new Vector3( size, size, 1f );
+		p.Alpha = 0f;
+	}
+
+	private static void ApplyMovingFireParticleStep( Particle p, bool spark )
 	{
 		float step = p.Age;
 		p.HitTime += step;
@@ -201,9 +214,10 @@ public sealed partial class ClientVfxSystem
 		Vector3 acceleration = Vector3.Up * p.HitNormal.y;
 		if ( p.HitNormal.z > 0f )
 		{
-			Vector3 offset = new( p.HitNormal.x * 149f, p.HitPos.z * 53f, p.HitNormal.x * 91f );
-			acceleration += SpellVfxCurlField.Sample( (p.Position - p.StartPosition) / InchesPerCm,
-				offset, 48.16f, Vector3.One, p.HitTime ) * p.HitNormal.z;
+			bool secondary = p.Angles.pitch >= 0.5f;
+			Vector3 seed = secondary ? FireWakeCurlSecondary : FireWakeCurlPrimary;
+			float diffusion = p.Sequence == FireDashSequence ? Blend( 0.24f, 1f, Math.Clamp( p.HitTime / 0.15f, 0f, 1f ) ) : 1f;
+			acceleration += SampleFireWakeCurl( p.Position, seed, secondary, p.Color.b + p.HitTime ) * (p.HitNormal.z * diffusion);
 		}
 		p.Velocity = (p.Velocity + acceleration * step) / (1f + p.HitPos.y * step);
 
@@ -217,8 +231,8 @@ public sealed partial class ClientVfxSystem
 		{
 			float stretch = 1f + Math.Clamp( p.Velocity.Length / 90f, 0f, 1.6f ) * Math.Max( 0f, 1f - age * 1.8f );
 			p.Size = new Vector3( p.Color.r, p.Color.r * stretch, 1f );
-			float twinkle = 0.83f + MathF.Sin( p.HitTime * 31f + p.HitNormal.x ) * 0.17f;
-			p.Alpha = Math.Min( 1f, age / 0.08f ) * Math.Min( 1f, (1f - age) / 0.6f ) * twinkle;
+			float twinkle = 0.78f + MathF.Sin( p.HitTime * 16f + p.HitNormal.x ) * 0.22f;
+			p.Alpha = Math.Min( 1f, age / 0.06f ) * Math.Min( 1f, (1f - age) / 0.48f ) * twinkle;
 		}
 	}
 }

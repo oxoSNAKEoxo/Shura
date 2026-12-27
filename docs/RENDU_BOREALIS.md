@@ -394,6 +394,10 @@ La traînée adaptative s’attache à un segment `[LocalBase → LocalTip]` (ou
 
 Les braises (`trail_embers`) réutilisent le pool `_coreParticlePool` (`m_spell_fire_core.vmat`, cellules `0..5`, look global `Ember1/2`). Les trois couches ont leur propre warmup PSO sur la caméra principale (`_warmupFramesRemaining > 0`) et sont coupées sur discontinuité (`> 256 u`). Le studio pilote `AuraWeapon` seul sur 3 mouvements distincts séparés par des pauses.
 
+L’Aura et le Dash reprennent la turbulence de la Traînée de Feu. Deux champs Curl 3D de fréquence 16 font dériver ensemble les particules de chaque groupe. L’Aura répartit son émission existante entre le contour attaché et les braises qui se détachent en espace monde. Leur naissance est interpolée entre deux poses et favorise le bord arrière. Le Dash émet depuis les bords du sillage et augmente la turbulence après l’impulsion d’éjection. Le bord étiré du halo se déforme et s’amincit par zones avec le masque existant. Les trois effets réutilisent leurs pools et leurs matériaux actuels.
+
+Dans le pilote, une translation de l’Aura sur 0,5 s a laissé 15 braises détachées en vie à l’arrivée. L’arrêt et le repositionnement direct n’en ont créé aucune. La Traînée de Feu a été contrôlée sur la lame, l’Aura sur le personnage et le katana, et le Dash en composition.
+
 ### Mesures avant / après (éditeur)
 
 | Vue | Avant (GPU / Opaque Fwd) | Après (GPU / Opaque Fwd) | Gain FPS (GPU) | Instances (avant → après) | Triangles (avant → après) |

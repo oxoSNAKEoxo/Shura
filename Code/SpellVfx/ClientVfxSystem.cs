@@ -445,6 +445,7 @@ public sealed partial class ClientVfxSystem : Component
 
 	private void SimulateStep( float dt )
 	{
+		_fireVfxSimTime += dt;
 		float lodSwitchSq = LodSwitchDistanceUnits * LodSwitchDistanceUnits;
 		CameraComponent activeCamera = Scene?.Camera;
 		SimulateFireAuras( dt );
@@ -2324,7 +2325,7 @@ public sealed partial class ClientVfxSystem : Component
 	{
 		if ( p.Sequence == FireDashSequence )
 		{
-			ApplyFireDashParticleStep( p, spark: true );
+			ApplyMovingFireParticleStep( p, spark: true );
 			return;
 		}
 
@@ -2390,9 +2391,9 @@ public sealed partial class ClientVfxSystem : Component
 
 	private static void ApplyCoreStep( Particle p, float dt )
 	{
-		if ( p.Sequence == FireDashSequence )
+		if ( IsFireWakeEmber( p ) )
 		{
-			ApplyFireDashParticleStep( p, spark: false );
+			ApplyMovingFireParticleStep( p, spark: false );
 			return;
 		}
 		if ( p.Sequence == FireTrailSequence )
@@ -2657,7 +2658,7 @@ public sealed partial class ClientVfxSystem : Component
 				right = cameraRot.Right;
 			Vector3 up = Vector3.Cross( toCamera, right ).Normal;
 
-			bool alignWithVelocity = (isFireHit && isFlame) || p.Sequence == FireDashSequence;
+			bool alignWithVelocity = (isFireHit && isFlame) || IsFireWakeEmber( p );
 			Vector3 projectedVelocity = alignWithVelocity ? p.Velocity - toCamera * Vector3.Dot( toCamera, p.Velocity ) : Vector3.Zero;
 			if ( projectedVelocity.LengthSquared > 0.001f )
 			{
@@ -2672,7 +2673,7 @@ public sealed partial class ClientVfxSystem : Component
 			}
 
 			float totalLife = MathF.Max( 0.01f, p.DeathTime - p.BornTime );
-			float ageSeconds = isZoneFlame || isAuraEmber || isFireHit || isFireTrail || p.Sequence == FireDashSequence ? p.HitTime
+			float ageSeconds = isZoneFlame || isAuraEmber || isFireHit || isFireTrail || IsFireWakeEmber( p ) ? p.HitTime
 				: mode == SpritePoolMode.Smoke && p.HitTime > 0.5f ? p.LastHitTime : p.Age;
 			float age01 = Math.Clamp( ageSeconds / totalLife, 0f, 1f );
 

@@ -25,6 +25,7 @@ public sealed partial class ClientVfxSystem
 		public float DashHaloStrength;
 		public SpellVfxDistanceTier DistanceTier;
 		public Transform Pose;
+		public Transform PreviousPose;
 		public Transform FollowPose;
 		public Vector3 Start;
 		public Vector3 End;
@@ -236,9 +237,11 @@ public sealed partial class ClientVfxSystem
 		{
 			aura.PoseInitialized = true;
 			aura.FollowPose = pose;
+			aura.PreviousPose = pose;
 			return;
 		}
 
+		aura.PreviousPose = aura.Pose;
 		// Exponential response keeps the delay stable across render and studio step rates.
 		float follow = 1f - MathF.Exp( -dt / 0.15f );
 		Vector3 lag = (aura.FollowPose.Position - pose.Position) * (1f - follow);
@@ -275,6 +278,8 @@ public sealed partial class ClientVfxSystem
 				* SampleRange( layer.SpeedMin, layer.SpeedMax );
 			float life = Math.Clamp( SampleRange( layer.LifetimeMin, layer.LifetimeMax ), 0.05f, 1f );
 			float size = MathF.Max( 0.02f, SampleRange( layer.SizeMin, layer.SizeMax ) );
+			if ( isEmber && layer.CurlStrength > 0f && TryDetachAuraEmber( in aura, layer, pool, position, outward, velocity, life, size, dt ) )
+				continue;
 			Particle p = pool.Emit( position, (float)_rng.NextDouble() );
 			p.Velocity = velocity;
 			p.DeathTime = p.BornTime + life;
@@ -286,6 +291,29 @@ public sealed partial class ClientVfxSystem
 			p.HitTime = 0f;
 			p.Alpha = 0f;
 		}
+	}
+
+	private bool TryDetachAuraEmber( in FireAuraSlot aura, SpellVfxLayerDef layer, ParticleEffect pool,
+		Vector3 localPosition, Vector3 outward, Vector3 velocity, float life, float size, float dt )
+	{
+		Vector3 current = aura.Pose.PointToWorld( localPosition );
+		Vector3 previous = aura.PreviousPose.PointToWorld( localPosition );
+		Vector3 travel = current - previous;
+		float distance = travel.Length;
+		float speed = distance / MathF.Max( dt, 0.001f );
+		if ( speed < 9f || !float.IsFinite( speed ) ) return false;
+
+		Vector3 direction = travel / distance;
+		Vector3 worldOutward = aura.Pose.Rotation * outward;
+		float rear = Math.Clamp( -Vector3.Dot( worldOutward, direction ), 0f, 1f );
+		float release = Math.Clamp( (speed - 9f) / 55f, 0f, 0.55f ) * Blend( 0.28f, 1f, rear );
+		if ( _rng.NextDouble() >= release ) return false;
+
+		Vector3 position = previous + travel * SampleRange( 0f, 1f );
+		Vector3 impulse = aura.Pose.Rotation * velocity * 0.45f + worldOutward * 8f
+			- direction * MathF.Min( speed * 0.42f, 44f );
+		EmitMovingFireParticle( layer, pool, position, impulse, life, size, FireAuraWakeSequence );
+		return true;
 	}
 
 	private static void ApplyAuraParticleStep( Particle p, bool spark )

@@ -122,6 +122,9 @@ public sealed partial class ClientVfxSystem
 			Vector3 outward = (axis * (up * radius / span) + side * across).Normal;
 			Vector3 wake = wakeStart + (wakeEnd - wakeStart) * height;
 			float stretch = MathF.Max( 0f, Vector3.Dot( wake, outward ) );
+			float wakePulse = 0.5f + 0.5f * MathF.Sin( rise * 2.15f + across * 4.1f );
+			float outerOpacity = Blend( 1f, Blend( 0.40f, 0.92f, wakePulse ), Math.Clamp( stretch / 4f, 0f, 1f ) );
+			stretch *= Blend( 0.64f, 1.12f, wakePulse );
 			float width = MathF.Max( 0.4f, Blend( minWidth, maxWidth, pulse ) * widthScale );
 			float opacity = Blend( 0.19f, 0.90f, pulse ) * endFade * intensity;
 			edge += outward * drift;
@@ -134,7 +137,7 @@ public sealed partial class ClientVfxSystem
 			};
 			outer = new Vertex( edge + outward * (width * (1f - inset) + stretch) )
 			{
-				TexCoord0 = new Vector4( 1f, fraction, opacity, 0f ),
+				TexCoord0 = new Vector4( 1f, fraction, opacity * outerOpacity, 0f ),
 				TexCoord1 = channels
 			};
 		}

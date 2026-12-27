@@ -31,8 +31,12 @@
       "SpeedMax": 42,
       "SizeMin": 0.28,
       "SizeMax": 0.62,
-      "DirectionSummary": "Montée autour de la silhouette, dérive latérale et retard progressif avec l’âge.",
-      "Notes": "Cellules compactes 0..5 · look global Ember1/2 (fire-slash-trail-loop)"
+      "DirectionSummary": "Braises montantes. Certaines se détachent du bord arrière en mouvement, puis se dispersent sous deux champs de turbulence.",
+      "Notes": "Cellules compactes 0..5 · look global Ember1/2 (fire-slash-trail-loop)",
+      "DragMin": 1.55,
+      "DragMax": 2.4,
+      "BuoyancyUp": 16,
+      "CurlStrength": 112
     },
     {
       "Id": "aura_sparks",

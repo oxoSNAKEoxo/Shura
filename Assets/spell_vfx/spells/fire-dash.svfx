@@ -35,12 +35,12 @@
       "DragMin": 3,
       "DragMax": 4.7,
       "BuoyancyUp": 34,
-      "CurlStrength": 52,
+      "CurlStrength": 145,
       "SizeMin": 0.64,
       "SizeMax": 1.28,
       "SpawnRadiusMin": 4,
       "SpawnRadiusMax": 13,
-      "DirectionSummary": "Impulsion vers l’arrière et sur les côtés, puis freinage et légère remontée."
+      "DirectionSummary": "Braises éjectées depuis les bords du sillage, puis entraînées en nappes par la turbulence."
     },
     {
       "Id": "dash_sparks",
@@ -62,7 +62,8 @@
       "SizeMax": 0.75,
       "SpawnRadiusMin": 4,
       "SpawnRadiusMax": 13,
-      "DirectionSummary": "Éjection rapide vers l’arrière, étirement selon la vitesse puis disparition."
+      "DirectionSummary": "Éjection rapide vers l’arrière, étirement selon la vitesse puis disparition.",
+      "CurlStrength": 66
     }
   ],
   "__references": [],
