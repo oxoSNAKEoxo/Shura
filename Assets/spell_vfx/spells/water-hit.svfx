@@ -1,0 +1,61 @@
+{
+  "DisplayName": "Impact d’Eau",
+  "Element": "Water",
+  "ImpactScale": 1,
+  "Summary": "Une petite gerbe claire jaillit du point de contact et libère quelques gouttes.",
+  "Layers": [
+    {
+      "Id": "contact_body",
+      "DisplayName": "Masse de l’impact",
+      "Phase": "Contact",
+      "Kind": "ElementMain",
+      "Enabled": true,
+      "RenderMode": "Eau · Surface",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_water_body.vmat",
+      "SizeMin": 2,
+      "SizeMax": 3.5,
+      "EmissionDuration": 0.2,
+      "BurstCount": 12,
+      "LifetimeMin": 0.12,
+      "LifetimeMax": 0.38
+    },
+    {
+      "Id": "contact_foam",
+      "DisplayName": "Écume de contact",
+      "Phase": "Contact",
+      "Kind": "ElementDetail",
+      "Enabled": true,
+      "RenderMode": "Écume et reflets",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_water_detail.vmat",
+      "SizeMin": 0.7,
+      "SizeMax": 2,
+      "EmissionDuration": 0.22,
+      "BurstCount": 12,
+      "LifetimeMin": 0.12,
+      "LifetimeMax": 0.4
+    },
+    {
+      "Id": "contact_drops",
+      "DisplayName": "Gouttes de contact",
+      "Phase": "Contact",
+      "Kind": "ElementParticles",
+      "Enabled": true,
+      "RenderMode": "Gouttes · Pool",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_water_detail.vmat",
+      "BurstCount": 25,
+      "EmissionRate": 0,
+      "EmissionDuration": 0.04,
+      "LifetimeMin": 0.25,
+      "LifetimeMax": 0.55,
+      "SpeedMin": 55,
+      "SpeedMax": 120,
+      "SizeMin": 0.42,
+      "SizeMax": 1.148,
+      "DragMin": 0.45,
+      "DragMax": 1.3,
+      "GravityDown": 300
+    }
+  ],
+  "__references": [],
+  "__version": 0
+}

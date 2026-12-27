@@ -44,6 +44,7 @@ public sealed partial class ClientVfxSystem
 		public int PathCount;
 		public bool HasAnchors;
 		public bool BurstEmitted;
+		public int WaterMeshIndex;
 	}
 
 	private struct ElementalParticle
@@ -107,7 +108,7 @@ public sealed partial class ClientVfxSystem
 				Spell = spell, Source = source, Target = target, Index = i, Handle = _elementalHandle, LayerMask = mask,
 				Phase = phase, Origin = origin, Direction = direction.LengthSquared > 0.001f ? direction.Normal : Vector3.Forward,
 				From = origin, To = origin, Duration = duration, FlightDuration = phase == SpellVfxPhase.Flight ? flight : 0f,
-				EndAge = float.PositiveInfinity, Tier = SpellVfxDistanceTier.Culled
+				EndAge = float.PositiveInfinity, Tier = SpellVfxDistanceTier.Culled, WaterMeshIndex = -1
 			};
 			return _elementalHandle;
 		}
@@ -164,6 +165,7 @@ public sealed partial class ClientVfxSystem
 			float fadeStart = MathF.Min( slot.EndAge, slot.Duration - 0.20f );
 			if ( slot.Age >= slot.Duration || slot.Age >= slot.EndAge + 0.28f )
 			{
+				ReleaseWaterVolume( ref slot );
 				slot = default;
 				continue;
 			}
@@ -192,8 +194,10 @@ public sealed partial class ClientVfxSystem
 				bounds += (tail - center).Length;
 			}
 			slot.Tier = EvaluateCulling( center, bounds, out _ );
+			if ( slot.Spell.Element == SpellElementId.Water ) UpdateWaterVolume( ref slot );
 			if ( slot.Tier >= SpellVfxDistanceTier.FarSilhouette || slot.Age >= slot.EndAge ) continue;
 			if ( slot.Spell.Element == SpellElementId.Lightning ) EmitLightning( ref slot, dt );
+			else EmitWater( ref slot, dt );
 		}
 	}
 

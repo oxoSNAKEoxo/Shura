@@ -1,0 +1,57 @@
+{
+  "DisplayName": "Aura d’Eau",
+  "Element": "Water",
+  "Summary": "Un film d’eau claire épouse la silhouette ou la lame. De petites gouttes s’en détachent et retombent.",
+  "Layers": [
+    {
+      "Id": "aura_film",
+      "DisplayName": "Film liquide",
+      "Phase": "Aura",
+      "Kind": "ElementMain",
+      "Enabled": true,
+      "RenderMode": "Eau · Surface",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_water_body.vmat",
+      "SizeMin": 3,
+      "SizeMax": 6,
+      "EmissionDuration": 0
+    },
+    {
+      "Id": "aura_glints",
+      "DisplayName": "Reflets et écume",
+      "Phase": "Aura",
+      "Kind": "ElementDetail",
+      "Enabled": true,
+      "RenderMode": "Écume et reflets",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_water_detail.vmat",
+      "SizeMin": 0.8,
+      "SizeMax": 2,
+      "EmissionDuration": 0,
+      "EmissionRate": 12,
+      "LifetimeMin": 0.18,
+      "LifetimeMax": 0.5
+    },
+    {
+      "Id": "aura_drops",
+      "DisplayName": "Gouttes libres",
+      "Phase": "Aura",
+      "Kind": "ElementParticles",
+      "Enabled": true,
+      "RenderMode": "Gouttes · Pool",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_water_detail.vmat",
+      "BurstCount": 0,
+      "EmissionRate": 32,
+      "EmissionDuration": 0,
+      "LifetimeMin": 0.35,
+      "LifetimeMax": 0.75,
+      "SpeedMin": 14,
+      "SpeedMax": 38,
+      "SizeMin": 0.42,
+      "SizeMax": 1.115,
+      "DragMin": 0.25,
+      "DragMax": 0.9,
+      "GravityDown": 170
+    }
+  ],
+  "__references": [],
+  "__version": 0
+}

@@ -1,0 +1,58 @@
+{
+  "DisplayName": "Lien d’Eau",
+  "Element": "Water",
+  "Summary": "Un filet d’eau clair suit deux ancrages, avec des reflets mobiles et des gouttes qui s’en détachent.",
+  "Layers": [
+    {
+      "Id": "tether_stream",
+      "DisplayName": "Filet liquide",
+      "Phase": "Tether",
+      "Kind": "ElementMain",
+      "Enabled": true,
+      "RenderMode": "Eau · Surface",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_water_body.vmat",
+      "SizeMin": 2.8,
+      "SizeMax": 5,
+      "EmissionDuration": 0,
+      "TrailLifetimeSeconds": 0.24
+    },
+    {
+      "Id": "tether_glints",
+      "DisplayName": "Reflets du filet",
+      "Phase": "Tether",
+      "Kind": "ElementDetail",
+      "Enabled": true,
+      "RenderMode": "Écume et reflets",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_water_detail.vmat",
+      "SizeMin": 0.8,
+      "SizeMax": 2,
+      "EmissionDuration": 0,
+      "EmissionRate": 8,
+      "LifetimeMin": 0.2,
+      "LifetimeMax": 0.48
+    },
+    {
+      "Id": "tether_drops",
+      "DisplayName": "Gouttes du lien",
+      "Phase": "Tether",
+      "Kind": "ElementParticles",
+      "Enabled": true,
+      "RenderMode": "Gouttes · Pool",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_water_detail.vmat",
+      "BurstCount": 0,
+      "EmissionRate": 32,
+      "EmissionDuration": 0,
+      "LifetimeMin": 0.3,
+      "LifetimeMax": 0.68,
+      "SpeedMin": 12,
+      "SpeedMax": 40,
+      "SizeMin": 0.45,
+      "SizeMax": 1.181,
+      "DragMin": 0.3,
+      "DragMax": 1,
+      "GravityDown": 180
+    }
+  ],
+  "__references": [],
+  "__version": 0
+}

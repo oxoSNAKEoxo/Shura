@@ -408,6 +408,10 @@ Le fil rejoint le lot du halo, les flammes rejoignent les octogones de la Traîn
 
 Les huit primitives Foudre utilisent un lot de sommets préalloué et deux matériaux locaux sur le shader de sprites existant. Les arcs fins, les sprites électriques et la brume sont rendus dans le même objet de scène que les autres VFX. Le matériau de brume utilise la branche alpha et les fondus de profondeur existants. La brume est limitée à la zone et au palier proche. Le nouveau lot réutilise une simulation de présentation bornée, dont les ancrages et les trajectoires sont indépendants du gameplay. [Bilan du pilote Foudre](../NewProject/BILAN_VFX_FOUDRE.md)
 
+### Pilote Eau
+
+Le jet et la flaque utilisent le shader maître découpé de Spell VFX. Une copie de matériau dédiée donne un volume plus lisse et moins érodé. Le maillage de flaque est construit au chargement et son instance réutilise le pool de maillages. Le film, les reflets et les gouttes réutilisent le shader de sprites fixe avec deux matériaux locaux et un atlas de masques Shura en niveaux de gris. Le warmup sollicite ces matériaux sur la caméra principale. Les tests de déclenchement et d’extinction du pilote sont consignés dans le [bilan Eau](../NewProject/BILAN_VFX_EAU.md).
+
 ### Mesures avant / après (éditeur)
 
 | Vue | Avant (GPU / Opaque Fwd) | Après (GPU / Opaque Fwd) | Gain FPS (GPU) | Instances (avant → après) | Triangles (avant → après) |

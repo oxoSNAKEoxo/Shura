@@ -589,10 +589,17 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		_yaw = isAura ? 180f : isDash ? -144f : isTrail ? -125f : DefaultYaw;
 		_pitch = isZone ? ZonePitch : isTrail ? 16f : isAura || isDash ? 7f : DefaultPitch;
 		_orbitDistance = isAura ? 192f : isContact ? 145f : isTrail ? 220f : isDash ? Math.Max( 230f, CurrentSpell.DashDistanceUnits * 1.12f ) : DefaultDistance;
+		bool isWater = CurrentSpell?.Element == SpellElementId.Water;
 		if ( IsElementalPreview && !isZone && !isAura && !isContact && !isDash && !isTrail && !isTether )
 		{
 			_focusCenter = new Vector3( -CurrentSpell.FlightDistanceUnits * 0.5f, 0f, 52f );
-			_orbitDistance = Math.Max( 240f, CurrentSpell.FlightDistanceUnits * 0.9f );
+			_orbitDistance = Math.Max( 240f, CurrentSpell.FlightDistanceUnits * 0.9f ) + (isWater ? 40f : 0f);
+		}
+		if ( isZone && isWater )
+		{
+			_focusCenter = new Vector3( 0f, 0f, 12f );
+			_pitch = 32f;
+			_orbitDistance = Math.Max( 260f, CurrentSpell.ZoneRadiusUnits * 3.25f );
 		}
 		if ( isTether )
 		{

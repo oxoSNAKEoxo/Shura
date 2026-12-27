@@ -1,0 +1,60 @@
+{
+  "DisplayName": "Zone d’Eau",
+  "Element": "Water",
+  "ZoneRadiusUnits": 92,
+  "Summary": "Une flaque claire et agitée persiste au sol. Des ondes, de l’écume et de petites éclaboussures la parcourent.",
+  "Layers": [
+    {
+      "Id": "zone_water",
+      "DisplayName": "Flaque agitée",
+      "Phase": "Zone",
+      "Kind": "ElementMain",
+      "Enabled": true,
+      "RenderMode": "Eau · Surface",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_water_body.vmat",
+      "SizeMin": 68,
+      "SizeMax": 92,
+      "EmissionDuration": 4,
+      "LifetimeMin": 3.8,
+      "LifetimeMax": 4
+    },
+    {
+      "Id": "zone_ripples",
+      "DisplayName": "Ondes et écume",
+      "Phase": "Zone",
+      "Kind": "ElementDetail",
+      "Enabled": true,
+      "RenderMode": "Écume et reflets",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_water_detail.vmat",
+      "SizeMin": 1,
+      "SizeMax": 3,
+      "EmissionDuration": 4,
+      "EmissionRate": 3.5,
+      "LifetimeMin": 0.45,
+      "LifetimeMax": 1
+    },
+    {
+      "Id": "zone_drops",
+      "DisplayName": "Éclaboussures",
+      "Phase": "Zone",
+      "Kind": "ElementParticles",
+      "Enabled": true,
+      "RenderMode": "Gouttes · Pool",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_water_detail.vmat",
+      "BurstCount": 0,
+      "EmissionRate": 27,
+      "EmissionDuration": 4,
+      "LifetimeMin": 0.24,
+      "LifetimeMax": 0.55,
+      "SpeedMin": 24,
+      "SpeedMax": 65,
+      "SizeMin": 0.45,
+      "SizeMax": 1.394,
+      "DragMin": 0.3,
+      "DragMax": 0.9,
+      "GravityDown": 240
+    }
+  ],
+  "__references": [],
+  "__version": 0
+}

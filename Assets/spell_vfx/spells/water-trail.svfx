@@ -1,0 +1,57 @@
+{
+  "DisplayName": "Traînée d’Eau",
+  "Element": "Water",
+  "Summary": "Une fine nappe suit la base et la pointe de l’arme. L’écume et les gouttes persistent après le geste.",
+  "Layers": [
+    {
+      "Id": "trail_sheet",
+      "DisplayName": "Nappe de la lame",
+      "Phase": "Trail",
+      "Kind": "ElementMain",
+      "Enabled": true,
+      "RenderMode": "Eau · Surface",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_water_body.vmat",
+      "SizeMin": 5,
+      "SizeMax": 10,
+      "EmissionDuration": 0,
+      "TrailLifetimeSeconds": 0.3
+    },
+    {
+      "Id": "trail_foam",
+      "DisplayName": "Bord d’écume",
+      "Phase": "Trail",
+      "Kind": "ElementDetail",
+      "Enabled": true,
+      "RenderMode": "Écume et reflets",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_water_detail.vmat",
+      "SizeMin": 1,
+      "SizeMax": 3,
+      "EmissionDuration": 0,
+      "TrailLifetimeSeconds": 0.3
+    },
+    {
+      "Id": "trail_drops",
+      "DisplayName": "Gouttes du geste",
+      "Phase": "Trail",
+      "Kind": "ElementParticles",
+      "Enabled": true,
+      "RenderMode": "Gouttes · Pool",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_water_detail.vmat",
+      "BurstCount": 0,
+      "EmissionRate": 50,
+      "EmissionDuration": 0,
+      "LifetimeMin": 0.28,
+      "LifetimeMax": 0.64,
+      "SpeedMin": 18,
+      "SpeedMax": 55,
+      "SizeMin": 0.45,
+      "SizeMax": 1.246,
+      "DragMin": 0.3,
+      "DragMax": 1,
+      "GravityDown": 220,
+      "DistancePerParticleCm": 20
+    }
+  ],
+  "__references": [],
+  "__version": 0
+}
