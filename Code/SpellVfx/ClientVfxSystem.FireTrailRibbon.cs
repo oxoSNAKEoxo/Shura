@@ -197,33 +197,12 @@ public sealed partial class ClientVfxSystem
 				float noiseScale = p.Angles.pitch > 0.01f ? p.Angles.pitch : 0.85f;
 				float apparent = MathF.Max( p.Size.x, p.Size.y ) / MathF.Max( 1f, viewDepth );
 
-				// Tight 8-vertex octagon (Charter §1) with simulated time in TEXCOORD0.w.
-				Vector4 tc1 = new( noiseScale, lifetimeFade, apparent, viewDepth );
-				Vertex v0 = new( center + halfRight * OctagonOffsets[0].x + halfUp * OctagonOffsets[0].y )
-				{
-					TexCoord0 = new Vector4( OctagonUvs[0].x, OctagonUvs[0].y, p.Alpha, _fireVfxSimTime ),
-					TexCoord1 = tc1
-				};
-
-				for ( int k = 1; k < 7; k++ )
-				{
-					Vector2 o1 = OctagonOffsets[k];
-					Vector2 o2 = OctagonOffsets[k + 1];
-					_fireTrailFlameVertices[count++] = v0;
-					_fireTrailFlameVertices[count++] = new Vertex( center + halfRight * o1.x + halfUp * o1.y )
-					{
-						TexCoord0 = new Vector4( OctagonUvs[k].x, OctagonUvs[k].y, p.Alpha, _fireVfxSimTime ),
-						TexCoord1 = tc1
-					};
-					_fireTrailFlameVertices[count++] = new Vertex( center + halfRight * o2.x + halfUp * o2.y )
-					{
-						TexCoord0 = new Vector4( OctagonUvs[k + 1].x, OctagonUvs[k + 1].y, p.Alpha, _fireVfxSimTime ),
-						TexCoord1 = tc1
-					};
-				}
+				AppendSlashFlameOctagon( center, halfRight, halfUp, p.Alpha, _fireVfxSimTime,
+					new Vector4( noiseScale, lifetimeFade, apparent, viewDepth ), ref count );
 			}
 		}
 
+		AppendFireTetherFlames( camera, cameraForward, ref count );
 		// Warmup PSO behind loading screen on the main camera.
 		if ( _warmupFramesRemaining > 0 && count + 6 <= _fireTrailFlameVertices.Length )
 		{
@@ -244,6 +223,26 @@ public sealed partial class ClientVfxSystem
 		if ( count > 0 )
 			Graphics.Draw( _fireTrailFlameVertices.AsSpan( 0, count ), count, material, null, Graphics.PrimitiveType.Triangles );
 	}
+
+	private void AppendSlashFlameOctagon( Vector3 center, Vector3 halfRight, Vector3 halfUp, float alpha, float time,
+		Vector4 channels, ref int count )
+	{
+		Vertex v0 = MakeSlashFlameVertex( 0, center, halfRight, halfUp, alpha, time, channels );
+		for ( int k = 1; k < 7; k++ )
+		{
+			_fireTrailFlameVertices[count++] = v0;
+			_fireTrailFlameVertices[count++] = MakeSlashFlameVertex( k, center, halfRight, halfUp, alpha, time, channels );
+			_fireTrailFlameVertices[count++] = MakeSlashFlameVertex( k + 1, center, halfRight, halfUp, alpha, time, channels );
+		}
+	}
+
+	private static Vertex MakeSlashFlameVertex( int index, Vector3 center, Vector3 halfRight, Vector3 halfUp,
+		float alpha, float time, Vector4 channels )
+		=> new( center + halfRight * OctagonOffsets[index].x + halfUp * OctagonOffsets[index].y )
+		{
+			TexCoord0 = new Vector4( OctagonUvs[index].x, OctagonUvs[index].y, alpha, time ),
+			TexCoord1 = channels
+		};
 
 	private static void ResolveTrailSegmentEnds( in FireTrailPoint p, in FireTrailPoint prev, in FireTrailPoint next,
 		float fallbackRadius, Vector3 camera, out Vector3 segBase, out Vector3 segTip )

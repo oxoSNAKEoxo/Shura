@@ -518,6 +518,10 @@
           "OnComponentStart": null,
           "OnComponentUpdate": null,
           "SpellAsset": null,
+          "TetherAnchor": {
+            "_type": "gameobject",
+            "go": "8d04850a-3bd0-4b66-9165-6f40e4954f0d"
+          },
           "VfxSystem": {
             "_type": "component",
             "component_id": "f7a21c3d-11b4-4e8a-9c52-88b0e4c10021",
@@ -927,6 +931,294 @@
               },
               "RenderType": "On",
               "Tint": "1,1,1,1"
+            }
+          ],
+          "Children": []
+        }
+      ]
+    },
+    {
+      "__guid": "8d04850a-3bd0-4b66-9165-6f40e4954f0d",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Lien - Personnage fixe",
+      "Position": "0,-82,0",
+      "Rotation": "0,0,0.60876143,0.793353319",
+      "Scale": "1,1,1",
+      "Tags": "",
+      "Enabled": false,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "Sandbox.SkinnedModelRenderer",
+          "__guid": "8e4d97b3-1588-4cca-aabb-d2472ddf2096",
+          "__enabled": true,
+          "Flags": 0,
+          "Animation": {
+            "Graph": null,
+            "Parameters": {}
+          },
+          "AnimationGraph": null,
+          "BodyGroups": 2396161,
+          "BoneMergeTarget": null,
+          "CreateAttachments": false,
+          "CreateBoneObjects": false,
+          "DeformationMode": "Normal",
+          "LightmapOffset": null,
+          "LodOverride": null,
+          "LowDetailAnimation": false,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "318496b2-dea3-4b17-af27-b0657ee2ab94",
+            "Path": "models/citizen_human/human.vmdl"
+          },
+          "Morphs": {},
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "Parameters": {},
+          "PlaybackRate": 1,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Sequence": {
+            "Name": null,
+            "Looping": true,
+            "Blending": false
+          },
+          "Tint": "1,1,1,1",
+          "UseAnimGraph": true
+        }
+      ],
+      "Children": [
+        {
+          "__guid": "c8de58c1-bd2f-4652-bfa6-7989f24194ec",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "Veste",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "",
+          "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "53f7a5fe-de9a-497b-9ef6-0a52e335fc20",
+              "__enabled": true,
+              "Flags": 0,
+              "Animation": {
+                "Graph": null,
+                "Parameters": {}
+              },
+              "AnimationGraph": null,
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "8e4d97b3-1588-4cca-aabb-d2472ddf2096",
+                "go": "8d04850a-3bd0-4b66-9165-6f40e4954f0d",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "CreateAttachments": false,
+              "CreateBoneObjects": false,
+              "DeformationMode": "Normal",
+              "LightmapOffset": null,
+              "LodOverride": null,
+              "LowDetailAnimation": false,
+              "MaterialGroup": null,
+              "MaterialOverride": null,
+              "Materials": null,
+              "Model": {
+                "Id": "66798bd8-8232-4737-8226-42e821fb3313",
+                "Path": "models/clothing/jacket/zipper_jacket/zipper_jacket_grey_male.vmdl"
+              },
+              "Morphs": {},
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "Parameters": {},
+              "PlaybackRate": 1,
+              "RenderOptions": {
+                "GameLayer": true,
+                "OverlayLayer": false,
+                "BloomLayer": false,
+                "AfterUILayer": false
+              },
+              "RenderType": "On",
+              "Sequence": {
+                "Name": null,
+                "Looping": true,
+                "Blending": false
+              },
+              "Tint": "0.73,0.83,1,1",
+              "UseAnimGraph": true
+            }
+          ],
+          "Children": []
+        },
+        {
+          "__guid": "0b141673-0146-4061-9a6c-58d6dfa2706c",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "Pantalon",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "",
+          "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "5ba03e37-f08e-46b7-b882-c44023e610d0",
+              "__enabled": true,
+              "Flags": 0,
+              "Animation": {
+                "Graph": null,
+                "Parameters": {}
+              },
+              "AnimationGraph": null,
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "8e4d97b3-1588-4cca-aabb-d2472ddf2096",
+                "go": "8d04850a-3bd0-4b66-9165-6f40e4954f0d",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "CreateAttachments": false,
+              "CreateBoneObjects": false,
+              "DeformationMode": "Normal",
+              "LightmapOffset": null,
+              "LodOverride": null,
+              "LowDetailAnimation": false,
+              "MaterialGroup": null,
+              "MaterialOverride": null,
+              "Materials": null,
+              "Model": {
+                "Id": "d2f38d2f-3ad9-43f9-bb22-cab50128b0d8",
+                "Path": "models/clothing/trousers/tactical_trousers/tactical_trousers_male.vmdl"
+              },
+              "Morphs": {},
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "Parameters": {},
+              "PlaybackRate": 1,
+              "RenderOptions": {
+                "GameLayer": true,
+                "OverlayLayer": false,
+                "BloomLayer": false,
+                "AfterUILayer": false
+              },
+              "RenderType": "On",
+              "Sequence": {
+                "Name": null,
+                "Looping": true,
+                "Blending": false
+              },
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": true
+            }
+          ],
+          "Children": []
+        },
+        {
+          "__guid": "dca30ff0-10b4-4fcc-96c4-da8200464e4a",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "Chaussures",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "",
+          "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "Sandbox.SkinnedModelRenderer",
+              "__guid": "2de4faa3-cfd7-4ce1-9de6-607a5d523b32",
+              "__enabled": true,
+              "Flags": 0,
+              "Animation": {
+                "Graph": null,
+                "Parameters": {}
+              },
+              "AnimationGraph": null,
+              "BodyGroups": 18446744073709551615,
+              "BoneMergeTarget": {
+                "_type": "component",
+                "component_id": "8e4d97b3-1588-4cca-aabb-d2472ddf2096",
+                "go": "8d04850a-3bd0-4b66-9165-6f40e4954f0d",
+                "component_type": "SkinnedModelRenderer"
+              },
+              "CreateAttachments": false,
+              "CreateBoneObjects": false,
+              "DeformationMode": "Normal",
+              "LightmapOffset": null,
+              "LodOverride": null,
+              "LowDetailAnimation": false,
+              "MaterialGroup": null,
+              "MaterialOverride": null,
+              "Materials": null,
+              "Model": {
+                "Id": "5bf530b5-9daa-4204-8786-8bf6386d375c",
+                "Path": "models/clothing/community/dark_derby_shoes/dark_derby_shoes_male.vmdl"
+              },
+              "Morphs": {},
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "Parameters": {},
+              "PlaybackRate": 1,
+              "RenderOptions": {
+                "GameLayer": true,
+                "OverlayLayer": false,
+                "BloomLayer": false,
+                "AfterUILayer": false
+              },
+              "RenderType": "On",
+              "Sequence": {
+                "Name": null,
+                "Looping": true,
+                "Blending": false
+              },
+              "Tint": "1,1,1,1",
+              "UseAnimGraph": true
             }
           ],
           "Children": []

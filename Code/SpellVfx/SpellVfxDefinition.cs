@@ -14,7 +14,8 @@ public enum SpellVfxPhase
 	Aura = 3,
 	Contact = 4,
 	Dash = 5,
-	Trail = 6
+	Trail = 6,
+	Tether = 7
 }
 
 public enum SpellVfxLayerKind
@@ -45,7 +46,10 @@ public enum SpellVfxLayerKind
 	FireDashSparks = 24,
 	FireTrailRibbon = 25,
 	FireTrailFlames = 26,
-	FireTrailEmbers = 27
+	FireTrailEmbers = 27,
+	FireTetherRibbon = 28,
+	FireTetherFlames = 29,
+	FireTetherEmbers = 30
 }
 
 public sealed class SpellVfxLayerDef
@@ -118,6 +122,7 @@ public sealed class SpellVfxDefinition : GameResource
 	public bool IsContactImpact => Layers is { Count: > 0 } && Layers.TrueForAll( l => l is null || l.Phase == SpellVfxPhase.Contact );
 	public bool IsDash => Layers is { Count: > 0 } && Layers.TrueForAll( l => l is null || l.Phase == SpellVfxPhase.Dash );
 	public bool IsTrail => Layers is { Count: > 0 } && Layers.TrueForAll( l => l is null || l.Phase == SpellVfxPhase.Trail );
+	public bool IsTether => Layers is { Count: > 0 } && Layers.TrueForAll( l => l is null || l.Phase == SpellVfxPhase.Tether );
 
 	private static readonly JsonSerializerOptions JsonOptions = new()
 	{

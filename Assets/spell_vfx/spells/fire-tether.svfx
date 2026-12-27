@@ -1,0 +1,60 @@
+{
+  "DisplayName": "Lien de Feu",
+  "Element": "Fire",
+  "Summary": "Un filet de feu entre deux personnages. Les flammes courent vers la cible et les braises se détachent sur les côtés.",
+  "Layers": [
+    {
+      "Id": "tether_ribbon",
+      "DisplayName": "Fil de chaleur",
+      "Phase": "Tether",
+      "Kind": "FireTetherRibbon",
+      "Enabled": true,
+      "RenderMode": "Additif · Ruban étroit",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_fire_aura_halo.vmat",
+      "TrailLifetimeSeconds": 0.24,
+      "SizeMin": 2.8,
+      "SizeMax": 5,
+      "DirectionSummary": "Relie les deux ancrages avec une légère flèche et une courbure amortie."
+    },
+    {
+      "Id": "tether_flames",
+      "DisplayName": "Flammes du lien",
+      "Phase": "Tether",
+      "Kind": "FireTetherFlames",
+      "Enabled": true,
+      "RenderMode": "Additif · Slash Sprite",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_fire_slash_flame.vmat",
+      "EmissionRate": 68,
+      "LifetimeMin": 0.28,
+      "LifetimeMax": 0.38,
+      "SizeMin": 5,
+      "SizeMax": 10.6,
+      "DirectionSummary": "Filets de flammes qui glissent le long du lien du point source vers la cible."
+    },
+    {
+      "Id": "tether_embers",
+      "DisplayName": "Braises latérales",
+      "Phase": "Tether",
+      "Kind": "FireTetherEmbers",
+      "Enabled": true,
+      "RenderMode": "Additif · Octogone",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_fire_core.vmat",
+      "EmissionRate": 64,
+      "LifetimeMin": 0.45,
+      "LifetimeMax": 0.75,
+      "SpeedMin": 21,
+      "SpeedMax": 43,
+      "DragMin": 1.55,
+      "DragMax": 2.6,
+      "BuoyancyUp": 24,
+      "CurlStrength": 99,
+      "SizeMin": 0.54,
+      "SizeMax": 1.04,
+      "SpawnRadiusMin": 1.2,
+      "SpawnRadiusMax": 3.4,
+      "DirectionSummary": "Se détachent en espace monde autour du lien puis s’écartent et remontent."
+    }
+  ],
+  "__references": [],
+  "__version": 0
+}

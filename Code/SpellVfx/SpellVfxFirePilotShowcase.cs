@@ -38,6 +38,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 	private const float DashAnticipation = 0.10f;
 	private const string PreviewIdleSequence = "AvatarMenu_Idle_01";
 	private const string PreviewSprintSequence = "Sprint_N_m";
+	private const float TetherPreviewDuration = 7f;
 
 	[Property] public ClientVfxSystem VfxSystem { get; set; }
 	[Property] public SpellVfxDefinition SpellAsset { get; set; }
@@ -46,6 +47,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 	[Property] public StudioLightingMode InitialLighting { get; set; } = StudioLightingMode.Dark;
 	[Property] public GameObject AuraAvatar { get; set; }
 	[Property] public GameObject AuraWeapon { get; set; }
+	[Property] public GameObject TetherAnchor { get; set; }
 
 	public StudioViewMode CurrentMode { get; private set; }
 	public StudioLightingMode CurrentLighting { get; private set; }
@@ -96,9 +98,11 @@ public sealed class SpellVfxFirePilotShowcase : Component
 	private Transform _avatarStart;
 	private Transform _weaponStart;
 	private SkinnedModelRenderer _auraAvatarRenderer;
+	private SkinnedModelRenderer _tetherAnchorRenderer;
 	private bool _auraPreviewRegistered;
 	private bool _dashPreviewRegistered;
 	private bool _trailPreviewRegistered;
+	private bool _tetherPreviewRegistered;
 
 	protected override void OnEnabled()
 	{
@@ -117,6 +121,16 @@ public sealed class SpellVfxFirePilotShowcase : Component
 			}
 		}
 		if ( AuraWeapon.IsValid() ) _weaponStart = AuraWeapon.WorldTransform;
+		if ( TetherAnchor.IsValid() )
+		{
+			_tetherAnchorRenderer = TetherAnchor.Components.Get<SkinnedModelRenderer>( FindMode.EverythingInSelf );
+			if ( _tetherAnchorRenderer.IsValid() )
+			{
+				_tetherAnchorRenderer.UseAnimGraph = false;
+				_tetherAnchorRenderer.Sequence.Name = PreviewIdleSequence;
+				_tetherAnchorRenderer.Sequence.PlaybackRate = 0f;
+			}
+		}
 		SpellVfxMeshLibrary.EnsureInitialized();
 		RefreshAvailableSpells();
 		SelectSpellInternal( SpellAsset ?? FindDefaultSpell() );
@@ -210,7 +224,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		{
 			if ( CurrentFrame >= EndFrame )
 			{
-				if ( CurrentSpell?.IsAura == true )
+				if ( CurrentSpell?.IsAura == true || CurrentSpell?.IsTether == true )
 				{
 					// Loop the subjects' motion without clearing a persistent aura.
 					CurrentFrame = 0;
@@ -275,11 +289,14 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		_dashPreviewRegistered = false;
 		UpdateTrailPreviewPose( 0f );
 		_trailPreviewRegistered = false;
+		UpdateTetherPreviewPose( 0f );
+		_tetherPreviewRegistered = false;
 
 		if ( !VfxSystem.IsValid() ) return;
 
 		VfxSystem.ResetSimulation( _timelineSeed );
-		if ( CurrentSpell?.IsAura != true && CurrentSpell?.IsDash != true && CurrentSpell?.IsTrail != true ) TriggerAction();
+		if ( CurrentSpell?.IsAura != true && CurrentSpell?.IsDash != true && CurrentSpell?.IsTrail != true
+			&& CurrentSpell?.IsTether != true ) TriggerAction();
 	}
 
 	private void AdvanceOneFrame()
@@ -296,6 +313,11 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		{
 			if ( !_trailPreviewRegistered ) TriggerAction();
 			UpdateTrailPreviewPose( (CurrentFrame + 1) * StepDt );
+		}
+		if ( CurrentSpell?.IsTether == true )
+		{
+			UpdateTetherPreviewPose( (CurrentFrame + 1) * StepDt );
+			if ( !_tetherPreviewRegistered ) TriggerAction();
 		}
 		if ( CurrentSpell?.IsAura == true && !_auraPreviewRegistered )
 		{
@@ -343,6 +365,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		if ( CurrentSpell?.IsDash == true )
 			return (int)MathF.Ceiling( (DashAnticipation + CurrentSpell.DashDurationSeconds + 1.15f) * TimelineFps );
 		if ( CurrentSpell?.IsTrail == true ) return 288;
+		if ( CurrentSpell?.IsTether == true ) return (int)(TimelineFps * TetherPreviewDuration);
 
 		SpellVfxLayerDef isolated = GetIsolatedLayer();
 		if ( isolated is not null )
@@ -556,10 +579,18 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		bool isContact = CurrentSpell?.IsContactImpact == true;
 		bool isDash = CurrentSpell?.IsDash == true;
 		bool isTrail = CurrentSpell?.IsTrail == true;
+		bool isTether = CurrentSpell?.IsTether == true;
 		_focusCenter = new Vector3( 0f, 0f, isZone ? 18f : isTrail ? 48f : isAura || isDash ? 36f : 52f );
 		_yaw = isAura ? 180f : isDash ? -144f : isTrail ? -125f : DefaultYaw;
 		_pitch = isZone ? ZonePitch : isTrail ? 16f : isAura || isDash ? 7f : DefaultPitch;
 		_orbitDistance = isAura ? 192f : isContact ? 145f : isTrail ? 220f : isDash ? Math.Max( 230f, CurrentSpell.DashDistanceUnits * 1.12f ) : DefaultDistance;
+		if ( isTether )
+		{
+			_focusCenter = new Vector3( 0f, 4f, 36f );
+			_yaw = -157f;
+			_pitch = 10f;
+			_orbitDistance = 270f;
+		}
 		UpdateCameraTransform();
 	}
 
@@ -569,6 +600,13 @@ public sealed class SpellVfxFirePilotShowcase : Component
 			return;
 
 		PulseCount++;
+		if ( CurrentSpell?.IsTether == true )
+		{
+			_tetherPreviewRegistered = true;
+			VfxSystem.AttachFireTether( TetherAnchor, Vector3.Up * 49f, AuraAvatar, Vector3.Up * 46f,
+				CurrentSpell, IsLayerActiveInStudio );
+			return;
+		}
 		if ( CurrentSpell?.IsDash == true )
 		{
 			_dashPreviewRegistered = true;
@@ -737,6 +775,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		TryAddSpellByPath( ClientVfxSystem.FireHitDefinitionPath );
 		TryAddSpellByPath( ClientVfxSystem.FireDashDefinitionPath );
 		TryAddSpellByPath( ClientVfxSystem.FireTrailDefinitionPath );
+		TryAddSpellByPath( ClientVfxSystem.FireTetherDefinitionPath );
 
 		foreach ( SpellVfxDefinition def in ResourceLibrary.GetAll<SpellVfxDefinition>() )
 		{
@@ -803,6 +842,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 			bool include = CurrentSpell.IsAura ? layer.Phase == SpellVfxPhase.Aura
 				: CurrentSpell.IsDash ? layer.Phase == SpellVfxPhase.Dash
 				: CurrentSpell.IsTrail ? layer.Phase == SpellVfxPhase.Trail
+				: CurrentSpell.IsTether ? layer.Phase == SpellVfxPhase.Tether
 				: CurrentSpell.IsContactImpact ? layer.Phase == SpellVfxPhase.Contact
 				: CurrentSpell.IsGroundZone
 				? layer.Phase == SpellVfxPhase.Zone
@@ -864,11 +904,13 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		bool isAura = CurrentSpell?.IsAura == true;
 		bool isDash = CurrentSpell?.IsDash == true;
 		bool isTrail = CurrentSpell?.IsTrail == true;
-		if ( AuraAvatar.IsValid() ) AuraAvatar.Enabled = isAura || isDash;
+		bool isTether = CurrentSpell?.IsTether == true;
+		if ( AuraAvatar.IsValid() ) AuraAvatar.Enabled = isAura || isDash || isTether;
 		if ( AuraWeapon.IsValid() ) AuraWeapon.Enabled = isAura || isTrail;
+		if ( TetherAnchor.IsValid() ) TetherAnchor.Enabled = isTether;
 		if ( !_meshDisplayGroup.IsValid() ) return;
 
-		if ( isAura || isDash || isTrail )
+		if ( isAura || isDash || isTrail || isTether )
 		{
 			_meshDisplayGroup.Enabled = false;
 			return;
@@ -913,6 +955,25 @@ public sealed class SpellVfxFirePilotShowcase : Component
 				+ Vector3.Right * (MathF.Sin( phase * 2f ) * 6f);
 			AuraWeapon.WorldRotation = _weaponStart.Rotation * Rotation.From( new Angles( 0f, MathF.Sin( phase ) * 32f, MathF.Sin( phase * 2f ) * 16f ) );
 		}
+	}
+
+	private void UpdateTetherPreviewPose( float time )
+	{
+		if ( CurrentSpell?.IsTether != true || !AuraAvatar.IsValid() || !TetherAnchor.IsValid() ) return;
+		float phase = time * (MathF.Tau / TetherPreviewDuration);
+		AuraAvatar.WorldPosition = TetherAnchor.WorldPosition + new Vector3(
+			42f * MathF.Sin( phase ), 124f + 52f * MathF.Cos( phase ), 0f );
+		Vector3 direction = new( 42f * MathF.Cos( phase ), -52f * MathF.Sin( phase ), 0f );
+		AuraAvatar.WorldRotation = Rotation.LookAt( direction.Normal );
+		if ( _auraAvatarRenderer.IsValid() )
+		{
+			const string walk = "WalkFast_N";
+			if ( _auraAvatarRenderer.Sequence.Name != walk ) _auraAvatarRenderer.Sequence.Name = walk;
+			float walkDuration = MathF.Max( 0.01f, _auraAvatarRenderer.Sequence.Duration );
+			_auraAvatarRenderer.Sequence.Time = (time * walkDuration) % walkDuration;
+		}
+		if ( _tetherAnchorRenderer.IsValid() )
+			_tetherAnchorRenderer.Sequence.Time = time % MathF.Max( 0.01f, _tetherAnchorRenderer.Sequence.Duration );
 	}
 
 	private void UpdateDashPreviewPose( float time )

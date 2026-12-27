@@ -15,7 +15,7 @@ public sealed partial class ClientVfxSystem
 	private static readonly Vector3 FireWakeCurlPrimary = new( 2140f, 510f, 1390f );
 	private static readonly Vector3 FireWakeCurlSecondary = new( 860f, 1920f, 430f );
 
-	private static bool IsFireWakeEmber( Particle p ) => p.Sequence is FireDashSequence or FireAuraWakeSequence;
+	private static bool IsFireWakeEmber( Particle p ) => p.Sequence is FireDashSequence or FireAuraWakeSequence or FireTetherEmberSequence;
 
 	private struct FireDashSlot
 	{

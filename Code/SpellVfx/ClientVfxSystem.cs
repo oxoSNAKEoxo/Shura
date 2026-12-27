@@ -308,6 +308,7 @@ public sealed partial class ClientVfxSystem : Component
 		ClearFireAuras();
 		Array.Clear( _fireDashes );
 		ClearFireTrails();
+		Array.Clear( _fireTethers );
 		DestroyPools();
 	}
 
@@ -328,6 +329,7 @@ public sealed partial class ClientVfxSystem : Component
 		ClearFireAuras();
 		Array.Clear( _fireDashes );
 		ClearFireTrails();
+		Array.Clear( _fireTethers );
 		for ( int i = 0; i < MaxPooledMeshes; i++ )
 		{
 			if ( _meshPool[i].Active ) DeactivateMeshSlot( ref _meshPool[i] );
@@ -451,6 +453,7 @@ public sealed partial class ClientVfxSystem : Component
 		SimulateFireAuras( dt );
 		SimulateFireDashes( dt );
 		SimulateFireTrails( dt );
+		SimulateFireTethers( dt );
 		Vector3 cameraPos = activeCamera.IsValid() ? activeCamera.WorldPosition : Vector3.Zero;
 		bool hasCamera = activeCamera.IsValid();
 

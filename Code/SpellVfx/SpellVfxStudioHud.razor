@@ -25,7 +25,7 @@
 			</div>
 		}
 
-		@if ( _spell?.IsGroundZone != true && _spell?.IsAura != true && _spell?.IsContactImpact != true && _spell?.IsDash != true && _spell?.IsTrail != true )
+		@if ( _spell?.IsGroundZone != true && _spell?.IsAura != true && _spell?.IsContactImpact != true && _spell?.IsDash != true && _spell?.IsTrail != true && _spell?.IsTether != true )
 		{
 			<div class="label">Vues</div>
 			<div class="controls">
@@ -296,7 +296,8 @@
 		: _spell?.IsGroundZone == true ? "Zone au sol"
 		: _spell?.IsContactImpact == true ? "Impact de contact"
 		: _spell?.IsDash == true ? "Ruée du personnage"
-		: _spell?.IsTrail == true ? "Traînée d’arme" : ModeLabel( _mode );
+		: _spell?.IsTrail == true ? "Traînée d’arme"
+		: _spell?.IsTether == true ? "Lien entre deux personnages" : ModeLabel( _mode );
 
 	private bool IsSolo( string id ) => !string.IsNullOrEmpty( _isolatedId ) && string.Equals( _isolatedId, id, StringComparison.OrdinalIgnoreCase );
 	private bool IsMuted( string id ) => _studio.IsValid() && _studio.IsLayerMuted( id );

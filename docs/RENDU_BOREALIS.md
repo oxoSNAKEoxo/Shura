@@ -398,6 +398,12 @@ L’Aura et le Dash reprennent la turbulence de la Traînée de Feu. Deux champs
 
 Dans le pilote, une translation de l’Aura sur 0,5 s a laissé 15 braises détachées en vie à l’arrivée. L’arrêt et le repositionnement direct n’en ont créé aucune. La Traînée de Feu a été contrôlée sur la lame, l’Aura sur le personnage et le katana, et le Dash en composition.
 
+### Pilote Feu — Lien entre deux personnages
+
+`fire-tether.svfx` contient un fil de chaleur, des flammes qui glissent de la source vers la cible et des braises qui quittent le lien sur les côtés. `AttachFireTether` reçoit les deux objets et leurs ancrages locaux. Le fil reste tendu entre les poses courantes, avec une légère flèche et une courbure amortie. Les flammes sont dessinées localement le long de la courbe. L’émission des braises reste active lorsque les cibles sont immobiles et interpole les naissances pendant les déplacements. Dès leur départ, les braises vivent en espace monde.
+
+Le fil rejoint le lot du halo, les flammes rejoignent les octogones de la Traînée de Feu et les braises réutilisent le pool Core et le Curl 3D partagé. Le lien préalloue 16 emplacements client. Au palier intermédiaire, le fil comporte moins de segments et les flammes et les braises sont réduites. Au loin, le fil seul reste visible. Une rupture ou la désactivation d’une cible arrête l’émission et fond le lien en 0,24 s. Le test fixe a donné 22 flammes visibles et 37 braises près de la caméra après 0,5 s. Le fil seul subsiste au loin. Les trois couches s’isolent dans le pilote, avec un personnage fixe et un autre qui se déplace sur une boucle de 7 s. Le coût en foule reste à mesurer.
+
 ### Mesures avant / après (éditeur)
 
 | Vue | Avant (GPU / Opaque Fwd) | Après (GPU / Opaque Fwd) | Gain FPS (GPU) | Instances (avant → après) | Triangles (avant → après) |
