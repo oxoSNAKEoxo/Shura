@@ -386,6 +386,14 @@ L’ouverture arrière du sillage utilise le même masque sur une bande plus lar
 
 Après 0,10 s de simulation supplémentaire, un test à 950 pouces/s a donné un recul moyen de 14 à 17 pouces pour les braises et de 21 à 22 pouces pour les étincelles présentes. Les braises et les étincelles s’éteignent après leur durée de vie. Les trois couches sont isolables dans le pilote. Le coût en foule reste à mesurer.
 
+### Traînée de Feu (`fire-trail.svfx`)
+
+La traînée adaptative s’attache à un segment `[LocalBase → LocalTip]` (ou un os via `BoneWorldTransforms`, zéro allocation) avec un repli automatique orienté face caméra (`fallbackRadius`) lorsque `Base ≈ Tip`. Pour rester fidèle à `fire-slash-trail` de Shura tout en respectant la charte Borealis, le ruban et les flammes partagent un unique shader fixe à **0 permutation et 0 `GrabPass`** : `Assets/spell_vfx/shaders/master_spell_vfx_slash.shader` (1 PSO Vulkan, `g_flMode = 0` pour le ruban, `1` pour les flammes). Deux textures `512×512` RGBA packées sont générées par `NewProject/Tools/build_spell_vfx_fire_assets.py` :
+- `t_spell_fire_slash_ribbon_rgba.png` (`R = slash_ribbon_body`, `G = slash_ribbon_core`, `B = cloud_dissolve`, `A = fractal_noise`) pour `m_spell_fire_slash_ribbon.vmat` (`u = 1 → 0` de la queue vers la lame, `v = 0` à la pointe, `v = 1` à la base, fondu `EndOfLife`).
+- `t_spell_fire_slash_flame_rgba.png` (`R = fire_mask`, `G = fractal_noise.g`, `B = fractal_noise.r`, `A = 255`) pour `m_spell_fire_slash_flame.vmat` (sprites allongés alignés sur la vitesse, pivot Niagara `0.5/0.75`, LUTs `FlameScaleLut`/`FlameBellOpacityLut` de Shura et Curl 3D à `31.76`).
+
+Les braises (`trail_embers`) réutilisent le pool `_coreParticlePool` (`m_spell_fire_core.vmat`, cellules `0..5`, look global `Ember1/2`). Les trois couches ont leur propre warmup PSO sur la caméra principale (`_warmupFramesRemaining > 0`) et sont coupées sur discontinuité (`> 256 u`). Le studio pilote `AuraWeapon` seul sur 3 mouvements distincts séparés par des pauses.
+
 ### Mesures avant / après (éditeur)
 
 | Vue | Avant (GPU / Opaque Fwd) | Après (GPU / Opaque Fwd) | Gain FPS (GPU) | Instances (avant → après) | Triangles (avant → après) |

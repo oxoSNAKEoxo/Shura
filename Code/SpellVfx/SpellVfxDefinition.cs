@@ -13,7 +13,8 @@ public enum SpellVfxPhase
 	Zone = 2,
 	Aura = 3,
 	Contact = 4,
-	Dash = 5
+	Dash = 5,
+	Trail = 6
 }
 
 public enum SpellVfxLayerKind
@@ -41,7 +42,10 @@ public enum SpellVfxLayerKind
 	FireDashHalo = 22,
 	FireDashRibbon = FireDashHalo,
 	FireDashEmbers = 23,
-	FireDashSparks = 24
+	FireDashSparks = 24,
+	FireTrailRibbon = 25,
+	FireTrailFlames = 26,
+	FireTrailEmbers = 27
 }
 
 public sealed class SpellVfxLayerDef
@@ -113,6 +117,7 @@ public sealed class SpellVfxDefinition : GameResource
 	public bool IsAura => Layers is { Count: > 0 } && Layers.TrueForAll( l => l is null || l.Phase == SpellVfxPhase.Aura );
 	public bool IsContactImpact => Layers is { Count: > 0 } && Layers.TrueForAll( l => l is null || l.Phase == SpellVfxPhase.Contact );
 	public bool IsDash => Layers is { Count: > 0 } && Layers.TrueForAll( l => l is null || l.Phase == SpellVfxPhase.Dash );
+	public bool IsTrail => Layers is { Count: > 0 } && Layers.TrueForAll( l => l is null || l.Phase == SpellVfxPhase.Trail );
 
 	private static readonly JsonSerializerOptions JsonOptions = new()
 	{

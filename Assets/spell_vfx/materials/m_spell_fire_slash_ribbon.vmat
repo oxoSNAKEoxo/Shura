@@ -1,0 +1,28 @@
+Layer0
+{
+	shader "spell_vfx/shaders/master_spell_vfx_slash.shader"
+	TexturePacked "spell_vfx/textures/t_spell_fire_slash_ribbon_rgba.png"
+
+	g_flMode "0"
+	g_flEmissionIntensity "1.0"
+	g_flHdrKnee "1.0"
+	g_flHdrShoulder "5.0"
+	g_flOpacityGain "72.0"
+
+	g_flCoreIntensity "26.66"
+	g_flBodyGain "52.32"
+	g_vDistortionTiling "[4 2]"
+	g_vDistortionSpeed "[5.825813 1]"
+	g_vNoiseScale "[2 2]"
+	g_flDistortion "0.441333"
+
+	g_vLowColor "[1.0 0.0445 0.0]"
+	g_vCoreColor "[1.0 0.905 0.506]"
+	g_flCoreStart "0.35"
+	g_flCoreEnd "0.9987438"
+
+	g_flCameraFadeNear "28.0"
+	g_flApparentSizeFadeMin "0.45"
+	g_flApparentSizeFadeMax "0.85"
+	g_flSoftDepthRangeCm "35.0"
+}

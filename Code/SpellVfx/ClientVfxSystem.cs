@@ -307,6 +307,7 @@ public sealed partial class ClientVfxSystem : Component
 		DetachInstancedCommandList();
 		ClearFireAuras();
 		Array.Clear( _fireDashes );
+		ClearFireTrails();
 		DestroyPools();
 	}
 
@@ -326,6 +327,7 @@ public sealed partial class ClientVfxSystem : Component
 
 		ClearFireAuras();
 		Array.Clear( _fireDashes );
+		ClearFireTrails();
 		for ( int i = 0; i < MaxPooledMeshes; i++ )
 		{
 			if ( _meshPool[i].Active ) DeactivateMeshSlot( ref _meshPool[i] );
@@ -447,6 +449,7 @@ public sealed partial class ClientVfxSystem : Component
 		CameraComponent activeCamera = Scene?.Camera;
 		SimulateFireAuras( dt );
 		SimulateFireDashes( dt );
+		SimulateFireTrails( dt );
 		Vector3 cameraPos = activeCamera.IsValid() ? activeCamera.WorldPosition : Vector3.Zero;
 		bool hasCamera = activeCamera.IsValid();
 
@@ -2392,6 +2395,11 @@ public sealed partial class ClientVfxSystem : Component
 			ApplyFireDashParticleStep( p, spark: false );
 			return;
 		}
+		if ( p.Sequence == FireTrailSequence )
+		{
+			ApplyFireTrailParticleStep( p, isFlame: false );
+			return;
+		}
 
 		if ( p.Sequence == FireHitSequence )
 		{
@@ -2441,6 +2449,11 @@ public sealed partial class ClientVfxSystem : Component
 		if ( p.Sequence == FireHitSequence )
 		{
 			ApplyFireHitFlameStep( p );
+			return;
+		}
+		if ( p.Sequence == FireTrailSequence )
+		{
+			ApplyFireTrailParticleStep( p, isFlame: true );
 			return;
 		}
 
@@ -2584,6 +2597,8 @@ public sealed partial class ClientVfxSystem : Component
 	{
 		DrawOctagonAtlasPool( _smokeParticlePool, _smokeVertices, _smokeMaterial, SpritePoolMode.Smoke );
 		DrawFireAuraHalos();
+		DrawFireTrailRibbons();
+		DrawFireTrailFlames();
 		DrawOctagonAtlasPool( _flameParticlePool, _flameVertices, _flameMaterial, SpritePoolMode.Flame );
 		DrawOctagonAtlasPool( _flameParticlePool, _flameVertices, _zoneFlameMaterial, SpritePoolMode.ZoneFlame );
 		DrawOctagonAtlasPool( _coreParticlePool, _coreVertices, _coreMaterial, SpritePoolMode.Core );
@@ -2610,6 +2625,9 @@ public sealed partial class ClientVfxSystem : Component
 		foreach ( Particle p in pool.Particles )
 		{
 			bool isFireHit = p.Sequence == FireHitSequence;
+			bool isFireTrail = p.Sequence == FireTrailSequence;
+			if ( isFlame && isFireTrail )
+				continue;
 			if ( isFlame && isZoneFlame != (!isFireHit && p.HitPos.y >= 1.5f) )
 				continue;
 			if ( count + OctagonVerticesPerParticle > maxVerts || p.Alpha <= 0f || p.Size.x <= 0f || p.Size.y <= 0f )
@@ -2626,7 +2644,7 @@ public sealed partial class ClientVfxSystem : Component
 			Vector3 toCamera = (cameraPos - pos).Normal;
 			// Keep flight smoke and flames in front of the projectile mesh (Mesh -> FlightSmoke -> FlightFlames).
 			bool isFlightSmoke = mode == SpritePoolMode.Smoke && p.HitTime < 0.5f;
-			bool isFlightFlame = mode == SpritePoolMode.Flame && !isFireHit && p.HitPos.y < 0.5f;
+			bool isFlightFlame = mode == SpritePoolMode.Flame && !isFireHit && !isFireTrail && p.HitPos.y < 0.5f;
 			float cameraBias = isFlightFlame ? 26f : (isFlightSmoke ? 24f : 0f);
 			if ( cameraBias > 0f )
 			{
@@ -2654,7 +2672,7 @@ public sealed partial class ClientVfxSystem : Component
 			}
 
 			float totalLife = MathF.Max( 0.01f, p.DeathTime - p.BornTime );
-			float ageSeconds = isZoneFlame || isAuraEmber || isFireHit || p.Sequence == FireDashSequence ? p.HitTime
+			float ageSeconds = isZoneFlame || isAuraEmber || isFireHit || isFireTrail || p.Sequence == FireDashSequence ? p.HitTime
 				: mode == SpritePoolMode.Smoke && p.HitTime > 0.5f ? p.LastHitTime : p.Age;
 			float age01 = Math.Clamp( ageSeconds / totalLife, 0f, 1f );
 

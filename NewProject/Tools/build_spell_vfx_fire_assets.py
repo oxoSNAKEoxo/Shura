@@ -634,6 +634,39 @@ def build_fire_aura_halo() -> None:
     verify_rgba(out, rgba, check_gray=True, check_border_zero=False)
 
 
+def _load_channel_512(path: Path, channel: int = 0) -> np.ndarray:
+    img = Image.open(path).convert("RGBA")
+    if img.size != (512, 512):
+        img = img.resize((512, 512), Image.Resampling.BILINEAR)
+    arr = np.asarray(img, dtype=np.uint8)
+    return arr[:, :, channel]
+
+
+def build_fire_slash_trail_textures() -> None:
+    """Pack faithful 512x512 RGBA textures for master_spell_vfx_slash.shader."""
+    fire_tex = ROOT / "Assets" / "vfx" / "fire" / "textures"
+
+    # Ribbon: R=body, G=core, B=cloud_dissolve (distortion), A=fractal_noise (breakup)
+    r_body = _load_channel_512(fire_tex / "slash_ribbon_body.png", 0)
+    g_core = _load_channel_512(fire_tex / "slash_ribbon_core.png", 0)
+    b_dist = _load_channel_512(fire_tex / "cloud_dissolve.png", 0)
+    a_noise = _load_channel_512(fire_tex / "fractal_noise.png", 0)
+    ribbon_rgba = np.stack([r_body, g_core, b_dist, a_noise], axis=-1)
+    ribbon_out = OUT_DIR / "t_spell_fire_slash_ribbon_rgba.png"
+    Image.fromarray(ribbon_rgba, mode="RGBA").save(ribbon_out, format="PNG")
+    print(f"  OK {ribbon_out.name} {ribbon_rgba.shape[1]}x{ribbon_rgba.shape[0]}  R[min={r_body.min()},max={r_body.max()}] G[min={g_core.min()},max={g_core.max()}] B[min={b_dist.min()},max={b_dist.max()}] A[min={a_noise.min()},max={a_noise.max()}]")
+
+    # Flame: R=fire_mask, G=fractal_noise.g, B=fractal_noise.r, A=255
+    r_mask = _load_channel_512(fire_tex / "fire_mask.png", 0)
+    g_noise = _load_channel_512(fire_tex / "fractal_noise.png", 1)
+    b_noise = _load_channel_512(fire_tex / "fractal_noise.png", 0)
+    a_opaque = np.full((512, 512), 255, dtype=np.uint8)
+    flame_rgba = np.stack([r_mask, g_noise, b_noise, a_opaque], axis=-1)
+    flame_out = OUT_DIR / "t_spell_fire_slash_flame_rgba.png"
+    Image.fromarray(flame_rgba, mode="RGBA").save(flame_out, format="PNG")
+    print(f"  OK {flame_out.name} {flame_rgba.shape[1]}x{flame_rgba.shape[0]}  R[min={r_mask.min()},max={r_mask.max()}] G[min={g_noise.min()},max={g_noise.max()}] B[min={b_noise.min()},max={b_noise.max()}] A=255")
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     print("Building SpellVfx Fireball textures...")
@@ -646,6 +679,7 @@ def main() -> None:
     build_smoke_atlas()
     build_fire_zone_decals()
     build_fire_aura_halo()
+    build_fire_slash_trail_textures()
     print("ALL TEXTURES PASSED CHECKS.")
 
 

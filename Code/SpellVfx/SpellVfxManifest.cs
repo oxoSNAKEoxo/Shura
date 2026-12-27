@@ -18,6 +18,8 @@ public sealed class SpellVfxManifest
 	public const string SmokeAtlasPath = "spell_vfx/textures/t_spell_smoke_atlas.png";
 	public const string FireZoneAshDecalPath = "spell_vfx/textures/t_spell_fire_zone_ash.png";
 	public const string FireZoneEmbersDecalPath = "spell_vfx/textures/t_spell_fire_zone_embers.png";
+	public const string FireSlashRibbonTexturePath = "spell_vfx/textures/t_spell_fire_slash_ribbon_rgba.png";
+	public const string FireSlashFlameTexturePath = "spell_vfx/textures/t_spell_fire_slash_flame_rgba.png";
 	public const string SmokeFrameFormat = "spell_vfx/textures/smoke/t_spell_smoke_{0:D2}.png";
 	public const int SmokeFrameCount = 16;
 
@@ -28,6 +30,8 @@ public sealed class SpellVfxManifest
 	public const string FireFlameMaterialPath = "spell_vfx/materials/m_spell_fire_flame.vmat";
 	public const string FireZoneFlameMaterialPath = "spell_vfx/materials/m_spell_fire_zone_flame.vmat";
 	public const string FireAuraHaloMaterialPath = "spell_vfx/materials/m_spell_fire_aura_halo.vmat";
+	public const string FireSlashRibbonMaterialPath = "spell_vfx/materials/m_spell_fire_slash_ribbon.vmat";
+	public const string FireSlashFlameMaterialPath = "spell_vfx/materials/m_spell_fire_slash_flame.vmat";
 	public const string FireCoreMaterialPath = "spell_vfx/materials/m_spell_fire_core.vmat";
 	public const string FireSmokeMaterialPath = "spell_vfx/materials/m_spell_fire_smoke.vmat";
 	public const string WaterMaterialPath = "spell_vfx/materials/m_spell_water.vmat";
@@ -42,6 +46,8 @@ public sealed class SpellVfxManifest
 	public Material FireFlameMaterial { get; private set; }
 	public Material FireZoneFlameMaterial { get; private set; }
 	public Material FireAuraHaloMaterial { get; private set; }
+	public Material FireSlashRibbonMaterial { get; private set; }
+	public Material FireSlashFlameMaterial { get; private set; }
 	public Material FireCoreMaterial { get; private set; }
 	public Material FireSmokeMaterial { get; private set; }
 
@@ -52,6 +58,8 @@ public sealed class SpellVfxManifest
 	public Texture SmokeAtlasTexture { get; private set; }
 	public Texture FireZoneAshTexture { get; private set; }
 	public Texture FireZoneEmbersTexture { get; private set; }
+	public Texture FireSlashRibbonTexture { get; private set; }
+	public Texture FireSlashFlameTexture { get; private set; }
 	public Texture[] SmokeFrames { get; private set; }
 	public bool IsPreloaded => _preloaded;
 
@@ -68,6 +76,8 @@ public sealed class SpellVfxManifest
 		FireFlameMaterial = Material.Load( FireFlameMaterialPath );
 		FireZoneFlameMaterial = Material.Load( FireZoneFlameMaterialPath );
 		FireAuraHaloMaterial = Material.Load( FireAuraHaloMaterialPath );
+		FireSlashRibbonMaterial = Material.Load( FireSlashRibbonMaterialPath );
+		FireSlashFlameMaterial = Material.Load( FireSlashFlameMaterialPath );
 		FireCoreMaterial = Material.Load( FireCoreMaterialPath );
 		FireSmokeMaterial = Material.Load( FireSmokeMaterialPath );
 
@@ -78,6 +88,8 @@ public sealed class SpellVfxManifest
 		SmokeAtlasTexture = Texture.Load( SmokeAtlasPath );
 		FireZoneAshTexture = Texture.Load( FireZoneAshDecalPath );
 		FireZoneEmbersTexture = Texture.Load( FireZoneEmbersDecalPath );
+		FireSlashRibbonTexture = Texture.Load( FireSlashRibbonTexturePath );
+		FireSlashFlameTexture = Texture.Load( FireSlashFlameTexturePath );
 		SmokeFrames = LoadSequence( SmokeFrameFormat, SmokeFrameCount );
 
 		if ( MasterNoiseTexture is not null )
@@ -112,6 +124,14 @@ public sealed class SpellVfxManifest
 		if ( FireSmokeMaterial is not null && SmokeAtlasTexture is not null && FireSmokeMaterial.GetTexture( "g_tAtlas" ) is null )
 		{
 			FireSmokeMaterial.Set( "TextureAtlas", SmokeAtlasTexture );
+		}
+		if ( FireSlashRibbonMaterial is not null && FireSlashRibbonTexture is not null && FireSlashRibbonMaterial.GetTexture( "g_tPacked" ) is null )
+		{
+			FireSlashRibbonMaterial.Set( "TexturePacked", FireSlashRibbonTexture );
+		}
+		if ( FireSlashFlameMaterial is not null && FireSlashFlameTexture is not null && FireSlashFlameMaterial.GetTexture( "g_tPacked" ) is null )
+		{
+			FireSlashFlameMaterial.Set( "TexturePacked", FireSlashFlameTexture );
 		}
 
 		_preloaded = true;

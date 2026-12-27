@@ -98,6 +98,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 	private SkinnedModelRenderer _auraAvatarRenderer;
 	private bool _auraPreviewRegistered;
 	private bool _dashPreviewRegistered;
+	private bool _trailPreviewRegistered;
 
 	protected override void OnEnabled()
 	{
@@ -272,11 +273,13 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		_auraPreviewRegistered = false;
 		UpdateDashPreviewPose( 0f );
 		_dashPreviewRegistered = false;
+		UpdateTrailPreviewPose( 0f );
+		_trailPreviewRegistered = false;
 
 		if ( !VfxSystem.IsValid() ) return;
 
 		VfxSystem.ResetSimulation( _timelineSeed );
-		if ( CurrentSpell?.IsAura != true && CurrentSpell?.IsDash != true ) TriggerAction();
+		if ( CurrentSpell?.IsAura != true && CurrentSpell?.IsDash != true && CurrentSpell?.IsTrail != true ) TriggerAction();
 	}
 
 	private void AdvanceOneFrame()
@@ -288,6 +291,11 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		{
 			if ( !_dashPreviewRegistered && (CurrentFrame + 1) * StepDt > DashAnticipation ) TriggerAction();
 			UpdateDashPreviewPose( (CurrentFrame + 1) * StepDt );
+		}
+		if ( CurrentSpell?.IsTrail == true )
+		{
+			if ( !_trailPreviewRegistered ) TriggerAction();
+			UpdateTrailPreviewPose( (CurrentFrame + 1) * StepDt );
 		}
 		if ( CurrentSpell?.IsAura == true && !_auraPreviewRegistered )
 		{
@@ -334,6 +342,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		if ( CurrentSpell?.IsContactImpact == true ) return TimelineFps * 3 / 2;
 		if ( CurrentSpell?.IsDash == true )
 			return (int)MathF.Ceiling( (DashAnticipation + CurrentSpell.DashDurationSeconds + 1.15f) * TimelineFps );
+		if ( CurrentSpell?.IsTrail == true ) return 288;
 
 		SpellVfxLayerDef isolated = GetIsolatedLayer();
 		if ( isolated is not null )
@@ -546,10 +555,11 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		bool isAura = CurrentSpell?.IsAura == true;
 		bool isContact = CurrentSpell?.IsContactImpact == true;
 		bool isDash = CurrentSpell?.IsDash == true;
-		_focusCenter = new Vector3( 0f, 0f, isZone ? 18f : isAura || isDash ? 36f : 52f );
-		_yaw = isAura ? 180f : isDash ? -144f : DefaultYaw;
-		_pitch = isZone ? ZonePitch : isAura || isDash ? 7f : DefaultPitch;
-		_orbitDistance = isAura ? 192f : isContact ? 145f : isDash ? Math.Max( 230f, CurrentSpell.DashDistanceUnits * 1.12f ) : DefaultDistance;
+		bool isTrail = CurrentSpell?.IsTrail == true;
+		_focusCenter = new Vector3( 0f, 0f, isZone ? 18f : isTrail ? 48f : isAura || isDash ? 36f : 52f );
+		_yaw = isAura ? 180f : isDash ? -144f : isTrail ? -125f : DefaultYaw;
+		_pitch = isZone ? ZonePitch : isTrail ? 16f : isAura || isDash ? 7f : DefaultPitch;
+		_orbitDistance = isAura ? 192f : isContact ? 145f : isTrail ? 220f : isDash ? Math.Max( 230f, CurrentSpell.DashDistanceUnits * 1.12f ) : DefaultDistance;
 		UpdateCameraTransform();
 	}
 
@@ -563,6 +573,13 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		{
 			_dashPreviewRegistered = true;
 			VfxSystem.BeginFireDash( AuraAvatar, CurrentSpell, new Vector3( 0f, 0f, 40f ), IsLayerActiveInStudio );
+			return;
+		}
+		if ( CurrentSpell?.IsTrail == true )
+		{
+			_trailPreviewRegistered = true;
+			VfxSystem.BeginFireTrail( AuraWeapon, CurrentSpell, new Vector3( -4f, 18.5f, -24f ), new Vector3( -11f, -19f, 24f ),
+				fallbackRadius: 4f, isLayerEnabled: IsLayerActiveInStudio );
 			return;
 		}
 		if ( CurrentSpell?.IsAura == true )
@@ -719,6 +736,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		TryAddSpellByPath( ClientVfxSystem.FireAuraDefinitionPath );
 		TryAddSpellByPath( ClientVfxSystem.FireHitDefinitionPath );
 		TryAddSpellByPath( ClientVfxSystem.FireDashDefinitionPath );
+		TryAddSpellByPath( ClientVfxSystem.FireTrailDefinitionPath );
 
 		foreach ( SpellVfxDefinition def in ResourceLibrary.GetAll<SpellVfxDefinition>() )
 		{
@@ -784,6 +802,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 
 			bool include = CurrentSpell.IsAura ? layer.Phase == SpellVfxPhase.Aura
 				: CurrentSpell.IsDash ? layer.Phase == SpellVfxPhase.Dash
+				: CurrentSpell.IsTrail ? layer.Phase == SpellVfxPhase.Trail
 				: CurrentSpell.IsContactImpact ? layer.Phase == SpellVfxPhase.Contact
 				: CurrentSpell.IsGroundZone
 				? layer.Phase == SpellVfxPhase.Zone
@@ -844,11 +863,12 @@ public sealed class SpellVfxFirePilotShowcase : Component
 	{
 		bool isAura = CurrentSpell?.IsAura == true;
 		bool isDash = CurrentSpell?.IsDash == true;
+		bool isTrail = CurrentSpell?.IsTrail == true;
 		if ( AuraAvatar.IsValid() ) AuraAvatar.Enabled = isAura || isDash;
-		if ( AuraWeapon.IsValid() ) AuraWeapon.Enabled = isAura;
+		if ( AuraWeapon.IsValid() ) AuraWeapon.Enabled = isAura || isTrail;
 		if ( !_meshDisplayGroup.IsValid() ) return;
 
-		if ( isAura || isDash )
+		if ( isAura || isDash || isTrail )
 		{
 			_meshDisplayGroup.Enabled = false;
 			return;
@@ -911,6 +931,99 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		string sequence = moving ? PreviewSprintSequence : PreviewIdleSequence;
 		if ( _auraAvatarRenderer.Sequence.Name != sequence ) _auraAvatarRenderer.Sequence.Name = sequence;
 		_auraAvatarRenderer.Sequence.Time = (moving ? elapsed * 1.45f : time) % MathF.Max( 0.01f, _auraAvatarRenderer.Sequence.Duration );
+	}
+
+	private void UpdateTrailPreviewPose( float time )
+	{
+		if ( CurrentSpell?.IsTrail != true || !AuraWeapon.IsValid() ) return;
+
+		// Three distinct sword movements separated by stationary holds:
+		// 1) 0.15-0.85s: wide horizontal slash
+		// 2) 0.85-1.35s: hold still (trail dissipates cleanly)
+		// 3) 1.35-2.00s: fast diagonal upward slash (tests Hermite smoothing)
+		// 4) 2.00-2.45s: hold still
+		// 5) 2.45-4.05s: continuous figure-8 / 360 flourish spin
+		// 6) 4.05-4.80s: hold still before loop
+		Vector3 pivot = new( 0f, 0f, 48f );
+		float yaw;
+		float pitch;
+		float roll;
+		Vector3 offset;
+
+		float arc115 = 115f * (MathF.PI / 180f);
+		Vector3 slash1EndOffset = new( MathF.Cos( arc115 ) * 42f - 14f, MathF.Sin( arc115 ) * 56f, 0f );
+		Vector3 slash2EndOffset = new( -18f, -52f, 42f );
+
+		if ( time < 0.15f )
+		{
+			yaw = -115f;
+			pitch = 8f;
+			roll = -30f;
+			offset = new Vector3( MathF.Cos( -arc115 ) * 42f - 14f, MathF.Sin( -arc115 ) * 56f, 0f );
+		}
+		else if ( time < 0.85f )
+		{
+			float s = SmoothStep01( (time - 0.15f) / 0.70f );
+			yaw = -115f + 230f * s;
+			pitch = 8f - 22f * MathF.Sin( s * MathF.PI );
+			roll = -30f + 65f * s;
+			float arc = yaw * (MathF.PI / 180f);
+			offset = new Vector3( MathF.Cos( arc ) * 42f - 14f, MathF.Sin( arc ) * 56f, MathF.Sin( s * MathF.PI ) * 14f );
+		}
+		else if ( time < 1.35f )
+		{
+			yaw = 115f;
+			pitch = 8f;
+			roll = 35f;
+			offset = slash1EndOffset;
+		}
+		else if ( time < 2.00f )
+		{
+			float s = SmoothStep01( (time - 1.35f) / 0.65f );
+			yaw = 115f - 225f * s;
+			pitch = 8f + 74f * s - 34f * MathF.Sin( s * MathF.PI );
+			roll = 35f - 100f * s;
+			Vector3 slash2Start = new( -6f, 52f, -16f );
+			offset = Vector3.Lerp( slash2Start, slash2EndOffset, s ) + Vector3.Up * (MathF.Sin( s * MathF.PI ) * 18f);
+		}
+		else if ( time < 2.45f )
+		{
+			yaw = -110f;
+			pitch = 82f;
+			roll = -65f;
+			offset = slash2EndOffset;
+		}
+		else if ( time < 4.05f )
+		{
+			float s = (time - 2.45f) / 1.60f;
+			float ease = SmoothStep01( Math.Clamp( s * 4f, 0f, 1f ) ) * SmoothStep01( Math.Clamp( (1f - s) * 4f, 0f, 1f ) );
+			float a = s * MathF.Tau;
+			yaw = -110f + 540f * s;
+			pitch = 82f * (1f - ease) + 46f * MathF.Sin( a * 2f ) * ease;
+			roll = -65f * (1f - ease) + 65f * MathF.Cos( a ) * ease;
+			Vector3 fig8 = new( MathF.Sin( a ) * 44f, MathF.Sin( a * 2f ) * 56f, MathF.Cos( a ) * 28f );
+			offset = Vector3.Lerp( slash2EndOffset, fig8, ease );
+		}
+		else
+		{
+			yaw = 430f;
+			pitch = 82f;
+			roll = -65f;
+			offset = slash2EndOffset;
+		}
+
+		Rotation rot = _weaponStart.Rotation * Rotation.From( new Angles( pitch, yaw, roll ) );
+		Vector3 localBase = new( -4f, 18.5f, -24f );
+		// Rotate around the hilt (localBase) so the blade sweeps clean, non-twisting slash arcs.
+		Vector3 handWorldPos = pivot + offset;
+		AuraWeapon.WorldRotation = rot;
+		AuraWeapon.WorldPosition = handWorldPos - rot * localBase;
+	}
+
+	private static float SmoothStep01( float t )
+	{
+		t = Math.Clamp( t, 0f, 1f );
+		return t * t * (3f - 2f * t);
 	}
 
 	private bool IsLayerKindActive( SpellVfxLayerKind kind )
