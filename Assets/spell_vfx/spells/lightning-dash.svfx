@@ -1,0 +1,62 @@
+{
+  "DisplayName": "Dash de Foudre",
+  "Element": "Lightning",
+  "DashDistanceUnits": 220,
+  "DashDurationSeconds": 0.24,
+  "Summary": "L'aura électrique s'étire pendant une avance rapide et laisse des étincelles éjectées dans son passage.",
+  "Layers": [
+    {
+      "Id": "dash_main",
+      "DisplayName": "Aura étirée",
+      "Phase": "Dash",
+      "Kind": "ElementMain",
+      "Enabled": true,
+      "RenderMode": "Effet électrique",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_lightning_energy.vmat",
+      "SizeMin": 0.85,
+      "SizeMax": 1.8,
+      "EmissionDuration": 0.24,
+      "TrailLifetimeSeconds": 0.24,
+      "LifetimeMin": 0.08,
+      "LifetimeMax": 0.24
+    },
+    {
+      "Id": "dash_arcs",
+      "DisplayName": "Arcs du sillage",
+      "Phase": "Dash",
+      "Kind": "ElementDetail",
+      "Enabled": true,
+      "RenderMode": "Effet électrique",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_lightning_energy.vmat",
+      "SizeMin": 0.35,
+      "SizeMax": 0.85,
+      "EmissionDuration": 0.24,
+      "TrailLifetimeSeconds": 0.24,
+      "LifetimeMin": 0.06,
+      "LifetimeMax": 0.16
+    },
+    {
+      "Id": "dash_sparks",
+      "DisplayName": "Étincelles",
+      "Phase": "Dash",
+      "Kind": "ElementParticles",
+      "Enabled": true,
+      "RenderMode": "Effet électrique",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_lightning_energy.vmat",
+      "BurstCount": 0,
+      "EmissionRate": 60,
+      "EmissionDuration": 0.24,
+      "LifetimeMin": 0.08,
+      "LifetimeMax": 0.2,
+      "SpeedMin": 95,
+      "SpeedMax": 220,
+      "SizeMin": 0.25,
+      "SizeMax": 0.6,
+      "DragMin": 3.0,
+      "DragMax": 5.0,
+      "DistancePerParticleCm": 8
+    }
+  ],
+  "__references": [],
+  "__version": 0
+}

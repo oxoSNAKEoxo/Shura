@@ -1,0 +1,59 @@
+{
+  "DisplayName": "Aura de Foudre",
+  "Element": "Lightning",
+  "Summary": "Des arcs bleus et blancs parcourent un personnage ou une arme avec quelques étincelles libres.",
+  "Layers": [
+    {
+      "Id": "aura_main",
+      "DisplayName": "Arcs de l'aura",
+      "Phase": "Aura",
+      "Kind": "ElementMain",
+      "Enabled": true,
+      "RenderMode": "Effet électrique",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_lightning_energy.vmat",
+      "SizeMin": 0.65,
+      "SizeMax": 1.45,
+      "EmissionDuration": 0,
+      "EmissionRate": 18,
+      "LifetimeMin": 0.07,
+      "LifetimeMax": 0.22
+    },
+    {
+      "Id": "aura_arcs",
+      "DisplayName": "Micro-arcs",
+      "Phase": "Aura",
+      "Kind": "ElementDetail",
+      "Enabled": true,
+      "RenderMode": "Effet électrique",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_lightning_energy.vmat",
+      "SizeMin": 0.3,
+      "SizeMax": 0.75,
+      "EmissionDuration": 0,
+      "EmissionRate": 22,
+      "LifetimeMin": 0.05,
+      "LifetimeMax": 0.15
+    },
+    {
+      "Id": "aura_sparks",
+      "DisplayName": "Étincelles",
+      "Phase": "Aura",
+      "Kind": "ElementParticles",
+      "Enabled": true,
+      "RenderMode": "Effet électrique",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_lightning_energy.vmat",
+      "BurstCount": 0,
+      "EmissionRate": 30,
+      "EmissionDuration": 0,
+      "LifetimeMin": 0.08,
+      "LifetimeMax": 0.2,
+      "SpeedMin": 35,
+      "SpeedMax": 90,
+      "SizeMin": 0.2,
+      "SizeMax": 0.48,
+      "DragMin": 3.0,
+      "DragMax": 5.0
+    }
+  ],
+  "__references": [],
+  "__version": 0
+}

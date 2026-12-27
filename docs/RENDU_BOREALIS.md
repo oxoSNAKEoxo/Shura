@@ -404,6 +404,10 @@ Dans le pilote, une translation de l’Aura sur 0,5 s a laissé 15 braises déta
 
 Le fil rejoint le lot du halo, les flammes rejoignent les octogones de la Traînée de Feu et les braises réutilisent le pool Core et le Curl 3D partagé. Le lien préalloue 16 emplacements client. Au palier intermédiaire, le fil comporte moins de segments et les flammes et les braises sont réduites. Au loin, le fil seul reste visible. Une rupture ou la désactivation d’une cible arrête l’émission et fond le lien en 0,24 s. Le test fixe a donné 22 flammes visibles et 37 braises près de la caméra après 0,5 s. Le fil seul subsiste au loin. Les trois couches s’isolent dans le pilote, avec un personnage fixe et un autre qui se déplace sur une boucle de 7 s. Le coût en foule reste à mesurer.
 
+### Pilote Foudre
+
+Les huit primitives Foudre utilisent un lot de sommets préalloué et deux matériaux locaux sur le shader de sprites existant. Les arcs fins, les sprites électriques et la brume sont rendus dans le même objet de scène que les autres VFX. Le matériau de brume utilise la branche alpha et les fondus de profondeur existants. La brume est limitée à la zone et au palier proche. Le nouveau lot réutilise une simulation de présentation bornée, dont les ancrages et les trajectoires sont indépendants du gameplay. [Bilan du pilote Foudre](../NewProject/BILAN_VFX_FOUDRE.md)
+
 ### Mesures avant / après (éditeur)
 
 | Vue | Avant (GPU / Opaque Fwd) | Après (GPU / Opaque Fwd) | Gain FPS (GPU) | Instances (avant → après) | Triangles (avant → après) |

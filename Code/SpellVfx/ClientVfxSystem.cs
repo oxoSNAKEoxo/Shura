@@ -289,6 +289,7 @@ public sealed partial class ClientVfxSystem : Component
 
 		SyncScalabilityFromProperties();
 		Manifest.Preload();
+		PreloadElementalMaterials();
 		_fireballDefinition = SpellVfxDefinition.LoadFromPath( FireballDefinitionPath );
 		SpellVfxMeshLibrary.EnsureInitialized();
 		InitializePools();
@@ -309,6 +310,7 @@ public sealed partial class ClientVfxSystem : Component
 		Array.Clear( _fireDashes );
 		ClearFireTrails();
 		Array.Clear( _fireTethers );
+		ClearElementalVfx();
 		DestroyPools();
 	}
 
@@ -330,6 +332,7 @@ public sealed partial class ClientVfxSystem : Component
 		Array.Clear( _fireDashes );
 		ClearFireTrails();
 		Array.Clear( _fireTethers );
+		ClearElementalVfx();
 		for ( int i = 0; i < MaxPooledMeshes; i++ )
 		{
 			if ( _meshPool[i].Active ) DeactivateMeshSlot( ref _meshPool[i] );
@@ -448,6 +451,7 @@ public sealed partial class ClientVfxSystem : Component
 	private void SimulateStep( float dt )
 	{
 		_fireVfxSimTime += dt;
+		SimulateElementalVfx( dt );
 		float lodSwitchSq = LodSwitchDistanceUnits * LodSwitchDistanceUnits;
 		CameraComponent activeCamera = Scene?.Camera;
 		SimulateFireAuras( dt );
@@ -2607,6 +2611,7 @@ public sealed partial class ClientVfxSystem : Component
 		DrawOctagonAtlasPool( _flameParticlePool, _flameVertices, _zoneFlameMaterial, SpritePoolMode.ZoneFlame );
 		DrawOctagonAtlasPool( _coreParticlePool, _coreVertices, _coreMaterial, SpritePoolMode.Core );
 		DrawSparks();
+		DrawElementalVfx();
 	}
 
 	/// <summary>

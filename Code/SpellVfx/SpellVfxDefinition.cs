@@ -49,7 +49,11 @@ public enum SpellVfxLayerKind
 	FireTrailEmbers = 27,
 	FireTetherRibbon = 28,
 	FireTetherFlames = 29,
-	FireTetherEmbers = 30
+	FireTetherEmbers = 30,
+	ElementMain = 31,
+	ElementDetail = 32,
+	ElementParticles = 33,
+	ElementMist = 34
 }
 
 public sealed class SpellVfxLayerDef

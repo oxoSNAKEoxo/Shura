@@ -1,0 +1,19 @@
+Layer0
+{
+	shader "spell_vfx/shaders/master_spell_vfx_fire_sprite.shader"
+	TextureAtlas "spell_vfx/textures/t_spell_lightning_energy_atlas.png"
+	g_vGrid "[4 4]"
+	g_flEmissionIntensity "10.5"
+	g_flMaskPower "0.91"
+	g_flHdrKnee "0.9"
+	g_flHdrShoulder "2.3"
+	g_vLowColor "[0.13 0.38 1]"
+	g_vCoreColor "[0.93 0.98 1]"
+	g_flCoreStart "0.29"
+	g_flCoreEnd "0.87"
+	g_flRadialBias "0"
+	g_flCameraFadeNear "30"
+	g_flApparentSizeFadeMin "0.38"
+	g_flApparentSizeFadeMax "0.65"
+	g_flSoftDepthRangeCm "12"
+}

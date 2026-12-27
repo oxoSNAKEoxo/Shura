@@ -32,7 +32,10 @@
 				<button class="btn @ModeClass( StudioViewMode.Full )" onclick=@(() => SetMode( StudioViewMode.Full ))>Complet</button>
 				<button class="btn @ModeClass( StudioViewMode.Flight )" onclick=@(() => SetMode( StudioViewMode.Flight ))>Vol</button>
 				<button class="btn @ModeClass( StudioViewMode.Explosion )" onclick=@(() => SetMode( StudioViewMode.Explosion ))>Explosion</button>
-				<button class="btn @ModeClass( StudioViewMode.Meshes )" onclick=@(() => SetMode( StudioViewMode.Meshes ))>Meshes</button>
+				@if ( _spell?.Element == SpellElementId.Fire )
+				{
+					<button class="btn @ModeClass( StudioViewMode.Meshes )" onclick=@(() => SetMode( StudioViewMode.Meshes ))>Meshes</button>
+				}
 			</div>
 		}
 

@@ -42,6 +42,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 
 	[Property] public ClientVfxSystem VfxSystem { get; set; }
 	[Property] public SpellVfxDefinition SpellAsset { get; set; }
+	[Property] public SpellElementId PilotElement { get; set; } = SpellElementId.Fire;
 	[Property] public string InitialSpellPath { get; set; } = DefaultSpellPath;
 	[Property] public StudioViewMode InitialMode { get; set; } = StudioViewMode.Full;
 	[Property] public StudioLightingMode InitialLighting { get; set; } = StudioLightingMode.Dark;
@@ -103,6 +104,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 	private bool _dashPreviewRegistered;
 	private bool _trailPreviewRegistered;
 	private bool _tetherPreviewRegistered;
+	private bool IsElementalPreview => CurrentSpell?.Element is SpellElementId.Lightning or SpellElementId.Water;
 
 	protected override void OnEnabled()
 	{
@@ -136,6 +138,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		SelectSpellInternal( SpellAsset ?? FindDefaultSpell() );
 
 		CurrentMode = InitialMode;
+		if ( IsElementalPreview && CurrentMode == StudioViewMode.Meshes ) CurrentMode = StudioViewMode.Full;
 		IsolatedLayerId = null;
 		RebuildVisibleLayers();
 
@@ -366,6 +369,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 			return (int)MathF.Ceiling( (DashAnticipation + CurrentSpell.DashDurationSeconds + 1.15f) * TimelineFps );
 		if ( CurrentSpell?.IsTrail == true ) return 288;
 		if ( CurrentSpell?.IsTether == true ) return (int)(TimelineFps * TetherPreviewDuration);
+		if ( IsElementalPreview && CurrentMode == StudioViewMode.Flight ) return ComputeFullModeEndFrame();
 
 		SpellVfxLayerDef isolated = GetIsolatedLayer();
 		if ( isolated is not null )
@@ -447,6 +451,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 	{
 		if ( spell is null ) return;
 		SelectSpellInternal( spell );
+		if ( IsElementalPreview && CurrentMode == StudioViewMode.Meshes ) CurrentMode = StudioViewMode.Full;
 		IsolatedLayerId = null;
 		_mutedLayerIds.Clear();
 		ResetCamera();
@@ -584,6 +589,11 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		_yaw = isAura ? 180f : isDash ? -144f : isTrail ? -125f : DefaultYaw;
 		_pitch = isZone ? ZonePitch : isTrail ? 16f : isAura || isDash ? 7f : DefaultPitch;
 		_orbitDistance = isAura ? 192f : isContact ? 145f : isTrail ? 220f : isDash ? Math.Max( 230f, CurrentSpell.DashDistanceUnits * 1.12f ) : DefaultDistance;
+		if ( IsElementalPreview && !isZone && !isAura && !isContact && !isDash && !isTrail && !isTether )
+		{
+			_focusCenter = new Vector3( -CurrentSpell.FlightDistanceUnits * 0.5f, 0f, 52f );
+			_orbitDistance = Math.Max( 240f, CurrentSpell.FlightDistanceUnits * 0.9f );
+		}
 		if ( isTether )
 		{
 			_focusCenter = new Vector3( 0f, 4f, 36f );
@@ -600,6 +610,11 @@ public sealed class SpellVfxFirePilotShowcase : Component
 			return;
 
 		PulseCount++;
+		if ( IsElementalPreview )
+		{
+			TriggerElementalPreview();
+			return;
+		}
 		if ( CurrentSpell?.IsTether == true )
 		{
 			_tetherPreviewRegistered = true;
@@ -690,6 +705,62 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		}
 	}
 
+	private void TriggerElementalPreview()
+	{
+		if ( CurrentSpell.IsAura )
+		{
+			_auraPreviewRegistered = true;
+			VfxSystem.BeginElementalVfx( CurrentSpell, Vector3.Zero, Vector3.Forward, AuraAvatar, layerFilter: IsElementalLayerActive );
+			VfxSystem.BeginElementalVfx( CurrentSpell, Vector3.Zero, Vector3.Forward, AuraWeapon, layerFilter: IsElementalLayerActive );
+			return;
+		}
+		if ( CurrentSpell.IsDash )
+		{
+			_dashPreviewRegistered = true;
+			VfxSystem.BeginElementalVfx( CurrentSpell, Vector3.Zero, Vector3.Forward, AuraAvatar, layerFilter: IsElementalLayerActive );
+			return;
+		}
+		if ( CurrentSpell.IsTrail )
+		{
+			_trailPreviewRegistered = true;
+			VfxSystem.BeginElementalVfx( CurrentSpell, Vector3.Zero, Vector3.Forward, AuraWeapon, layerFilter: IsElementalLayerActive );
+			return;
+		}
+		if ( CurrentSpell.IsTether )
+		{
+			_tetherPreviewRegistered = true;
+			VfxSystem.BeginElementalVfx( CurrentSpell, Vector3.Zero, Vector3.Forward, TetherAnchor, AuraAvatar, IsElementalLayerActive );
+			return;
+		}
+
+		Vector3 origin = CurrentSpell.IsGroundZone ? Vector3.Zero : _focusCenter;
+		if ( !CurrentSpell.IsGroundZone && !CurrentSpell.IsContactImpact )
+		{
+			// Center the full flight on the camera. Explosion-only starts at the same endpoint.
+			Vector3 impact = _focusCenter + Vector3.Forward * (CurrentSpell.FlightDistanceUnits * 0.5f);
+			SpellVfxLayerDef isolated = GetIsolatedLayer();
+			bool explosionOnly = CurrentMode == StudioViewMode.Explosion || isolated?.Phase == SpellVfxPhase.Explosion;
+			origin = explosionOnly ? impact : impact - Vector3.Forward * CurrentSpell.FlightDistanceUnits;
+		}
+		VfxSystem.BeginElementalVfx( CurrentSpell, origin, Vector3.Forward, layerFilter: IsElementalLayerActive );
+	}
+
+	private bool IsElementalLayerActive( string layerId )
+	{
+		if ( !IsLayerActiveInStudio( layerId ) ) return false;
+		SpellVfxLayerDef layer = CurrentSpell?.FindLayer( layerId );
+		if ( layer is null ) return false;
+		if ( CurrentSpell.IsAura || CurrentSpell.IsDash || CurrentSpell.IsTrail || CurrentSpell.IsTether ||
+			CurrentSpell.IsContactImpact || CurrentSpell.IsGroundZone ) return true;
+		return CurrentMode switch
+		{
+			StudioViewMode.Flight => layer.Phase == SpellVfxPhase.Flight,
+			StudioViewMode.Explosion => layer.Phase == SpellVfxPhase.Explosion,
+			StudioViewMode.Meshes => layer.Phase == SpellVfxPhase.Flight,
+			_ => true
+		};
+	}
+
 	private void EmitFlightLoopLayers( float dt )
 	{
 		if ( CurrentSpell?.Layers is null ) return;
@@ -776,10 +847,15 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		TryAddSpellByPath( ClientVfxSystem.FireDashDefinitionPath );
 		TryAddSpellByPath( ClientVfxSystem.FireTrailDefinitionPath );
 		TryAddSpellByPath( ClientVfxSystem.FireTetherDefinitionPath );
+		foreach ( string element in new[] { "lightning", "water" } )
+		{
+			foreach ( string primitive in new[] { "projectile", "hit", "zone", "aura", "dash", "trail", "tether" } )
+				TryAddSpellByPath( $"spell_vfx/spells/{element}-{primitive}.svfx" );
+		}
 
 		foreach ( SpellVfxDefinition def in ResourceLibrary.GetAll<SpellVfxDefinition>() )
 		{
-			if ( def is not null && !_availableSpells.Contains( def ) )
+			if ( def is not null && def.Element == PilotElement && !_availableSpells.Contains( def ) )
 			{
 				string path = def.ResourcePath;
 				if ( !string.IsNullOrEmpty( path ) )
@@ -796,7 +872,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 	{
 		SpellVfxDefinition def = SpellVfxDefinition.LoadFromPath( path );
 
-		if ( def is not null && !_availableSpells.Contains( def ) )
+		if ( def is not null && def.Element == PilotElement && !_availableSpells.Contains( def ) )
 		{
 			_spellPaths[def] = path;
 			_availableSpells.Add( def );
@@ -910,7 +986,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		if ( TetherAnchor.IsValid() ) TetherAnchor.Enabled = isTether;
 		if ( !_meshDisplayGroup.IsValid() ) return;
 
-		if ( isAura || isDash || isTrail || isTether )
+		if ( isAura || isDash || isTrail || isTether || IsElementalPreview )
 		{
 			_meshDisplayGroup.Enabled = false;
 			return;

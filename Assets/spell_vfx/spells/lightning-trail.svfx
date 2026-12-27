@@ -1,0 +1,61 @@
+{
+  "DisplayName": "Traînée de Foudre",
+  "Element": "Lightning",
+  "Summary": "Un sillage électrique suit le mouvement d'une lame et disparaît rapidement après l'arrêt.",
+  "Layers": [
+    {
+      "Id": "trail_main",
+      "DisplayName": "Filament du geste",
+      "Phase": "Trail",
+      "Kind": "ElementMain",
+      "Enabled": true,
+      "RenderMode": "Effet électrique",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_lightning_energy.vmat",
+      "SizeMin": 0.75,
+      "SizeMax": 1.8,
+      "EmissionDuration": 0,
+      "TrailLifetimeSeconds": 0.2,
+      "LifetimeMin": 0.08,
+      "LifetimeMax": 0.2
+    },
+    {
+      "Id": "trail_arcs",
+      "DisplayName": "Ramifications du geste",
+      "Phase": "Trail",
+      "Kind": "ElementDetail",
+      "Enabled": true,
+      "RenderMode": "Effet électrique",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_lightning_energy.vmat",
+      "SizeMin": 0.28,
+      "SizeMax": 0.75,
+      "EmissionDuration": 0,
+      "TrailLifetimeSeconds": 0.2,
+      "EmissionRate": 35,
+      "LifetimeMin": 0.06,
+      "LifetimeMax": 0.14
+    },
+    {
+      "Id": "trail_sparks",
+      "DisplayName": "Étincelles",
+      "Phase": "Trail",
+      "Kind": "ElementParticles",
+      "Enabled": true,
+      "RenderMode": "Effet électrique",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_lightning_energy.vmat",
+      "BurstCount": 0,
+      "EmissionRate": 38,
+      "EmissionDuration": 0,
+      "LifetimeMin": 0.08,
+      "LifetimeMax": 0.2,
+      "SpeedMin": 50,
+      "SpeedMax": 140,
+      "SizeMin": 0.23,
+      "SizeMax": 0.55,
+      "DragMin": 3.0,
+      "DragMax": 5.0,
+      "DistancePerParticleCm": 7
+    }
+  ],
+  "__references": [],
+  "__version": 0
+}

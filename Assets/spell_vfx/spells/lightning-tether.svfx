@@ -1,0 +1,60 @@
+{
+  "DisplayName": "Lien de Foudre",
+  "Element": "Lightning",
+  "Summary": "Un lien électrique suit deux personnages et se renouvelle par impulsions et ramifications.",
+  "Layers": [
+    {
+      "Id": "tether_main",
+      "DisplayName": "Fil électrique",
+      "Phase": "Tether",
+      "Kind": "ElementMain",
+      "Enabled": true,
+      "RenderMode": "Effet électrique",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_lightning_energy.vmat",
+      "SizeMin": 0.65,
+      "SizeMax": 1.35,
+      "EmissionDuration": 0,
+      "TrailLifetimeSeconds": 0.2,
+      "EmissionRate": 18,
+      "LifetimeMin": 0.06,
+      "LifetimeMax": 0.2
+    },
+    {
+      "Id": "tether_pulses",
+      "DisplayName": "Impulsions et ramifications",
+      "Phase": "Tether",
+      "Kind": "ElementDetail",
+      "Enabled": true,
+      "RenderMode": "Effet électrique",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_lightning_energy.vmat",
+      "SizeMin": 0.4,
+      "SizeMax": 1.1,
+      "EmissionDuration": 0,
+      "EmissionRate": 20,
+      "LifetimeMin": 0.06,
+      "LifetimeMax": 0.15
+    },
+    {
+      "Id": "tether_sparks",
+      "DisplayName": "Étincelles",
+      "Phase": "Tether",
+      "Kind": "ElementParticles",
+      "Enabled": true,
+      "RenderMode": "Effet électrique",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_lightning_energy.vmat",
+      "BurstCount": 0,
+      "EmissionRate": 22,
+      "EmissionDuration": 0,
+      "LifetimeMin": 0.08,
+      "LifetimeMax": 0.18,
+      "SpeedMin": 40,
+      "SpeedMax": 100,
+      "SizeMin": 0.2,
+      "SizeMax": 0.48,
+      "DragMin": 3.0,
+      "DragMax": 5.0
+    }
+  ],
+  "__references": [],
+  "__version": 0
+}
