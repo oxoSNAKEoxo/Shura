@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using Sandbox;
 
 namespace SpellVfx;
@@ -367,7 +368,9 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		if ( CurrentSpell?.IsContactImpact == true ) return TimelineFps * 3 / 2;
 		if ( CurrentSpell?.IsDash == true )
 			return (int)MathF.Ceiling( (DashAnticipation + CurrentSpell.DashDurationSeconds + 1.15f) * TimelineFps );
-		if ( CurrentSpell?.IsTrail == true ) return 288;
+		if ( CurrentSpell?.IsTrail == true )
+			return IsElementalPreview && ReferenceSlash.Value.Length > 1
+				? (int)MathF.Ceiling( (ReferenceSlash.Value[^1].Time + 0.88f) * TimelineFps ) : 288;
 		if ( CurrentSpell?.IsTether == true ) return (int)(TimelineFps * TetherPreviewDuration);
 		if ( IsElementalPreview && CurrentMode == StudioViewMode.Flight ) return ComputeFullModeEndFrame();
 
@@ -589,6 +592,8 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		_yaw = isAura ? 180f : isDash ? -144f : isTrail ? -125f : DefaultYaw;
 		_pitch = isZone ? ZonePitch : isTrail ? 16f : isAura || isDash ? 7f : DefaultPitch;
 		_orbitDistance = isAura ? 192f : isContact ? 145f : isTrail ? 220f : isDash ? Math.Max( 230f, CurrentSpell.DashDistanceUnits * 1.12f ) : DefaultDistance;
+		if ( isTrail && IsElementalPreview && ReferenceSlash.Value.Length > 1 )
+			_orbitDistance = 310f;
 		bool isWater = CurrentSpell?.Element == SpellElementId.Water;
 		if ( IsElementalPreview && !isZone && !isAura && !isContact && !isDash && !isTrail && !isTether )
 		{
@@ -1080,6 +1085,11 @@ public sealed class SpellVfxFirePilotShowcase : Component
 	private void UpdateTrailPreviewPose( float time )
 	{
 		if ( CurrentSpell?.IsTrail != true || !AuraWeapon.IsValid() ) return;
+		if ( IsElementalPreview && ReferenceSlash.Value.Length > 1 )
+		{
+			ApplyReferenceSlash( time, CurrentSpell.Element );
+			return;
+		}
 
 		// Three distinct sword movements separated by stationary holds:
 		// 1) 0.15-0.85s: wide horizontal slash
@@ -1162,6 +1172,56 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		Vector3 handWorldPos = pivot + offset;
 		AuraWeapon.WorldRotation = rot;
 		AuraWeapon.WorldPosition = handWorldPos - rot * localBase;
+	}
+
+	private readonly record struct SlashPose( float Time, Transform Pose );
+	private static readonly Lazy<SlashPose[]> ReferenceSlash = new( LoadReferenceSlash );
+
+	private static SlashPose[] LoadReferenceSlash()
+	{
+		const string path = "resources/spell_vfx/kwang-slash.csv";
+		if ( !FileSystem.Mounted.FileExists( path ) ) return Array.Empty<SlashPose>();
+		var rows = FileSystem.Mounted.ReadAllText( path ).Split( '\n', StringSplitOptions.RemoveEmptyEntries );
+		var samples = new List<SlashPose>( rows.Length );
+		Vector3 minimum = new( float.PositiveInfinity );
+		Vector3 maximum = new( float.NegativeInfinity );
+		for ( int i = 1; i < rows.Length; i++ )
+		{
+			var fields = rows[i].Split( ',' );
+			if ( fields.Length != 8 ) continue;
+			var values = Array.ConvertAll( fields, f => float.Parse( f, CultureInfo.InvariantCulture ) );
+			Vector3 position = new Vector3( values[1], -values[2], values[3] ) * InchesPerCm;
+			Rotation rotation = new( -values[4], values[5], -values[6], values[7] );
+			samples.Add( new( values[0], new Transform( position, rotation ) ) );
+			minimum = Vector3.Min( minimum, position );
+			maximum = Vector3.Max( maximum, position );
+		}
+		Vector3 center = (minimum + maximum) * 0.5f;
+		for ( int i = 0; i < samples.Count; i++ )
+		{
+			var sample = samples[i];
+			samples[i] = sample with { Pose = new Transform( sample.Pose.Position - center, sample.Pose.Rotation ) };
+		}
+		return samples.ToArray();
+	}
+
+	private void ApplyReferenceSlash( float time, SpellElementId element )
+	{
+		SlashPose[] samples = ReferenceSlash.Value;
+		float age = Math.Clamp( time, 0f, samples[^1].Time );
+		int index = Math.Min( (int)(age * TimelineFps), samples.Length - 2 );
+		SlashPose a = samples[index];
+		SlashPose b = samples[index + 1];
+		float t = Math.Clamp( (age - a.Time) / (b.Time - a.Time), 0f, 1f );
+		Transform pose = global::Transform.Lerp( a.Pose, b.Pose, t, true );
+		Vector3 localBase = new( -4f, 18.5f, -24f );
+		Vector3 localTip = new( -11f, -19f, 24f );
+		Rotation bladeAxis = Rotation.LookAt( Vector3.Up, Vector3.Forward )
+			* Rotation.LookAt( (localTip - localBase).Normal, Vector3.Forward ).Inverse;
+		Rotation weaponRotation = pose.Rotation * bladeAxis;
+		Vector3 offset = element == SpellElementId.Lightning ? pose.Rotation.Up * (75f * 0.7f * InchesPerCm) : Vector3.Zero;
+		AuraWeapon.WorldRotation = weaponRotation;
+		AuraWeapon.WorldPosition = Vector3.Up * 54f + pose.Position + offset - weaponRotation * ((localBase + localTip) * 0.5f);
 	}
 
 	private static float SmoothStep01( float t )

@@ -14,7 +14,7 @@ public sealed partial class ClientVfxSystem
 	private int _elementalParticleCount;
 	private int _elementalHandle;
 
-	private readonly record struct ElementalPathSample( Vector3 Position, Vector3 Tip, float Time );
+	private readonly record struct ElementalPathSample( Vector3 Position, Vector3 Tip, float Time, float Distance = 0f );
 
 	private struct ElementalSlot
 	{
@@ -40,11 +40,14 @@ public sealed partial class ClientVfxSystem
 		public float Opacity;
 		public float EmissionCredit;
 		public float EndAge;
+		public float StopTail;
+		public float NextTrailSample;
 		public int PathStart;
 		public int PathCount;
 		public bool HasAnchors;
 		public bool BurstEmitted;
 		public int WaterMeshIndex;
+		public int LightningSwordMeshIndex;
 	}
 
 	private struct ElementalParticle
@@ -74,6 +77,7 @@ public sealed partial class ClientVfxSystem
 		bool first = true;
 		bool hasExplosion = false;
 		float zoneDuration = 0f;
+		float stopTail = 0.28f;
 		for ( int i = 0; i < Math.Min( 64, spell.Layers.Count ); i++ )
 		{
 			SpellVfxLayerDef layer = spell.Layers[i];
@@ -83,17 +87,21 @@ public sealed partial class ClientVfxSystem
 			first = false;
 			hasExplosion |= layer.Phase == SpellVfxPhase.Explosion;
 			if ( layer.Phase == SpellVfxPhase.Zone ) zoneDuration = Math.Max( zoneDuration, layer.EmissionDuration );
+			if ( layer.Phase == SpellVfxPhase.Trail )
+				stopTail = MathF.Max( stopTail, MathF.Max( layer.TrailLifetimeSeconds, layer.LifetimeMax ) );
 		}
 		if ( mask == 0 ) return 0;
 		if ( phase is SpellVfxPhase.Aura or SpellVfxPhase.Dash or SpellVfxPhase.Trail or SpellVfxPhase.Tether && !source.IsValid() ) return 0;
 		if ( phase == SpellVfxPhase.Tether && (!target.IsValid() || target == source) ) return 0;
 
 		float flight = Math.Clamp( spell.FlightDistanceUnits / MathF.Max( 1f, spell.ProjectileSpeedUnits ), 0.06f, 4f );
+		bool water = spell.Element == SpellElementId.Water;
+		float explosionTail = water ? 1.05f : 0.92f;
 		float duration = phase switch
 		{
-			SpellVfxPhase.Flight => flight + (hasExplosion ? 0.92f : 0f),
-			SpellVfxPhase.Explosion => 0.92f,
-			SpellVfxPhase.Contact => 0.65f,
+			SpellVfxPhase.Flight => flight + (hasExplosion ? explosionTail : 0f),
+			SpellVfxPhase.Explosion => explosionTail,
+			SpellVfxPhase.Contact => water ? 1.05f : 0.65f,
 			SpellVfxPhase.Zone => (zoneDuration > 0f ? zoneDuration : 3.2f) + 0.45f,
 			SpellVfxPhase.Dash => Math.Clamp( spell.DashDurationSeconds, 0.04f, 1f ) + 0.85f,
 			_ => float.PositiveInfinity
@@ -108,7 +116,8 @@ public sealed partial class ClientVfxSystem
 				Spell = spell, Source = source, Target = target, Index = i, Handle = _elementalHandle, LayerMask = mask,
 				Phase = phase, Origin = origin, Direction = direction.LengthSquared > 0.001f ? direction.Normal : Vector3.Forward,
 				From = origin, To = origin, Duration = duration, FlightDuration = phase == SpellVfxPhase.Flight ? flight : 0f,
-				EndAge = float.PositiveInfinity, Tier = SpellVfxDistanceTier.Culled, WaterMeshIndex = -1
+				EndAge = float.PositiveInfinity, StopTail = stopTail, Tier = SpellVfxDistanceTier.Culled,
+				WaterMeshIndex = -1, LightningSwordMeshIndex = -1
 			};
 			return _elementalHandle;
 		}
@@ -163,9 +172,10 @@ public sealed partial class ClientVfxSystem
 			if ( slot.Spell is null ) continue;
 			slot.Age += dt;
 			float fadeStart = MathF.Min( slot.EndAge, slot.Duration - 0.20f );
-			if ( slot.Age >= slot.Duration || slot.Age >= slot.EndAge + 0.28f )
+			if ( slot.Age >= slot.Duration || slot.Age >= slot.EndAge + slot.StopTail )
 			{
-				ReleaseWaterVolume( ref slot );
+				if ( slot.Spell.Element == SpellElementId.Water ) ReleaseWaterVolume( ref slot );
+				else ReleaseLightningSword( ref slot );
 				slot = default;
 				continue;
 			}
@@ -180,9 +190,10 @@ public sealed partial class ClientVfxSystem
 			slot.PhaseAge = slot.Phase == SpellVfxPhase.Explosion ? slot.Age - slot.FlightDuration : slot.Age;
 			slot.PreviousFrom = slot.From;
 			slot.PreviousTo = slot.To;
-			UpdateElementAnchors( ref slot );
+			UpdateElementAnchors( ref slot, dt );
 			float release = slot.Age - fadeStart;
-			slot.Opacity = Math.Clamp( 1f - release / 0.25f, 0f, 1f );
+			// A slash samples the individual ribbon and sprite lifetimes after emission stops.
+			slot.Opacity = slot.Phase == SpellVfxPhase.Trail ? 1f : Math.Clamp( 1f - release / 0.25f, 0f, 1f );
 			slot.Length = (slot.To - slot.From).Length;
 
 			Vector3 center = (slot.From + slot.To) * 0.5f;
@@ -195,13 +206,14 @@ public sealed partial class ClientVfxSystem
 			}
 			slot.Tier = EvaluateCulling( center, bounds, out _ );
 			if ( slot.Spell.Element == SpellElementId.Water ) UpdateWaterVolume( ref slot );
+			else UpdateLightningSword( ref slot );
 			if ( slot.Tier >= SpellVfxDistanceTier.FarSilhouette || slot.Age >= slot.EndAge ) continue;
 			if ( slot.Spell.Element == SpellElementId.Lightning ) EmitLightning( ref slot, dt );
 			else EmitWater( ref slot, dt );
 		}
 	}
 
-	private void UpdateElementAnchors( ref ElementalSlot slot )
+	private void UpdateElementAnchors( ref ElementalSlot slot, float dt )
 	{
 		if ( slot.Phase is SpellVfxPhase.Flight or SpellVfxPhase.Explosion )
 		{
@@ -247,9 +259,44 @@ public sealed partial class ClientVfxSystem
 		{
 			slot.PreviousFrom = slot.From;
 			slot.PreviousTo = slot.To;
+			slot.NextTrailSample = slot.Age;
 			slot.HasAnchors = true;
 		}
-		if ( slot.Phase is SpellVfxPhase.Dash or SpellVfxPhase.Trail ) RecordElementPath( ref slot );
+		if ( slot.Phase == SpellVfxPhase.Trail ) RecordElementTrail( ref slot, dt );
+		else if ( slot.Phase == SpellVfxPhase.Dash ) RecordElementPath( ref slot );
+	}
+
+	private void RecordElementTrail( ref ElementalSlot slot, float dt )
+	{
+		const float maxGapSquared = 64_000f;
+		float travel = MathF.Max( (slot.From - slot.PreviousFrom).LengthSquared, (slot.To - slot.PreviousTo).LengthSquared );
+		if ( travel > maxGapSquared )
+		{
+			slot.PathCount = slot.PathStart = 0;
+			slot.NextTrailSample = slot.Age;
+			slot.PreviousFrom = slot.From;
+			slot.PreviousTo = slot.To;
+		}
+
+		float rate = slot.Spell.Element == SpellElementId.Water ? 46.55456f : 50f;
+		float interval = 1f / rate;
+		float previousAge = slot.Age - dt;
+		// Cap catch-up to the samples the ring can hold if the caller advances with a long step.
+		slot.NextTrailSample = MathF.Max( slot.NextTrailSample, slot.Age - (ElementPathCapacity - 1) * interval );
+		for ( int i = 0; i < ElementPathCapacity && slot.NextTrailSample <= slot.Age; i++ )
+		{
+			float t = Math.Clamp( (slot.NextTrailSample - previousAge) / dt, 0f, 1f );
+			Vector3 from = slot.PreviousFrom + (slot.From - slot.PreviousFrom) * t;
+			Vector3 to = slot.PreviousTo + (slot.To - slot.PreviousTo) * t;
+			float distance = 0f;
+			if ( slot.PathCount > 0 )
+			{
+				ElementalPathSample last = ElementPathPoint( in slot, slot.PathCount - 1 );
+				distance = last.Distance + ((from + to - last.Position - last.Tip) * 0.5f).Length;
+			}
+			AppendElementPath( ref slot, new( from, to, slot.NextTrailSample, distance ) );
+			slot.NextTrailSample += interval;
+		}
 	}
 
 	private void RecordElementPath( ref ElementalSlot slot )
@@ -262,8 +309,13 @@ public sealed partial class ClientVfxSystem
 			if ( squared > 64_000f ) slot.PathCount = slot.PathStart = 0;
 		}
 
+		AppendElementPath( ref slot, new( slot.From, slot.To, slot.Age ) );
+	}
+
+	private void AppendElementPath( ref ElementalSlot slot, ElementalPathSample sample )
+	{
 		int ring = (slot.PathStart + slot.PathCount) % ElementPathCapacity;
-		_elementalPaths[slot.Index * ElementPathCapacity + ring] = new( slot.From, slot.To, slot.Age );
+		_elementalPaths[slot.Index * ElementPathCapacity + ring] = sample;
 		if ( slot.PathCount < ElementPathCapacity ) slot.PathCount++;
 		else slot.PathStart = (slot.PathStart + 1) % ElementPathCapacity;
 	}

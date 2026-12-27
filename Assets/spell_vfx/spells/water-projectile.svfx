@@ -54,33 +54,30 @@
     },
     {
       "Id": "explosion_body",
-      "DisplayName": "Gerbe d’impact",
+      "DisplayName": "Water Splash de l’impact",
       "Phase": "Explosion",
       "Kind": "ElementMain",
       "Enabled": true,
       "RenderMode": "Eau · Surface",
       "MaterialOrAsset": "spell_vfx/materials/m_spell_water_body.vmat",
-      "SizeMin": 3,
-      "SizeMax": 5,
-      "EmissionDuration": 0.36,
+      "SizeMin": 25.98,
+      "SizeMax": 39.48,
       "BurstCount": 18,
-      "LifetimeMin": 0.18,
-      "LifetimeMax": 0.58
+      "LifetimeMin": 0.6,
+      "LifetimeMax": 1.0
     },
     {
       "Id": "explosion_foam",
-      "DisplayName": "Écume de l’impact",
+      "DisplayName": "Flare de l’impact",
       "Phase": "Explosion",
       "Kind": "ElementDetail",
       "Enabled": true,
       "RenderMode": "Écume et reflets",
       "MaterialOrAsset": "spell_vfx/materials/m_spell_water_detail.vmat",
-      "SizeMin": 1,
-      "SizeMax": 3,
-      "EmissionDuration": 0.42,
-      "BurstCount": 18,
-      "LifetimeMin": 0.2,
-      "LifetimeMax": 0.6
+      "SizeMin": 10,
+      "SizeMax": 26,
+      "BurstCount": 1,
+      "LifetimeMax": 0.16
     },
     {
       "Id": "explosion_drops",

@@ -1,33 +1,35 @@
 {
   "DisplayName": "Traînée d’Eau",
   "Element": "Water",
-  "Summary": "Une fine nappe suit la base et la pointe de l’arme. L’écume et les gouttes persistent après le geste.",
+  "Summary": "Le ruban et les éclaboussures du Water Slash Trail de Shura suivent le mouvement de la lame.",
   "Layers": [
     {
       "Id": "trail_sheet",
-      "DisplayName": "Nappe de la lame",
+      "DisplayName": "Ruban Water Slash",
       "Phase": "Trail",
       "Kind": "ElementMain",
       "Enabled": true,
       "RenderMode": "Eau · Surface",
-      "MaterialOrAsset": "spell_vfx/materials/m_spell_water_body.vmat",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_water_slash_ribbon.vmat",
       "SizeMin": 5,
       "SizeMax": 10,
       "EmissionDuration": 0,
-      "TrailLifetimeSeconds": 0.3
+      "TrailLifetimeSeconds": 0.322727
     },
     {
       "Id": "trail_foam",
-      "DisplayName": "Bord d’écume",
+      "DisplayName": "Water Splash du geste",
       "Phase": "Trail",
       "Kind": "ElementDetail",
       "Enabled": true,
       "RenderMode": "Écume et reflets",
-      "MaterialOrAsset": "spell_vfx/materials/m_spell_water_detail.vmat",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_water_body.vmat",
       "SizeMin": 1,
       "SizeMax": 3,
       "EmissionDuration": 0,
-      "TrailLifetimeSeconds": 0.3
+      "TrailLifetimeSeconds": 0.322727,
+      "LifetimeMin": 0.53,
+      "LifetimeMax": 0.53
     },
     {
       "Id": "trail_drops",

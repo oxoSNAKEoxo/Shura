@@ -408,9 +408,11 @@ Le fil rejoint le lot du halo, les flammes rejoignent les octogones de la Traîn
 
 Les huit primitives Foudre utilisent des tampons préalloués et deux matériaux locaux sur le shader de sprites existant. Le trait et les motifs animés viennent des deux rendus du Bolt de Shura. Dans la zone, les décharges sont composées entre les volutes arrière et avant. Le mélange prémultiplié du matériau de nuage atténue ainsi l’énergie déjà dessinée et les volutes proches d’une frappe s’éclairent. Le nuage reste au palier proche et réutilise les fondus de proximité, de taille et de profondeur. [Bilan du pilote Foudre](../NewProject/BILAN_VFX_FOUDRE.md)
 
+Le Slash de Foudre réutilise le shader fixe du Slash Feu avec les masques de Shura et un tampon préalloué. Sword utilise le maillage original sur le shader maître Cutout, avec une instance du pool de maillages et un échauffement sur la caméra principale. Le Flare du contact et de l’arrivée est isolable dans le pilote.
+
 ### Pilote Eau
 
-Le jet et la flaque utilisent le shader maître découpé et un masque de surface dérivé de Shura. La flaque utilise un matériau local avec une légère déformation du motif en place. Le maillage est construit au chargement et son instance réutilise le pool de maillages. Le film, l’écume et les gouttes réutilisent le shader de sprites fixe avec deux matériaux locaux et un atlas de masques Shura en niveaux de gris. Le warmup sollicite ces chemins sur la caméra principale. Les tests de déclenchement et d’extinction du pilote sont consignés dans le [bilan Eau](../NewProject/BILAN_VFX_EAU.md).
+Le jet et la flaque utilisent le shader maître découpé et un masque de surface dérivé de Shura. La flaque utilise un matériau local avec une légère déformation du motif en place. Le maillage est construit au chargement et son instance réutilise le pool de maillages. Le film, l’écume, les gouttes et la fragmentation du Splash réutilisent le shader de sprites fixe et un atlas de masques Shura en niveaux de gris. Le Slash Eau utilise ses propres masques de ruban. Le champ Curl de Shura déplace les points selon une approximation par âge. Les deux Slash jouent la trajectoire Kwang archivée dans leurs pilotes et utilisent les poses d’arme de l’appelant en jeu. Le warmup sollicite ces chemins sur la caméra principale. [Bilan Eau](../NewProject/BILAN_VFX_EAU.md)
 
 ### Mesures avant / après (éditeur)
 

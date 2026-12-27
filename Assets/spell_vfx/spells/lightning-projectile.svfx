@@ -85,6 +85,18 @@
       "LifetimeMax": 0.22
     },
     {
+      "Id": "explosion_flare",
+      "DisplayName": "Flare de Shura",
+      "Phase": "Explosion",
+      "Kind": "ElementFlare",
+      "Enabled": true,
+      "RenderMode": "Effet électrique",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_lightning_energy.vmat",
+      "SizeMin": 8,
+      "SizeMax": 62,
+      "LifetimeMax": 0.11
+    },
+    {
       "Id": "explosion_sparks",
       "DisplayName": "Étincelles",
       "Phase": "Explosion",

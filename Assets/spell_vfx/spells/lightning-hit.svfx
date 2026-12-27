@@ -35,6 +35,18 @@
       "LifetimeMax": 0.18
     },
     {
+      "Id": "contact_flare",
+      "DisplayName": "Flare de Shura",
+      "Phase": "Contact",
+      "Kind": "ElementFlare",
+      "Enabled": true,
+      "RenderMode": "Effet électrique",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_lightning_energy.vmat",
+      "SizeMin": 6,
+      "SizeMax": 47,
+      "LifetimeMax": 0.11
+    },
+    {
       "Id": "contact_sparks",
       "DisplayName": "Étincelles",
       "Phase": "Contact",

@@ -5,23 +5,24 @@ Le [pilote Eau](../Assets/spell_vfx/scenes/spell-vfx-water-pilot.scene) regroupe
 | Primitive | Composition et lecture |
 | --- | --- |
 | Projectile | Un noyau plus compact porte le motif d’eau de Shura. Deux pellicules torsadées prolongent sa surface et leurs reflets se déplacent dans le sens du jet. |
-| Explosion | Les nappes s’ouvrent dès l’arrivée et leur animation est ramenée de 0,60 à 0,40 s. L’écume accroche les crêtes et les gouttes poursuivent leur course. |
-| Impact | Une gerbe plus basse s’ouvre en trois nappes, sur 0,26 s, accompagnée de la salve d’origine. |
+| Explosion | Les 18 sprites de `water-impact` reprennent le masque Splash de Shura, sa croissance et sa fragmentation. Ils s’ouvrent vite, puis se dispersent et laissent les gouttes poursuivre leur course. |
+| Impact | Les 12 sprites du Splash de `water-hit` sont adaptés à l’échelle d’un contact. Le Flare et les gouttes ont leurs propres couches. |
 | Zone | Une flaque irrégulière rejoue des ondes courtes depuis des points intérieurs. Le motif de fond reste en place et se déforme légèrement sur lui-même. L’écume apparaît par fragments sur les crêtes. |
 | Aura | Des nappes courtes et irrégulières longent le personnage et la lame. Elles suivent le porteur avec une faible ondulation, des reflets localisés et un écoulement de surface ralenti. |
 | Dash | Le personnage avance rapidement en gardant son film. Le sillage se lit par son étirement sur la distance parcourue et les gouttes éjectées vers l’arrière. |
-| Traînée | Le ruban suit la base et la pointe de la lame. L’émission des gouttes est liée à la distance balayée. |
+| Traînée | Le `water-slash-trail` de Shura fournit le ruban Body/Core et son bruit, avec une durée de 0,322727 s et un échantillonnage à 46,55456 points/s. Le profil de mouvement utilise le champ Curl de la référence. Des fragments Splash et les gouttes naissent par distance. |
 | Lien | Le filet garde sa courbure entre les torses. Ses variations de largeur et ses ondulations sont réduites, et la texture défile plus lentement. Les gouttes partent de côté puis retombent. |
 
-Shura fournit le mouvement des gouttes, le ruban et les références d’éclaboussure au sol. L’atlas 512² rassemble les profils de film, d’écume et de nappe à partir de `T_water.PNG`, `slash_ribbon_core.png` et `T_CloudTiled_03_M.PNG`. Le masque `T_water_google.PNG` fournit le relief du jet et de la flaque. Le masque `T_raindrop.PNG` et la simulation des gouttes sont conservés à l’identique.
+Shura fournit le mouvement des gouttes, le ruban et l’éclaboussure. Les assemblages `water-hit` et `water-impact` appellent tous deux le maître `water-splash`. Ses formes viennent de `T_water.PNG`. Spell VFX précalcule la fragmentation dans l’atlas pour réutiliser le shader de sprites existant. Les tailles, la gravité et les vitesses viennent du maître et le contact resserre la gerbe à 72 % de l’explosion. Le masque `T_water_google.PNG` fournit le relief du jet et de la flaque. Le masque `T_raindrop.PNG` et la simulation des gouttes sont conservés à l’identique.
 
-Le jet et la flaque utilisent le shader maître découpé avec deux variantes de matériau préparées au chargement. La flaque présente un relief animé localement avec les deux défilements directionnels à zéro. Les films, les ondes et les gouttes réutilisent le shader de sprites existant et ses fondus de taille apparente et de proximité. La texture du film suit les coordonnées de la nappe et le mouvement des filets. Les crêtes d’écume rejoignent le lot des gouttes. Le rendu utilise des tampons et des emplacements préalloués.
+Le jet et la flaque utilisent le shader maître découpé avec deux variantes de matériau préparées au chargement. La flaque présente un relief animé localement avec les deux défilements directionnels à zéro. Les films, les ondes, les Splash et les gouttes réutilisent le shader de sprites existant et ses fondus de taille apparente et de proximité. Les matériaux Shura de Splash et du ruban lisent la scène pour la réfraction. La conversion utilise le masque de Splash et le ruban fixe de Spell VFX pour respecter la charte.
 
 ## Vérification
 
-- Les huit usages se déclenchent dans le pilote. Le projectile passe du vol à l’explosion, l’impact émet 25 gouttes et l’aura ouvre deux effets simultanés sur le personnage et la lame. La flaque, les ondes et les gouttes de zone sont isolables.
+- Les huit usages se déclenchent dans le pilote. Le projectile passe du vol au Splash d’arrivée, l’impact conserve son émission de 25 gouttes et l’aura ouvre deux effets simultanés sur le personnage et la lame. Le Splash, le Flare et les gouttes de l’impact sont isolables.
 - Lors d’un déclenchement direct, l’extrémité du lien a suivi son ancrage mobile avec une erreur mesurée de zéro. L’arrêt a laissé les gouttes existantes continuer leur chute, puis les emplacements ont été libérés. Le volume de flaque a également été libéré à l’extinction.
 - Les captures du pilote couvrent le projectile et son arrivée, l’impact, la flaque, l’aura, le dash, la traînée et le lien. La flaque utilise une surface découpée et des remous superposés. Les gouttes restent discrètes en vue large, surtout sur le décor clair.
+- Le montage original de Slash et le port sont comparés sur la trajectoire Kwang. Les couches ruban et Splash du port ont été isolées. Les mesures de la simulation donnent un pas de 0,02148 s, soit 46,55456 points/s, et confirment l’extinction après l’arrêt.
 - `vfx_quick_check` passe à 30/30 sur les références Eau et à 121/121 sur le catalogue Shura.
 
 La passe valide le rendu et le fonctionnement du pilote. La part de transparence à l’écran, les quantités finales de particules, le coût en combat de masse et le cache PSO froid restent à mesurer selon le [guide de conversion](GUIDE_CONVERSION_SHURA_VERS_SPELLVFX.md).

@@ -28,6 +28,8 @@ public sealed partial class ClientVfxSystem
 		_waterBodyMaterial = Material.Load( "spell_vfx/materials/m_spell_water_body.vmat" );
 		_waterDetailMaterial = Material.Load( "spell_vfx/materials/m_spell_water_detail.vmat" );
 		PreloadWaterVolume();
+		PreloadLightningTrail();
+		PreloadWaterTrail();
 	}
 
 	private void DrawElementalVfx()
@@ -67,6 +69,7 @@ public sealed partial class ClientVfxSystem
 		}
 		DrawElementBatch( _elementMistVertices, _elementMistCount, _lightningMistMaterial );
 		DrawElementBatch( _elementEnergyVertices, count, _lightningEnergyMaterial );
+		DrawLightningTrailRibbons();
 
 		_waterBodyCount = 0;
 		_waterDetailCount = 0;
@@ -87,6 +90,7 @@ public sealed partial class ClientVfxSystem
 			Graphics.Draw( _waterBodyVertices.AsSpan( 0, _waterBodyCount ), _waterBodyCount, _waterBodyMaterial, null, Graphics.PrimitiveType.Triangles );
 		if ( _waterDetailCount > 0 && _waterDetailMaterial is not null )
 			Graphics.Draw( _elementEnergyVertices.AsSpan( 0, _waterDetailCount ), _waterDetailCount, _waterDetailMaterial, null, Graphics.PrimitiveType.Triangles );
+		DrawWaterTrailRibbons();
 	}
 
 	private static void DrawElementBatch( Vertex[] vertices, int count, Material material )

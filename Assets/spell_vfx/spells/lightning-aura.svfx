@@ -1,11 +1,11 @@
 {
   "DisplayName": "Aura de Foudre",
   "Element": "Lightning",
-  "Summary": "Des arcs bleus et blancs parcourent un personnage ou une arme avec quelques étincelles libres.",
+  "Summary": "Les motifs Bolt entourent le porteur. Sur une arme, le maillage électrique de Sword épouse la lame.",
   "Layers": [
     {
       "Id": "aura_main",
-      "DisplayName": "Arcs de l'aura",
+      "DisplayName": "Volume Sword et arcs de l’aura",
       "Phase": "Aura",
       "Kind": "ElementMain",
       "Enabled": true,

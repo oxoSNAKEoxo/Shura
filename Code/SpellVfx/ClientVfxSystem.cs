@@ -2100,6 +2100,13 @@ public sealed partial class ClientVfxSystem : Component
 				Rotation.LookAt( camera.WorldRotation.Up, -camera.WorldRotation.Forward ), scale, scale, warmupDuration, Color.White, false );
 		}
 
+		if ( _lightningSwordModel is not null && _lightningSwordMaterial is not null )
+		{
+			Vector3 scale = Vector3.One * (4f / MathF.Max( 1f, _lightningSwordModel.Bounds.Size.Length ));
+			AcquireMesh( _lightningSwordModel, _lightningSwordMaterial, anchor + camera.WorldRotation.Up * 12f,
+				Rotation.Identity, scale, scale, warmupDuration, Color.White, false );
+		}
+
 		if ( _opaqueParticlePool.IsValid() ) _opaqueParticlePool.Emit( anchor, 0f );
 		if ( _coreParticlePool.IsValid() ) EmitExplosionCore( anchor, 1, includeFlash: true );
 		if ( _flameParticlePool.IsValid() )

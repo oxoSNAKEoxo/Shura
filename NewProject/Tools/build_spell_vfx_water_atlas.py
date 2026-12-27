@@ -1,7 +1,8 @@
 """Pack local Shura water flow and droplet masks for the Water pilot."""
 
 from pathlib import Path
-from math import sin, tau
+from math import sin, tau, sqrt
+from random import Random
 
 from PIL import Image, ImageChops, ImageOps
 
@@ -54,6 +55,55 @@ def flow_cells(flow: Image.Image, crests: Image.Image, clouds: Image.Image) -> l
     return cells
 
 
+def splash_frames(source: Image.Image) -> list[Image.Image]:
+    # Water Sprite's local breakup is baked to five frames for the fixed sprite shader.
+    # The source silhouette and its grayscale radiance come directly from T_water.
+    source = source.resize((CELL - 8, CELL - 8), Image.Resampling.LANCZOS)
+    original = Image.new("L", (CELL, CELL))
+    original.paste(source, (4, 4))
+    random = Random(7331)
+    sites = [(random.uniform(0.08, 0.92), random.uniform(0.08, 0.92),
+              random.uniform(0.65, 1.15)) for _ in range(24)]
+    frames = []
+    for frame in range(5):
+        progress = frame / 4
+        pixels = []
+        for y in range(CELL):
+            for x in range(CELL):
+                u, v = (x + 0.5) / CELL, (y + 0.5) / CELL
+                distances = sorted((((u - sx) ** 2 + (v - sy) ** 2, sx, sy, power)
+                                    for sx, sy, power in sites), key=lambda point: point[0])
+                nearest, sx, sy, power = distances[0]
+                seam = distances[1][0] - nearest
+                gap = progress * 0.0040
+                if seam < gap:
+                    pixels.append(0)
+                    continue
+                dx, dy = sx - 0.5, sy - 0.5
+                norm = max(sqrt(dx * dx + dy * dy), 0.2)
+                sx_pixel = round(x - progress * 9 * power * dx / norm)
+                sy_pixel = round(y - progress * 9 * power * dy / norm)
+                pixels.append(original.getpixel((sx_pixel, sy_pixel))
+                              if 0 <= sx_pixel < CELL and 0 <= sy_pixel < CELL else 0)
+        mask = Image.new("L", (CELL, CELL))
+        mask.putdata(pixels)
+        signal = mask.point(lambda value: max(110, value))
+        frames.append(Image.merge("RGBA", (signal, signal, signal, mask)))
+    return frames
+
+
+def build_ribbon() -> None:
+    source = ROOT / "vfx/fire/textures"
+    channels = []
+    for name in ("slash_ribbon_body.png", "slash_ribbon_core.png"):
+        with Image.open(source / name) as image:
+            channels.append(image.convert("RGB").getchannel("R").resize((512, 512), Image.Resampling.LANCZOS))
+    distortion = gray("T_CloudTiled_03_M.PNG").resize((512, 512), Image.Resampling.LANCZOS)
+    # Mode 0's final channel multiplies the body by a second noise field.
+    Image.merge("RGBA", (*channels, distortion, Image.new("L", (512, 512), 255))).save(
+        OUTPUT.with_name("t_spell_water_slash_ribbon_rgba.png"))
+
+
 def main() -> None:
     flow = gray("T_water.PNG").resize((CELL, CELL), Image.Resampling.LANCZOS)
     with Image.open(ROOT / "vfx/fire/textures/slash_ribbon_core.png") as ribbon:
@@ -62,6 +112,15 @@ def main() -> None:
     atlas = Image.new("RGBA", (CELL * 4, CELL * 4), (88, 88, 88, 0))
     for index, cell in enumerate(flow_cells(flow, crests, clouds)):
         atlas.paste(cell, (index * CELL, 0))
+
+    for index, cell in enumerate(splash_frames(gray("T_water.PNG"))):
+        atlas.paste(cell, (index % 4 * CELL, (1 + index // 4) * CELL))
+
+    with Image.open(ROOT / "vfx/fire/textures/flare_mask.png") as flare:
+        flare = ImageOps.autocontrast(flare.convert("L"), cutoff=1).resize((CELL - 8, CELL - 8), Image.Resampling.LANCZOS)
+        mask = Image.new("L", (CELL, CELL))
+        mask.paste(flare, (4, 4))
+        atlas.paste(rgba(mask, mask), (CELL, CELL * 2))
 
     droplet = gray("T_raindrop.PNG").resize((CELL - 8, CELL - 8), Image.Resampling.LANCZOS)
     alpha = Image.new("L", (CELL, CELL))
@@ -73,6 +132,7 @@ def main() -> None:
     surface = gray("T_water_google.PNG").resize((CELL * 2, CELL * 2), Image.Resampling.LANCZOS)
     surface = surface.point(lambda value: round(107 + value * 0.49))
     surface.save(OUTPUT.with_name("t_spell_water_surface_mask.png"))
+    build_ribbon()
 
 
 if __name__ == "__main__":

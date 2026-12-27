@@ -6,33 +6,31 @@
   "Layers": [
     {
       "Id": "contact_body",
-      "DisplayName": "Masse de l’impact",
+      "DisplayName": "Water Splash de contact",
       "Phase": "Contact",
       "Kind": "ElementMain",
       "Enabled": true,
       "RenderMode": "Eau · Surface",
       "MaterialOrAsset": "spell_vfx/materials/m_spell_water_body.vmat",
-      "SizeMin": 2,
-      "SizeMax": 3.5,
-      "EmissionDuration": 0.2,
+      "SizeMin": 18.71,
+      "SizeMax": 28.42,
       "BurstCount": 12,
-      "LifetimeMin": 0.12,
-      "LifetimeMax": 0.38
+      "LifetimeMin": 0.6,
+      "LifetimeMax": 1.0,
+      "Notes": "Maître Splash de Shura, largeur et vitesse réduites à 72 % au contact."
     },
     {
       "Id": "contact_foam",
-      "DisplayName": "Écume de contact",
+      "DisplayName": "Flare de contact",
       "Phase": "Contact",
       "Kind": "ElementDetail",
       "Enabled": true,
       "RenderMode": "Écume et reflets",
       "MaterialOrAsset": "spell_vfx/materials/m_spell_water_detail.vmat",
-      "SizeMin": 0.7,
-      "SizeMax": 2,
-      "EmissionDuration": 0.22,
-      "BurstCount": 12,
-      "LifetimeMin": 0.12,
-      "LifetimeMax": 0.4
+      "SizeMin": 6,
+      "SizeMax": 16,
+      "BurstCount": 1,
+      "LifetimeMax": 0.16
     },
     {
       "Id": "contact_drops",

@@ -1,10 +1,152 @@
 using System;
 using Sandbox;
+using Sandbox.Rendering;
 
 namespace SpellVfx;
 
 public sealed partial class ClientVfxSystem
 {
+	private const float LightningSlashLife = 0.159091f;
+	private readonly Vertex[] _lightningSlashVertices = new Vertex[16_384];
+	private Material _lightningSlashMaterial;
+	private Material _lightningSwordMaterial;
+	private Model _lightningSwordModel;
+
+	private void PreloadLightningTrail()
+	{
+		_lightningSlashMaterial = Material.Load( "spell_vfx/materials/m_spell_lightning_slash.vmat" );
+		_lightningSwordMaterial = Material.Load( "spell_vfx/materials/m_spell_lightning_sword.vmat" );
+		Texture swordMask = Texture.Load( "spell_vfx/textures/t_spell_lightning_sword_rgba.png" );
+		if ( _lightningSwordMaterial is not null && swordMask is not null && _lightningSwordMaterial.GetTexture( "g_tNoiseMask" ) is null )
+			_lightningSwordMaterial.Set( "NoiseMask", swordMask );
+		_lightningSwordModel = Model.Load( "spell_vfx/models/sm_spell_lightning_sword.vmdl" );
+	}
+
+	// Shura's slash ribbon samples the two edges of the weapon, and each point lives 0.159091 s.
+	private void DrawLightningTrailRibbons()
+	{
+		if ( _lightningSlashMaterial is null ) return;
+		Vector3 camera = Graphics.CameraPosition;
+		Vector3 forward = Graphics.CameraRotation.Forward;
+		int count = 0;
+		for ( int i = 0; i < _elementalSlots.Length; i++ )
+		{
+			ref readonly ElementalSlot slot = ref _elementalSlots[i];
+			if ( slot.Spell?.Element != SpellElementId.Lightning || slot.Phase != SpellVfxPhase.Trail
+				|| slot.Tier >= SpellVfxDistanceTier.FarSilhouette || slot.PathCount < 2 ) continue;
+			SpellVfxLayerDef layer = ElementLayer( in slot, SpellVfxLayerKind.ElementMain, slot.Phase );
+			if ( layer is null ) continue;
+			float trailLife = layer.TrailLifetimeSeconds > 0f ? layer.TrailLifetimeSeconds : LightningSlashLife;
+
+			int first = 0;
+			while ( first < slot.PathCount - 1 && slot.Age - ElementPathPoint( in slot, first ).Time > trailLife ) first++;
+			int last = slot.PathCount - 1;
+			if ( first == last ) continue;
+			float total = 0f;
+			for ( int j = first + 1; j <= last; j++ )
+				total += (ElementPathPoint( in slot, j ).Tip - ElementPathPoint( in slot, j - 1 ).Tip).Length;
+			if ( total < 0.01f ) continue;
+
+			int subdivisions = slot.Tier == SpellVfxDistanceTier.NearFull ? 4 : 2;
+			if ( count + (last - first) * subdivisions * 6 > _lightningSlashVertices.Length ) continue;
+			ElementalPathSample initial = ElementPathPoint( in slot, first );
+			float u = 1f;
+			float tierOpacity = slot.Tier == SpellVfxDistanceTier.MidReduced ? 0.65f : 1f;
+			MakeTrailEdgeVertices( initial.Position, initial.Tip, u, Math.Clamp( (slot.Age - initial.Time) / trailLife, 0f, 1f ),
+				slot.Age, slot.Opacity * tierOpacity, camera, forward, out Vertex prevBase, out Vertex prevTip );
+			for ( int j = first; j < last; j++ )
+			{
+				ElementalPathSample a = ElementPathPoint( in slot, j );
+				ElementalPathSample b = ElementPathPoint( in slot, j + 1 );
+				ElementalPathSample prev = j > first ? ElementPathPoint( in slot, j - 1 ) : a;
+				ElementalPathSample next = j + 1 < last ? ElementPathPoint( in slot, j + 2 ) : b;
+				float span = (b.Tip - a.Tip).Length / total;
+				for ( int sub = 1; sub <= subdivisions; sub++ )
+				{
+					float t = sub / (float)subdivisions;
+					Vector3 basePosition = Hermite( a.Position, (b.Position - prev.Position) * 0.5f,
+						b.Position, (next.Position - a.Position) * 0.5f, t );
+					Vector3 tipPosition = Hermite( a.Tip, (b.Tip - prev.Tip) * 0.5f,
+						b.Tip, (next.Tip - a.Tip) * 0.5f, t );
+					float age = Math.Clamp( (slot.Age - Blend( a.Time, b.Time, t )) / trailLife, 0f, 1f );
+					MakeTrailEdgeVertices( basePosition, tipPosition, Math.Clamp( u - span * t, 0f, 1f ), age,
+						slot.Age, slot.Opacity * tierOpacity, camera, forward, out Vertex currBase, out Vertex currTip );
+					_lightningSlashVertices[count++] = prevBase;
+					_lightningSlashVertices[count++] = prevTip;
+					_lightningSlashVertices[count++] = currBase;
+					_lightningSlashVertices[count++] = currBase;
+					_lightningSlashVertices[count++] = prevTip;
+					_lightningSlashVertices[count++] = currTip;
+					prevBase = currBase;
+					prevTip = currTip;
+				}
+				u -= span;
+			}
+		}
+		if ( _warmupFramesRemaining > 0 && count + 6 <= _lightningSlashVertices.Length )
+		{
+			Vector3 anchor = camera + forward * 120f;
+			MakeTrailEdgeVertices( anchor - Vector3.Up, anchor + Vector3.Up, 1f, 0f, 0f, 0.01f,
+				camera, forward, out Vertex a, out Vertex b );
+			MakeTrailEdgeVertices( anchor + Vector3.Right - Vector3.Up, anchor + Vector3.Right + Vector3.Up, 0f, 0f, 0f, 0.01f,
+				camera, forward, out Vertex c, out Vertex d );
+			_lightningSlashVertices[count++] = a;
+			_lightningSlashVertices[count++] = b;
+			_lightningSlashVertices[count++] = c;
+			_lightningSlashVertices[count++] = c;
+			_lightningSlashVertices[count++] = b;
+			_lightningSlashVertices[count++] = d;
+		}
+		if ( count > 0 )
+			Graphics.Draw( _lightningSlashVertices.AsSpan( 0, count ), count, _lightningSlashMaterial, null, Graphics.PrimitiveType.Triangles );
+	}
+
+	private void UpdateLightningSword( ref ElementalSlot slot )
+	{
+		if ( slot.Spell?.Element != SpellElementId.Lightning ) return;
+		bool weaponAura = slot.Phase == SpellVfxPhase.Aura && slot.Direction != Vector3.Up;
+		SpellVfxLayerDef main = weaponAura ? ElementLayer( in slot, SpellVfxLayerKind.ElementMain, slot.Phase ) : null;
+		if ( main is null || slot.Tier >= SpellVfxDistanceTier.FarSilhouette || slot.Opacity < 0.03f
+			|| _lightningSwordModel is null || _lightningSwordMaterial is null )
+		{
+			ReleaseLightningSword( ref slot );
+			return;
+		}
+		Vector3 axis = slot.To - slot.From;
+		float length = axis.Length;
+		if ( length < 1f ) { ReleaseLightningSword( ref slot ); return; }
+		Vector3 up = axis / length;
+		Vector3 facing = Vector3.Cross( up, Vector3.Right ).Normal;
+		if ( facing.LengthSquared < 0.01f ) facing = Vector3.Forward;
+		Rotation rotation = Rotation.LookAt( facing, up );
+		Vector3 boundsSize = _lightningSwordModel.Bounds.Size;
+		Vector3 boundsCenter = _lightningSwordModel.Bounds.Center;
+		// The original mesh is offset from its origin; center it on the blade between its two anchors.
+		float buildUp = Math.Clamp( slot.Age / 0.20f, 0.08f, 1f );
+		float width = Math.Clamp( length * 0.075f, 3f, 7f );
+		Vector3 scale = new Vector3( width / MathF.Max( boundsSize.x, 0.01f ), width / MathF.Max( boundsSize.y, 0.01f ),
+			length * 0.85f / MathF.Max( boundsSize.z, 0.01f ) ) * buildUp;
+		Vector3 position = (slot.From + slot.To) * 0.5f - rotation * (boundsCenter * scale);
+		if ( slot.LightningSwordMeshIndex < 0 )
+		{
+			slot.LightningSwordMeshIndex = AcquireMesh( _lightningSwordModel, _lightningSwordMaterial,
+				position, rotation, scale, scale, float.MaxValue, Color.White, false );
+			return;
+		}
+		ref MeshSlot mesh = ref _meshPool[slot.LightningSwordMeshIndex];
+		mesh.Object.WorldPosition = position;
+		mesh.Object.WorldRotation = rotation;
+		mesh.BaseScale = scale;
+		mesh.EndScale = scale;
+	}
+
+	private void ReleaseLightningSword( ref ElementalSlot slot )
+	{
+		if ( slot.Spell?.Element != SpellElementId.Lightning || slot.LightningSwordMeshIndex < 0 ) return;
+		DeactivateMeshSlot( ref _meshPool[slot.LightningSwordMeshIndex] );
+		slot.LightningSwordMeshIndex = -1;
+	}
+
 	// Shura Bolt updates the interior at 32 Hz while keeping both endpoints fixed.
 	private void DrawLightning( in ElementalSlot slot, Vector3 camera, Vector3 forward, ref int count )
 	{
@@ -82,6 +224,8 @@ public sealed partial class ClientVfxSystem
 			case SpellVfxPhase.Dash:
 			case SpellVfxPhase.Trail:
 			{
+				if ( phase == SpellVfxPhase.Trail && detail is not null )
+					DrawLightningSlashBolts( in slot, detail, camera, forward, ref count );
 				int stride = slot.Tier == SpellVfxDistanceTier.NearFull ? 1 : 2;
 				for ( int i = stride; i < slot.PathCount; i += stride )
 				{
@@ -90,15 +234,10 @@ public sealed partial class ClientVfxSystem
 					float age = MathF.Max( 0f, slot.Age - b.Time );
 					float trailFade = Math.Clamp( 1f - age / (phase == SpellVfxPhase.Dash ? 0.32f : 0.20f), 0f, 1f ) * opacity;
 					if ( trailFade <= 0f ) continue;
-					if ( main is not null )
+					if ( main is not null && phase == SpellVfxPhase.Dash )
 						AppendLightningArc( a.Tip, b.Tip, MathF.Max( 0.28f, main.SizeMin ), trailFade,
 							1.4f, tick + i * 17, camera, forward, ref count );
-					if ( detail is not null && phase == SpellVfxPhase.Trail )
-					{
-						AppendElementMembrane( a.Position, a.Tip, b.Position, b.Tip, trailFade * 0.064f, 0.05f,
-							camera, forward, ref count );
-					}
-					if ( detail is not null && i % (stride * 3) == 0 )
+					if ( detail is not null && phase == SpellVfxPhase.Dash && i % (stride * 3) == 0 )
 						AppendBoltSprite( (b.Position + b.Tip) * 0.5f, phase == SpellVfxPhase.Dash ? 22f : 16f,
 							age, 0.15f, trailFade, i * 37 + slot.Index, camera, forward, ref count );
 				}
@@ -117,6 +256,45 @@ public sealed partial class ClientVfxSystem
 				DrawLightningTether( in slot, main, detail, tick, camera, forward, ref count );
 				break;
 			}
+		}
+	}
+
+	private void DrawLightningSlashBolts( in ElementalSlot slot, SpellVfxLayerDef layer, Vector3 camera, Vector3 forward, ref int count )
+	{
+		if ( slot.PathCount < 2 || layer.EmissionRate <= 0f ) return;
+		// Lightning Slash Trail emits its own short-lived Bolt sprites at 221/s.
+		float rate = layer.EmissionRate;
+		float minLife = Math.Clamp( layer.LifetimeMin, 0.01f, 2f );
+		float maxLife = Math.Clamp( MathF.Max( minLife, layer.LifetimeMax ), minLife, 2f );
+		float firstTime = ElementPathPoint( in slot, 0 ).Time;
+		float finalTime = MathF.Min( ElementPathPoint( in slot, slot.PathCount - 1 ).Time, slot.EndAge );
+		int firstBirth = Math.Max( 0, (int)MathF.Ceiling( MathF.Max( firstTime, slot.Age - maxLife ) * rate ) );
+		int lastBirth = (int)MathF.Floor( finalTime * rate );
+		int stride = slot.Tier == SpellVfxDistanceTier.MidReduced ? 2 : 1;
+		int segment = 0;
+		for ( int i = firstBirth; i <= lastBirth; i += stride )
+		{
+			float birth = i / rate;
+			while ( segment < slot.PathCount - 2 && ElementPathPoint( in slot, segment + 1 ).Time < birth ) segment++;
+			var a = ElementPathPoint( in slot, segment );
+			var b = ElementPathPoint( in slot, segment + 1 );
+			if ( b.Time - a.Time > 0.10f && birth < b.Time - 1f / 30f ) continue;
+			if ( (b.Position - a.Position).LengthSquared < 0.0001f && (b.Tip - a.Tip).LengthSquared < 0.0001f ) continue;
+			float t = Math.Clamp( (birth - a.Time) / MathF.Max( 0.0001f, b.Time - a.Time ), 0f, 1f );
+			int seed = i * 37 + slot.Index * 521;
+			float life = Blend( minLife, maxLife, LightningRandom( seed + 9 ) );
+			float age = slot.Age - birth;
+			if ( age >= life ) continue;
+			Vector3 basePosition = a.Position + (b.Position - a.Position) * t;
+			Vector3 tip = a.Tip + (b.Tip - a.Tip) * t;
+			Vector3 axis = (tip - basePosition).Normal;
+			LightningBasis( axis, out Vector3 side, out Vector3 up );
+			float radius = MathF.Sqrt( LightningRandom( seed + 7 ) ) * MathF.Max( 0f, layer.SpawnRadiusMax );
+			float angle = LightningRandom( seed + 13 ) * MathF.Tau;
+			Vector3 pos = (basePosition + tip) * 0.5f + radius * (side * MathF.Cos( angle ) + up * MathF.Sin( angle ));
+			float size = Blend( layer.SizeMin, MathF.Max( layer.SizeMin, layer.SizeMax ), LightningRandom( seed + 21 ) ) * 0.72f;
+			float opacity = slot.Age >= slot.EndAge ? 0.17f : slot.Opacity * 0.17f;
+			AppendBoltSprite( pos, size, age, life, opacity, seed, camera, forward, ref count );
 		}
 	}
 
@@ -283,7 +461,8 @@ public sealed partial class ClientVfxSystem
 	{
 		float age = slot.PhaseAge;
 		float fade = Math.Clamp( 1f - (age - 0.03f) / (heavy ? 0.28f : 0.15f), 0f, 1f ) * slot.Opacity;
-		if ( age >= (heavy ? 0.31f : 0.27f) || (main is null && detail is null) ) return;
+		SpellVfxLayerDef flare = ElementLayer( in slot, SpellVfxLayerKind.ElementFlare, slot.Phase );
+		if ( age >= (heavy ? 0.31f : 0.27f) || (main is null && detail is null && flare is null) ) return;
 
 		Vector3 contact = slot.To;
 		Vector3 direction = heavy ? -slot.Direction : (-slot.Direction * 0.55f + Vector3.Up).Normal;
@@ -291,11 +470,14 @@ public sealed partial class ClientVfxSystem
 		int seed = slot.Index * 17 + tick;
 		AppendLightningArc( start, contact, MathF.Max( 1.25f, main?.SizeMin ?? 0f ), fade, 10f, seed,
 			camera, forward, ref count, branches: detail is null ? 0 : heavy ? 2 : 1, filament: main is not null );
-		float flash = Math.Clamp( 1f - age / 0.08f, 0f, 1f );
-		if ( main is not null )
+		if ( flare is not null )
 		{
-			AppendElementBillboard( contact, (heavy ? 16f : 10f) * (0.82f + flash * 0.18f),
-				flash * slot.Opacity, 1f, camera, forward, ref count );
+			// The impact-bolt Flare override is 13–18 by 104–135 cm, for 0.095–0.12 s.
+			float flareAge = Math.Clamp( age / MathF.Max( 0.01f, flare.LifetimeMax ), 0f, 1f );
+			float flareSize = Math.Clamp( flareAge * 3f, 0f, 1f ) * Math.Clamp( (1f - flareAge) * 2.5f, 0f, 1f );
+			float flareOpacity = Math.Clamp( flareAge * 10f, 0f, 1f ) * MathF.Pow( 1f - flareAge, 2f ) * slot.Opacity;
+			AppendElementOctagon( _elementEnergyVertices, ref count, contact, flare.SizeMin * flareSize, flare.SizeMax * flareSize,
+				flareOpacity, 0.95f, 12f, camera, forward );
 		}
 		if ( detail is null || slot.Tier != SpellVfxDistanceTier.NearFull ) return;
 
@@ -437,6 +619,8 @@ public sealed partial class ClientVfxSystem
 	{
 		SpellVfxLayerDef particles = ElementLayer( in slot, SpellVfxLayerKind.ElementParticles, slot.Phase );
 		if ( particles is null || dt <= 0f || slot.Tier >= SpellVfxDistanceTier.FarSilhouette ) return;
+		if ( slot.Phase == SpellVfxPhase.Trail && (slot.To - slot.PreviousTo).LengthSquared < 0.0001f
+			&& (slot.From - slot.PreviousFrom).LengthSquared < 0.0001f ) return;
 
 		bool burst = slot.Phase is SpellVfxPhase.Explosion or SpellVfxPhase.Contact;
 		if ( !burst && particles.EmissionDuration > 0f && slot.PhaseAge > particles.EmissionDuration ) return;
@@ -453,7 +637,7 @@ public sealed partial class ClientVfxSystem
 			float density = slot.Tier == SpellVfxDistanceTier.MidReduced ? 0.4f : 1f;
 			if ( slot.Phase == SpellVfxPhase.Zone )
 				density *= 0.45f + 0.55f * MathF.Max( 0f, MathF.Sin( slot.Age * 8f ) );
-			bool byDistance = slot.Phase is SpellVfxPhase.Flight or SpellVfxPhase.Dash or SpellVfxPhase.Trail;
+			bool byDistance = slot.Phase is SpellVfxPhase.Flight or SpellVfxPhase.Dash;
 			if ( byDistance && particles.DistancePerParticleCm > 0f )
 			{
 				float distance = (slot.To - slot.PreviousTo).Length;
