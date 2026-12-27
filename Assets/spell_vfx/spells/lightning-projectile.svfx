@@ -4,7 +4,7 @@
   "ProjectileSpeedUnits": 1600,
   "FlightDistanceUnits": 280,
   "ImpactScale": 1.0,
-  "Summary": "Un éclair mobile à cœur blanc, suivi d'une décharge radiale à l'impact.",
+  "Summary": "Un filament blanc file vers la cible et se prolonge en un coup de foudre ramifié à l’arrivée.",
   "Layers": [
     {
       "Id": "flight_main",
@@ -57,7 +57,7 @@
     },
     {
       "Id": "explosion_main",
-      "DisplayName": "Décharge radiale",
+      "DisplayName": "Trait de décharge",
       "Phase": "Explosion",
       "Kind": "ElementMain",
       "Enabled": true,

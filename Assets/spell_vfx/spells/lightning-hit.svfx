@@ -6,7 +6,7 @@
   "Layers": [
     {
       "Id": "contact_main",
-      "DisplayName": "Flash de contact",
+      "DisplayName": "Éclair de contact",
       "Phase": "Contact",
       "Kind": "ElementMain",
       "Enabled": true,

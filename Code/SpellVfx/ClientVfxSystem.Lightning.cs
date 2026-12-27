@@ -5,13 +5,13 @@ namespace SpellVfx;
 
 public sealed partial class ClientVfxSystem
 {
-	// Each stroke keeps its endpoints fixed while its interior is regenerated 20 times per second.
+	// Shura Bolt updates the interior at 32 Hz while keeping both endpoints fixed.
 	private void DrawLightning( in ElementalSlot slot, Vector3 camera, Vector3 forward, ref int count )
 	{
 		SpellVfxPhase phase = slot.Phase;
 		SpellVfxLayerDef main = ElementLayer( in slot, SpellVfxLayerKind.ElementMain, phase );
 		SpellVfxLayerDef detail = ElementLayer( in slot, SpellVfxLayerKind.ElementDetail, phase );
-		int tick = (int)MathF.Floor( slot.Age * 20f );
+		int tick = (int)MathF.Floor( slot.Age * 32f );
 		float opacity = slot.Opacity;
 		if ( opacity <= 0f ) return;
 		if ( slot.Tier == SpellVfxDistanceTier.FarSilhouette )
@@ -37,24 +37,17 @@ public sealed partial class ClientVfxSystem
 				Vector3 head = slot.To;
 				Vector3 axis = slot.Direction.LengthSquared > 0.001f ? slot.Direction.Normal : Vector3.Forward;
 				float traveled = (head - slot.Origin).Length;
-				float length = MathF.Min( traveled, 45f );
+				float length = MathF.Min( traveled, 65f );
 				if ( main is not null )
 				{
-					AppendLightningArc( head - axis * length, head, MathF.Max( 0.55f, main.SizeMin ),
-						opacity, 1.8f, tick + slot.Index * 17, camera, forward, ref count );
-					AppendElementBillboard( head, MathF.Max( 2f, main.SizeMax ), opacity, 1f, camera, forward, ref count );
+					AppendLightningArc( head - axis * length, head, MathF.Max( 0.85f, main.SizeMin ),
+						opacity, 7.5f, tick + slot.Index * 17, camera, forward, ref count );
+					AppendElementBillboard( head, MathF.Max( 2f, main.SizeMax * 0.48f ), opacity * 0.62f, 1f, camera, forward, ref count );
 				}
 				if ( detail is not null && length > 2f )
 				{
-					LightningBasis( axis, out Vector3 side, out Vector3 up );
-					for ( int i = 0; i < 3; i++ )
-					{
-						float t = 0.2f + i * 0.24f;
-						Vector3 start = head - axis * (length * t);
-						Vector3 end = start - axis * (5f + i * 2f) + (i % 2 == 0 ? side : -side) * (4f + i * 1.5f) + up * (i - 1f);
-						AppendLightningArc( start, end, MathF.Max( 0.24f, detail.SizeMin ), opacity * 0.7f,
-							1.5f, tick + i * 23, camera, forward, ref count );
-					}
+					AppendLightningArc( head - axis * length, head, MathF.Max( 0.7f, detail.SizeMin ),
+						opacity * 0.8f, 7.5f, tick + slot.Index * 17, camera, forward, ref count, branches: 2, filament: false );
 				}
 				break;
 			}
@@ -62,33 +55,7 @@ public sealed partial class ClientVfxSystem
 			case SpellVfxPhase.Contact:
 			{
 				bool heavy = phase == SpellVfxPhase.Explosion;
-				float fade = Math.Clamp( 1f - slot.PhaseAge / (heavy ? 0.48f : 0.25f), 0f, 1f ) * opacity;
-				float expansion = Math.Clamp( slot.PhaseAge / (heavy ? 0.08f : 0.045f), 0f, 1f );
-				if ( main is not null && fade > 0f )
-				{
-					float size = MathF.Max( 2f, main.SizeMax ) * (1f - 0.50f * (1f - fade));
-					AppendElementBillboard( slot.To, size, fade, 1f, camera, forward, ref count );
-					int rays = heavy ? 8 : 4;
-					for ( int i = 0; i < rays; i++ )
-					{
-						Vector3 axis = LightningRadial( i, rays, tick + slot.Index * 41 );
-						float length = (heavy ? 36f : 17f) * expansion * (0.72f + 0.28f * LightningRandom( i + 13 ));
-						AppendLightningArc( slot.To, slot.To + axis * length, MathF.Max( 0.35f, main.SizeMin ),
-							fade, heavy ? 3f : 1.8f, tick + i * 31, camera, forward, ref count );
-					}
-				}
-				if ( detail is not null && fade > 0f )
-				{
-					int rayCount = heavy ? 5 : 2;
-					for ( int i = 0; i < rayCount; i++ )
-					{
-						Vector3 radial = LightningRadial( i + 2, rayCount + 2, tick + 97 );
-						Vector3 start = slot.To + radial * (heavy ? 18f : 7f) * expansion;
-						Vector3 end = start + (radial + Vector3.Up * 0.3f).Normal * (heavy ? 15f : 7f) * expansion;
-						AppendLightningArc( start, end, MathF.Max( 0.20f, detail.SizeMin ), fade * 0.62f,
-							1.5f, tick + i * 13 + 113, camera, forward, ref count );
-					}
-				}
+				DrawLightningStrike( in slot, main, detail, heavy, tick, camera, forward, ref count );
 				break;
 			}
 			case SpellVfxPhase.Zone:
@@ -97,43 +64,24 @@ public sealed partial class ClientVfxSystem
 				SpellVfxLayerDef mist = ElementLayer( in slot, SpellVfxLayerKind.ElementMist, phase );
 				if ( mist is not null && slot.Tier == SpellVfxDistanceTier.NearFull )
 				{
-					float intensity = Math.Clamp( mist.EmissionRate, 0.01f, 0.65f ) * opacity;
-					for ( int i = 0; i < 9; i++ )
-					{
-						float angle = i * 2.399963f;
-						float r = radius * MathF.Sqrt( (i + 0.5f) / 9f ) * 0.75f;
-						float drift = slot.Age * 0.32f + i * 1.73f;
-						Vector3 location = slot.Origin + new Vector3(
-							MathF.Cos( angle ) * r + MathF.Sin( drift ) * 3f,
-							MathF.Sin( angle ) * r + MathF.Cos( drift * 0.8f ) * 3f,
-							4f + (i % 3) * 2.5f + MathF.Sin( drift * 0.7f ) );
-						float size = Blend( MathF.Max( 8f, mist.SizeMin ), MathF.Max( 12f, mist.SizeMax ), LightningRandom( i * 19 + 67 ) ) * 1.8f;
-						AppendElementMist( location, size, size * 0.38f, intensity * 0.50f, camera, forward, ref count );
-					}
+					DrawLightningCloud( in slot, mist, radius, camera, forward );
 				}
-				float burstAge = (slot.Age * 2.3f) % 1f;
-				float pulse = Math.Clamp( (0.63f - burstAge) / 0.20f, 0f, 1f );
-				int branches = slot.Tier == SpellVfxDistanceTier.NearFull ? 6 : 3;
-				for ( int i = 0; i < branches; i++ )
+				float cycle = slot.Age * 2.3f;
+				int burst = (int)cycle;
+				int arcs = slot.Tier == SpellVfxDistanceTier.NearFull ? 5 : 2;
+				for ( int i = 0; i < arcs; i++ )
 				{
-					int burst = (int)MathF.Floor( slot.Age * 2.3f );
-					float flicker = 0.62f + LightningRandom( tick * 79 + i * 17 ) * 0.38f;
-					float flash = pulse * flicker * opacity;
-					float angle = i * MathF.Tau / branches + burst * 0.31f;
-					Vector3 a = slot.Origin + new Vector3( MathF.Cos( angle ), MathF.Sin( angle ), 0f ) * radius * 0.25f + Vector3.Up * 2f;
-					Vector3 b = slot.Origin + new Vector3( MathF.Cos( angle + 0.31f ), MathF.Sin( angle + 0.31f ), 0f ) * radius * 0.90f + Vector3.Up * 3f;
-					if ( main is not null && flash > 0f )
-						AppendLightningArc( a, b, MathF.Max( 1f, main.SizeMin * 1.35f ), flash, 2.1f, tick + i * 37, camera, forward, ref count );
-					if ( detail is not null && flash > 0f )
-					{
-						Vector3 branch = (a + b) * 0.58f;
-						Vector3 outwards = new Vector3( -MathF.Sin( angle ), MathF.Cos( angle ), 0.4f );
-						AppendLightningArc( branch, branch + outwards * radius * 0.30f, MathF.Max( 0.45f, detail.SizeMin ),
-							flash * 0.60f, 1.2f, tick + i * 37 + 72, camera, forward, ref count );
-						if ( slot.Tier == SpellVfxDistanceTier.NearFull && (i + tick) % 3 == 0 )
-							AppendElementBillboard( branch + Vector3.Up * 2f, 13f, flash * 0.26f, 0.6f,
-								camera, forward, ref count, 8f + (i + tick) % 4 );
-					}
+					int seed = burst * 53 + i * 37;
+					float localAge = cycle - burst - 0.18f * LightningRandom( seed + 3 );
+					if ( localAge < 0f || localAge > 0.46f ) continue;
+					float flash = opacity * Math.Clamp( (0.46f - localAge) / 0.28f, 0f, 1f );
+					float angle = MathF.Tau * (i / (float)arcs + LightningRandom( seed + 31 ) * 0.24f) + burst * 0.57f;
+					Vector3 radial = new( MathF.Cos( angle ), MathF.Sin( angle ), 0f );
+					Vector3 side = new( -radial.y, radial.x, 0f );
+					Vector3 a = slot.Origin + radial * radius * 0.24f + side * radius * 0.21f + Vector3.Up * 8f;
+					Vector3 b = slot.Origin + (radial * 0.82f - side * 0.30f) * radius + Vector3.Up * 3.5f;
+					AppendLightningArc( a, b, MathF.Max( 1.2f, main?.SizeMin ?? 0f ), flash, 11f, tick + seed,
+						camera, forward, ref count, branches: detail is null ? 0 : 1, filament: main is not null, ground: true );
 				}
 				break;
 			}
@@ -178,35 +126,49 @@ public sealed partial class ClientVfxSystem
 			case SpellVfxPhase.Tether:
 			{
 				if ( slot.Length < 2f ) break;
-				Vector3 span = slot.To - slot.From;
-				Vector3 axis = span.Normal;
-				LightningBasis( axis, out Vector3 side, out Vector3 up );
-				if ( main is not null )
-					AppendLightningArc( slot.From, slot.To, MathF.Max( 0.40f, main.SizeMin ), opacity * 0.85f,
-						MathF.Min( slot.Length * 0.035f, 5f ), tick + slot.Index * 41, camera, forward, ref count );
-				if ( detail is not null )
-				{
-					int branches = slot.Tier == SpellVfxDistanceTier.NearFull ? 5 : 2;
-					for ( int i = 0; i < branches; i++ )
-					{
-						float startT = (i + 0.25f + (tick % 3) * 0.13f) / branches;
-						float endT = MathF.Min( 0.98f, startT + 0.15f );
-						Vector3 a = slot.From + span * startT;
-						Vector3 b = slot.From + span * endT + (i % 2 == 0 ? side : -side) * (3f + i) + up * 2f;
-						AppendLightningArc( a, b, MathF.Max( 0.22f, detail.SizeMin ), opacity * 0.72f,
-							1.5f, tick + i * 59 + 13, camera, forward, ref count );
-					}
-					for ( int i = 0; i < 4; i++ )
-					{
-						float t = (slot.Age * 1.65f + i * 0.25f) % 1f;
-						Vector3 pos = slot.From + span * t;
-						AppendElementBillboard( pos, MathF.Max( 4f, detail.SizeMax * 1.5f ), opacity * 0.70f, 1f, camera, forward, ref count );
-						AppendElementBillboard( pos + up * 2f, 8f, opacity * 0.32f, 0.65f,
-							camera, forward, ref count, 8f + (i + tick) % 4 );
-					}
-				}
+				AppendLightningArc( slot.From, slot.To, MathF.Max( 1.4f, main?.SizeMin ?? 0f ), opacity * 0.86f,
+					MathF.Min( slot.Length * 0.078f, 15f ), tick + slot.Index * 41, camera, forward, ref count,
+					branches: detail is null ? 0 : slot.Tier == SpellVfxDistanceTier.NearFull ? 3 : 1,
+					filament: main is not null, pulse: detail is null ? -1f : slot.Age * 3.8f );
 				break;
 			}
+		}
+	}
+
+	private void DrawLightningCloud( in ElementalSlot slot, SpellVfxLayerDef mist, float radius, Vector3 camera, Vector3 forward )
+	{
+		const int lobes = 13;
+		Span<Vector3> centers = stackalloc Vector3[lobes];
+		Span<float> widths = stackalloc float[lobes];
+		Span<int> order = stackalloc int[lobes];
+		float flicker = 0.16f * MathF.Max( 0f, MathF.Sin( slot.Age * 2.3f * MathF.Tau ) );
+		for ( int i = 0; i < lobes; i++ )
+		{
+			float angle = i * 2.399963f;
+			float r = radius * MathF.Sqrt( i / (float)(lobes - 1) ) * 0.70f;
+			float drift = slot.Age * 0.85f + i * 1.73f;
+			float height = (1f - r / radius) * (18f + 32f * LightningRandom( i * 19 + 67 ));
+			centers[i] = slot.Origin + new Vector3(
+				MathF.Cos( angle ) * r + MathF.Sin( drift ) * 6f,
+				MathF.Sin( angle ) * r + MathF.Cos( drift * 0.8f ) * 6f,
+				7f + height + MathF.Sin( drift * 0.7f ) * 3f );
+			widths[i] = Blend( MathF.Max( 12f, mist.SizeMin ), MathF.Max( 18f, mist.SizeMax ),
+				LightningRandom( i * 73 + 23 ) ) * 1.85f;
+			float depth = Vector3.Dot( centers[i] - camera, forward );
+			int index = i;
+			while ( index > 0 && Vector3.Dot( centers[order[index - 1]] - camera, forward ) < depth )
+			{
+				order[index] = order[index - 1];
+				index--;
+			}
+			order[index] = i;
+		}
+		float density = Math.Clamp( mist.EmissionRate, 0.01f, 0.65f ) * slot.Opacity;
+		foreach ( int i in order )
+		{
+			float frame = (i * 3 + slot.Age * 0.65f) % 4f;
+			AppendElementMist( centers[i], widths[i], widths[i] * 0.87f, density,
+				0.82f + flicker + 0.18f * LightningRandom( i * 53 ), frame, camera, forward );
 		}
 	}
 
@@ -229,31 +191,129 @@ public sealed partial class ClientVfxSystem
 				+ (side * MathF.Cos( angle + 1.4f ) + up * MathF.Sin( angle + 1.4f )) * radius;
 			SpellVfxLayerDef layer = i % 2 == 0 ? main : detail;
 			if ( layer is null ) continue;
-			AppendLightningArc( start, end, MathF.Max( 0.25f, layer.SizeMin ), opacity * 0.75f,
-				1.4f, tick + i * 67, camera, forward, ref count );
+			float flicker = 0.48f + 0.52f * LightningRandom( tick / 3 + i * 67 );
+			AppendLightningArc( start, end, MathF.Max( 0.72f, layer.SizeMin ), opacity * flicker,
+				4.2f, tick + i * 67, camera, forward, ref count, branches: i % 3 == 0 ? 1 : 0 );
+		}
+	}
+
+	private void DrawLightningStrike( in ElementalSlot slot, SpellVfxLayerDef main, SpellVfxLayerDef detail,
+		bool heavy, int tick, Vector3 camera, Vector3 forward, ref int count )
+	{
+		float age = slot.PhaseAge;
+		float fade = Math.Clamp( 1f - (age - 0.03f) / (heavy ? 0.28f : 0.15f), 0f, 1f ) * slot.Opacity;
+		if ( age >= (heavy ? 0.31f : 0.27f) || (main is null && detail is null) ) return;
+
+		Vector3 contact = slot.To;
+		Vector3 direction = heavy ? -slot.Direction : (-slot.Direction * 0.55f + Vector3.Up).Normal;
+		Vector3 start = contact + direction * (heavy ? 56f : 26f);
+		int seed = slot.Index * 17 + tick;
+		AppendLightningArc( start, contact, MathF.Max( 1.25f, main?.SizeMin ?? 0f ), fade, 10f, seed,
+			camera, forward, ref count, branches: detail is null ? 0 : heavy ? 2 : 1, filament: main is not null );
+		float flash = Math.Clamp( 1f - age / 0.08f, 0f, 1f );
+		if ( main is not null )
+		{
+			AppendElementBillboard( contact, (heavy ? 16f : 10f) * (0.82f + flash * 0.18f),
+				flash * slot.Opacity, 1f, camera, forward, ref count );
+		}
+		if ( detail is null || slot.Tier != SpellVfxDistanceTier.NearFull ) return;
+
+		int sprites = heavy ? 5 : 3;
+		for ( int i = 0; i < sprites; i++ )
+		{
+			int spriteSeed = slot.Index * 83 + i * 29;
+			float life = Blend( 0.13f, 0.27f, LightningRandom( spriteSeed + 3 ) );
+			float progress = age / life;
+			if ( progress >= 1f ) continue;
+			Vector3 radial = LightningRadial( i, sprites, 13 + slot.Index * 41 );
+			Vector3 location = contact + radial * ((heavy ? 15f : 7f) * Blend( 0.28f, 1f, progress ));
+			float size = (heavy ? 33f : 21f) * Blend( 0.7f, 1.25f, LightningRandom( spriteSeed + 7 ) );
+			float flicker = Blend( 0.62f, 1f, LightningRandom( spriteSeed + tick * 79 ) );
+			float frame = 8f + ((int)(progress * 8f) + i) % 4;
+			AppendElementOctagon( _elementEnergyVertices, ref count, location, size, size,
+				MathF.Sin( MathF.PI * Math.Clamp( progress + 0.12f, 0f, 1f ) ) * slot.Opacity * flicker * 0.8f,
+				0.80f, frame, camera, forward, rotation: MathF.Tau * LightningRandom( spriteSeed + 8 ) );
 		}
 	}
 
 	private void AppendLightningArc( Vector3 start, Vector3 end, float width, float opacity, float deviation, int seed,
+		Vector3 camera, Vector3 forward, ref int count, int branches = 0, bool filament = true, bool ground = false, float pulse = -1f )
+	{
+		Vector3 span = end - start;
+		float length = span.Length;
+		if ( length < 0.2f || opacity <= 0f || (!filament && branches == 0) ) return;
+		LightningBasis( span / length, out Vector3 side, out Vector3 up );
+		int sections = Math.Clamp( (int)MathF.Ceiling( length / 4f ), 5, 17 );
+		Span<Vector3> stroke = stackalloc Vector3[18];
+		stroke = stroke[..(sections + 1)];
+		float amplitude = MathF.Min( deviation, length * 0.13f );
+		BuildLightningPath( stroke, start, span, side, up * (ground ? 0.30f : 1f), amplitude, seed );
+		if ( filament ) DrawLightningPath( stroke, width, opacity, pulse, camera, forward, ref count );
+
+		Span<Vector3> fork = stackalloc Vector3[5];
+		for ( int i = 0; i < branches; i++ )
+		{
+			int anchor = Math.Clamp( (int)(sections * (0.25f + i * 0.18f)), 1, sections - 1 );
+			float sign = i % 2 == 0 ? 1f : -1f;
+			float spread = MathF.Min( length * (0.19f - i * 0.025f), 35f );
+			Vector3 outward = side * sign + up * (ground ? 0.16f : 0.66f - i * 0.53f);
+			Vector3 tip = start + span * (0.60f + i * 0.16f) + outward * spread;
+			Vector3 branchSpan = tip - stroke[anchor];
+			if ( branchSpan.LengthSquared < 0.1f ) continue;
+			LightningBasis( branchSpan.Normal, out Vector3 branchSide, out Vector3 branchUp );
+			BuildLightningPath( fork, stroke[anchor], branchSpan, branchSide, branchUp * (ground ? 0.2f : 0.75f),
+				MathF.Min( amplitude * 0.55f, branchSpan.Length * 0.15f ), seed + i * 131 + 19 );
+			DrawLightningPath( fork, width * (0.63f - i * 0.08f), opacity * (0.76f - i * 0.08f), -1f,
+				camera, forward, ref count );
+		}
+	}
+
+	private static void BuildLightningPath( Span<Vector3> path, Vector3 start, Vector3 span,
+		Vector3 side, Vector3 up, float amplitude, int seed )
+	{
+		path[0] = start;
+		path[^1] = start + span;
+		for ( int i = 1; i < path.Length - 1; i++ )
+		{
+			float t = (i + (LightningRandom( seed * 13 + i * 37 ) - 0.5f) * 0.62f) / (path.Length - 1);
+			float index = t * Math.Min( 9f, path.Length - 1f );
+			float lateral = MathF.Sin( index * 7.3f + seed * 1.7f ) + 0.24f * MathF.Sin( i * 11.7f + seed );
+			float vertical = MathF.Cos( index * 3f + seed * 2.2f ) + 0.18f * MathF.Cos( i * 9.5f + seed );
+			path[i] = start + span * t + (side * lateral + up * vertical) * (amplitude * MathF.Sin( t * MathF.PI ));
+		}
+	}
+
+	private void DrawLightningPath( ReadOnlySpan<Vector3> path, float width, float opacity, float pulse,
 		Vector3 camera, Vector3 forward, ref int count )
 	{
-		Vector3 axis = end - start;
-		float length = axis.Length;
-		if ( length < 0.1f || opacity <= 0f ) return;
-		axis /= length;
-		LightningBasis( axis, out Vector3 side, out Vector3 up );
-		int segments = Math.Clamp( (int)MathF.Ceiling( length / 15f ), 2, 14 );
-		Vector3 previous = start;
-		for ( int i = 1; i <= segments; i++ )
+		Vector3 previousSide = Vector3.Zero;
+		float previousHeat = 0f;
+		float previousAlpha = 0f;
+		int sections = path.Length - 1;
+		for ( int i = 0; i <= sections; i++ )
 		{
-			float t = i / (float)segments;
-			float envelope = MathF.Sin( t * MathF.PI );
-			float a = LightningRandom( seed * 31 + i * 71 ) * 2f - 1f;
-			float b = LightningRandom( seed * 47 + i * 89 + 19 ) * 2f - 1f;
-			Vector3 current = start + axis * (length * t) + (side * a + up * b) * deviation * envelope;
-			AppendElementStrip( previous, current, width * 2.8f, opacity * 0.13f, 0.02f, camera, forward, ref count );
-			AppendElementStrip( previous, current, width, opacity, 0.85f, camera, forward, ref count );
-			previous = current;
+			float t = i / (float)sections;
+			Vector3 point = path[i];
+			Vector3 tangent = (path[Math.Min( i + 1, sections )] - path[Math.Max( i - 1, 0 )]).Normal;
+			Vector3 side = Vector3.Cross( (camera - point).Normal, tangent ).Normal;
+			if ( side.LengthSquared < 0.01f ) LightningBasis( tangent, out side, out _ );
+			if ( Vector3.Dot( side, previousSide ) < 0f ) side = -side;
+			float taper = Blend( 0.18f, 1f, MathF.Sin( t * MathF.PI ) );
+			float surge = pulse < 0f ? 0f : MathF.Pow( MathF.Max( 0f, MathF.Cos( (t * 3f - pulse) * MathF.Tau ) ), 5f );
+			side *= 0.5f * width * taper * (1f + surge * 0.55f);
+			float heat = Blend( 0.58f, 0.98f, taper );
+			float alpha = Math.Clamp( opacity * (0.77f + surge * 0.36f), 0f, 1f );
+			if ( i > 0 )
+			{
+				Vector3 previous = path[i - 1];
+				AppendElementMembraneTo( _elementEnergyVertices, ref count, previous - previousSide * 3.2f, previous + previousSide * 3.2f,
+					point - side * 3.2f, point + side * 3.2f, previousAlpha * 0.33f, 0.05f, 0.5f, 0.5f, camera, forward, alpha * 0.33f );
+				AppendElementMembraneTo( _elementEnergyVertices, ref count, previous - previousSide, previous + previousSide,
+					point - side, point + side, previousAlpha, previousHeat, 0.5f, 0.5f, camera, forward, alpha, heat );
+			}
+			previousSide = side;
+			previousHeat = heat;
+			previousAlpha = alpha;
 		}
 	}
 

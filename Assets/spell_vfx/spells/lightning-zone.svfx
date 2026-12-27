@@ -2,7 +2,7 @@
   "DisplayName": "Zone de Foudre",
   "Element": "Lightning",
   "ZoneRadiusUnits": 105,
-  "Summary": "Des arcs au sol jaillissent par salves dans une brume basse légèrement chargée.",
+  "Summary": "Des arcs au sol jaillissent par salves au milieu d’un nuage d’orage bas.",
   "Layers": [
     {
       "Id": "zone_arcs",
@@ -58,7 +58,7 @@
     },
     {
       "Id": "zone_mist",
-      "DisplayName": "Brume basse",
+      "DisplayName": "Nuage d’orage bas",
       "Phase": "Zone",
       "Kind": "ElementMist",
       "Enabled": true,
@@ -66,11 +66,11 @@
       "MaterialOrAsset": "spell_vfx/materials/m_spell_lightning_mist.vmat",
       "SizeMin": 24,
       "SizeMax": 42,
-      "EmissionRate": 0.28,
+      "EmissionRate": 0.36,
       "EmissionDuration": 4.0,
       "LifetimeMin": 0.6,
       "LifetimeMax": 1.4,
-      "DirectionSummary": "Nappes faibles et locales au ras du sol, traversées par les salves."
+      "DirectionSummary": "Volutes étagées au-dessus du sol, éclairées par les salves."
     }
   ],
   "__references": [],

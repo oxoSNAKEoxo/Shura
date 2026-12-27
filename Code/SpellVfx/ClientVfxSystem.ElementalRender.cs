@@ -42,7 +42,7 @@ public sealed partial class ClientVfxSystem
 		{
 			Vector3 sample = camera + forward * 120f;
 			AppendElementBillboard( sample, 3f, 0.02f, 0.8f, camera, forward, ref count );
-			AppendElementMist( sample, 6f, 5f, 0.02f, camera, forward, ref count );
+			AppendElementMist( sample, 6f, 5f, 0.02f, 1f, 0f, camera, forward );
 		}
 		if ( _elementMistCount > 0 && _lightningMistMaterial is not null )
 			Graphics.Draw( _elementMistVertices.AsSpan( 0, _elementMistCount ), _elementMistCount, _lightningMistMaterial, null, Graphics.PrimitiveType.Triangles );
@@ -112,18 +112,19 @@ public sealed partial class ClientVfxSystem
 		=> AppendElementMembraneTo( _elementEnergyVertices, ref count, a, b, c, d, alpha, heat, 0.5f, 0.5f, camera, forward );
 
 	private static void AppendElementMembraneTo( Vertex[] buffer, ref int count, Vector3 a, Vector3 b, Vector3 c, Vector3 d,
-		float alpha, float heat, float uvA, float uvB, Vector3 camera, Vector3 forward )
+		float alpha, float heat, float uvA, float uvB, Vector3 camera, Vector3 forward,
+		float? endAlpha = null, float? endHeat = null )
 	{
 		if ( count + 6 > buffer.Length || alpha <= 0f ) return;
 		float depthA = Vector3.Dot( (a + b) * 0.5f - camera, forward );
 		float depthB = Vector3.Dot( (c + d) * 0.5f - camera, forward );
 		if ( MathF.Max( depthA, depthB ) <= 1f ) return;
 		Vector4 channelA = new( 1f, heat, (b - a).Length / MathF.Max( 1f, depthA ), depthA );
-		Vector4 channelB = new( 1f, heat, (d - c).Length / MathF.Max( 1f, depthB ), depthB );
+		Vector4 channelB = new( 1f, endHeat ?? heat, (d - c).Length / MathF.Max( 1f, depthB ), depthB );
 		Vertex first = new( a ) { TexCoord0 = new Vector4( 0f, uvA, alpha, 0f ), TexCoord1 = channelA };
 		Vertex second = new( b ) { TexCoord0 = new Vector4( 1f, uvA, alpha, 0f ), TexCoord1 = channelA };
-		Vertex third = new( c ) { TexCoord0 = new Vector4( 0f, uvB, alpha, 0f ), TexCoord1 = channelB };
-		Vertex fourth = new( d ) { TexCoord0 = new Vector4( 1f, uvB, alpha, 0f ), TexCoord1 = channelB };
+		Vertex third = new( c ) { TexCoord0 = new Vector4( 0f, uvB, endAlpha ?? alpha, 0f ), TexCoord1 = channelB };
+		Vertex fourth = new( d ) { TexCoord0 = new Vector4( 1f, uvB, endAlpha ?? alpha, 0f ), TexCoord1 = channelB };
 		buffer[count++] = first;
 		buffer[count++] = second;
 		buffer[count++] = third;
@@ -178,22 +179,31 @@ public sealed partial class ClientVfxSystem
 		Vector3 camera, Vector3 forward, ref int count, float frame = 12f )
 		=> AppendElementOctagon( _elementEnergyVertices, ref count, pos, size, size, alpha, heat, frame, camera, forward );
 
-	private void AppendElementMist( Vector3 pos, float width, float height, float alpha,
-		Vector3 camera, Vector3 forward, ref int count )
+	private void AppendElementMist( Vector3 pos, float width, float height, float alpha, float intensity, float frame,
+		Vector3 camera, Vector3 forward )
 		=> AppendElementOctagon( _elementMistVertices, ref _elementMistCount, pos, width, height, alpha,
-			0f, (_fireVfxSimTime * 6f + pos.x * 0.017f + pos.y * 0.011f + 32f) % 16f, camera, forward );
+			0f, frame, camera, forward, intensity: intensity );
 
 	private static void AppendElementOctagon( Vertex[] buffer, ref int count, Vector3 pos,
-		float width, float height, float alpha, float heat, float frame, Vector3 camera, Vector3 forward )
+		float width, float height, float alpha, float heat, float frame, Vector3 camera, Vector3 forward,
+		float rotation = 0f, float intensity = 1f )
 	{
 		float depth = Vector3.Dot( pos - camera, forward );
 		if ( count + OctagonVerticesPerParticle > buffer.Length || alpha <= 0f || depth <= 1f ) return;
 		Vector3 toCamera = (camera - pos).Normal;
 		Vector3 right = Vector3.Cross( Vector3.Up, toCamera ).Normal;
 		if ( right.LengthSquared < 0.01f ) right = Vector3.Right;
-		Vector3 up = Vector3.Cross( toCamera, right ).Normal * (height * 0.5f);
+		Vector3 up = Vector3.Cross( toCamera, right ).Normal;
+		if ( rotation != 0f )
+		{
+			var (sin, cos) = MathF.SinCos( rotation );
+			Vector3 rotatedRight = right * cos + up * sin;
+			up = up * cos - right * sin;
+			right = rotatedRight;
+		}
+		up *= height * 0.5f;
 		right *= width * 0.5f;
-		Vector4 channels = new( 1f, heat, MathF.Max( width, height ) / depth, depth );
+		Vector4 channels = new( intensity, heat, MathF.Max( width, height ) / depth, depth );
 		Vertex first = MakeElementOctagonVertex( 0, pos, right, up, alpha, frame, channels );
 		for ( int i = 1; i < 7; i++ )
 		{
