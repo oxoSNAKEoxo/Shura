@@ -2093,10 +2093,10 @@ public sealed partial class ClientVfxSystem : Component
 			AcquireMesh( SpellVfxMeshLibrary.FireballTrailLod0, Manifest.FireTrailMaterial, anchor + camera.WorldRotation.Up * 12f, Rotation.Identity, Vector3.One * 0.12f, Vector3.One * 0.12f, warmupDuration, Color.White, false );
 		}
 
-		if ( _waterPuddleModel is not null && _waterVolumeMaterial is not null )
+		if ( _waterPuddleModel is not null && _waterPuddleMaterial is not null )
 		{
 			Vector3 scale = Vector3.One * 2f;
-			AcquireMesh( _waterPuddleModel, _waterVolumeMaterial, anchor - camera.WorldRotation.Up * 12f,
+			AcquireMesh( _waterPuddleModel, _waterPuddleMaterial, anchor - camera.WorldRotation.Up * 12f,
 				Rotation.LookAt( camera.WorldRotation.Up, -camera.WorldRotation.Forward ), scale, scale, warmupDuration, Color.White, false );
 		}
 

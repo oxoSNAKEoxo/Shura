@@ -410,7 +410,7 @@ Les huit primitives Foudre utilisent un lot de sommets préalloué et deux maté
 
 ### Pilote Eau
 
-Le jet et la flaque utilisent le shader maître découpé de Spell VFX. Une copie de matériau dédiée donne un volume plus lisse et moins érodé. Le maillage de flaque est construit au chargement et son instance réutilise le pool de maillages. Le film, les reflets et les gouttes réutilisent le shader de sprites fixe avec deux matériaux locaux et un atlas de masques Shura en niveaux de gris. Le warmup sollicite ces matériaux sur la caméra principale. Les tests de déclenchement et d’extinction du pilote sont consignés dans le [bilan Eau](../NewProject/BILAN_VFX_EAU.md).
+Le jet et la flaque utilisent le shader maître découpé et un masque de surface dérivé de Shura. La flaque utilise un matériau local avec une légère déformation du motif en place. Le maillage est construit au chargement et son instance réutilise le pool de maillages. Le film, l’écume et les gouttes réutilisent le shader de sprites fixe avec deux matériaux locaux et un atlas de masques Shura en niveaux de gris. Le warmup sollicite ces chemins sur la caméra principale. Les tests de déclenchement et d’extinction du pilote sont consignés dans le [bilan Eau](../NewProject/BILAN_VFX_EAU.md).
 
 ### Mesures avant / après (éditeur)
 

@@ -5,7 +5,7 @@ namespace SpellVfx;
 
 public sealed partial class ClientVfxSystem
 {
-	private void DrawWater( in ElementalSlot slot, Vector3 camera, Vector3 forward, ref int count )
+	private void DrawWater( in ElementalSlot slot, Vector3 camera, Vector3 forward )
 	{
 		SpellVfxPhase phase = slot.Phase;
 		SpellVfxLayerDef main = ElementLayer( in slot, SpellVfxLayerKind.ElementMain, phase );
@@ -21,9 +21,11 @@ public sealed partial class ClientVfxSystem
 			else if ( phase == SpellVfxPhase.Flight )
 				AppendWaterBand( slot.To - slot.Direction * 20f, slot.To, MathF.Max( 1f, main.SizeMin * 0.5f ), opacity * 0.6f, camera, forward );
 			else if ( phase is SpellVfxPhase.Contact or SpellVfxPhase.Explosion )
-				AppendElementBillboard( slot.To, 8f, opacity * Math.Clamp( 1f - slot.PhaseAge * 5f, 0f, 1f ), 0.7f, camera, forward, ref count );
+				AppendElementBillboard( slot.To, 8f, opacity * Math.Clamp( 1f - slot.PhaseAge * 5f, 0f, 1f ),
+					0.7f, camera, forward, ref _waterDetailCount, 2f );
 			else if ( phase == SpellVfxPhase.Zone )
-				AppendWaterPuddle( slot.Origin, MathF.Max( 20f, slot.Spell.ZoneRadiusUnits ) * 0.65f, slot.Age, opacity * 0.32f, camera, forward );
+				DrawWaterRipple( slot.Origin + Vector3.Up * 2f, MathF.Max( 20f, slot.Spell.ZoneRadiusUnits ) * 0.70f,
+					1.8f, opacity * 0.55f, slot.Age * 0.8f, 18, WaterSurfaceTexture.Film, camera, forward );
 			return;
 		}
 
@@ -34,35 +36,7 @@ public sealed partial class ClientVfxSystem
 				Vector3 head = slot.To;
 				float traveled = (head - slot.Origin).Length;
 				float length = MathF.Min( traveled, 43f );
-				Vector3 tail = head - slot.Direction * length;
-				if ( main is not null )
-				{
-					Vector3 cross = Vector3.Cross( (camera - head).Normal, slot.Direction ).Normal;
-					if ( cross.LengthSquared < 0.01f ) cross = Vector3.Up;
-					Vector3 lastCenter = tail;
-					Vector3 lastSide = Vector3.Zero;
-					for ( int i = 1; i <= 8; i++ )
-					{
-						float t = i / 8f;
-						Vector3 center = tail + (head - tail) * t;
-						Vector3 sideWidth = cross * MathF.Max( 2f, main.SizeMax ) * 0.5f * MathF.Sin( MathF.PI * t );
-						AppendWaterSheet( lastCenter - lastSide, lastCenter + lastSide, center - sideWidth, center + sideWidth,
-							opacity * 0.56f, camera, forward );
-						lastCenter = center;
-						lastSide = sideWidth;
-					}
-				}
-				if ( detail is not null && length > 2f )
-				{
-					WaterBasis( slot.Direction, out Vector3 side, out Vector3 up );
-					for ( int i = 0; i < 3; i++ )
-					{
-						float offset = i - 1f;
-						Vector3 a = tail + side * (offset * 3f) + up * MathF.Sin( slot.Age * 8f + i ) * 1.4f;
-						Vector3 b = head + side * (offset * 1.4f);
-						AppendWaterBand( a, b, MathF.Max( 0.6f, detail.SizeMin ), opacity * 0.60f, camera, forward );
-					}
-				}
+				DrawWaterJet( head - slot.Direction * length, head, length, slot.Age, opacity, main, detail, camera, forward );
 				break;
 			}
 			case SpellVfxPhase.Explosion:
@@ -72,57 +46,16 @@ public sealed partial class ClientVfxSystem
 				float duration = heavy ? 0.60f : 0.30f;
 				float age = Math.Clamp( slot.PhaseAge / duration, 0f, 1f );
 				float fade = (1f - age) * opacity;
-				float radius = (heavy ? 48f : 18f) * (1f - MathF.Exp( -slot.PhaseAge * 16f ));
-				int strands = heavy ? 12 : 7;
-				if ( slot.Tier == SpellVfxDistanceTier.MidReduced ) strands /= 2;
-				for ( int i = 0; i < strands && fade > 0f; i++ )
-				{
-					float angle = i * MathF.Tau / strands;
-					Vector3 radial = new( MathF.Cos( angle ), MathF.Sin( angle ), 0f );
-					Vector3 tangent = new( -radial.y, radial.x, 0f );
-					float lift = radius * (0.29f + 0.16f * MathF.Sin( i * 2.4f )) * (1f - age * 0.65f);
-					Vector3 previous = slot.To + radial * (radius * 0.17f);
-					Vector3 baseWidth = tangent * MathF.Max( 0.7f, (main?.SizeMin ?? 1f) * 0.48f );
-					Vector3 previousWidth = baseWidth;
-					const int segments = 4;
-					for ( int segment = 1; segment <= segments; segment++ )
-					{
-						float t = segment / (float)segments;
-						Vector3 point = slot.To + radial * (radius * Blend( 0.17f, 1f, t ))
-							+ Vector3.Up * (lift * (MathF.Sin( t * 2.4f ) + t * 0.18f ))
-							+ tangent * (radius * 0.10f * t * t * MathF.Cos( i * 1.7f ));
-						Vector3 width = baseWidth * (1f - t * 0.7f);
-						if ( main is not null )
-							AppendWaterSheet( previous - previousWidth, previous + previousWidth, point - width, point + width,
-								fade * (0.68f - t * 0.19f), camera, forward );
-						if ( detail is not null && segment >= 2 )
-							AppendWaterBand( previous + previousWidth, point + width, MathF.Max( 0.4f, detail.SizeMin ),
-								fade * (0.60f - t * 0.24f), camera, forward );
-						previous = point;
-						previousWidth = width;
-					}
-				}
+				float radius = (heavy ? 49f : 23f) * (1f - MathF.Exp( -slot.PhaseAge * 16f ));
+				int sheets = heavy ? 5 : 3;
+				if ( slot.Tier == SpellVfxDistanceTier.MidReduced ) sheets -= 2;
+				DrawWaterSplash( slot.To, slot.Direction, radius, age, fade, sheets, main, detail, camera, forward );
 				break;
 			}
 			case SpellVfxPhase.Zone:
 			{
 				float radius = Math.Clamp( slot.Spell.ZoneRadiusUnits, 20f, 180f );
-				if ( main is not null ) AppendWaterPuddle( slot.Origin, radius, slot.Age, opacity, camera, forward );
-				if ( detail is not null )
-				{
-					int rippleCount = slot.Tier == SpellVfxDistanceTier.NearFull ? 4 : 2;
-					for ( int i = 0; i < rippleCount; i++ )
-					{
-						float age = (slot.Age * 0.52f + i * 0.25f) % 1f;
-						float ringRadius = radius * Blend( 0.10f, 0.91f, age );
-						float ringFade = MathF.Sin( age * MathF.PI ) * opacity * 0.70f;
-						Vector3 center = slot.Origin + new Vector3(
-							MathF.Cos( i * 2.4f ) * radius * 0.16f,
-							MathF.Sin( i * 2.4f ) * radius * 0.16f, 2.7f + i * 0.12f );
-						DrawWaterRing( center, ringRadius, MathF.Max( 0.45f, detail.SizeMin ),
-							ringFade, slot.Tier == SpellVfxDistanceTier.NearFull ? 18 : 10, camera, forward );
-					}
-				}
+				DrawWaterPuddleRipples( in slot, radius, main, detail, camera, forward );
 				break;
 			}
 			case SpellVfxPhase.Aura:
@@ -143,23 +76,31 @@ public sealed partial class ClientVfxSystem
 						? main.TrailLifetimeSeconds : phase == SpellVfxPhase.Dash ? 0.34f : 0.22f;
 					float fade = Math.Clamp( 1f - (slot.Age - b.Time) / duration, 0f, 1f ) * opacity;
 					if ( fade <= 0f ) continue;
+					float uvA = WaterFlowUv( a.Time * 160f, slot.Age );
+					float uvB = WaterFlowUv( b.Time * 160f, slot.Age );
+					float tailA = Math.Clamp( (i - stride) / 5f, 0f, 1f );
+					float tailB = Math.Clamp( i / 5f, 0f, 1f );
 					if ( phase == SpellVfxPhase.Dash )
 					{
 						if ( main is not null )
 						{
-							Vector3 upper = Vector3.Up * 10f;
-							AppendWaterSheet( a.Position - upper, a.Position + upper, b.Position - upper, b.Position + upper,
-								fade * 0.26f, camera, forward );
+							var (leftA, rightA) = WaterWakeSection( a, slot.Age, tailA );
+							var (leftB, rightB) = WaterWakeSection( b, slot.Age, tailB );
+							AppendWaterSheet( leftA, rightA, leftB, rightB,
+								fade * tailA * 0.60f, camera, forward, uvA, uvB, endAlpha: fade * tailB * 0.60f );
 						}
 						if ( detail is not null )
-							AppendWaterBand( a.Position, b.Position, MathF.Max( 0.5f, detail.SizeMin ), fade * 0.45f, camera, forward );
+							AppendWaterBand( a.Position + Vector3.Up * 7f, b.Position + Vector3.Up * 7f,
+								MathF.Max( 2f, detail.SizeMin ), fade * tailA * 0.54f, camera, forward, WaterSurfaceTexture.Foam, uvA, uvB );
 					}
 					else
 					{
 						if ( main is not null )
-							AppendWaterSheet( a.Position, a.Tip, b.Position, b.Tip, fade * 0.32f, camera, forward );
+							AppendWaterSheet( a.Position, a.Tip, b.Position, b.Tip, fade * tailA * 0.56f,
+								camera, forward, uvA, uvB, endAlpha: fade * tailB * 0.56f );
 						if ( detail is not null )
-							AppendWaterBand( a.Tip, b.Tip, MathF.Max( 0.5f, detail.SizeMin ), fade * 0.75f, camera, forward );
+							AppendWaterBand( a.Tip, b.Tip, MathF.Max( 2.3f, detail.SizeMin ), fade * tailA * 0.72f,
+								camera, forward, WaterSurfaceTexture.Foam, uvA, uvB );
 					}
 				}
 				if ( phase == SpellVfxPhase.Dash )
@@ -180,18 +121,20 @@ public sealed partial class ClientVfxSystem
 				for ( int i = 1; i <= segments; i++ )
 				{
 					float t = i / (float)segments;
+					float uvA = WaterFlowUv( slot.Length * ((i - 1f) / segments), slot.Age );
+					float uvB = WaterFlowUv( slot.Length * t, slot.Age );
 					Vector3 current = SampleWaterTether( in slot, t );
 					Vector3 side = WaterTetherSide( in slot, current, t, main?.SizeMax ?? 1f, camera );
 					if ( main is not null )
 						AppendWaterSheet( previous - previousSide, previous + previousSide, current - side, current + side,
-							opacity * 0.73f, camera, forward );
+							opacity * 0.80f, camera, forward, uvA, uvB );
 					if ( detail is not null )
 					{
-						Vector3 a = previous + Vector3.Up * 1.4f;
-						Vector3 b = current + Vector3.Up * 1.4f;
+						Vector3 a = previous + Vector3.Up * 1.45f;
+						Vector3 b = current + Vector3.Up * 1.45f;
 						float gleam = 0.50f + 0.50f * MathF.Sin( t * 30f - slot.Age * 11f );
-						AppendElementStrip( a, b, MathF.Max( 0.5f, detail.SizeMin ), opacity * gleam * 0.58f, 0f,
-							camera, forward, ref count );
+						AppendWaterBand( a, b, MathF.Max( 1.7f, detail.SizeMin ), opacity * gleam * 0.80f,
+							camera, forward, WaterSurfaceTexture.Foam, uvA, uvB );
 					}
 					previous = current;
 					previousSide = side;
@@ -201,41 +144,174 @@ public sealed partial class ClientVfxSystem
 		}
 	}
 
+	private static (Vector3, Vector3) WaterWakeSection( ElementalPathSample sample, float age, float fade )
+	{
+		float phase = sample.Time * 45f - age * 11f;
+		Vector3 center = sample.Position + Vector3.Up * (MathF.Sin( phase ) * 2.4f);
+		Vector3 section = (Vector3.Up + Vector3.Right * (0.50f * MathF.Cos( phase ))) * Blend( 1.8f, 11f, fade );
+		return (center - section, center + section);
+	}
+
+	private void DrawWaterJet( Vector3 start, Vector3 end, float length, float age, float opacity,
+		SpellVfxLayerDef main, SpellVfxLayerDef detail, Vector3 camera, Vector3 forward )
+	{
+		if ( length < 1f || (main is null && detail is null) ) return;
+		Vector3 axis = (end - start) / length;
+		WaterBasis( axis, out Vector3 side, out Vector3 up );
+		const int sections = 10;
+		for ( int sheet = 0; sheet < 2; sheet++ )
+		{
+			Vector3 previous = start;
+			Vector3 previousWidth = Vector3.Zero;
+			float uvA = WaterFlowUv( 0f, age );
+			float alpha = 0f;
+			for ( int i = 1; i <= sections; i++ )
+			{
+				float t = i / (float)sections;
+				float twist = sheet * 1.57f + t * 1.15f - age * 5.2f;
+				Vector3 cross = side * MathF.Cos( twist ) + up * MathF.Sin( twist );
+				float envelope = MathF.Sin( t * MathF.PI );
+				Vector3 center = start + axis * (length * t) + cross * (1.7f * envelope);
+				Vector3 width = cross * MathF.Max( 8f, main?.SizeMax ?? 8f ) * (0.18f * t + 0.53f * envelope);
+				float uvB = WaterFlowUv( length * t, age );
+				float nextAlpha = opacity * 0.64f * MathF.Min( t * 4f, 1f );
+				if ( main is not null )
+					AppendWaterSheet( previous - previousWidth, previous + previousWidth, center - width, center + width,
+						alpha, camera, forward, uvA, uvB, endAlpha: nextAlpha );
+				if ( detail is not null && t > 0.25f )
+					AppendWaterBand( previous + previousWidth * 0.76f, center + width * 0.76f,
+						2.6f, nextAlpha * (0.64f + 0.24f * envelope), camera, forward, WaterSurfaceTexture.Foam, uvA, uvB );
+				previous = center;
+				previousWidth = width;
+				uvA = uvB;
+				alpha = nextAlpha;
+			}
+		}
+	}
+
+	private void DrawWaterSplash( Vector3 contact, Vector3 direction, float radius, float age, float opacity,
+		int sheets, SpellVfxLayerDef main, SpellVfxLayerDef detail, Vector3 camera, Vector3 forward )
+	{
+		if ( opacity <= 0f || radius <= 0.05f || (main is null && detail is null) ) return;
+		float heading = MathF.Atan2( direction.y, direction.x );
+		for ( int sheet = 0; sheet < sheets; sheet++ )
+		{
+			float angle = heading + sheet * 2.399963f;
+			float length = radius * (0.74f + 0.23f * MathF.Cos( 2f * angle - heading ));
+			float lift = radius * (0.58f + 0.23f * MathF.Cos( sheet * 1.64f )) * (1f - 0.78f * age);
+			(Vector3 a, Vector3 b) = WaterSplashSection( contact, angle, length, lift, 0f );
+			const int sections = 6;
+			for ( int i = 1; i <= sections; i++ )
+			{
+				float t = i / (float)sections;
+				float previousT = (i - 1f) / sections;
+				var (c, d) = WaterSplashSection( contact, angle, length, lift, t );
+				if ( main is not null )
+					AppendWaterSheet( a, b, c, d, opacity * 0.89f, camera, forward, previousT, t, WaterSurfaceTexture.Splash );
+				if ( detail is not null && i >= 3 )
+					AppendWaterSheet( a + Vector3.Up * 0.45f, b + Vector3.Up * 0.45f, c + Vector3.Up * 0.45f, d + Vector3.Up * 0.45f,
+						opacity * (0.84f - t * 0.34f), camera, forward, previousT, t, WaterSurfaceTexture.Foam );
+				a = c;
+				b = d;
+			}
+		}
+	}
+
+	private static (Vector3, Vector3) WaterSplashSection( Vector3 contact, float angle, float length, float lift, float t )
+	{
+		angle += t * t * 0.66f;
+		Vector3 radial = new( MathF.Cos( angle ), MathF.Sin( angle ), 0f );
+		Vector3 tangent = new( -radial.y, radial.x, 0f );
+		Vector3 center = contact + radial * (length * Blend( 0.1f, 1f, t )) + Vector3.Up * (lift * MathF.Sin( t * 2.45f ));
+		Vector3 width = (tangent + Vector3.Up * (0.15f + 0.60f * t)) * (length * Blend( 0.14f, 0.31f, MathF.Sin( t * MathF.PI ) ));
+		return (center - width, center + width);
+	}
+
 	private void AppendWaterAura( Vector3 start, Vector3 end, float radius, float age,
 		SpellVfxLayerDef main, SpellVfxLayerDef detail, float opacity, Vector3 camera, Vector3 forward )
 	{
 		Vector3 axis = end - start;
 		float length = axis.Length;
-		if ( length < 0.1f || opacity <= 0f ) return;
-		axis /= length;
-		WaterBasis( axis, out Vector3 side, out Vector3 up );
-		const int segments = 20;
-		float initialAngle = -age * 2.2f;
-		Vector3 previous = start + (side * MathF.Cos( initialAngle ) + up * MathF.Sin( initialAngle )) * radius;
-		for ( int i = 1; i <= segments; i++ )
+		if ( length < 0.1f || opacity <= 0f || (main is null && detail is null) ) return;
+		WaterBasis( axis / length, out Vector3 side, out Vector3 up );
+		const int sections = 14;
+		const int sheets = 3;
+		for ( int sheet = 0; sheet < sheets; sheet++ )
 		{
-			float t = i / (float)segments;
-			float angle = t * MathF.Tau * 1.5f - age * 2.2f;
-			Vector3 radial = side * MathF.Cos( angle ) + up * MathF.Sin( angle );
-			Vector3 current = start + axis * (length * t) + radial * radius;
-			if ( main is not null )
-				AppendWaterBand( previous, current, MathF.Max( 0.9f, main.SizeMin ), opacity * 0.58f, camera, forward );
-			if ( detail is not null && i % 2 == 0 )
-				AppendWaterBand( previous + axis * 2f, current + axis * 2f, MathF.Max( 0.35f, detail.SizeMin ), opacity * 0.38f, camera, forward );
-			previous = current;
+			float spin = sheet * MathF.Tau / sheets - age * 1.15f;
+			var (a, b) = WaterAuraSection( start, axis, side, up, radius, spin, age, 0f );
+			float uvA = WaterFlowUv( sheet * 22f, age );
+			for ( int i = 1; i <= sections; i++ )
+			{
+				float t = i / (float)sections;
+				var (c, d) = WaterAuraSection( start, axis, side, up, radius, spin, age, t );
+				float uvB = WaterFlowUv( t * length + sheet * 22f, age );
+				float fade = opacity * (0.15f + 0.67f * MathF.Sin( t * MathF.PI ));
+				if ( main is not null )
+					AppendWaterSheet( a, b, c, d, fade, camera, forward, uvA, uvB );
+				if ( detail is not null )
+					AppendWaterBand( b, d, MathF.Max( 1.7f, radius * 0.26f ), fade * 0.83f,
+						camera, forward, WaterSurfaceTexture.Foam, uvA, uvB );
+				a = c;
+				b = d;
+				uvA = uvB;
+			}
 		}
 	}
 
-	private void DrawWaterRing( Vector3 center, float radius, float width, float alpha, int segments,
+	private static (Vector3, Vector3) WaterAuraSection( Vector3 start, Vector3 axis, Vector3 side, Vector3 up,
+		float radius, float spin, float age, float t )
+	{
+		float radiusAtHeight = radius * (0.62f + 0.48f * MathF.Sin( MathF.PI * t )
+			+ 0.06f * MathF.Sin( t * 13f - age * 5f + spin ));
+		float angle = spin + t * 3.2f + 0.14f * MathF.Sin( t * 8f + age * 2.7f );
+		float width = 0.20f + 0.53f * MathF.Sin( t * MathF.PI );
+		Vector3 center = start + axis * t;
+		return (center + (side * MathF.Cos( angle - width ) + up * MathF.Sin( angle - width )) * radiusAtHeight,
+			center + (side * MathF.Cos( angle + width ) + up * MathF.Sin( angle + width )) * radiusAtHeight);
+	}
+
+	private void DrawWaterPuddleRipples( in ElementalSlot slot, float radius, SpellVfxLayerDef main, SpellVfxLayerDef detail,
 		Vector3 camera, Vector3 forward )
 	{
-		Vector3 previous = center + Vector3.Forward * radius;
+		int ripples = slot.Tier == SpellVfxDistanceTier.NearFull ? 4 : 2;
+		for ( int i = 0; i < ripples; i++ )
+		{
+			float cycle = slot.Age * (0.88f + i * 0.044f) + i * 0.25f;
+			float age = cycle % 1f;
+			float angle = i * 2.399963f + MathF.Floor( cycle ) * 1.11f;
+			Vector3 radial = new( MathF.Cos( angle ), MathF.Sin( angle ), 0f );
+			Vector3 source = slot.Origin + radial * radius * (0.25f + 0.12f * MathF.Sin( i * 1.88f )) + Vector3.Up * 2.3f;
+			float extent = radius * Blend( 0.035f, 0.60f - i * 0.032f, age );
+			float fade = MathF.Sin( age * MathF.PI ) * slot.Opacity;
+			if ( main is not null )
+				DrawWaterRipple( source, extent, Blend( 3.5f, 1.15f, age ), fade * 0.54f, angle,
+					24, WaterSurfaceTexture.Film, camera, forward );
+			if ( detail is not null )
+				DrawWaterRipple( source + Vector3.Up * 0.2f, extent, Blend( 2.6f, 1.2f, age ),
+					fade * 0.78f, angle, 24, WaterSurfaceTexture.Foam, camera, forward );
+		}
+	}
+
+	private void DrawWaterRipple( Vector3 center, float radius, float width, float alpha, float phase, int segments,
+		WaterSurfaceTexture texture, Vector3 camera, Vector3 forward )
+	{
+		Vector3 previous = Vector3.Forward;
+		float previousRadius = radius * (1f + 0.031f * MathF.Sin( phase ));
+		float previousUv = 0.5f;
 		for ( int i = 1; i <= segments; i++ )
 		{
 			float angle = i * MathF.Tau / segments;
-			Vector3 next = center + new Vector3( MathF.Cos( angle ), MathF.Sin( angle ), 0f ) * radius;
-			AppendWaterBand( previous, next, width, alpha, camera, forward );
-			previous = next;
+			Vector3 radial = new( MathF.Cos( angle ), MathF.Sin( angle ), 0f );
+			float distance = radius * (1f + 0.065f * MathF.Sin( angle * 3f + phase ) + 0.034f * MathF.Sin( angle * 5f - phase ));
+			float uv = 0.5f + 0.37f * MathF.Sin( angle * 3f );
+			float crest = texture == WaterSurfaceTexture.Foam ? MathF.Max( 0f, MathF.Cos( angle * 3f + phase ) + 0.24f ) : 1f;
+			AppendWaterSheet( center + previous * (previousRadius - width), center + previous * (previousRadius + width),
+				center + radial * (distance - width), center + radial * (distance + width),
+				alpha * crest, camera, forward, previousUv, uv, texture );
+			previous = radial;
+			previousRadius = distance;
+			previousUv = uv;
 		}
 	}
 
