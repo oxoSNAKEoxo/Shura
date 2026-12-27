@@ -21,7 +21,7 @@
     },
     {
       "Id": "contact_arcs",
-      "DisplayName": "Petits arcs de contact",
+      "DisplayName": "Ramifications et motifs Bolt",
       "Phase": "Contact",
       "Kind": "ElementDetail",
       "Enabled": true,

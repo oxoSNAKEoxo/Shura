@@ -4,20 +4,22 @@ Le [pilote Foudre](../Assets/spell_vfx/scenes/spell-vfx-lightning-pilot.scene) r
 
 | Primitive | Résultat par rapport au plan |
 | --- | --- |
-| Projectile | Trait allongé et rapide, tête lumineuse, petites branches et étincelles de vol. La chronologie du pilote permet de séparer le vol de l’arrivée. |
+| Projectile | Le filament accompagne la tête mobile. Les motifs Bolt apparaissent près de la tête, restent brefs et se dispersent vers l’arrière. |
 | Explosion | Le trait se reforme brièvement jusqu’au point d’arrivée. La retombée électrique associe des ramifications courtes et jusqu’à cinq sprites du Bolt de Shura. |
 | Impact | Une frappe courte converge sur le point de contact. Un éclair ponctuel et des sprites électriques plus compacts accompagnent la salve d’étincelles. |
-| Zone | Les décharges au sol s’allument avec de petits décalages au sein de chaque salve. Entre les décharges, treize volutes à différentes hauteurs forment le nuage bas. |
-| Aura | Arcs autour du personnage et près de la lame. Les ancrages suivent la cible et de fines étincelles se libèrent. |
-| Dash | Déplacement continu du personnage. Le bord électrique de l’aura s’active pendant l’accélération, tandis qu’un sillage brisé et les étincelles marquent son trajet. |
-| Traînée | Le balayage interpole la base et la pointe de l’arme. Un voile très fin accompagne les deux bords électriques. Les étincelles naissent par distance. |
-| Lien | Trajet principal lisible entre les torses, branches changeantes et impulsions qui avancent vers la cible. Le pilote montre un personnage fixe et un second en mouvement. |
+| Zone | Des électrocutions se succèdent dans le volume. Quelques filaments descendent brièvement vers le sol et les motifs Bolt prolongent leur scintillement. Les volutes avant masquent une partie des décharges et s’éclairent près des frappes. |
+| Aura | Des motifs Bolt apparaissent à des hauteurs et des angles différents, avec des âges décalés. Des filaments courts ponctuent leur naissance autour du personnage et de la lame. |
+| Dash | L’aura électrique accompagne le personnage. Le sillage garde son filament et laisse des motifs Bolt brefs le long du trajet. |
+| Traînée | Le balayage interpole la base et la pointe de l’arme. Des motifs Bolt s’allument dans le voile du sillage, avec les étincelles émises par distance. |
+| Lien | Un filament fin suit les torses. Des impulsions distinctes avancent sur ce chemin et portent chacune une courte ramification et un motif Bolt. |
 
-Le trait reprend le scintillement à 32 Hz, le filament effilé et le halo du Bolt de Shura. Les jonctions des bandes partagent leurs sommets et les branches naissent sur la trajectoire principale. Les extrémités suivent la simulation à chaque pas. Les sprites d’impact reprennent les quatre motifs électriques de l’atlas Shura. Le nuage simule le volume avec des volutes espacées en profondeur, triées avec la caméra et éclaircies au rythme des salves. Les deux atlas réutilisent le shader de sprites. Les emplacements, les historiques et les tampons sont préalloués.
+Shura utilise deux rendus complémentaires. Le trait de `LightningStrikeVfx` relie deux points précis avec un filament effilé, un halo et des branches. `LightningBoltEmitter` et `LightningAuraBoltEmitter` utilisent quatre motifs d’électrocution, choisis selon l’âge de chaque sprite. Spell VFX combine les deux selon l’usage. Les traits gardent la géométrie à 32 Hz, tandis que chaque motif parcourt les quatre images avec sa propre orientation, sa durée et son scintillement.
+
+Le nuage conserve treize volutes. Le rendu compose les volutes arrière, les décharges, puis les volutes avant, avec le mélange alpha du shader de sprites. La partition est calculée selon l’angle de vue et les volutes reçoivent un éclaircissement local, à proximité de chaque décharge. Les matériaux et les tampons restent locaux à Spell VFX.
 
 ## Vérification
 
-- Dans le pilote, les huit usages produisent une géométrie au moment prévu. Le vol passe à l’explosion à la fin de sa course et le contact produit une salve de 25 étincelles. La version révisée produit 234 sommets de nuage, soit 13 volutes, pendant et entre les salves.
+- Dans le pilote, les huit usages produisent une géométrie au moment prévu. Le vol passe à l’explosion et le contact produit une salve de 25 étincelles. Au cadrage par défaut de la zone, la salve testée produit 756 sommets électriques répartis entre décharges et motifs Bolt. Les volutes arrière (108 sommets) et avant (144 sommets) subsistent entre les salves. Les quatre couches sont isolables.
 - Au déclenchement direct, le lien a gardé son extrémité mobile à l’ancrage attendu à chacun des paliers testés. Les particules sont réduites à mi-distance et coupées au loin et hors champ. Le lien et ses particules sont entièrement retirés après l’arrêt et leur extinction.
 - Les captures de la zone pendant et entre deux salves, du lien, de l’aura, du dash et de la traînée ont permis de vérifier la palette, le contour et le mouvement. L’analyse confirme que le pilote respecte la direction convenue pour cette passe de réglage visuel.
 - Le contrôle des références Shura passe à 30/30 pour la Foudre et 121/121 sur le catalogue après redémarrage de l’éditeur.

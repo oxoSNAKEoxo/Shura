@@ -20,7 +20,7 @@
     },
     {
       "Id": "aura_arcs",
-      "DisplayName": "Micro-arcs",
+      "DisplayName": "Motifs Bolt de l’aura",
       "Phase": "Aura",
       "Kind": "ElementDetail",
       "Enabled": true,

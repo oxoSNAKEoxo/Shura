@@ -22,7 +22,7 @@
     },
     {
       "Id": "flight_arcs",
-      "DisplayName": "Arcs du projectile",
+      "DisplayName": "Motifs Bolt du projectile",
       "Phase": "Flight",
       "Kind": "ElementDetail",
       "Enabled": true,
@@ -72,7 +72,7 @@
     },
     {
       "Id": "explosion_arcs",
-      "DisplayName": "Ramifications",
+      "DisplayName": "Ramifications et motifs Bolt",
       "Phase": "Explosion",
       "Kind": "ElementDetail",
       "Enabled": true,

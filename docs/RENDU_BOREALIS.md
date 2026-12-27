@@ -406,7 +406,7 @@ Le fil rejoint le lot du halo, les flammes rejoignent les octogones de la Traîn
 
 ### Pilote Foudre
 
-Les huit primitives Foudre utilisent un lot de sommets préalloué et deux matériaux locaux sur le shader de sprites existant. Le trait reprend le filament effilé, le halo et les branches ancrées du Bolt de Shura. Le nuage de zone combine des volutes réparties en hauteur et triées par profondeur. Son atlas local reprend un masque de nuage en niveaux de gris. Le matériau réutilise les fondus de proximité, de taille et de profondeur, et le nuage reste au palier proche. [Bilan du pilote Foudre](../NewProject/BILAN_VFX_FOUDRE.md)
+Les huit primitives Foudre utilisent des tampons préalloués et deux matériaux locaux sur le shader de sprites existant. Le trait et les motifs animés viennent des deux rendus du Bolt de Shura. Dans la zone, les décharges sont composées entre les volutes arrière et avant. Le mélange prémultiplié du matériau de nuage atténue ainsi l’énergie déjà dessinée et les volutes proches d’une frappe s’éclairent. Le nuage reste au palier proche et réutilise les fondus de proximité, de taille et de profondeur. [Bilan du pilote Foudre](../NewProject/BILAN_VFX_FOUDRE.md)
 
 ### Pilote Eau
 

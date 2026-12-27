@@ -8,12 +8,14 @@ public sealed partial class ClientVfxSystem
 {
 	private readonly Vertex[] _elementEnergyVertices = new Vertex[32_768];
 	private readonly Vertex[] _elementMistVertices = new Vertex[3_456];
+	private readonly Vertex[] _elementMistFrontVertices = new Vertex[3_456];
 	private readonly Vertex[] _waterBodyVertices = new Vertex[16_384];
 	private Material _lightningEnergyMaterial;
 	private Material _lightningMistMaterial;
 	private Material _waterBodyMaterial;
 	private Material _waterDetailMaterial;
 	private int _elementMistCount;
+	private int _elementMistFrontCount;
 	private int _waterBodyCount;
 	private int _waterDetailCount;
 
@@ -34,10 +36,26 @@ public sealed partial class ClientVfxSystem
 		Vector3 forward = Graphics.CameraRotation.Forward;
 		int count = 0;
 		_elementMistCount = 0;
+		_elementMistFrontCount = 0;
+		for ( int i = 0; i < _elementalSlots.Length; i++ )
+		{
+			ref readonly ElementalSlot slot = ref _elementalSlots[i];
+			if ( slot.Spell?.Element != SpellElementId.Lightning || slot.Phase != SpellVfxPhase.Zone
+				|| slot.Tier >= SpellVfxDistanceTier.FarSilhouette ) continue;
+			DrawLightning( in slot, camera, forward, ref count );
+		}
+		// In-cloud discharges are blended between the rear and front banks of mist.
+		DrawElementBatch( _elementMistVertices, _elementMistCount, _lightningMistMaterial );
+		DrawElementBatch( _elementEnergyVertices, count, _lightningEnergyMaterial );
+		DrawElementBatch( _elementMistFrontVertices, _elementMistFrontCount, _lightningMistMaterial );
+
+		count = 0;
+		_elementMistCount = 0;
 		for ( int i = 0; i < _elementalSlots.Length; i++ )
 		{
 			ref readonly ElementalSlot slot = ref _elementalSlots[i];
 			if ( slot.Spell?.Element != SpellElementId.Lightning || slot.Tier == SpellVfxDistanceTier.Culled ) continue;
+			if ( slot.Phase == SpellVfxPhase.Zone && slot.Tier < SpellVfxDistanceTier.FarSilhouette ) continue;
 			DrawLightning( in slot, camera, forward, ref count );
 		}
 		AppendElementParticles( SpellElementId.Lightning, camera, forward, ref count );
@@ -47,10 +65,8 @@ public sealed partial class ClientVfxSystem
 			AppendElementBillboard( sample, 3f, 0.02f, 0.8f, camera, forward, ref count );
 			AppendElementMist( sample, 6f, 5f, 0.02f, 1f, 0f, camera, forward );
 		}
-		if ( _elementMistCount > 0 && _lightningMistMaterial is not null )
-			Graphics.Draw( _elementMistVertices.AsSpan( 0, _elementMistCount ), _elementMistCount, _lightningMistMaterial, null, Graphics.PrimitiveType.Triangles );
-		if ( count > 0 && _lightningEnergyMaterial is not null )
-			Graphics.Draw( _elementEnergyVertices.AsSpan( 0, count ), count, _lightningEnergyMaterial, null, Graphics.PrimitiveType.Triangles );
+		DrawElementBatch( _elementMistVertices, _elementMistCount, _lightningMistMaterial );
+		DrawElementBatch( _elementEnergyVertices, count, _lightningEnergyMaterial );
 
 		_waterBodyCount = 0;
 		_waterDetailCount = 0;
@@ -71,6 +87,12 @@ public sealed partial class ClientVfxSystem
 			Graphics.Draw( _waterBodyVertices.AsSpan( 0, _waterBodyCount ), _waterBodyCount, _waterBodyMaterial, null, Graphics.PrimitiveType.Triangles );
 		if ( _waterDetailCount > 0 && _waterDetailMaterial is not null )
 			Graphics.Draw( _elementEnergyVertices.AsSpan( 0, _waterDetailCount ), _waterDetailCount, _waterDetailMaterial, null, Graphics.PrimitiveType.Triangles );
+	}
+
+	private static void DrawElementBatch( Vertex[] vertices, int count, Material material )
+	{
+		if ( count > 0 && material is not null )
+			Graphics.Draw( vertices.AsSpan( 0, count ), count, material, null, Graphics.PrimitiveType.Triangles );
 	}
 
 	private void AppendElementParticles( SpellElementId element, Vector3 camera, Vector3 forward, ref int count )
@@ -164,9 +186,12 @@ public sealed partial class ClientVfxSystem
 		=> AppendElementOctagon( _elementEnergyVertices, ref count, pos, size, size, alpha, heat, frame, camera, forward );
 
 	private void AppendElementMist( Vector3 pos, float width, float height, float alpha, float intensity, float frame,
-		Vector3 camera, Vector3 forward )
-		=> AppendElementOctagon( _elementMistVertices, ref _elementMistCount, pos, width, height, alpha,
-			0f, frame, camera, forward, intensity: intensity );
+		Vector3 camera, Vector3 forward, bool front = false )
+	{
+		ref int count = ref (front ? ref _elementMistFrontCount : ref _elementMistCount);
+		AppendElementOctagon( front ? _elementMistFrontVertices : _elementMistVertices, ref count, pos,
+			width, height, alpha, 0f, frame, camera, forward, intensity: intensity );
+	}
 
 	private static void AppendElementOctagon( Vertex[] buffer, ref int count, Vector3 pos,
 		float width, float height, float alpha, float heat, float frame, Vector3 camera, Vector3 forward,

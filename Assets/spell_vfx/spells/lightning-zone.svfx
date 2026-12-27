@@ -2,11 +2,11 @@
   "DisplayName": "Zone de Foudre",
   "Element": "Lightning",
   "ZoneRadiusUnits": 105,
-  "Summary": "Des arcs au sol jaillissent par salves au milieu d’un nuage d’orage bas.",
+  "Summary": "Des électrocutions se succèdent dans un nuage d’orage bas qui masque une partie des décharges.",
   "Layers": [
     {
       "Id": "zone_arcs",
-      "DisplayName": "Arcs au sol",
+      "DisplayName": "Décharges dans le nuage",
       "Phase": "Zone",
       "Kind": "ElementMain",
       "Enabled": true,
@@ -22,7 +22,7 @@
     },
     {
       "Id": "zone_branches",
-      "DisplayName": "Ramifications au sol",
+      "DisplayName": "Ramifications et motifs Bolt",
       "Phase": "Zone",
       "Kind": "ElementDetail",
       "Enabled": true,

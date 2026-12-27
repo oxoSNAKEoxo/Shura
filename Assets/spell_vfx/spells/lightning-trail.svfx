@@ -20,7 +20,7 @@
     },
     {
       "Id": "trail_arcs",
-      "DisplayName": "Ramifications du geste",
+      "DisplayName": "Motifs Bolt dans le sillage",
       "Phase": "Trail",
       "Kind": "ElementDetail",
       "Enabled": true,
