@@ -414,7 +414,7 @@ Le Slash de Foudre réutilise le shader fixe du Slash Feu avec les masques de Sh
 
 Le jet, la flaque et l’aura utilisent le shader maître découpé et un masque de hauteur en niveaux de gris dérivé de `T_Water_N.png` de Water Veil et Water Prison. Le relief reprend les deux échelles et les deux vitesses UV opposées du matériau Shura. Le matériau Cutout approxime les normales par la dérivée de la hauteur. La flaque et les nappes de l’aura utilisent des maillages préchargés et des instances prises dans le pool. Le film, l’écume, les gouttes et la fragmentation du Splash réutilisent le shader de sprites fixe. Le Slash Eau utilise ses propres masques de ruban et une approximation du Curl de Shura par âge. Les deux Slash jouent la trajectoire Kwang dans leurs pilotes et utilisent les poses d’arme de l’appelant en jeu. [Bilan Eau](../NewProject/BILAN_VFX_EAU.md)
 
-La flaque utilise un bord à 72 segments, avec deux échelles de relief rapprochant les rides et une rugosité locale de 0,17. Le dash Eau réutilise le masque fragmenté du Splash et le tampon existant. Ses éclaboussures sont échantillonnées par distance sur les poses enregistrées et vivent brièvement en espace monde.
+La flaque utilise un bord à 72 segments, avec deux échelles de relief rapprochant les rides et une rugosité locale de 0,17. Le dash Eau réutilise le masque fragmenté du Splash et le tampon existant. Ses éclaboussures sont échantillonnées par distance à la hauteur du sillage et vivent brièvement en espace monde.
 
 ### Mesures avant / après (éditeur)
 

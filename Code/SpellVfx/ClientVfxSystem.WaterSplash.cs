@@ -112,7 +112,7 @@ public sealed partial class ClientVfxSystem
 				float speed = Blend( MathF.Max( 0f, layer.SpeedMin ), MathF.Max( layer.SpeedMin, layer.SpeedMax ),
 					LightningRandom( seed + 9 ) );
 				Vector3 velocity = lateral * (side * speed) - direction * (speed * 0.48f) + Vector3.Up * (speed * 0.8f);
-				Vector3 anchor = Vector3.Lerp( previous.Position, sample.Position, t ) - Vector3.Up * 29f + lateral * (side * 7f);
+				Vector3 anchor = Vector3.Lerp( previous.Position, sample.Position, t ) + lateral * (side * 7f);
 				Vector3 position = anchor + velocity * age - Vector3.Up * (0.5f * MathF.Max( 0f, layer.GravityDown ) * age * age);
 				float size = Blend( MathF.Max( 0f, layer.SizeMin ), MathF.Max( layer.SizeMin, layer.SizeMax ),
 					LightningRandom( seed + 17 ) ) * WaterSplashCurve( normalized );
