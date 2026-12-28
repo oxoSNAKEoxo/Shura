@@ -1,23 +1,23 @@
 {
   "DisplayName": "Aura d’Eau",
   "Element": "Water",
-  "Summary": "Un film d’eau claire épouse la silhouette ou la lame. De petites gouttes s’en détachent et retombent.",
+  "Summary": "De fines nappes courbes longent le personnage ou la lame. Le relief de l’eau se déplace sur ces surfaces et de petites gouttes s’en détachent.",
   "Layers": [
     {
       "Id": "aura_film",
-      "DisplayName": "Film liquide",
+      "DisplayName": "Voile d’eau",
       "Phase": "Aura",
       "Kind": "ElementMain",
       "Enabled": true,
       "RenderMode": "Eau · Surface",
-      "MaterialOrAsset": "spell_vfx/materials/m_spell_water_body.vmat",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_water.vmat",
       "SizeMin": 3,
       "SizeMax": 6,
       "EmissionDuration": 0
     },
     {
       "Id": "aura_glints",
-      "DisplayName": "Reflets et écume",
+      "DisplayName": "Reflets du voile",
       "Phase": "Aura",
       "Kind": "ElementDetail",
       "Enabled": true,

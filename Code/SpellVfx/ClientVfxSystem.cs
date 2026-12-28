@@ -2100,6 +2100,13 @@ public sealed partial class ClientVfxSystem : Component
 				Rotation.LookAt( camera.WorldRotation.Up, -camera.WorldRotation.Forward ), scale, scale, warmupDuration, Color.White, false );
 		}
 
+		if ( _waterAuraBodyModel is not null && _waterAuraMaterial is not null )
+		{
+			Vector3 scale = Vector3.One * 3f;
+			AcquireMesh( _waterAuraBodyModel, _waterAuraMaterial, anchor - camera.WorldRotation.Up * 16f,
+				Rotation.Identity, scale, scale, warmupDuration, Color.White, false );
+		}
+
 		if ( _lightningSwordModel is not null && _lightningSwordMaterial is not null )
 		{
 			Vector3 scale = Vector3.One * (4f / MathF.Max( 1f, _lightningSwordModel.Bounds.Size.Length ));

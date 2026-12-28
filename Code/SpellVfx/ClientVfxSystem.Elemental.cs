@@ -47,6 +47,7 @@ public sealed partial class ClientVfxSystem
 		public bool HasAnchors;
 		public bool BurstEmitted;
 		public int WaterMeshIndex;
+		public int WaterAuraMeshIndex;
 		public int LightningSwordMeshIndex;
 	}
 
@@ -117,7 +118,7 @@ public sealed partial class ClientVfxSystem
 				Phase = phase, Origin = origin, Direction = direction.LengthSquared > 0.001f ? direction.Normal : Vector3.Forward,
 				From = origin, To = origin, Duration = duration, FlightDuration = phase == SpellVfxPhase.Flight ? flight : 0f,
 				EndAge = float.PositiveInfinity, StopTail = stopTail, Tier = SpellVfxDistanceTier.Culled,
-				WaterMeshIndex = -1, LightningSwordMeshIndex = -1
+				WaterMeshIndex = -1, WaterAuraMeshIndex = -1, LightningSwordMeshIndex = -1
 			};
 			return _elementalHandle;
 		}
@@ -174,7 +175,11 @@ public sealed partial class ClientVfxSystem
 			float fadeStart = MathF.Min( slot.EndAge, slot.Duration - 0.20f );
 			if ( slot.Age >= slot.Duration || slot.Age >= slot.EndAge + slot.StopTail )
 			{
-				if ( slot.Spell.Element == SpellElementId.Water ) ReleaseWaterVolume( ref slot );
+				if ( slot.Spell.Element == SpellElementId.Water )
+				{
+					ReleaseWaterVolume( ref slot );
+					ReleaseWaterAuraSurface( ref slot );
+				}
 				else ReleaseLightningSword( ref slot );
 				slot = default;
 				continue;
@@ -205,7 +210,11 @@ public sealed partial class ClientVfxSystem
 				bounds += (tail - center).Length;
 			}
 			slot.Tier = EvaluateCulling( center, bounds, out _ );
-			if ( slot.Spell.Element == SpellElementId.Water ) UpdateWaterVolume( ref slot );
+			if ( slot.Spell.Element == SpellElementId.Water )
+			{
+				if ( slot.Phase == SpellVfxPhase.Aura ) UpdateWaterAuraSurface( ref slot );
+				else UpdateWaterVolume( ref slot );
+			}
 			else UpdateLightningSword( ref slot );
 			if ( slot.Tier >= SpellVfxDistanceTier.FarSilhouette || slot.Age >= slot.EndAge ) continue;
 			if ( slot.Spell.Element == SpellElementId.Lightning ) EmitLightning( ref slot, dt );

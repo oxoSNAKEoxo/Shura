@@ -28,6 +28,7 @@ public sealed partial class ClientVfxSystem
 		_waterBodyMaterial = Material.Load( "spell_vfx/materials/m_spell_water_body.vmat" );
 		_waterDetailMaterial = Material.Load( "spell_vfx/materials/m_spell_water_detail.vmat" );
 		PreloadWaterVolume();
+		PreloadWaterAuraSurface();
 		PreloadLightningTrail();
 		PreloadWaterTrail();
 	}

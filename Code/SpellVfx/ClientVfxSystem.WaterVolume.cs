@@ -9,10 +9,12 @@ public sealed partial class ClientVfxSystem
 	private static Model _waterPuddleModel;
 	private static Material _waterVolumeMaterial;
 	private static Material _waterPuddleMaterial;
+	private static Material _waterAuraMaterial;
 
 	private void PreloadWaterVolume()
 	{
-		if ( _waterVolumeMaterial is not null && _waterPuddleMaterial is not null && _waterPuddleModel is not null ) return;
+		if ( _waterVolumeMaterial is not null && _waterPuddleMaterial is not null
+			&& _waterAuraMaterial is not null && _waterPuddleModel is not null ) return;
 		Material source = Material.Load( SpellVfxManifest.WaterMaterialPath );
 		if ( source is null ) return;
 		_waterVolumeMaterial = source.CreateCopy( "spell_vfx_water_pilot_volume" );
@@ -21,29 +23,39 @@ public sealed partial class ClientVfxSystem
 		_waterVolumeMaterial.Set( "g_flTailErosionBias", 0f );
 		_waterVolumeMaterial.Set( "g_flEdgeEmissionStrength", 0.08f );
 		_waterVolumeMaterial.Set( "g_flEdgeWidth", 0.04f );
-		_waterVolumeMaterial.Set( "g_vPrimaryUvScale", new Vector2( 0.65f, 0.65f ) );
-		_waterVolumeMaterial.Set( "g_vSecondaryUvScale", new Vector2( 0.92f, 0.85f ) );
-		_waterVolumeMaterial.Set( "g_vPrimaryScrollSpeed", new Vector2( 0f, -0.52f ) );
-		_waterVolumeMaterial.Set( "g_vSecondaryScrollSpeed", new Vector2( 0.025f, -0.29f ) );
-		_waterVolumeMaterial.Set( "g_flBodyRoughness", 0.12f );
-		_waterVolumeMaterial.Set( "g_flNormalPerturbStrength", 0.45f );
-		var waterMask = Texture.Load( "spell_vfx/textures/t_spell_water_surface_mask.png" );
+		// Water Veil and Water Prison use two layers of the same Water normal in opposite directions.
+		_waterVolumeMaterial.Set( "g_vPrimaryUvScale", Vector2.One );
+		_waterVolumeMaterial.Set( "g_vSecondaryUvScale", Vector2.One * 0.70f );
+		_waterVolumeMaterial.Set( "g_vPrimaryScrollSpeed", new Vector2( 0.05f, 0f ) );
+		_waterVolumeMaterial.Set( "g_vSecondaryScrollSpeed", new Vector2( -0.05f, 0f ) );
+		_waterVolumeMaterial.Set( "g_vDistortionScrollSpeed", Vector2.Zero );
+		_waterVolumeMaterial.Set( "g_flDistortionStrength", 0.02f );
+		_waterVolumeMaterial.Set( "g_flBodyRoughness", 0.10f );
+		_waterVolumeMaterial.Set( "g_flNormalPerturbStrength", 0.42f );
+		var waterMask = Texture.Load( "spell_vfx/textures/t_spell_water_wave_height.png" )
+			?? Texture.Load( "spell_vfx/textures/t_spell_water_surface_mask.png" );
 		if ( waterMask is not null ) _waterVolumeMaterial.Set( "NoiseMask", waterMask );
-		_waterVolumeMaterial.Set( "g_vBodyColor", new Vector3( 0.08f, 0.23f, 0.29f ) );
-		_waterVolumeMaterial.Set( "g_vMidColor", new Vector3( 0.17f, 0.38f, 0.44f ) );
+		_waterVolumeMaterial.Set( "g_vBodyColor", new Vector3( 0.037f, 0.058f, 0.126f ) );
+		_waterVolumeMaterial.Set( "g_vMidColor", new Vector3( 0.13f, 0.21f, 0.40f ) );
+		_waterVolumeMaterial.Set( "g_vCoreColor", new Vector3( 0.427f, 0.553f, 1f ) );
+		_waterVolumeMaterial.Set( "g_vEdgeColor", new Vector3( 0.53f, 0.65f, 0.91f ) );
+		_waterVolumeMaterial.Set( "g_flBlendStart", 0.31f );
+		_waterVolumeMaterial.Set( "g_flBlendEnd", 0.84f );
 		_waterPuddleMaterial = _waterVolumeMaterial.CreateCopy( "spell_vfx_water_puddle_surface" );
-		_waterPuddleMaterial.Set( "g_vPrimaryScrollSpeed", Vector2.Zero );
-		_waterPuddleMaterial.Set( "g_vSecondaryScrollSpeed", Vector2.Zero );
-		_waterPuddleMaterial.Set( "g_vDistortionScrollSpeed", new Vector2( 0.035f, -0.024f ) );
-		_waterPuddleMaterial.Set( "g_flDistortionStrength", 0.037f );
-		_waterPuddleMaterial.Set( "g_vPrimaryUvScale", new Vector2( 1.18f, 1.18f ) );
-		_waterPuddleMaterial.Set( "g_vSecondaryUvScale", new Vector2( 1.9f, 1.9f ) );
-		_waterPuddleMaterial.Set( "g_flNormalPerturbStrength", 0.24f );
+		_waterPuddleMaterial.Set( "g_flNormalPerturbStrength", 0.25f );
 		_waterPuddleMaterial.Set( "g_flErosion", 0.10f );
-		_waterPuddleMaterial.Set( "g_vBodyColor", new Vector3( 0.043f, 0.13f, 0.16f ) );
-		_waterPuddleMaterial.Set( "g_vMidColor", new Vector3( 0.12f, 0.29f, 0.33f ) );
-		_waterPuddleMaterial.Set( "g_vCoreColor", new Vector3( 0.42f, 0.60f, 0.66f ) );
+		_waterPuddleMaterial.Set( "g_flFresnelPower", 1.5f );
 		if ( waterMask is not null ) _waterPuddleMaterial.Set( "NoiseMask", waterMask );
+
+		_waterAuraMaterial = _waterVolumeMaterial.CreateCopy( "spell_vfx_water_aura_surface" );
+		_waterAuraMaterial.Set( "g_flErosion", 0.54f );
+		_waterAuraMaterial.Set( "g_flNormalPerturbStrength", 0.48f );
+		_waterAuraMaterial.Set( "g_flEdgeEmissionStrength", 0.07f );
+		_waterAuraMaterial.Set( "g_flEdgeWidth", 0.018f );
+		_waterAuraMaterial.Set( "g_vEdgeColor", new Vector3( 0.30f, 0.38f, 0.59f ) );
+		_waterAuraMaterial.Set( "g_flFresnelPower", 1.30f );
+		_waterAuraMaterial.Set( "g_flFresnelCoreBoost", -0.28f );
+		if ( waterMask is not null ) _waterAuraMaterial.Set( "NoiseMask", waterMask );
 
 		const int sides = 40;
 		var vertices = new List<Vertex>( 1 + sides * 2 );
