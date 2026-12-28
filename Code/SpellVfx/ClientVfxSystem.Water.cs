@@ -10,6 +10,11 @@ public sealed partial class ClientVfxSystem
 		SpellVfxPhase phase = slot.Phase;
 		SpellVfxLayerDef main = ElementLayer( in slot, SpellVfxLayerKind.ElementMain, phase );
 		SpellVfxLayerDef detail = ElementLayer( in slot, SpellVfxLayerKind.ElementDetail, phase );
+		if ( phase == SpellVfxPhase.Dash && slot.Tier < SpellVfxDistanceTier.FarSilhouette )
+		{
+			SpellVfxLayerDef splash = ElementLayer( in slot, SpellVfxLayerKind.ElementSplash, phase );
+			if ( splash is not null ) DrawWaterDashSplashes( in slot, splash, camera, forward );
+		}
 		float opacity = slot.Opacity;
 		if ( opacity <= 0f ) return;
 

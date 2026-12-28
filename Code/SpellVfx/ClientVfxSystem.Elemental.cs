@@ -90,6 +90,8 @@ public sealed partial class ClientVfxSystem
 			if ( layer.Phase == SpellVfxPhase.Zone ) zoneDuration = Math.Max( zoneDuration, layer.EmissionDuration );
 			if ( layer.Phase == SpellVfxPhase.Trail )
 				stopTail = MathF.Max( stopTail, MathF.Max( layer.TrailLifetimeSeconds, layer.LifetimeMax ) );
+			if ( layer.Phase == SpellVfxPhase.Dash && layer.Kind == SpellVfxLayerKind.ElementSplash )
+				stopTail = MathF.Max( stopTail, layer.LifetimeMax );
 		}
 		if ( mask == 0 ) return 0;
 		if ( phase is SpellVfxPhase.Aura or SpellVfxPhase.Dash or SpellVfxPhase.Trail or SpellVfxPhase.Tether && !source.IsValid() ) return 0;
@@ -312,15 +314,19 @@ public sealed partial class ClientVfxSystem
 
 	private void RecordElementPath( ref ElementalSlot slot )
 	{
+		float distance = 0f;
 		if ( slot.PathCount > 0 )
 		{
 			ElementalPathSample last = ElementPathPoint( in slot, slot.PathCount - 1 );
 			float squared = Math.Max( (slot.From - last.Position).LengthSquared, (slot.To - last.Tip).LengthSquared );
 			if ( squared < 1f ) return;
-			if ( squared > 64_000f ) slot.PathCount = slot.PathStart = 0;
+			if ( squared > 64_000f )
+				slot.PathCount = slot.PathStart = 0;
+			else
+				distance = last.Distance + MathF.Sqrt( squared );
 		}
 
-		AppendElementPath( ref slot, new( slot.From, slot.To, slot.Age ) );
+		AppendElementPath( ref slot, new( slot.From, slot.To, slot.Age, distance ) );
 	}
 
 	private void AppendElementPath( ref ElementalSlot slot, ElementalPathSample sample )

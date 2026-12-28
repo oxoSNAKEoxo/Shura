@@ -54,7 +54,8 @@ public enum SpellVfxLayerKind
 	ElementDetail = 32,
 	ElementParticles = 33,
 	ElementMist = 34,
-	ElementFlare = 35
+	ElementFlare = 35,
+	ElementSplash = 36
 }
 
 public sealed class SpellVfxLayerDef

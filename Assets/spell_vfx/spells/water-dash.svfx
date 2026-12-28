@@ -3,7 +3,7 @@
   "Element": "Water",
   "DashDistanceUnits": 220,
   "DashDurationSeconds": 0.24,
-  "Summary": "Le film liquide suit la ruée, forme un sillage continu et projette des gouttes dans le mouvement.",
+  "Summary": "Le film liquide suit la ruée, forme un sillage continu et projette des gouttes et des éclaboussures.",
   "Layers": [
     {
       "Id": "dash_sheet",
@@ -30,6 +30,24 @@
       "SizeMax": 3,
       "EmissionDuration": 0.35,
       "TrailLifetimeSeconds": 0.42
+    },
+    {
+      "Id": "dash_splashes",
+      "DisplayName": "Éclaboussures du dash",
+      "Phase": "Dash",
+      "Kind": "ElementSplash",
+      "Enabled": true,
+      "RenderMode": "Eau · Splash",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_water_body.vmat",
+      "DistancePerParticleCm": 32,
+      "LifetimeMin": 0.38,
+      "LifetimeMax": 0.60,
+      "SizeMin": 10,
+      "SizeMax": 18,
+      "SpeedMin": 18,
+      "SpeedMax": 35,
+      "GravityDown": 105,
+      "DirectionSummary": "Splash de Shura émis par distance, éjectés sur les côtés et vers l’arrière."
     },
     {
       "Id": "dash_drops",

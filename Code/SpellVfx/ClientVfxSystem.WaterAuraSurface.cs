@@ -24,16 +24,18 @@ public sealed partial class ClientVfxSystem
 			new( 3.31f, -0.10f, 0.81f, 0.14f ),
 			new( 4.43f, 0.17f, 0.74f, 0.13f ),
 			new( 5.42f, -0.12f, 0.77f, 0.12f ),
+			new( 0.83f, -0.15f, 0.50f, 0.085f ),
+			new( 4.94f, 0.055f, 0.53f, 0.085f ),
 			new( 0.62f, -0.29f, 0.54f, 0.065f ),
 			new( 2.71f, -0.33f, 0.55f, 0.075f ),
 			new( 4.74f, -0.30f, 0.53f, 0.070f )
 		] );
 		_waterAuraWeaponModel ??= CreateWaterAuraModel( "spell_vfx_water_aura_blade",
 		[
-			new( 0.00f, 0.14f, 0.57f, 0.30f ),
-			new( 1.62f, -0.10f, 0.53f, 0.29f ),
-			new( 3.16f, 0.12f, 0.54f, 0.32f ),
-			new( 4.73f, -0.09f, 0.54f, 0.31f )
+			new( 0.00f, 0.14f, 0.64f, 0.30f ),
+			new( 1.62f, -0.10f, 0.60f, 0.29f ),
+			new( 3.16f, 0.12f, 0.61f, 0.32f ),
+			new( 4.73f, -0.09f, 0.61f, 0.31f )
 		] );
 	}
 

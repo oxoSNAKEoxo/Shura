@@ -78,6 +78,51 @@ public sealed partial class ClientVfxSystem
 		return Blend( WaterSplashSize[from], WaterSplashSize[from + 1], index - from );
 	}
 
+	private void DrawWaterDashSplashes( in ElementalSlot slot, SpellVfxLayerDef layer, Vector3 camera, Vector3 forward )
+	{
+		float spacing = MathF.Max( 1.5f, (layer.DistancePerParticleCm > 0f ? layer.DistancePerParticleCm : 32f) * InchesPerCm );
+		float minLife = Math.Clamp( layer.LifetimeMin > 0f ? layer.LifetimeMin : 0.38f, 0.05f, 1f );
+		float maxLife = Math.Clamp( layer.LifetimeMax > 0f ? layer.LifetimeMax : 0.60f, minLife, 1f );
+		bool reduced = slot.Tier == SpellVfxDistanceTier.MidReduced;
+		for ( int i = 1; i < slot.PathCount; i++ )
+		{
+			ElementalPathSample previous = ElementPathPoint( in slot, i - 1 );
+			ElementalPathSample sample = ElementPathPoint( in slot, i );
+			float span = sample.Distance - previous.Distance;
+			if ( previous.Time >= slot.EndAge || span <= 0.0001f || slot.Age - sample.Time >= maxLife ) continue;
+
+			Vector3 movement = (sample.Position - previous.Position).WithZ( 0f );
+			if ( movement.LengthSquared < 0.01f ) continue;
+			Vector3 direction = movement.Normal;
+			Vector3 lateral = Vector3.Cross( direction, Vector3.Up ).Normal;
+			int first = (int)MathF.Floor( previous.Distance / spacing ) + 1;
+			int last = (int)MathF.Floor( sample.Distance / spacing );
+			for ( int birth = first; birth <= last; birth++ )
+			{
+				if ( reduced && (birth & 3) >= 2 ) continue;
+				float t = Math.Clamp( (birth * spacing - previous.Distance) / span, 0f, 1f );
+				float birthTime = Blend( previous.Time, sample.Time, t );
+				if ( birthTime > slot.EndAge ) continue;
+				float age = slot.Age - birthTime;
+				int seed = slot.Handle * 41 + birth * 79;
+				float life = Blend( minLife, maxLife, LightningRandom( seed + 3 ) );
+				if ( age < 0f || age >= life ) continue;
+				float normalized = age / life;
+				float side = birth % 2 == 0 ? 1f : -1f;
+				float speed = Blend( MathF.Max( 0f, layer.SpeedMin ), MathF.Max( layer.SpeedMin, layer.SpeedMax ),
+					LightningRandom( seed + 9 ) );
+				Vector3 velocity = lateral * (side * speed) - direction * (speed * 0.48f) + Vector3.Up * (speed * 0.8f);
+				Vector3 anchor = Vector3.Lerp( previous.Position, sample.Position, t ) - Vector3.Up * 29f + lateral * (side * 7f);
+				Vector3 position = anchor + velocity * age - Vector3.Up * (0.5f * MathF.Max( 0f, layer.GravityDown ) * age * age);
+				float size = Blend( MathF.Max( 0f, layer.SizeMin ), MathF.Max( layer.SizeMin, layer.SizeMax ),
+					LightningRandom( seed + 17 ) ) * WaterSplashCurve( normalized );
+				float alpha = MathF.Min( 1f, normalized * 12f ) * MathF.Pow( 1f - normalized, 1.8f );
+				DrawWaterSplashSprite( position, size, size * 0.9f, alpha, normalized,
+					MathF.Tau * LightningRandom( seed + 23 ), camera, forward );
+			}
+		}
+	}
+
 	private void DrawWaterSlashSplashes( in ElementalSlot slot, SpellVfxLayerDef detail, Vector3 camera, Vector3 forward )
 	{
 		float spacing = MathF.Max( 1.5f, (detail.DistancePerParticleCm > 0f ? detail.DistancePerParticleCm : 32f) * InchesPerCm );

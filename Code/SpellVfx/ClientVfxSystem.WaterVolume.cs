@@ -42,13 +42,18 @@ public sealed partial class ClientVfxSystem
 		_waterVolumeMaterial.Set( "g_flBlendStart", 0.31f );
 		_waterVolumeMaterial.Set( "g_flBlendEnd", 0.84f );
 		_waterPuddleMaterial = _waterVolumeMaterial.CreateCopy( "spell_vfx_water_puddle_surface" );
-		_waterPuddleMaterial.Set( "g_flNormalPerturbStrength", 0.25f );
+		// Different wave sizes keep the larger moving shapes legible between the finer ripples.
+		_waterPuddleMaterial.Set( "g_vPrimaryUvScale", Vector2.One * 1.35f );
+		_waterPuddleMaterial.Set( "g_vSecondaryUvScale", Vector2.One * 2.25f );
+		_waterPuddleMaterial.Set( "g_flSecondaryBlend", 0.38f );
+		_waterPuddleMaterial.Set( "g_flNormalPerturbStrength", 0.18f );
+		_waterPuddleMaterial.Set( "g_flBodyRoughness", 0.17f );
 		_waterPuddleMaterial.Set( "g_flErosion", 0.10f );
 		_waterPuddleMaterial.Set( "g_flFresnelPower", 1.5f );
 		if ( waterMask is not null ) _waterPuddleMaterial.Set( "NoiseMask", waterMask );
 
 		_waterAuraMaterial = _waterVolumeMaterial.CreateCopy( "spell_vfx_water_aura_surface" );
-		_waterAuraMaterial.Set( "g_flErosion", 0.54f );
+		_waterAuraMaterial.Set( "g_flErosion", 0.49f );
 		_waterAuraMaterial.Set( "g_flNormalPerturbStrength", 0.48f );
 		_waterAuraMaterial.Set( "g_flEdgeEmissionStrength", 0.07f );
 		_waterAuraMaterial.Set( "g_flEdgeWidth", 0.018f );
@@ -57,7 +62,7 @@ public sealed partial class ClientVfxSystem
 		_waterAuraMaterial.Set( "g_flFresnelCoreBoost", -0.28f );
 		if ( waterMask is not null ) _waterAuraMaterial.Set( "NoiseMask", waterMask );
 
-		const int sides = 40;
+		const int sides = 72;
 		var vertices = new List<Vertex>( 1 + sides * 2 );
 		var indices = new List<int>( sides * 9 );
 		Vector4 tangent = new( 1f, 0f, 0f, 1f );
