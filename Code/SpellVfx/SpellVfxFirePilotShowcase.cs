@@ -1072,7 +1072,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		{
 			AuraAvatar.WorldPosition = _avatarStart.Position + Vector3.Left * (MathF.Sin( phase * 2f ) * 15f);
 			AuraAvatar.WorldRotation = _avatarStart.Rotation * Rotation.FromYaw( MathF.Sin( phase ) * 28f );
-			if ( _auraAvatarRenderer.IsValid() )
+			if ( _auraAvatarRenderer.IsValid() && _auraAvatarRenderer.Model is not null && _auraAvatarRenderer.SceneModel is not null )
 			{
 				if ( _auraAvatarRenderer.Sequence.Name != PreviewIdleSequence )
 					_auraAvatarRenderer.Sequence.Name = PreviewIdleSequence;

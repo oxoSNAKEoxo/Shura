@@ -98,7 +98,8 @@ struct IndirectArgs
 };
 
 RWStructuredBuffer<GpuSparkParticle> Particles < Attribute( "SparkParticles" ); >;
-RWStructuredBuffer<uint> SpawnCursor < Attribute( "SparkCursor" ); >;
+RWStructuredBuffer<uint> FreeIndices < Attribute( "SparkFreeIndices" ); >;
+RWStructuredBuffer<int> FreeCount < Attribute( "SparkFreeCount" ); >;
 StructuredBuffer<GpuSparkParticle> SpawnRequests < Attribute( "SparkSpawnRequests" ); >;
 StructuredBuffer<GpuAuraAnchor> AuraAnchors < Attribute( "AuraAnchors" ); >;
 RWStructuredBuffer<GpuSparkRenderInstance> SparkInstances < Attribute( "SparkInstances" ); >;
@@ -188,6 +189,10 @@ void DoSimulate( uint id )
 		p.SizeAndAlpha.z = 0.0;
 		p.SizeAndAlpha.w = 0.0;
 		Particles[id] = p;
+		int pushIdx;
+		InterlockedAdd( FreeCount[0], 1, pushIdx );
+		if ( pushIdx >= 0 && pushIdx < MaxSparks )
+			FreeIndices[pushIdx] = id;
 		return;
 	}
 
@@ -371,27 +376,35 @@ void DoBuildCameraInstance( uint id )
 
 	if ( DispatchMode == 0 )
 	{
-		// ClearAll
+		// ClearAll: mark all slots dead and populate full atomic freelist.
 		if ( id < (uint)MaxSparks )
 		{
 			GpuSparkParticle p = (GpuSparkParticle)0;
 			Particles[id] = p;
+			FreeIndices[id] = id;
 		}
 		if ( id == 0 )
 		{
-			SpawnCursor[0] = 0;
+			FreeCount[0] = MaxSparks;
 		}
 	}
 	else if ( DispatchMode == 1 )
 	{
-		// Spawn
+		// Spawn: pop free slot from atomic freelist; refuse spawn if pool is saturated (never overwrite live sparks).
 		if ( id >= (uint)SpawnCount || MaxSparks <= 0 )
 			return;
 
-		uint slot;
-		InterlockedAdd( SpawnCursor[0], 1, slot );
-		slot %= (uint)MaxSparks;
-		Particles[slot] = SpawnRequests[(uint)SpawnOffset + id];
+		int prev;
+		InterlockedAdd( FreeCount[0], -1, prev );
+		if ( prev <= 0 )
+		{
+			InterlockedAdd( FreeCount[0], 1 );
+			return;
+		}
+
+		uint slot = FreeIndices[prev - 1];
+		if ( slot < (uint)MaxSparks )
+			Particles[slot] = SpawnRequests[(uint)SpawnOffset + id];
 	}
 	else if ( DispatchMode == 2 )
 	{

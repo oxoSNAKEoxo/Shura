@@ -74,3 +74,9 @@ Water Jet fournit le départ et le contact. Water Surge, Water Veil et Water Pri
 3. **Vérifier le cycle complet en écoute.** Jouer chaque VFX isolé dans sa scène pilote, puis en combinaison dans une scène de jeu. Tester une collision anticipée, un dash annulé, une arme et un personnage avec aura, deux personnages en mouvement reliés par un lien, la disparition d’une cible et plusieurs zones actives. Vérifier l’arrêt des voix au changement d’effet et les reprises après pause. Le déplacement manuel dans la timeline du pilote reste silencieux pour éviter de rejouer les événements déjà traversés.
 
 Les choix à valider avant de passer à l’intégration sont les auras audibles à l’attache, le fond tenu des liens Feu et Eau, les impulsions du lien Foudre et l’essai du Fire Slash archivé. Les fenêtres indiquées donnent un point de départ commun pour comparer les effets à l’écoute.
+
+
+## Décision finale validée — Audio hybride Eau
+- **Zone Eau (`water-zone`)** : volontairement **sans boucle continue** (`zone-start` seul) pour éviter le bruit de chasse d'eau sur une flaque stagnante.
+- **Aura Eau (`water-aura`)** : boucle sous-marine étouffée (`underwater_or_space_engine_0.ogg`, 45–550 Hz).
+- **Lien Eau (`water-tether`)** : mélange sous-marin étouffé (72 %, 55–1100 Hz) + vague douce `wave_02.flac` (28 %, 120–1600 Hz).

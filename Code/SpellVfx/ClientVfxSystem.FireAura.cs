@@ -81,6 +81,7 @@ public sealed partial class ClientVfxSystem
 			Tier0 = true, Start = start, End = end, Radius = radius, Density = Math.Clamp( density, 0f, 1f ),
 			Embers = embers, Sparks = sparks, Halo = halo, HumanoidHalo = humanoidHalo, BladeHalo = bladeHalo,
 			DashHalo = previous.DashHalo, DashHaloActive = previous.DashHaloActive, DashHaloStrength = previous.DashHaloStrength,
+			FlameAudio = previous.FlameAudio, CrackleAudio = previous.CrackleAudio,
 			Pose = previous.Pose, FollowPose = previous.FollowPose, PoseInitialized = previous.PoseInitialized
 		};
 		if ( humanoidHalo && (halo is not null || aura.DashHalo is not null) )
@@ -191,6 +192,8 @@ public sealed partial class ClientVfxSystem
 			aura.Visible = false;
 			if ( !aura.Target.IsValid() )
 			{
+				StopSpellAudio( ref aura.FlameAudio, 0.25f );
+				StopSpellAudio( ref aura.CrackleAudio, 0.25f );
 				aura = default;
 				continue;
 			}
@@ -203,6 +206,8 @@ public sealed partial class ClientVfxSystem
 					aura.DashHalo = null;
 					if ( aura.Halo is null && aura.Embers is null && aura.Sparks is null )
 					{
+						StopSpellAudio( ref aura.FlameAudio, 0.25f );
+						StopSpellAudio( ref aura.CrackleAudio, 0.25f );
 						aura = default;
 						continue;
 					}
@@ -210,6 +215,8 @@ public sealed partial class ClientVfxSystem
 			}
 			if ( !aura.Target.Active || !aura.Tier0 || cap == 0 )
 			{
+				StopSpellAudio( ref aura.FlameAudio, 0.25f );
+				StopSpellAudio( ref aura.CrackleAudio, 0.25f );
 				aura.PoseInitialized = false;
 				continue;
 			}

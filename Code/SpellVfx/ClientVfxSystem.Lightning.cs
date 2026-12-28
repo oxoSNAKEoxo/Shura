@@ -26,9 +26,9 @@ public sealed partial class ClientVfxSystem
 		if ( _lightningSlashMaterial is null ) return;
 		GetDrawCamera( out Vector3 camera, out _, out Vector3 forward );
 		int count = 0;
-		for ( int i = 0; i < _elementalSlots.Length; i++ )
+		for ( int activeIndex = 0; activeIndex < _activeElementalCount; activeIndex++ )
 		{
-			ref readonly ElementalSlot slot = ref _elementalSlots[i];
+			ref readonly ElementalSlot slot = ref _elementalSlots[_activeElementalIndices[activeIndex]];
 			if ( slot.Spell?.Element != SpellElementId.Lightning || slot.Phase != SpellVfxPhase.Trail
 				|| slot.Tier >= SpellVfxDistanceTier.FarSilhouette || slot.PathCount < 2 ) continue;
 			SpellVfxLayerDef layer = ElementLayer( in slot, SpellVfxLayerKind.ElementMain, slot.Phase );

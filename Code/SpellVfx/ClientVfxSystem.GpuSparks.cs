@@ -15,8 +15,8 @@ public sealed partial class ClientVfxSystem
 	public static int GpuParticlesStage { get; set; } = 0; // 0 = AfterTransparent, 1 = AfterOpaque
 
 	private const int MaxSparkDrawCameras = 4;
-	private const int MaxSparkSubsteps = 256;
-	private const int MaxGpuSparkSpawnPerFrame = MaxAdditiveParticles * 2;
+	private const int MaxSparkSubsteps = 1024;
+	private const int MaxGpuSparkSpawnPerFrame = MaxAdditiveParticles * 4;
 	private const int GpuSparkThreadGroupSize = 64;
 
 	private const int SparkModeImpact = 0;
@@ -82,7 +82,8 @@ public sealed partial class ClientVfxSystem
 	private Material _sparkGpuMaterial;
 
 	private GpuBuffer<GpuSparkParticle> _gpuSparks;
-	private GpuBuffer<uint> _gpuSparkCursor;
+	private GpuBuffer<uint> _gpuSparkFreeIndices;
+	private GpuBuffer<int> _gpuSparkFreeCount;
 	private GpuBuffer<GpuSparkParticle> _gpuSparkSpawnQueue;
 	private GpuBuffer<GpuAuraAnchor> _gpuAuraAnchors;
 	private GpuBuffer<GpuSparkRenderInstance> _gpuSparkRenderInstances;
@@ -122,7 +123,8 @@ public sealed partial class ClientVfxSystem
 		_sparkComputeShader = new ComputeShader( SpellVfxManifest.SparkComputeShaderPath );
 
 		_gpuSparks = new GpuBuffer<GpuSparkParticle>( MaxAdditiveParticles, GpuBuffer.UsageFlags.Structured, "SpellVfx_Sparks" );
-		_gpuSparkCursor = new GpuBuffer<uint>( 1, GpuBuffer.UsageFlags.Structured, "SpellVfx_SparkCursor" );
+		_gpuSparkFreeIndices = new GpuBuffer<uint>( MaxAdditiveParticles, GpuBuffer.UsageFlags.Structured, "SpellVfx_SparkFreeIndices" );
+		_gpuSparkFreeCount = new GpuBuffer<int>( 1, GpuBuffer.UsageFlags.Structured, "SpellVfx_SparkFreeCount" );
 		_gpuSparkSpawnQueue = new GpuBuffer<GpuSparkParticle>( MaxGpuSparkSpawnPerFrame, GpuBuffer.UsageFlags.Structured, "SpellVfx_SparkSpawnQueue" );
 		_gpuAuraAnchors = new GpuBuffer<GpuAuraAnchor>( MaxFireAuraTargets, GpuBuffer.UsageFlags.Structured, "SpellVfx_AuraAnchors" );
 		_gpuSparkRenderInstances = new GpuBuffer<GpuSparkRenderInstance>( MaxAdditiveParticles, GpuBuffer.UsageFlags.Structured, "SpellVfx_SparkInstances" );
@@ -139,14 +141,16 @@ public sealed partial class ClientVfxSystem
 		DetachAllGpuSparkCommandLists();
 
 		_gpuSparks?.Dispose();
-		_gpuSparkCursor?.Dispose();
+		_gpuSparkFreeIndices?.Dispose();
+		_gpuSparkFreeCount?.Dispose();
 		_gpuSparkSpawnQueue?.Dispose();
 		_gpuAuraAnchors?.Dispose();
 		_gpuSparkRenderInstances?.Dispose();
 		_gpuSparkIndirectArgs?.Dispose();
 
 		_gpuSparks = null;
-		_gpuSparkCursor = null;
+		_gpuSparkFreeIndices = null;
+		_gpuSparkFreeCount = null;
 		_gpuSparkSpawnQueue = null;
 		_gpuAuraAnchors = null;
 		_gpuSparkRenderInstances = null;
@@ -297,7 +301,7 @@ public sealed partial class ClientVfxSystem
 				continue;
 
 			_sparkCameraEntries[slot].LastFrameSeen = _gpuSparkFrameCounter;
-			RecordSparkCameraDraw( ref _sparkCameraEntries[slot] );
+			RecordSparkCameraDraw( ref _sparkCameraEntries[slot], slot );
 		}
 
 		// Detach stale camera entries.
@@ -399,7 +403,8 @@ public sealed partial class ClientVfxSystem
 	private void BindSharedSparkComputeBuffers( CommandList.AttributeAccess attrs )
 	{
 		attrs.Set( "SparkParticles", _gpuSparks );
-		attrs.Set( "SparkCursor", _gpuSparkCursor );
+		attrs.Set( "SparkFreeIndices", _gpuSparkFreeIndices );
+		attrs.Set( "SparkFreeCount", _gpuSparkFreeCount );
 		attrs.Set( "SparkSpawnRequests", _gpuSparkSpawnQueue );
 		attrs.Set( "AuraAnchors", _gpuAuraAnchors );
 		attrs.Set( "SparkInstances", _gpuSparkRenderInstances );
@@ -425,7 +430,8 @@ public sealed partial class ClientVfxSystem
 				attrs.Set( "DispatchMode", CsModeClearAll );
 				cmd.DispatchCompute( _sparkComputeShader, simGroups, 1, 1 );
 				cmd.UavBarrier( _gpuSparks );
-				cmd.UavBarrier( _gpuSparkCursor );
+				cmd.UavBarrier( _gpuSparkFreeIndices );
+				cmd.UavBarrier( _gpuSparkFreeCount );
 				_gpuSparkClearRequested = false;
 			}
 
@@ -445,7 +451,7 @@ public sealed partial class ClientVfxSystem
 					attrs.Set( "SpawnCount", step.SpawnCount );
 					cmd.DispatchCompute( _sparkComputeShader, spawnGroups, 1, 1 );
 					cmd.UavBarrier( _gpuSparks );
-					cmd.UavBarrier( _gpuSparkCursor );
+					cmd.UavBarrier( _gpuSparkFreeCount );
 				}
 
 				if ( step.Dt > 0f )
@@ -454,6 +460,8 @@ public sealed partial class ClientVfxSystem
 					attrs.Set( "StepDt", step.Dt );
 					cmd.DispatchCompute( _sparkComputeShader, simGroups, 1, 1 );
 					cmd.UavBarrier( _gpuSparks );
+					cmd.UavBarrier( _gpuSparkFreeIndices );
+					cmd.UavBarrier( _gpuSparkFreeCount );
 				}
 			}
 		}
@@ -464,7 +472,7 @@ public sealed partial class ClientVfxSystem
 		_sparkSubstepSpawnCursor = 0;
 	}
 
-	private void RecordSparkCameraDraw( ref SparkCameraEntry entry )
+	private void RecordSparkCameraDraw( ref SparkCameraEntry entry, int cameraSlot )
 	{
 		CommandList cmd = entry.CommandList;
 		CameraComponent camera = entry.Camera;
@@ -495,7 +503,7 @@ public sealed partial class ClientVfxSystem
 			entry.Attributes.Set( "SparkInstances", _gpuSparkRenderInstances );
 			if ( UseGpuParticles )
 			{
-				RecordUnifiedTranslucentPass( ref entry );
+				RecordUnifiedTranslucentPass( ref entry, cameraSlot );
 			}
 			else
 			{
@@ -594,7 +602,8 @@ public sealed partial class ClientVfxSystem
 
 		// Create temporary parity buffers so we never disturb live VFX state.
 		using var pBuf = new GpuBuffer<GpuSparkParticle>( testCount, GpuBuffer.UsageFlags.Structured, "Parity_Sparks" );
-		using var cBuf = new GpuBuffer<uint>( 1, GpuBuffer.UsageFlags.Structured, "Parity_Cursor" );
+		using var fiBuf = new GpuBuffer<uint>( testCount, GpuBuffer.UsageFlags.Structured, "Parity_FreeIndices" );
+		using var fcBuf = new GpuBuffer<int>( 1, GpuBuffer.UsageFlags.Structured, "Parity_FreeCount" );
 		using var qBuf = new GpuBuffer<GpuSparkParticle>( testCount, GpuBuffer.UsageFlags.Structured, "Parity_Queue" );
 		using var aBuf = new GpuBuffer<GpuAuraAnchor>( 32, GpuBuffer.UsageFlags.Structured, "Parity_Anchors" );
 		using var rBuf = new GpuBuffer<GpuSparkRenderInstance>( testCount, GpuBuffer.UsageFlags.Structured, "Parity_Instances" );
@@ -602,10 +611,12 @@ public sealed partial class ClientVfxSystem
 
 		pBuf.SetData( gpuRequests );
 		qBuf.SetData( gpuRequests );
+		fcBuf.SetData( new[] { 0 } );
 
 		var attrs = new RenderAttributes();
 		attrs.Set( "SparkParticles", pBuf );
-		attrs.Set( "SparkCursor", cBuf );
+		attrs.Set( "SparkFreeIndices", fiBuf );
+		attrs.Set( "SparkFreeCount", fcBuf );
 		attrs.Set( "SparkSpawnRequests", qBuf );
 		attrs.Set( "AuraAnchors", aBuf );
 		attrs.Set( "SparkInstances", rBuf );

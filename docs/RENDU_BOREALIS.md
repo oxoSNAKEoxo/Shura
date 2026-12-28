@@ -448,6 +448,9 @@ La flaque utilise un bord à 72 segments, avec deux échelles de relief rapproch
 | **Spark GPU seul (`stage 1`)** | — | — | — | — | 0,73 ms (+0,02 ms) | 3,18 ms | 0 in 0 ms |
 | **CommandList unifié (Étape B)** | **0,00 ms** | **0,73 ms** | 3,55 ms | 0,24 ms | **0,11 ms** | **2,56 ms** | 0 in 0 ms |
 | **Octogones GPU + active-list (Étapes C–D)** | **0,00 ms** | **0,67 ms** | **3,13 ms** | **0,18 ms** | **0,13 ms** | **2,61 ms** | 0 in 0 ms |
+| **Freelist + Multi-cam + SetData batché** | **0,00 ms** | **0,63 ms** | **3,32 ms** | **0,18 ms** | **0,09 ms** | **2,44 ms** | 0 in 0 ms |
+
+*Verdict final stress-test* : `Rating: Good`, `Hitches: 0`, `Issues: []`, `CpuWork P50 = 6,68 ms / P99 = 16,42 ms`, `Gpu P50 = 2,40 ms / Max = 3,02 ms`.
 
 *Interrupteur A/B* : ConVar `spellvfx_gpu_particles` (`true` par défaut, `0` pour repli CPU) et `spellvfx_gpu_stage` (`0 = AfterTransparent`, `1 = AfterOpaque`). Commande de parité : `spellvfx_spark_parity_test`.
 

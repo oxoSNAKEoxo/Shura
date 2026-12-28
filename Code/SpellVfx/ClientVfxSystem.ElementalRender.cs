@@ -40,9 +40,9 @@ public sealed partial class ClientVfxSystem
 		int count = 0;
 		_elementMistCount = 0;
 		_elementMistFrontCount = 0;
-		for ( int i = 0; i < _elementalSlots.Length; i++ )
+		for ( int a = 0; a < _activeElementalCount; a++ )
 		{
-			ref readonly ElementalSlot slot = ref _elementalSlots[i];
+			ref readonly ElementalSlot slot = ref _elementalSlots[_activeElementalIndices[a]];
 			if ( slot.Spell?.Element != SpellElementId.Lightning || slot.Phase != SpellVfxPhase.Zone
 				|| slot.Tier >= SpellVfxDistanceTier.FarSilhouette ) continue;
 			DrawLightning( in slot, camera, forward, ref count );
@@ -54,9 +54,9 @@ public sealed partial class ClientVfxSystem
 
 		count = 0;
 		_elementMistCount = 0;
-		for ( int i = 0; i < _elementalSlots.Length; i++ )
+		for ( int a = 0; a < _activeElementalCount; a++ )
 		{
-			ref readonly ElementalSlot slot = ref _elementalSlots[i];
+			ref readonly ElementalSlot slot = ref _elementalSlots[_activeElementalIndices[a]];
 			if ( slot.Spell?.Element != SpellElementId.Lightning || slot.Tier == SpellVfxDistanceTier.Culled ) continue;
 			if ( slot.Phase == SpellVfxPhase.Zone && slot.Tier < SpellVfxDistanceTier.FarSilhouette ) continue;
 			DrawLightning( in slot, camera, forward, ref count );
@@ -74,9 +74,9 @@ public sealed partial class ClientVfxSystem
 
 		_waterBodyCount = 0;
 		_waterDetailCount = 0;
-		for ( int i = 0; i < _elementalSlots.Length; i++ )
+		for ( int a = 0; a < _activeElementalCount; a++ )
 		{
-			ref readonly ElementalSlot slot = ref _elementalSlots[i];
+			ref readonly ElementalSlot slot = ref _elementalSlots[_activeElementalIndices[a]];
 			if ( slot.Spell?.Element != SpellElementId.Water || slot.Tier == SpellVfxDistanceTier.Culled ) continue;
 			DrawWater( in slot, camera, forward );
 		}

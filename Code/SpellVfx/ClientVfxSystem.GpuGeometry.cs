@@ -8,8 +8,11 @@ namespace SpellVfx;
 public sealed partial class ClientVfxSystem
 {
 	private const int MaxUnifiedGpuVertices = 262_144;
-	private const int MaxGpuOctagonInstances = 4096;
+	private const int MaxGpuOctagonInstancesPerCamera = 4096;
+	private const int MaxGpuOctagonInstances = MaxGpuOctagonInstancesPerCamera;
 	private const int OctagonBucketCount = 4; // 0 = Smoke, 1 = Flame, 2 = ZoneFlame, 3 = Core
+	private const int MaxGpuOctagonInstancesTotal = MaxSparkDrawCameras * MaxGpuOctagonInstancesPerCamera;
+	private const int MaxGpuOctagonIndirectTotal = MaxSparkDrawCameras * OctagonBucketCount;
 
 	[StructLayout( LayoutKind.Sequential )]
 	private struct GpuOctagonInstance
@@ -23,15 +26,15 @@ public sealed partial class ClientVfxSystem
 	private GpuBuffer<Vertex> _gpuUnifiedVertices;
 	private GpuBuffer<GpuOctagonInstance> _gpuOctagonInstances;
 	private GpuBuffer<GpuBuffer.IndirectDrawArguments> _gpuOctagonIndirectArgs;
-	private readonly GpuOctagonInstance[] _octagonStaging = new GpuOctagonInstance[MaxGpuOctagonInstances];
+	private readonly Vertex[] _unifiedVertexStaging = new Vertex[MaxUnifiedGpuVertices];
+	private readonly GpuOctagonInstance[] _octagonStaging = new GpuOctagonInstance[MaxGpuOctagonInstancesPerCamera];
 	private readonly GpuBuffer.IndirectDrawArguments[] _octagonIndirectStaging = new GpuBuffer.IndirectDrawArguments[OctagonBucketCount];
-	private readonly RenderAttributes[] _octagonBucketAttrs =
-	{
-		new(), new(), new(), new()
-	};
+	private readonly RenderAttributes[] _octagonBucketAttrs = new RenderAttributes[MaxGpuOctagonIndirectTotal];
 
 	private int _gpuUnifiedVertexCursor;
+	private int _gpuUnifiedFrameStart;
 	private int _gpuOctagonCursor;
+	private int _activeCameraSlot;
 	private CommandList _activeDrawCmd;
 	private bool _overrideCamera;
 	private Vector3 _overrideCamPos;
@@ -43,11 +46,12 @@ public sealed partial class ClientVfxSystem
 		if ( Application.IsHeadless || _gpuUnifiedVertices is not null )
 			return;
 		_gpuUnifiedVertices = new GpuBuffer<Vertex>( MaxUnifiedGpuVertices, GpuBuffer.UsageFlags.Vertex, "SpellVfx_UnifiedVertices" );
-		_gpuOctagonInstances = new GpuBuffer<GpuOctagonInstance>( MaxGpuOctagonInstances, GpuBuffer.UsageFlags.Structured, "SpellVfx_OctagonInstances" );
-		_gpuOctagonIndirectArgs = new GpuBuffer<GpuBuffer.IndirectDrawArguments>( OctagonBucketCount,
+		_gpuOctagonInstances = new GpuBuffer<GpuOctagonInstance>( MaxGpuOctagonInstancesTotal, GpuBuffer.UsageFlags.Structured, "SpellVfx_OctagonInstances" );
+		_gpuOctagonIndirectArgs = new GpuBuffer<GpuBuffer.IndirectDrawArguments>( MaxGpuOctagonIndirectTotal,
 			GpuBuffer.UsageFlags.Structured | GpuBuffer.UsageFlags.IndirectDrawArguments, "SpellVfx_OctagonIndirectArgs" );
-		for ( int i = 0; i < OctagonBucketCount; i++ )
+		for ( int i = 0; i < _octagonBucketAttrs.Length; i++ )
 		{
+			_octagonBucketAttrs[i] = new RenderAttributes();
 			_octagonBucketAttrs[i].Set( "OctagonInstances", _gpuOctagonInstances );
 		}
 	}
@@ -61,7 +65,9 @@ public sealed partial class ClientVfxSystem
 		_gpuOctagonInstances = null;
 		_gpuOctagonIndirectArgs = null;
 		_gpuUnifiedVertexCursor = 0;
+		_gpuUnifiedFrameStart = 0;
 		_gpuOctagonCursor = 0;
+		_activeCameraSlot = 0;
 		_activeDrawCmd = null;
 		_overrideCamera = false;
 	}
@@ -95,7 +101,7 @@ public sealed partial class ClientVfxSystem
 			return;
 
 		int start = _gpuUnifiedVertexCursor;
-		_gpuUnifiedVertices.SetData( vertices.AsSpan( 0, count ), start );
+		vertices.AsSpan( 0, count ).CopyTo( _unifiedVertexStaging.AsSpan( start, count ) );
 		_gpuUnifiedVertexCursor += count;
 		_activeDrawCmd.Draw( _gpuUnifiedVertices, material, start, count, null, Graphics.PrimitiveType.Triangles );
 	}
@@ -119,24 +125,27 @@ public sealed partial class ClientVfxSystem
 	};
 
 	/// <summary>
-	/// Records the exact original translucency stack inside a single CommandList,
-	/// eliminating SceneCustomObject ("Borealis custom object extract") while preserving
-	/// Smoke -> Halos/Ribbons -> Flames -> ZoneFlame -> Core -> Sparks (GPU Indirect) -> Lightning -> Water.
-	/// Octagon sprite pools use 1 instance (64 B) instead of 18 vertices (1368 B) = 21x less CPU/upload.
+	/// Records the exact original translucency stack inside a single CommandList per camera,
+	/// partitioning GPU octagon buffers per camera slot so multi-camera views never overwrite each other.
+	/// Flushes all procedural vertex slices in a single SetData call per camera.
 	/// </summary>
-	private void RecordUnifiedTranslucentPass( ref SparkCameraEntry entry )
+	private void RecordUnifiedTranslucentPass( ref SparkCameraEntry entry, int cameraSlot )
 	{
 		if ( _gpuUnifiedVertices is null )
 			InitializeGpuGeometry();
 
+		int safeSlot = Math.Clamp( cameraSlot, 0, MaxSparkDrawCameras - 1 );
 		CommandList cmd = entry.CommandList;
 		CameraComponent camera = entry.Camera;
 		_activeDrawCmd = cmd;
+		_activeCameraSlot = safeSlot;
 		_overrideCamera = true;
 		_overrideCamPos = camera.WorldPosition;
 		_overrideCamRot = camera.WorldRotation;
 		_overrideCamFwd = _overrideCamRot.Forward;
 		_gpuOctagonCursor = 0;
+		_gpuUnifiedFrameStart = _gpuUnifiedVertexCursor;
+		Array.Clear( _octagonIndirectStaging );
 
 		try
 		{
@@ -148,25 +157,60 @@ public sealed partial class ClientVfxSystem
 			DrawOctagonAtlasPool( _flameParticlePool, _flameVertices, _zoneFlameMaterial, SpritePoolMode.ZoneFlame );
 			DrawOctagonAtlasPool( _coreParticlePool, _coreVertices, _coreMaterial, SpritePoolMode.Core );
 
+			// Ensure all 4 GPU octagon PSOs are warmed up behind the loading screen even when pools are empty.
+			if ( _warmupFramesRemaining > 0 )
+			{
+				Vector3 sample = _overrideCamPos + _overrideCamFwd * 120f;
+				EnsureWarmupOctagonBucket( SpritePoolMode.Smoke, sample );
+				EnsureWarmupOctagonBucket( SpritePoolMode.Flame, sample );
+				EnsureWarmupOctagonBucket( SpritePoolMode.ZoneFlame, sample );
+				EnsureWarmupOctagonBucket( SpritePoolMode.Core, sample );
+			}
+
+			int instanceBase = safeSlot * MaxGpuOctagonInstancesPerCamera;
+			int argsBase = safeSlot * OctagonBucketCount;
 			if ( _gpuOctagonCursor > 0 && _gpuOctagonInstances is not null )
 			{
-				_gpuOctagonInstances.SetData( _octagonStaging.AsSpan( 0, _gpuOctagonCursor ), 0 );
+				_gpuOctagonInstances.SetData( _octagonStaging.AsSpan( 0, _gpuOctagonCursor ), instanceBase );
 			}
 			if ( _gpuOctagonIndirectArgs is not null )
 			{
-				_gpuOctagonIndirectArgs.SetData( _octagonIndirectStaging.AsSpan( 0, OctagonBucketCount ), 0 );
+				_gpuOctagonIndirectArgs.SetData( _octagonIndirectStaging.AsSpan( 0, OctagonBucketCount ), argsBase );
 			}
 
 			// Draw GPU Compute Sparks in their exact original layer position (after Core, before Lightning/Water).
 			cmd.DrawInstancedIndirect( _sparkGpuMaterial, _gpuSparkIndirectArgs, 0, entry.Attributes, Graphics.PrimitiveType.Triangles );
 
 			DrawElementalVfx();
+
+			// Single batched upload for all procedural geometry recorded for this camera.
+			int uploadedVerts = _gpuUnifiedVertexCursor - _gpuUnifiedFrameStart;
+			if ( uploadedVerts > 0 && _gpuUnifiedVertices is not null )
+			{
+				_gpuUnifiedVertices.SetData( _unifiedVertexStaging.AsSpan( _gpuUnifiedFrameStart, uploadedVerts ), _gpuUnifiedFrameStart );
+			}
 		}
 		finally
 		{
 			_activeDrawCmd = null;
 			_overrideCamera = false;
 		}
+	}
+
+	private void EnsureWarmupOctagonBucket( SpritePoolMode mode, Vector3 samplePos )
+	{
+		int bucket = GetOctagonBucketIndex( mode );
+		if ( _octagonIndirectStaging[bucket].InstanceCount > 0 || _gpuOctagonCursor >= MaxGpuOctagonInstancesPerCamera )
+			return;
+		int start = _gpuOctagonCursor;
+		_octagonStaging[_gpuOctagonCursor++] = new GpuOctagonInstance
+		{
+			CenterAndAlpha = new Vector4( samplePos.x, samplePos.y, samplePos.z, 0.01f ),
+			RightAndFrame = new Vector4( 1f, 0f, 0f, 0f ),
+			UpAndUnused = new Vector4( 0f, 0f, 1f, 0f ),
+			ParticleData = new Vector4( 0.01f, 0f, 0.05f, 120f )
+		};
+		RecordOctagonBucketDraw( mode, start, 1 );
 	}
 
 	private void RecordOctagonBucketDraw( SpritePoolMode mode, int startInstance, int instanceCount )
@@ -179,6 +223,8 @@ public sealed partial class ClientVfxSystem
 			return;
 		}
 
+		int instanceBase = _activeCameraSlot * MaxGpuOctagonInstancesPerCamera;
+		int argsIndex = _activeCameraSlot * OctagonBucketCount + bucket;
 		_octagonIndirectStaging[bucket] = new GpuBuffer.IndirectDrawArguments
 		{
 			VertexCount = OctagonVerticesPerParticle,
@@ -186,7 +232,7 @@ public sealed partial class ClientVfxSystem
 			FirstVertex = 0,
 			FirstInstance = 0
 		};
-		_octagonBucketAttrs[bucket].Set( "InstanceOffset", startInstance );
-		_activeDrawCmd.DrawInstancedIndirect( gpuMat, _gpuOctagonIndirectArgs, (uint)bucket, _octagonBucketAttrs[bucket], Graphics.PrimitiveType.Triangles );
+		_octagonBucketAttrs[argsIndex].Set( "InstanceOffset", instanceBase + startInstance );
+		_activeDrawCmd.DrawInstancedIndirect( gpuMat, _gpuOctagonIndirectArgs, (uint)argsIndex, _octagonBucketAttrs[argsIndex], Graphics.PrimitiveType.Triangles );
 	}
 }
