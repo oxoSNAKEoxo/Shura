@@ -105,6 +105,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 	private bool _dashPreviewRegistered;
 	private bool _trailPreviewRegistered;
 	private bool _tetherPreviewRegistered;
+	private bool _pilotAudioSuppressed;
 	private bool IsElementalPreview => CurrentSpell?.Element is SpellElementId.Lightning or SpellElementId.Water;
 
 	protected override void OnEnabled()
@@ -172,6 +173,8 @@ public sealed class SpellVfxFirePilotShowcase : Component
 
 		if ( VfxSystem.IsValid() )
 		{
+			VfxSystem.StopAllVfxAudio();
+			VfxSystem.SetAudioPaused( false );
 			VfxSystem.SetManualSimulation( false );
 		}
 
@@ -248,6 +251,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 	{
 		if ( newSeed ) _timelineSeed++;
 		EndFrame = ComputeEndFrame();
+		if ( VfxSystem.IsValid() ) VfxSystem.SetAudioPaused( false );
 		ResetToFrameZero();
 		IsPaused = false;
 		StateVersion++;
@@ -259,20 +263,50 @@ public sealed class SpellVfxFirePilotShowcase : Component
 			return;
 
 		int clamped = Math.Clamp( targetFrame, 0, Math.Max( 1, EndFrame ) );
-		if ( pauseOnSeek ) IsPaused = true;
+		if ( pauseOnSeek )
+		{
+			IsPaused = true;
+			VfxSystem.SetAudioPaused( true );
+		}
 		StateVersion++;
 
 		if ( clamped == CurrentFrame )
 			return;
 
-		if ( clamped < CurrentFrame )
+		VfxSystem.StopAllVfxAudio();
+		RunWithoutAudio( () =>
 		{
-			ResetToFrameZero();
+			if ( clamped < CurrentFrame )
+			{
+				ResetToFrameZero();
+			}
+
+			while ( CurrentFrame < clamped )
+			{
+				AdvanceOneFrame();
+			}
+		} );
+	}
+
+	private void RunWithoutAudio( Action action )
+	{
+		if ( !VfxSystem.IsValid() )
+		{
+			action();
+			return;
 		}
 
-		while ( CurrentFrame < clamped )
+		bool wasSuppressed = _pilotAudioSuppressed;
+		_pilotAudioSuppressed = true;
+		VfxSystem.SetAudioSuppressed( true );
+		try
 		{
-			AdvanceOneFrame();
+			action();
+		}
+		finally
+		{
+			_pilotAudioSuppressed = wasSuppressed;
+			if ( VfxSystem.IsValid() ) VfxSystem.SetAudioSuppressed( wasSuppressed );
 		}
 	}
 
@@ -298,6 +332,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 
 		if ( !VfxSystem.IsValid() ) return;
 
+		VfxSystem.StopAllVfxAudio();
 		VfxSystem.ResetSimulation( _timelineSeed );
 		if ( CurrentSpell?.IsAura != true && CurrentSpell?.IsDash != true && CurrentSpell?.IsTrail != true
 			&& CurrentSpell?.IsTether != true ) TriggerAction();
@@ -514,11 +549,14 @@ public sealed class SpellVfxFirePilotShowcase : Component
 
 		ApplyModeVisibility();
 		int keepFrame = CurrentFrame;
-		ResetToFrameZero();
-		while ( CurrentFrame < keepFrame )
+		RunWithoutAudio( () =>
 		{
-			AdvanceOneFrame();
-		}
+			ResetToFrameZero();
+			while ( CurrentFrame < keepFrame )
+			{
+				AdvanceOneFrame();
+			}
+		} );
 		StateVersion++;
 	}
 
@@ -571,12 +609,14 @@ public sealed class SpellVfxFirePilotShowcase : Component
 	{
 		PlaybackSpeed = Math.Clamp( speed, 0.05f, 2.0f );
 		IsPaused = false;
+		if ( VfxSystem.IsValid() ) VfxSystem.SetAudioPaused( false );
 		StateVersion++;
 	}
 
 	public void TogglePause()
 	{
 		IsPaused = !IsPaused;
+		if ( VfxSystem.IsValid() ) VfxSystem.SetAudioPaused( IsPaused );
 		StateVersion++;
 	}
 
@@ -652,8 +692,9 @@ public sealed class SpellVfxFirePilotShowcase : Component
 			_auraPreviewRegistered = true;
 			VfxSystem.AttachFireAura( AuraAvatar, CurrentSpell, new Vector3( 0f, 0f, 12f ), new Vector3( 0f, 0f, 64f ),
 				14f, isLayerEnabled: IsLayerActiveInStudio, humanoidHalo: true );
-			VfxSystem.AttachFireAura( AuraWeapon, CurrentSpell, new Vector3( -4f, 18.5f, -24f ), new Vector3( -11f, -19f, 24f ),
-				3.2f, density: 0.65f, isLayerEnabled: IsLayerActiveInStudio, bladeHalo: true );
+			RunWithoutAudio( () =>
+				VfxSystem.AttachFireAura( AuraWeapon, CurrentSpell, new Vector3( -4f, 18.5f, -24f ), new Vector3( -11f, -19f, 24f ),
+					3.2f, density: 0.65f, isLayerEnabled: IsLayerActiveInStudio, bladeHalo: true ) );
 			return;
 		}
 
@@ -723,7 +764,8 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		{
 			_auraPreviewRegistered = true;
 			VfxSystem.BeginElementalVfx( CurrentSpell, Vector3.Zero, Vector3.Forward, AuraAvatar, layerFilter: IsElementalLayerActive );
-			VfxSystem.BeginElementalVfx( CurrentSpell, Vector3.Zero, Vector3.Forward, AuraWeapon, layerFilter: IsElementalLayerActive );
+			RunWithoutAudio( () =>
+				VfxSystem.BeginElementalVfx( CurrentSpell, Vector3.Zero, Vector3.Forward, AuraWeapon, layerFilter: IsElementalLayerActive ) );
 			return;
 		}
 		if ( CurrentSpell.IsDash )

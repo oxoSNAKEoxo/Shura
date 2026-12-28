@@ -59,6 +59,8 @@ public sealed partial class ClientVfxSystem
 		public bool HasPreviousPose;
 		public Vector3 PreviousBase;
 		public Vector3 PreviousTip;
+		public Vector3 PreviousTipDelta;
+		public bool HasPreviousTipDelta;
 		public float Age;
 		public float RibbonLife;
 		public float Distance;
@@ -68,6 +70,8 @@ public sealed partial class ClientVfxSystem
 		public int PointStart;
 		public int PointCount;
 		public SpellVfxDistanceTier Tier;
+		public bool AudioMoving;
+		public float AudioQuietTime;
 	}
 
 	/// <summary>
@@ -236,17 +240,31 @@ public sealed partial class ClientVfxSystem
 
 		if ( !float.IsFinite( moveDist ) || moveDist > TrailDiscontinuity )
 		{
+			trail.AudioMoving = false;
+			trail.AudioQuietTime = 0f;
 			trail.PointStart = 0;
 			trail.PointCount = 0;
 			trail.FlameCredit = 0f;
 			trail.EmberCredit = 0f;
+			trail.HasPreviousTipDelta = false;
 			trail.PreviousBase = worldBase;
 			trail.PreviousTip = worldTip;
 			return;
 		}
 
 		if ( moveDist < TrailMinMoveUnits )
+		{
+			trail.AudioQuietTime += dt;
+			if ( trail.AudioQuietTime >= 0.16f ) trail.AudioMoving = false;
+			trail.HasPreviousTipDelta = false;
 			return;
+		}
+		if ( !trail.AudioMoving )
+		{
+			trail.AudioMoving = true;
+			PlaySpellAudio( SpellElementId.Fire, "trail", (worldBase + worldTip) * 0.5f );
+		}
+		trail.AudioQuietTime = 0f;
 
 		if ( trail.Ribbon is not null && trail.RibbonLife > 0f )
 		{
@@ -257,8 +275,27 @@ public sealed partial class ClientVfxSystem
 			RecordFireTrailPoint( ref trail, index, new FireTrailPoint( worldBase, worldTip, trail.Age, trail.Distance + moveDist ) );
 		}
 
-		Vector3 prevBase = trail.PreviousBase;
 		Vector3 prevTip = trail.PreviousTip;
+		Vector3 tipTanA = tipDelta;
+		Vector3 tipTanB = tipDelta;
+		if ( trail.HasPreviousTipDelta )
+		{
+			float prevLen = trail.PreviousTipDelta.Length;
+			if ( prevLen > 0.01f && tipDist > 0.01f )
+			{
+				Vector3 avgDir = trail.PreviousTipDelta / prevLen + tipDelta / tipDist;
+				if ( avgDir.LengthSquared > 0.0001f )
+				{
+					tipTanA = avgDir.Normal * tipDist;
+					tipTanB = tipDelta * 2f - tipTanA;
+				}
+			}
+		}
+		trail.PreviousTipDelta = tipDelta;
+		trail.HasPreviousTipDelta = true;
+
+		float emitDist = tipDist > 0.01f ? tipDist : moveDist;
+		Vector3 prevBase = trail.PreviousBase;
 		trail.Distance += moveDist;
 		trail.LastMovementTime = trail.Age;
 		trail.PreviousBase = worldBase;
@@ -271,32 +308,27 @@ public sealed partial class ClientVfxSystem
 		if ( tier >= SpellVfxDistanceTier.FarSilhouette )
 			return;
 
-		float density = _scalability.GlobalParticleDensity * (tier == SpellVfxDistanceTier.MidReduced ? 0.40f : 1f);
+		float density = _scalability.GlobalParticleDensity * (tier == SpellVfxDistanceTier.MidReduced ? 0.50f : 1f);
 		float safeDt = MathF.Max( dt, 0.001f );
-		if ( tier == SpellVfxDistanceTier.NearFull )
-		{
-			EmitTrailParticles( trail.Flames, _flameParticlePool, prevBase, prevTip, baseDelta, tipDelta, moveDist, safeDt, density, isFlame: true, ref trail.FlameCredit );
-		}
-		EmitTrailParticles( trail.Embers, _coreParticlePool, prevBase, prevTip, baseDelta, tipDelta, moveDist, safeDt, density, isFlame: false, ref trail.EmberCredit );
+		EmitTrailParticles( trail.Flames, _flameParticlePool, prevTip, worldTip, tipTanA, tipTanB, emitDist, safeDt, density, isFlame: true, ref trail.FlameCredit );
+		EmitTrailParticles( trail.Embers, _coreParticlePool, prevTip, worldTip, tipTanA, tipTanB, emitDist, safeDt, density, isFlame: false, ref trail.EmberCredit );
 	}
 
-	private void EmitTrailParticles( SpellVfxLayerDef layer, ParticleEffect pool, Vector3 prevBase, Vector3 prevTip,
-		Vector3 baseDelta, Vector3 tipDelta, float moveDist, float dt, float density, bool isFlame, ref float credit )
+	private void EmitTrailParticles( SpellVfxLayerDef layer, ParticleEffect pool, Vector3 prevTip, Vector3 worldTip,
+		Vector3 tipTanA, Vector3 tipTanB, float moveDist, float dt, float density, bool isFlame, ref float credit )
 	{
 		if ( layer is null || !pool.IsValid() || layer.DistancePerParticleCm <= 0f )
 			return;
 
-		float spacing = MathF.Max( 1.2f, layer.DistancePerParticleCm * InchesPerCm ) / MathF.Max( 0.01f, density );
+		float spacing = MathF.Max( 0.25f, layer.DistancePerParticleCm * InchesPerCm ) / MathF.Max( 0.01f, density );
 		float traveled = (1f - credit) * spacing;
 		credit = (credit + moveDist / spacing) % 1f;
 
 		for ( ; traveled <= moveDist && pool.ParticleCount < pool.MaxParticles; traveled += spacing )
 		{
 			float stepT = Math.Clamp( traveled / moveDist, 0f, 1f );
-			Vector3 segBase = prevBase + baseDelta * stepT;
-			Vector3 segTip = prevTip + tipDelta * stepT;
-			// Both flames and embers spawn strictly in a line along the outer edge (segTip), matching Shura's SpawnDiameterCm = 0.
-			Vector3 basePos = segTip;
+			// Smooth Hermite arc along the outer blade edge (Tip) to eliminate polygonal corners on fast swings.
+			Vector3 basePos = Hermite( prevTip, tipTanA, worldTip, tipTanB, stepT );
 
 			float spread = SampleRange( layer.SpawnRadiusMin, layer.SpawnRadiusMax );
 			Vector3 randomDir = new( SampleRange( -1f, 1f ), SampleRange( -1f, 1f ), SampleRange( -0.6f, 0.85f ) );
@@ -304,8 +336,8 @@ public sealed partial class ClientVfxSystem
 			randomDir = randomDir.Normal;
 
 			Vector3 pos = basePos + randomDir * spread;
-			// Exact Shura slash-fire / slash-embers behavior: InitialVelocityCm = 0; shared Curl 3D disperses the line.
-			Vector3 velocity = Vector3.Zero;
+			float speed = MathF.Max( 0f, SampleRange( layer.SpeedMin, layer.SpeedMax ) );
+			Vector3 velocity = randomDir * speed;
 
 			float life = Math.Clamp( SampleRange( layer.LifetimeMin, layer.LifetimeMax ), 0.04f, 1.2f );
 			float drag = MathF.Max( 0f, SampleRange( layer.DragMin, layer.DragMax ) );
@@ -320,9 +352,9 @@ public sealed partial class ClientVfxSystem
 
 			if ( isFlame )
 			{
-				// Exact Shura slash-fire.prefab proportions (17.03..22.70 cm width, 25..35 cm height).
+				// Scale flame height proportionally with configured width.
 				float width = SampleRange( layer.SizeMin, layer.SizeMax );
-				float height = SampleRange( 9.84f, 13.78f );
+				float height = width * SampleRange( 1.45f, 1.65f );
 				p.HitPos = new Vector3( life, drag, 0f );
 				p.Color = new Color( width, height, 0f, 1f );
 				// Store dynamic material params (noiseScale in [0.5, 1.2], distortion in [0.1, 0.2]).

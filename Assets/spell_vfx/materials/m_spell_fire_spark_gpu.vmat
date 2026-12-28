@@ -1,0 +1,22 @@
+Layer0
+{
+	shader "spell_vfx/shaders/master_spell_vfx_spark_gpu.shader"
+	TextureSparkPacked "spell_vfx/textures/t_spell_spark_packed_rgba.png"
+
+	g_flDistortion "0.0"
+	g_flScroll "1.920214"
+	g_flOpacityGain "1.0"
+	g_flEmissionIntensity "152.6"
+	g_flEmissionMaskPower "0.55"
+	g_flHdrKnee "1.0"
+	g_flHdrShoulder "5.0"
+
+	g_vLowColor "[1.0 0.0445 0.0]"
+	g_vCoreColor "[1.0 0.905 0.506]"
+	g_flCoreStart "0.35"
+	g_flCoreEnd "0.998744"
+
+	g_flCameraFadeNear "20.0"
+	g_flApparentSizeFadeMin "0.45"
+	g_flApparentSizeFadeMax "0.75"
+}

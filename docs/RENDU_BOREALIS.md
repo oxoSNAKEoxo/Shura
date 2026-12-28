@@ -425,3 +425,29 @@ La flaque utilise un bord à 72 segments, avec deux échelles de relief rapproch
 | **View C** (`988.2, -8349.3, 86.8`) | 18,37 ms / 11,21 ms | **6,42 ms / 2,17 ms** | **~54 → ~156 FPS** | 119 975 → **13 132** (−89 %) | 7,15 M → **1,20 M** (−83 %) |
 
 *Prochaine étape visuelle* : vérifier en jeu la distance de pop-in des tuiles d'herbe (2 500) et de plantes (3 500) ainsi que la luminosité des zones d'ombre sans DDGI (compensation éventuelle par la skybox / lumière directionnelle).
+
+---
+
+## 14. Pipeline GPU SpellVfx (`CommandList` unifié + Compute + `DrawInstancedIndirect`)
+
+*Statut : Confirmé (mesure) — `spell-vfx-stress-test.scene`, 64 avatars animés, 21 sorts persistants, 50 casts/s, 2560×1288 DLSS, s&box 26.12.26 / Borealis Vulkan (aucun autre jeu lancé).*
+
+### Faits moteur vérifiés
+
+- **`DrawInstancedIndirect` sans `VertexBuffer` (`SV_VertexID` / `SV_InstanceID`)** : fonctionne en `Stage.AfterTransparent` et `Stage.AfterOpaque` avec Reverse-Z (`DepthEnable = true`, `DepthFunc = GREATER_EQUAL`, `DepthWriteEnable = false`). `bufferOffset` est exprimé en **éléments**, pas en octets (`Sandbox.Engine.xml`).
+- **Piège `GpuBuffer.GetDataAsync`** : `BorealisVulkanRenderBackend.ReadBufferAsync` bloque le main thread (`4,26 à 5,18 ms` mesurés lors d'un poll périodique). Ne jamais l'appeler dans la boucle de frame ; utiliser un miroir CPU léger pour le HUD et réserver `GetData`/`GetDataAsync` au diagnostic ponctuel.
+- **Piège `Vector3.Forward` vs HLSL** : sous s&box (Z-up, +X avant), `Vector3.Forward` vaut `(1, 0, 0)`, pas `(0, 0, 1)`. L'alignement de `SampleCurl` sur `float3(1, 0, 0)` a fait chuter l'erreur de parité `Spark` à `t = 0,50 s` de `75,11 u` à **`0,000098 u`** (`0,000000 ms` sur l'âge, `0` écart vivant/mort).
+- **Transparence (`AfterTransparent` vs `AfterOpaque`)** : exécuter seulement `Spark` en `CommandList` hors du `SceneCustomObject` modifie la composition avec la fumée et les flammes. L'ordre exact (`Smoke → Halos/Ribbons → FireTrailFlames → Flame → ZoneFlame → Core → Sparks → Lightning → Water`) est préservé en regroupant tout le lot dans un `CommandList` unifié (`SpellVfxTranslucent`) et en désactivant `_translucentRenderer.RenderingEnabled`.
+
+### Mesures comparatives par étape (`spellvfx_gpu_particles` `0` vs `1`)
+
+| Étape | `Borealis custom object extract` | `Render` CPU | `Update` CPU | `Particles` CPU | `GPU Translucent / AfterTransparent` | `GPU total` | Compiles runtime |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Référence CPU (`0`)** | 3,55 ms | 4,93 ms | 0,55 ms | 0,33 ms | 0,91 ms | 3,52 ms | 0 in 0 ms |
+| **Spark GPU seul (`stage 0`)** | 2,91 ms | 3,53 ms | 0,53 ms | 0,19 ms | 0,80 ms (+0,02 ms) | 3,33 ms | 0 in 0 ms |
+| **Spark GPU seul (`stage 1`)** | — | — | — | — | 0,73 ms (+0,02 ms) | 3,18 ms | 0 in 0 ms |
+| **CommandList unifié (Étape B)** | **0,00 ms** | **0,73 ms** | 3,55 ms | 0,24 ms | **0,11 ms** | **2,56 ms** | 0 in 0 ms |
+| **Octogones GPU + active-list (Étapes C–D)** | **0,00 ms** | **0,67 ms** | **3,13 ms** | **0,18 ms** | **0,13 ms** | **2,61 ms** | 0 in 0 ms |
+
+*Interrupteur A/B* : ConVar `spellvfx_gpu_particles` (`true` par défaut, `0` pour repli CPU) et `spellvfx_gpu_stage` (`0 = AfterTransparent`, `1 = AfterOpaque`). Commande de parité : `spellvfx_spark_parity_test`.
+

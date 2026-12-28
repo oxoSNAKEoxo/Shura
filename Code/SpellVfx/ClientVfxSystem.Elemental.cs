@@ -5,12 +5,14 @@ namespace SpellVfx;
 
 public sealed partial class ClientVfxSystem
 {
-	private const int MaxElementalSlots = 32;
+	public const int MaxElementalSlots = 96;
 	private const int ElementPathCapacity = 40;
-	private const int MaxElementParticles = 1536;
+	public const int MaxElementParticles = 1536;
 	private readonly ElementalSlot[] _elementalSlots = new ElementalSlot[MaxElementalSlots];
+	private readonly int[] _activeElementalIndices = new int[MaxElementalSlots];
 	private readonly ElementalPathSample[] _elementalPaths = new ElementalPathSample[MaxElementalSlots * ElementPathCapacity];
 	private readonly ElementalParticle[] _elementalParticles = new ElementalParticle[MaxElementParticles];
+	private int _activeElementalCount;
 	private int _elementalParticleCount;
 	private int _elementalHandle;
 
@@ -49,6 +51,11 @@ public sealed partial class ClientVfxSystem
 		public int WaterMeshIndex;
 		public int WaterAuraMeshIndex;
 		public int LightningSwordMeshIndex;
+		public SoundHandle AudioVoice;
+		public float NextAudioPulse;
+		public float LastAudioMotion;
+		public bool DashAudioStarted;
+		public bool DashSplashAudioStarted;
 	}
 
 	private struct ElementalParticle
@@ -64,6 +71,8 @@ public sealed partial class ClientVfxSystem
 		public float Alpha;
 		public bool Streak;
 	}
+
+	private int CountActiveElementalSlots() => _activeElementalCount;
 
 	/// <summary>Starts a presentation-only elemental effect. The caller owns movement and collision.</summary>
 	public int BeginElementalVfx( SpellVfxDefinition spell, Vector3 origin, Vector3 direction,
@@ -120,8 +129,11 @@ public sealed partial class ClientVfxSystem
 				Phase = phase, Origin = origin, Direction = direction.LengthSquared > 0.001f ? direction.Normal : Vector3.Forward,
 				From = origin, To = origin, Duration = duration, FlightDuration = phase == SpellVfxPhase.Flight ? flight : 0f,
 				EndAge = float.PositiveInfinity, StopTail = stopTail, Tier = SpellVfxDistanceTier.Culled,
-				WaterMeshIndex = -1, WaterAuraMeshIndex = -1, LightningSwordMeshIndex = -1
+				WaterMeshIndex = -1, WaterAuraMeshIndex = -1, LightningSwordMeshIndex = -1,
+				LastAudioMotion = float.NegativeInfinity
 			};
+			BeginElementalAudio( ref _elementalSlots[i] );
+			_activeElementalIndices[_activeElementalCount++] = i;
 			return _elementalHandle;
 		}
 		return 0;
@@ -133,7 +145,9 @@ public sealed partial class ClientVfxSystem
 		for ( int i = 0; i < _elementalSlots.Length; i++ )
 		{
 			ref ElementalSlot slot = ref _elementalSlots[i];
-			if ( slot.Handle == handle ) slot.EndAge = MathF.Min( slot.EndAge, slot.Age );
+			if ( slot.Handle != handle ) continue;
+			slot.EndAge = MathF.Min( slot.EndAge, slot.Age );
+			StopElementalAudio( ref slot );
 		}
 	}
 
@@ -151,6 +165,7 @@ public sealed partial class ClientVfxSystem
 	private void ClearElementalVfx()
 	{
 		Array.Clear( _elementalSlots );
+		_activeElementalCount = 0;
 		_elementalParticleCount = 0;
 	}
 
@@ -169,14 +184,20 @@ public sealed partial class ClientVfxSystem
 			p.Position += p.Velocity * dt;
 		}
 
-		for ( int i = 0; i < _elementalSlots.Length; i++ )
+		for ( int a = _activeElementalCount - 1; a >= 0; a-- )
 		{
+			int i = _activeElementalIndices[a];
 			ref ElementalSlot slot = ref _elementalSlots[i];
-			if ( slot.Spell is null ) continue;
+			if ( slot.Spell is null )
+			{
+				_activeElementalIndices[a] = _activeElementalIndices[--_activeElementalCount];
+				continue;
+			}
 			slot.Age += dt;
 			float fadeStart = MathF.Min( slot.EndAge, slot.Duration - 0.20f );
 			if ( slot.Age >= slot.Duration || slot.Age >= slot.EndAge + slot.StopTail )
 			{
+				StopElementalAudio( ref slot );
 				if ( slot.Spell.Element == SpellElementId.Water )
 				{
 					ReleaseWaterVolume( ref slot );
@@ -184,12 +205,16 @@ public sealed partial class ClientVfxSystem
 				}
 				else ReleaseLightningSword( ref slot );
 				slot = default;
+				_activeElementalIndices[a] = _activeElementalIndices[--_activeElementalCount];
 				continue;
 			}
 
-			if ( slot.FlightDuration > 0f && slot.Age >= slot.FlightDuration && slot.Phase == SpellVfxPhase.Flight
-				&& slot.Duration > slot.FlightDuration )
+			bool arrived = slot.Age < slot.EndAge && slot.FlightDuration > 0f
+				&& slot.Age >= slot.FlightDuration && slot.Phase == SpellVfxPhase.Flight
+				&& slot.Duration > slot.FlightDuration;
+			if ( arrived )
 			{
+				StopElementalAudio( ref slot );
 				slot.Phase = SpellVfxPhase.Explosion;
 				slot.EmissionCredit = 0f;
 				slot.BurstEmitted = false;
@@ -202,6 +227,8 @@ public sealed partial class ClientVfxSystem
 			// A slash samples the individual ribbon and sprite lifetimes after emission stops.
 			slot.Opacity = slot.Phase == SpellVfxPhase.Trail ? 1f : Math.Clamp( 1f - release / 0.25f, 0f, 1f );
 			slot.Length = (slot.To - slot.From).Length;
+			if ( arrived ) PlaySpellAudio( slot.Spell.Element, "explosion", slot.To );
+			UpdateElementalAudio( ref slot );
 
 			Vector3 center = (slot.From + slot.To) * 0.5f;
 			float bounds = slot.Length * 0.5f + 48f;

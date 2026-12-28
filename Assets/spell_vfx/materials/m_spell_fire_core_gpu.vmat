@@ -1,0 +1,22 @@
+Layer0
+{
+	shader "spell_vfx/shaders/master_spell_vfx_fire_sprite_gpu.shader"
+	TextureAtlas "spell_vfx/textures/t_spell_core_atlas.png"
+
+	g_vGrid "[4 4]"
+	g_flEmissionIntensity "5.5"
+	g_flMaskPower "0.65"
+	g_flHdrKnee "0.8"
+	g_flHdrShoulder "1.8"
+
+	g_vLowColor "[1.0 0.035 0.0]"
+	g_vCoreColor "[1.0 0.14 0.0]"
+	g_flCoreStart "0.35"
+	g_flCoreEnd "0.90"
+	g_flRadialBias "0.40"
+
+	g_flCameraFadeNear "28.0"
+	g_flApparentSizeFadeMin "0.38"
+	g_flApparentSizeFadeMax "0.65"
+	g_flSoftDepthRangeCm "25.0"
+}

@@ -23,10 +23,11 @@ public sealed partial class ClientVfxSystem
 
 	private void PreloadElementalMaterials()
 	{
-		_lightningEnergyMaterial = Material.Load( "spell_vfx/materials/m_spell_lightning_energy.vmat" );
-		_lightningMistMaterial = Material.Load( "spell_vfx/materials/m_spell_lightning_mist.vmat" );
-		_waterBodyMaterial = Material.Load( "spell_vfx/materials/m_spell_water_body.vmat" );
-		_waterDetailMaterial = Material.Load( "spell_vfx/materials/m_spell_water_detail.vmat" );
+		if ( !Manifest.IsPreloaded ) Manifest.Preload();
+		_lightningEnergyMaterial = Manifest.LightningEnergyMaterial;
+		_lightningMistMaterial = Manifest.LightningMistMaterial;
+		_waterBodyMaterial = Manifest.WaterBodyMaterial;
+		_waterDetailMaterial = Manifest.WaterDetailMaterial;
 		PreloadWaterVolume();
 		PreloadWaterAuraSurface();
 		PreloadLightningTrail();
@@ -35,8 +36,7 @@ public sealed partial class ClientVfxSystem
 
 	private void DrawElementalVfx()
 	{
-		Vector3 camera = Graphics.CameraPosition;
-		Vector3 forward = Graphics.CameraRotation.Forward;
+		GetDrawCamera( out Vector3 camera, out _, out Vector3 forward );
 		int count = 0;
 		_elementMistCount = 0;
 		_elementMistFrontCount = 0;
@@ -88,16 +88,16 @@ public sealed partial class ClientVfxSystem
 			AppendElementBillboard( sample, 3f, 0.02f, 0f, camera, forward, ref _waterDetailCount );
 		}
 		if ( _waterBodyCount > 0 && _waterBodyMaterial is not null )
-			Graphics.Draw( _waterBodyVertices.AsSpan( 0, _waterBodyCount ), _waterBodyCount, _waterBodyMaterial, null, Graphics.PrimitiveType.Triangles );
+			SubmitVertices( _waterBodyVertices, _waterBodyCount, _waterBodyMaterial );
 		if ( _waterDetailCount > 0 && _waterDetailMaterial is not null )
-			Graphics.Draw( _elementEnergyVertices.AsSpan( 0, _waterDetailCount ), _waterDetailCount, _waterDetailMaterial, null, Graphics.PrimitiveType.Triangles );
+			SubmitVertices( _elementEnergyVertices, _waterDetailCount, _waterDetailMaterial );
 		DrawWaterTrailRibbons();
 	}
 
-	private static void DrawElementBatch( Vertex[] vertices, int count, Material material )
+	private void DrawElementBatch( Vertex[] vertices, int count, Material material )
 	{
 		if ( count > 0 && material is not null )
-			Graphics.Draw( vertices.AsSpan( 0, count ), count, material, null, Graphics.PrimitiveType.Triangles );
+			SubmitVertices( vertices, count, material );
 	}
 
 	private void AppendElementParticles( SpellElementId element, Vector3 camera, Vector3 forward, ref int count )

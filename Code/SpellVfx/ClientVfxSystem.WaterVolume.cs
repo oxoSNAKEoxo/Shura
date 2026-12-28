@@ -15,7 +15,8 @@ public sealed partial class ClientVfxSystem
 	{
 		if ( _waterVolumeMaterial is not null && _waterPuddleMaterial is not null
 			&& _waterAuraMaterial is not null && _waterPuddleModel is not null ) return;
-		Material source = Material.Load( SpellVfxManifest.WaterMaterialPath );
+		if ( !Manifest.IsPreloaded ) Manifest.Preload();
+		Material source = Manifest.GetElementMaterial( SpellElementId.Water );
 		if ( source is null ) return;
 		_waterVolumeMaterial = source.CreateCopy( "spell_vfx_water_pilot_volume" );
 		_waterVolumeMaterial.Set( "g_flErosion", 0.15f );
@@ -32,8 +33,7 @@ public sealed partial class ClientVfxSystem
 		_waterVolumeMaterial.Set( "g_flDistortionStrength", 0.02f );
 		_waterVolumeMaterial.Set( "g_flBodyRoughness", 0.10f );
 		_waterVolumeMaterial.Set( "g_flNormalPerturbStrength", 0.42f );
-		var waterMask = Texture.Load( "spell_vfx/textures/t_spell_water_wave_height.png" )
-			?? Texture.Load( "spell_vfx/textures/t_spell_water_surface_mask.png" );
+		var waterMask = Manifest.WaterWaveHeightTexture ?? Manifest.WaterSurfaceMaskTexture;
 		if ( waterMask is not null ) _waterVolumeMaterial.Set( "NoiseMask", waterMask );
 		_waterVolumeMaterial.Set( "g_vBodyColor", new Vector3( 0.037f, 0.058f, 0.126f ) );
 		_waterVolumeMaterial.Set( "g_vMidColor", new Vector3( 0.13f, 0.21f, 0.40f ) );

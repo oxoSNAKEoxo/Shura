@@ -143,6 +143,7 @@ public sealed partial class ClientVfxSystem : Component
 		public float FlightSmokeTimer;
 		public float DistanceCreditCm;
 		public bool UsingLod1;
+		public SoundHandle ProjectileAudio;
 	}
 
 	private struct LightSlot
@@ -305,6 +306,7 @@ public sealed partial class ClientVfxSystem : Component
 	{
 		if ( Application.IsHeadless ) return;
 
+		ResetSpellAudio();
 		DetachInstancedCommandList();
 		ClearFireAuras();
 		Array.Clear( _fireDashes );
@@ -328,6 +330,7 @@ public sealed partial class ClientVfxSystem : Component
 	{
 		if ( Application.IsHeadless ) return;
 
+		ResetSpellAudio();
 		ClearFireAuras();
 		Array.Clear( _fireDashes );
 		ClearFireTrails();
@@ -360,6 +363,7 @@ public sealed partial class ClientVfxSystem : Component
 		ClearPool( _sparkParticlePool );
 		ClearPool( _flameParticlePool );
 		ClearPool( _smokeParticlePool );
+		ResetGpuSparks();
 
 		if ( rngSeed.HasValue )
 		{
@@ -375,7 +379,8 @@ public sealed partial class ClientVfxSystem : Component
 		SimulateStep( dt );
 		StepParticlePool( _opaqueParticlePool, dt );
 		StepParticlePool( _coreParticlePool, dt );
-		StepParticlePool( _sparkParticlePool, dt );
+		if ( !UseGpuParticles )
+			StepParticlePool( _sparkParticlePool, dt );
 		StepParticlePool( _flameParticlePool, dt );
 		StepParticlePool( _smokeParticlePool, dt );
 	}
@@ -420,6 +425,7 @@ public sealed partial class ClientVfxSystem : Component
 		}
 
 		RecordInstancedDraws();
+		UpdateGpuSparks();
 
 		int activeMeshes = 0;
 		int activeLights = 0;
@@ -428,7 +434,9 @@ public sealed partial class ClientVfxSystem : Component
 		for ( int i = 0; i < MaxPointLights; i++ ) if ( _lightPool[i].Active ) activeLights++;
 		for ( int i = 0; i < MaxDecals; i++ ) if ( _decalPool[i].Active ) activeDecals++;
 
-		int sparkCount = _sparkParticlePool.IsValid() ? _sparkParticlePool.ParticleCount : 0;
+		int sparkCount = UseGpuParticles
+			? _gpuSparkLastReportedCount
+			: (_sparkParticlePool.IsValid() ? _sparkParticlePool.ParticleCount : 0);
 		int flameCount = _flameParticlePool.IsValid() ? _flameParticlePool.ParticleCount : 0;
 		int coreCount = _coreParticlePool.IsValid() ? _coreParticlePool.ParticleCount : 0;
 		int smokeCount = _smokeParticlePool.IsValid() ? _smokeParticlePool.ParticleCount : 0;
@@ -445,12 +453,16 @@ public sealed partial class ClientVfxSystem : Component
 		_metrics.InstancedTransformsSubmitted = _instancedCount;
 		_metrics.LastFrameCulledEvents = _culledThisFrame;
 		_metrics.WarmupFramesRemaining = _warmupFramesRemaining;
+		_metrics.ActiveElementalSlots = CountActiveElementalSlots();
+		_metrics.ElementalParticles = _elementalParticleCount;
+		_metrics.ActiveAudioVoices = _spellAudioVoices.Count;
 		_culledThisFrame = 0;
 	}
 
 	private void SimulateStep( float dt )
 	{
 		_fireVfxSimTime += dt;
+		StepSpellAudio( dt );
 		SimulateElementalVfx( dt );
 		float lodSwitchSq = LodSwitchDistanceUnits * LodSwitchDistanceUnits;
 		CameraComponent activeCamera = Scene?.Camera;
@@ -494,6 +506,8 @@ public sealed partial class ClientVfxSystem : Component
 				slot.Object.WorldPosition = world.Position;
 				slot.Object.WorldRotation = world.Rotation;
 			}
+			if ( IsSpellAudioActive( slot.ProjectileAudio ) )
+				slot.ProjectileAudio.Position = slot.Object.WorldPosition;
 
 			if ( hasCamera && (slot.IsProjectile || slot.IsTrailMesh) )
 			{
@@ -752,6 +766,8 @@ public sealed partial class ClientVfxSystem : Component
 				exp.Active = false;
 			}
 		}
+
+		RecordGpuSparkSubstep( dt );
 	}
 
 	private static float IntegrateEmissionRamp( float from, float to, float duration, float falloffStart01, float rate )
@@ -856,6 +872,7 @@ public sealed partial class ClientVfxSystem : Component
 		slot.FlightFlameTimer = 0f;
 		slot.FlightSmokeTimer = 0f;
 		slot.DistanceCreditCm = 0f;
+		slot.ProjectileAudio = PlaySpellAudio( element, "projectile", position );
 		slot.UsingLod1 = useLod1;
 
 		// Autonomous Fireball trailing sleeve mesh (0 extra lights during flight).
@@ -913,6 +930,7 @@ public sealed partial class ClientVfxSystem : Component
 		if ( tier == SpellVfxDistanceTier.Culled )
 			return;
 
+		PlaySpellAudio( SpellElementId.Fire, "explosion", position );
 		EmitImpactSparks( position, Vector3.Up, 55, allowFarFlash: tier == SpellVfxDistanceTier.FarSilhouette, speedMultiplier: 1.0f, worldScale: ShuraFireImpactScale );
 
 		if ( tier == SpellVfxDistanceTier.FarSilhouette )
@@ -943,6 +961,7 @@ public sealed partial class ClientVfxSystem : Component
 			return;
 
 		float scale = MathF.Max( 0.1f, spell.ImpactScale );
+		bool emitted = false;
 		for ( int i = 0; i < spell.Layers.Count; i++ )
 		{
 			SpellVfxLayerDef layer = spell.Layers[i];
@@ -956,7 +975,9 @@ public sealed partial class ClientVfxSystem : Component
 				continue;
 
 			TriggerSingleLayerInternal( layer, position, Vector3.Forward, scale, tier );
+			emitted = true;
 		}
+		if ( emitted ) PlaySpellAudio( spell.Element, "explosion", position );
 	}
 
 	/// <summary>
@@ -1120,6 +1141,8 @@ public sealed partial class ClientVfxSystem : Component
 
 		float scale = MathF.Max( 0.1f, spell.ImpactScale );
 		float linkedRadius = spell.ZoneRadiusUnits > 1f ? spell.ZoneRadiusUnits : 105f;
+		float audioDuration = 0f;
+		bool emitted = false;
 		for ( int i = 0; i < spell.Layers.Count; i++ )
 		{
 			SpellVfxLayerDef layer = spell.Layers[i];
@@ -1130,7 +1153,10 @@ public sealed partial class ClientVfxSystem : Component
 				continue;
 
 			TriggerSingleLayerInternal( layer, groundPosition, Vector3.Up, scale, tier, linkedRadius );
+			audioDuration = MathF.Max( audioDuration, layer.EmissionDuration );
+			emitted = true;
 		}
+		if ( emitted && spell.Element == SpellElementId.Fire ) BeginFireZoneAudio( groundPosition, audioDuration );
 	}
 
 	private void AcquireZoneSlot(
@@ -1308,19 +1334,37 @@ public sealed partial class ClientVfxSystem : Component
 		int emitted = 0;
 		for ( int i = 0; i < count; i++ )
 		{
+			Vector3 dir = SampleSphereDirection();
+			float speedScale = 1.0f + (float)_rng.NextDouble() * 0.5f;
+			float speed = sparkSpeedCm * speedScale * InchesPerCm * scale * speedMultiplier;
+			float life = 0.50f + (float)_rng.NextDouble() * 0.50f;
+			float drag01 = (float)_rng.NextDouble();
+			float baseSize = sparkSizeCm * (0.55f + 0.45f * (float)_rng.NextDouble()) * InchesPerCm * scale;
+
+			if ( UseGpuParticles )
+			{
+				float widthFactor = 1.0f;
+				float lengthFactor = SparkLengthLut[0];
+				EnqueueGpuSpark( new GpuSparkParticle
+				{
+					PositionAndAge = new Vector4( position.x, position.y, position.z, 0f ),
+					VelocityAndLife = new Vector4( dir.x * speed, dir.y * speed, dir.z * speed, life ),
+					OriginAndSeed = new Vector4( position.x, position.y, position.z, (float)_rng.NextDouble() ),
+					CurlAndScale = new Vector4( curlSeedOffset.x, curlSeedOffset.y, curlSeedOffset.z, scale ),
+					SizeAndAlpha = new Vector4( baseSize * widthFactor, baseSize * lengthFactor, 0f, 1f ),
+					Params = new Vector4( 2.0f + drag01, baseSize, burstStartTime, 980f ),
+					Extra = new Vector4( SparkModeImpact, 2555f, 0f, 0f )
+				} );
+				emitted++;
+				continue;
+			}
+
 			if ( _sparkParticlePool.ParticleCount >= MaxAdditiveParticles )
 				break;
 
 			Particle p = _sparkParticlePool.Emit( position, i / (float)Math.Max( 1, count - 1 ) );
 			if ( p is not null )
 			{
-				Vector3 dir = SampleSphereDirection();
-				float speedScale = 1.0f + (float)_rng.NextDouble() * 0.5f;
-				float speed = sparkSpeedCm * speedScale * InchesPerCm * scale * speedMultiplier;
-				float life = 0.50f + (float)_rng.NextDouble() * 0.50f;
-				float drag01 = (float)_rng.NextDouble();
-				float baseSize = sparkSizeCm * (0.55f + 0.45f * (float)_rng.NextDouble()) * InchesPerCm * scale;
-
 				p.Velocity = dir * speed;
 				// Zero-alloc per-particle state (Collision = false locked per Charter §4)
 				p.StartPosition = position;
@@ -1794,20 +1838,36 @@ public sealed partial class ClientVfxSystem : Component
 		int emitted = 0;
 		for ( int i = 0; i < count; i++ )
 		{
+			Vector2 disc = SampleDiscOffset( radius, 0.50f );
+			Vector3 spawnPos = center + new Vector3( disc.x, disc.y, 4f + (float)_rng.NextDouble() * 6f );
+			Vector3 dir = new Vector3( ((float)_rng.NextDouble() - 0.5f) * 0.65f, ((float)_rng.NextDouble() - 0.5f) * 0.65f, 1f ).Normal;
+			float speed = 90f + (float)_rng.NextDouble() * 80f;
+			float life = 0.45f + (float)_rng.NextDouble() * 0.40f;
+			float drag01 = (float)_rng.NextDouble();
+			float baseSize = 0.42f + (float)_rng.NextDouble() * 0.32f;
+
+			if ( UseGpuParticles )
+			{
+				EnqueueGpuSpark( new GpuSparkParticle
+				{
+					PositionAndAge = new Vector4( spawnPos.x, spawnPos.y, spawnPos.z, 0f ),
+					VelocityAndLife = new Vector4( dir.x * speed, dir.y * speed, dir.z * speed, life ),
+					OriginAndSeed = new Vector4( spawnPos.x, spawnPos.y, spawnPos.z, (float)_rng.NextDouble() ),
+					CurlAndScale = new Vector4( curlSeedOffset.x, curlSeedOffset.y, curlSeedOffset.z, scale ),
+					SizeAndAlpha = new Vector4( baseSize, baseSize * SparkLengthLut[0] * 0.45f, 0f, 1f ),
+					Params = new Vector4( 2.0f + drag01, baseSize, burstStartTime, 160f ),
+					Extra = new Vector4( SparkModeZone, 180f, 0f, 0f )
+				} );
+				emitted++;
+				continue;
+			}
+
 			if ( _sparkParticlePool.ParticleCount >= MaxAdditiveParticles )
 				break;
 
-			Vector2 disc = SampleDiscOffset( radius, 0.50f );
-			Vector3 spawnPos = center + new Vector3( disc.x, disc.y, 4f + (float)_rng.NextDouble() * 6f );
 			Particle p = _sparkParticlePool.Emit( spawnPos, (float)_rng.NextDouble() );
 			if ( p is not null )
 			{
-				Vector3 dir = new Vector3( ((float)_rng.NextDouble() - 0.5f) * 0.65f, ((float)_rng.NextDouble() - 0.5f) * 0.65f, 1f ).Normal;
-				float speed = 90f + (float)_rng.NextDouble() * 80f;
-				float life = 0.45f + (float)_rng.NextDouble() * 0.40f;
-				float drag01 = (float)_rng.NextDouble();
-				float baseSize = 0.42f + (float)_rng.NextDouble() * 0.32f;
-
 				p.Velocity = dir * speed;
 				p.StartPosition = spawnPos;
 				p.HitPos = curlSeedOffset;
@@ -2071,6 +2131,7 @@ public sealed partial class ClientVfxSystem : Component
 			return;
 
 		Manifest.Preload();
+		PreloadElementalMaterials();
 		_warmupFramesRemaining = Math.Max( 1, frames );
 
 		Vector3 anchor = camera.WorldPosition + camera.WorldRotation.Forward * 120f;
@@ -2091,6 +2152,12 @@ public sealed partial class ClientVfxSystem : Component
 		if ( Manifest.FireTrailMaterial is not null && SpellVfxMeshLibrary.FireballTrailLod0 is not null )
 		{
 			AcquireMesh( SpellVfxMeshLibrary.FireballTrailLod0, Manifest.FireTrailMaterial, anchor + camera.WorldRotation.Up * 12f, Rotation.Identity, Vector3.One * 0.12f, Vector3.One * 0.12f, warmupDuration, Color.White, false );
+		}
+
+		if ( _waterVolumeMaterial is not null && warmupModel is not null )
+		{
+			AcquireMesh( warmupModel, _waterVolumeMaterial, anchor - camera.WorldRotation.Up * 8f,
+				Rotation.Identity, Vector3.One * 0.12f, Vector3.One * 0.12f, warmupDuration, Color.White, false );
 		}
 
 		if ( _waterPuddleModel is not null && _waterPuddleMaterial is not null )
@@ -2123,6 +2190,7 @@ public sealed partial class ClientVfxSystem : Component
 		}
 		if ( _sparkParticlePool.IsValid() ) EmitImpactSparks( anchor, Vector3.Up, 1, allowFarFlash: true );
 		if ( _smokeParticlePool.IsValid() ) EmitFlightSmoke( anchor, Vector3.Forward, 1 );
+		RequestGpuSparkWarmup( anchor, warmupDuration );
 
 		if ( _beamPool.IsValid() )
 		{
@@ -2134,6 +2202,7 @@ public sealed partial class ClientVfxSystem : Component
 		}
 
 		AcquireDecal( anchor - Vector3.Up * 8f, Rotation.LookAt( Vector3.Down, Vector3.Forward ), Vector3.One * 16f, Color.White, warmupDuration );
+		AcquireDecal( anchor - Vector3.Up * 8f, Rotation.LookAt( Vector3.Down, Vector3.Forward ), Vector3.One * 16f, Color.White, warmupDuration, useFireZoneDecal: true );
 	}
 
 	public void TriggerAntiAliasingReWarmup()
@@ -2624,6 +2693,8 @@ public sealed partial class ClientVfxSystem : Component
 	/// </summary>
 	private void DrawTranslucentPools()
 	{
+		if ( UseGpuParticles )
+			return;
 		DrawOctagonAtlasPool( _smokeParticlePool, _smokeVertices, _smokeMaterial, SpritePoolMode.Smoke );
 		DrawFireAuraHalos();
 		DrawFireTrailRibbons();
@@ -2644,9 +2715,10 @@ public sealed partial class ClientVfxSystem : Component
 		if ( !pool.IsValid() || pool.ParticleCount == 0 || material is null )
 			return;
 
-		Vector3 cameraPos = Graphics.CameraPosition;
-		Rotation cameraRot = Graphics.CameraRotation;
-		Vector3 cameraFwd = cameraRot.Forward;
+		GetDrawCamera( out Vector3 cameraPos, out Rotation cameraRot, out Vector3 cameraFwd );
+		bool useGpuOctagons = _activeDrawCmd is not null && _gpuOctagonInstances is not null && GetGpuOctagonMaterial( mode ) is not null;
+		int octagonStart = _gpuOctagonCursor;
+		int octagonCount = 0;
 		int count = 0;
 		int maxVerts = buffer.Length;
 		bool isZoneFlame = mode == SpritePoolMode.ZoneFlame;
@@ -2660,7 +2732,12 @@ public sealed partial class ClientVfxSystem : Component
 				continue;
 			if ( isFlame && isZoneFlame != (!isFireHit && p.HitPos.y >= 1.5f) )
 				continue;
-			if ( count + OctagonVerticesPerParticle > maxVerts || p.Alpha <= 0f || p.Size.x <= 0f || p.Size.y <= 0f )
+			if ( useGpuOctagons )
+			{
+				if ( _gpuOctagonCursor >= MaxGpuOctagonInstances || p.Alpha <= 0f || p.Size.x <= 0f || p.Size.y <= 0f )
+					continue;
+			}
+			else if ( count + OctagonVerticesPerParticle > maxVerts || p.Alpha <= 0f || p.Size.x <= 0f || p.Size.y <= 0f )
 				continue;
 
 			Vector3 pos = p.Position;
@@ -2756,6 +2833,19 @@ public sealed partial class ClientVfxSystem : Component
 			float apparentFraction = MathF.Max( p.Size.x, p.Size.y ) * scaleMul / MathF.Max( 1f, viewDepth );
 			Vector4 tc1 = new( intensityScale, heatBias, apparentFraction, viewDepth );
 
+			if ( useGpuOctagons )
+			{
+				_octagonStaging[_gpuOctagonCursor++] = new GpuOctagonInstance
+				{
+					CenterAndAlpha = new Vector4( pos.x, pos.y, pos.z, p.Alpha ),
+					RightAndFrame = new Vector4( right.x, right.y, right.z, frameCursor ),
+					UpAndUnused = new Vector4( up.x, up.y, up.z, 0f ),
+					ParticleData = tc1
+				};
+				octagonCount++;
+				continue;
+			}
+
 			Vertex v0 = new( pos + right * OctagonOffsets[0].x + up * OctagonOffsets[0].y )
 			{
 				TexCoord0 = new Vector4( OctagonUvs[0].x, OctagonUvs[0].y, p.Alpha, frameCursor ),
@@ -2780,20 +2870,22 @@ public sealed partial class ClientVfxSystem : Component
 			}
 		}
 
-		if ( count > 0 )
+		if ( useGpuOctagons )
 		{
-			Graphics.Draw( buffer.AsSpan( 0, count ), count, material, null, Graphics.PrimitiveType.Triangles );
+			RecordOctagonBucketDraw( mode, octagonStart, octagonCount );
+		}
+		else if ( count > 0 )
+		{
+			SubmitVertices( buffer, count, material );
 		}
 	}
 
 	private void DrawSparks()
 	{
-		if ( !_sparkParticlePool.IsValid() || _sparkParticlePool.ParticleCount == 0 || _sparkMaterial is null )
+		if ( UseGpuParticles || !_sparkParticlePool.IsValid() || _sparkParticlePool.ParticleCount == 0 || _sparkMaterial is null )
 			return;
 
-		Vector3 cameraPos = Graphics.CameraPosition;
-		Rotation cameraRot = Graphics.CameraRotation;
-		Vector3 cameraFwd = cameraRot.Forward;
+		GetDrawCamera( out Vector3 cameraPos, out Rotation cameraRot, out Vector3 cameraFwd );
 		int count = 0;
 		int maxVerts = _sparkVertices.Length;
 
@@ -2850,7 +2942,7 @@ public sealed partial class ClientVfxSystem : Component
 
 		if ( count > 0 )
 		{
-			Graphics.Draw( _sparkVertices.AsSpan( 0, count ), count, _sparkMaterial, null, Graphics.PrimitiveType.Triangles );
+			SubmitVertices( _sparkVertices, count, _sparkMaterial );
 		}
 	}
 
@@ -2908,6 +3000,7 @@ public sealed partial class ClientVfxSystem : Component
 
 	private void DeactivateMeshSlot( ref MeshSlot slot )
 	{
+		StopSpellAudio( ref slot.ProjectileAudio, 0.03f );
 		slot.Active = false;
 		slot.Age = 0f;
 		slot.AnchorRenderer = null;
@@ -2955,6 +3048,8 @@ public sealed partial class ClientVfxSystem : Component
 		for ( int i = 0; i < MaxExplosionSlots; i++ ) _explosionPool[i] = default;
 		for ( int i = 0; i < MaxZoneSlots; i++ ) _zonePool[i] = default;
 
+		DisposeGpuSparks();
+		DisposeGpuGeometry();
 		_translucentRenderer?.Delete();
 		_translucentRenderer = null;
 		_sparkMaterial = null;

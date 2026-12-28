@@ -38,6 +38,8 @@ public sealed partial class ClientVfxSystem
 		public SpellVfxLayerDef Sparks;
 		public SpellVfxLayerDef Halo;
 		public SpellVfxLayerDef DashHalo;
+		public SoundHandle FlameAudio;
+		public SoundHandle CrackleAudio;
 	}
 
 	private readonly FireAuraSlot[] _fireAuras = new FireAuraSlot[MaxFireAuraTargets];
@@ -72,6 +74,7 @@ public sealed partial class ClientVfxSystem
 		if ( index < 0 ) return false;
 		ref FireAuraSlot aura = ref _fireAuras[index];
 		FireAuraSlot previous = aura.Target == target ? aura : default;
+		bool hadAura = previous.Halo is not null || previous.Embers is not null || previous.Sparks is not null;
 		aura = new FireAuraSlot
 		{
 			Target = target, Skeleton = skeleton, BoneIndex = boneIndex, Generation = NextAuraGeneration(),
@@ -82,6 +85,8 @@ public sealed partial class ClientVfxSystem
 		};
 		if ( humanoidHalo && (halo is not null || aura.DashHalo is not null) )
 			BindAuraBody( index, skeleton.IsValid() ? skeleton : target.Components.Get<SkinnedModelRenderer>() );
+		if ( !hadAura )
+			PlaySpellAura( SpellElementId.Fire, target.WorldTransform.PointToWorld( (start + end) * 0.5f ) );
 		return true;
 	}
 
@@ -90,6 +95,8 @@ public sealed partial class ClientVfxSystem
 		int index = FindAuraSlot( target );
 		if ( index < 0 ) return;
 		ref FireAuraSlot aura = ref _fireAuras[index];
+		StopSpellAudio( ref aura.FlameAudio, 0.30f );
+		StopSpellAudio( ref aura.CrackleAudio, 0.30f );
 		if ( aura.DashHalo is null )
 		{
 			aura = default;
@@ -149,7 +156,28 @@ public sealed partial class ClientVfxSystem
 		}
 	}
 
-	private void ClearFireAuras() => Array.Clear( _fireAuras );
+	private void ClearFireAuras()
+	{
+		for ( int i = 0; i < _fireAuras.Length; i++ )
+		{
+			StopSpellAudio( ref _fireAuras[i].FlameAudio, 0.10f );
+			StopSpellAudio( ref _fireAuras[i].CrackleAudio, 0.10f );
+		}
+		Array.Clear( _fireAuras );
+	}
+
+	private bool HasNearbyFireAuraLoop( int selfIndex, Vector3 position )
+	{
+		for ( int i = 0; i < _fireAuras.Length; i++ )
+		{
+			if ( i == selfIndex ) continue;
+			ref readonly FireAuraSlot other = ref _fireAuras[i];
+			if ( !other.Target.IsValid() || !IsSpellAudioActive( other.FlameAudio ) ) continue;
+			Vector3 otherCenter = other.Target.WorldTransform.PointToWorld( (other.Start + other.End) * 0.5f );
+			if ( (otherCenter - position).LengthSquared <= 48f * 48f ) return true;
+		}
+		return false;
+	}
 
 	private void SimulateFireAuras( float dt )
 	{
@@ -195,6 +223,17 @@ public sealed partial class ClientVfxSystem
 			}
 
 			Vector3 center = pose.PointToWorld( (aura.Start + aura.End) * 0.5f );
+			bool hasAuraLayers = aura.Halo is not null || aura.Embers is not null || aura.Sparks is not null;
+			if ( hasAuraLayers && !HasNearbyFireAuraLoop( i, center ) )
+			{
+				UpdateSpellLoop( ref aura.FlameAudio, SpellElementId.Fire, "flame-loop", center );
+				UpdateSpellLoop( ref aura.CrackleAudio, SpellElementId.Fire, "crackle-loop", center );
+			}
+			else
+			{
+				StopSpellAudio( ref aura.FlameAudio, 0.25f );
+				StopSpellAudio( ref aura.CrackleAudio, 0.25f );
+			}
 			Vector3 scale = pose.Scale;
 			float largestScale = MathF.Max( MathF.Abs( scale.x ), MathF.Max( MathF.Abs( scale.y ), MathF.Abs( scale.z ) ) );
 			float bounds = ((aura.End - aura.Start).Length * 0.5f + aura.Radius + 24f) * largestScale;
@@ -280,6 +319,20 @@ public sealed partial class ClientVfxSystem
 			float size = MathF.Max( 0.02f, SampleRange( layer.SizeMin, layer.SizeMax ) );
 			if ( isEmber && layer.CurlStrength > 0f && TryDetachAuraEmber( in aura, layer, pool, position, outward, velocity, life, size, dt ) )
 				continue;
+			if ( !isEmber && UseGpuParticles )
+			{
+				EnqueueGpuSpark( new GpuSparkParticle
+				{
+					PositionAndAge = new Vector4( position.x, position.y, position.z, 0f ),
+					VelocityAndLife = new Vector4( velocity.x, velocity.y, velocity.z, life ),
+					OriginAndSeed = new Vector4( position.x, position.y, position.z, (float)_rng.NextDouble() ),
+					CurlAndScale = new Vector4( 0f, 0f, 0f, index ),
+					SizeAndAlpha = new Vector4( size, size * 7f, 0f, 1f ),
+					Params = new Vector4( 0f, size, _fireVfxSimTime, 0f ),
+					Extra = new Vector4( SparkModeFireAura, 0f, 0f, aura.Generation )
+				} );
+				continue;
+			}
 			Particle p = pool.Emit( position, (float)_rng.NextDouble() );
 			p.Velocity = velocity;
 			p.DeathTime = p.BornTime + life;

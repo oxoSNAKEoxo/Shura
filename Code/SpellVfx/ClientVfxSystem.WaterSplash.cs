@@ -78,9 +78,12 @@ public sealed partial class ClientVfxSystem
 		return Blend( WaterSplashSize[from], WaterSplashSize[from + 1], index - from );
 	}
 
+	private static float WaterDashSplashSpacing( SpellVfxLayerDef layer )
+		=> MathF.Max( 1.5f, (layer.DistancePerParticleCm > 0f ? layer.DistancePerParticleCm : 32f) * InchesPerCm );
+
 	private void DrawWaterDashSplashes( in ElementalSlot slot, SpellVfxLayerDef layer, Vector3 camera, Vector3 forward )
 	{
-		float spacing = MathF.Max( 1.5f, (layer.DistancePerParticleCm > 0f ? layer.DistancePerParticleCm : 32f) * InchesPerCm );
+		float spacing = WaterDashSplashSpacing( layer );
 		float minLife = Math.Clamp( layer.LifetimeMin > 0f ? layer.LifetimeMin : 0.38f, 0.05f, 1f );
 		float maxLife = Math.Clamp( layer.LifetimeMax > 0f ? layer.LifetimeMax : 0.60f, minLife, 1f );
 		bool reduced = slot.Tier == SpellVfxDistanceTier.MidReduced;

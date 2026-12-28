@@ -76,6 +76,9 @@ public struct SpellVfxMetrics
 	public int InstancedTransformsSubmitted;
 	public int LastFrameCulledEvents;
 	public int WarmupFramesRemaining;
+	public int ActiveElementalSlots;
+	public int ElementalParticles;
+	public int ActiveAudioVoices;
 }
 
 public static class SpellVfxBoneAnchor

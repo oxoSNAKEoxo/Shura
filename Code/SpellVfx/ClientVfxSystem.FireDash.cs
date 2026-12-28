@@ -37,6 +37,8 @@ public sealed partial class ClientVfxSystem
 		public int WakeStart;
 		public int WakeCount;
 		public SpellVfxDistanceTier WakeTier;
+		public SoundHandle Audio;
+		public bool AudioStarted;
 	}
 
 	/// <summary>Samples an already moving target. Its controller owns movement and collision.</summary>
@@ -84,6 +86,7 @@ public sealed partial class ClientVfxSystem
 		{
 			ref FireDashSlot previous = ref _fireDashes[previousIndex];
 			if ( previous.Halo is not null && dash.Halo is null ) EndDashAura( target );
+			previous.Audio = null;
 			previous.Target = null;
 		}
 		if ( dash.Halo is not null ) BeginDashAura( target, localAnchor, dash.Halo );
@@ -101,7 +104,11 @@ public sealed partial class ClientVfxSystem
 		for ( int i = 0; i < _fireDashes.Length; i++ )
 		{
 			ref FireDashSlot dash = ref _fireDashes[i];
-			if ( dash.Target == target ) dash.Duration = dash.Age;
+			if ( dash.Target == target )
+			{
+				dash.Duration = dash.Age;
+				dash.Audio = null;
+			}
 		}
 	}
 
@@ -110,6 +117,8 @@ public sealed partial class ClientVfxSystem
 		for ( int i = 0; i < _fireDashes.Length; i++ )
 		{
 			ref FireDashSlot dash = ref _fireDashes[i];
+			if ( !dash.Target.IsValid() && dash.Audio is not null )
+				dash.Audio = null;
 			if ( !dash.Target.IsValid() && dash.WakeCount == 0 ) continue;
 			dash.Age += dt;
 			if ( dash.Target.IsValid() )
@@ -117,6 +126,7 @@ public sealed partial class ClientVfxSystem
 				bool sampling = dash.Target.Active && SampleFireDash( ref dash, i, dt );
 				if ( !sampling || dash.Age >= dash.Duration )
 				{
+					dash.Audio = null;
 					if ( dash.Halo is not null ) EndDashAura( dash.Target );
 					dash.Target = null;
 				}
@@ -143,6 +153,13 @@ public sealed partial class ClientVfxSystem
 		float distance = delta.Length;
 		if ( distance < 0.01f ) return true;
 		if ( distance > DashDiscontinuity || !float.IsFinite( distance ) ) return false;
+		if ( !dash.AudioStarted )
+		{
+			dash.AudioStarted = true;
+			dash.Audio = PlaySpellAudio( SpellElementId.Fire, "dash", position );
+		}
+		if ( dash.Audio is not null && dash.Audio.IsValid && !dash.Audio.IsStopped )
+			dash.Audio.Position = position;
 		if ( dash.WakeLife > 0f )
 			RecordDashWakeSegment( ref dash, index, start, delta, distance, dt );
 		dash.Distance += distance;
@@ -182,6 +199,22 @@ public sealed partial class ClientVfxSystem
 				+ Vector3.Up * (speed * SampleRange( -0.14f, 0.42f ));
 			float life = Math.Clamp( SampleRange( layer.LifetimeMin, layer.LifetimeMax ), 0.03f, 1.15f );
 			float size = Math.Max( 0.05f, SampleRange( layer.SizeMin, layer.SizeMax ) );
+			if ( spark && UseGpuParticles )
+			{
+				float drag = Math.Max( 0f, SampleRange( layer.DragMin, layer.DragMax ) );
+				float secondary = _rng.Next( 0, 2 );
+				EnqueueGpuSpark( new GpuSparkParticle
+				{
+					PositionAndAge = new Vector4( position.x, position.y, position.z, 0f ),
+					VelocityAndLife = new Vector4( velocity.x, velocity.y, velocity.z, life ),
+					OriginAndSeed = new Vector4( position.x, position.y, position.z, (float)_rng.NextDouble() ),
+					CurlAndScale = new Vector4( 0f, 0f, 0f, 1f ),
+					SizeAndAlpha = new Vector4( size, size, 0f, 1f ),
+					Params = new Vector4( drag, size, _fireVfxSimTime, layer.BuoyancyUp - layer.GravityDown ),
+					Extra = new Vector4( SparkModeFireDash, layer.CurlStrength, secondary, 0f )
+				} );
+				continue;
+			}
 			EmitMovingFireParticle( layer, pool, position, velocity, life, size, FireDashSequence );
 		}
 	}

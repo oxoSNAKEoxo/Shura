@@ -22,12 +22,16 @@ public sealed partial class ClientVfxSystem
 		if ( tier == SpellVfxDistanceTier.Culled ) return;
 
 		float scale = MathF.Max( 0.1f, spell.ImpactScale );
+		bool emitted = false;
 		foreach ( SpellVfxLayerDef layer in spell.Layers )
 		{
 			if ( layer is null || !layer.Enabled || layer.Phase != SpellVfxPhase.Contact ) continue;
 			if ( isLayerEnabled is not null && !isLayerEnabled( layer.Id ) ) continue;
 			TriggerSingleLayerInternal( layer, position, Vector3.Forward, scale, tier );
+			emitted = true;
 		}
+		if ( emitted )
+			PlaySpellAudio( spell.Element, "hit", position );
 	}
 
 	private void EmitFireHitLayer( SpellVfxLayerDef layer, Vector3 position, SpellVfxDistanceTier tier, float scale )
@@ -48,10 +52,26 @@ public sealed partial class ClientVfxSystem
 			float life = Math.Clamp( SampleRange( layer.LifetimeMin, layer.LifetimeMax ), 0.01f, 1f );
 			float width = (flash ? layer.SizeMin : SampleRange( layer.SizeMin, layer.SizeMax )) * scale;
 			float height = flash ? layer.SizeMax * scale : SampleRange( Blend( layer.SizeMin, layer.SizeMax, 10f / 21f ), layer.SizeMax ) * scale;
+			Vector3 vel = flash ? Vector3.Zero : SampleSphereDirection() * (SampleRange( layer.SpeedMin, layer.SpeedMax ) * scale);
+			if ( spark && UseGpuParticles )
+			{
+				float drag = MathF.Max( 0f, SampleRange( layer.DragMin, layer.DragMax ) );
+				EnqueueGpuSpark( new GpuSparkParticle
+				{
+					PositionAndAge = new Vector4( position.x, position.y, position.z, 0f ),
+					VelocityAndLife = new Vector4( vel.x, vel.y, vel.z, life ),
+					OriginAndSeed = new Vector4( position.x, position.y, position.z, (float)_rng.NextDouble() ),
+					CurlAndScale = new Vector4( curlOffset.x, curlOffset.y, curlOffset.z, scale ),
+					SizeAndAlpha = new Vector4( width, width * SparkLengthLut[0], 0f, 1f ),
+					Params = new Vector4( drag, width, 0f, layer.GravityDown * scale ),
+					Extra = new Vector4( SparkModeFireHit, layer.CurlStrength * scale, 0f, 0f )
+				} );
+				continue;
+			}
 			Particle p = pool.Emit( position, i / (float)Math.Max( 1, count - 1 ) );
 			p.Sequence = FireHitSequence;
 			p.StartPosition = position;
-			p.Velocity = flash ? Vector3.Zero : SampleSphereDirection() * (SampleRange( layer.SpeedMin, layer.SpeedMax ) * scale);
+			p.Velocity = vel;
 			p.DeathTime = p.BornTime + life;
 			p.HitTime = 0f;
 			p.HitPos = new Vector3( life, width, spark ? MathF.Max( 0f, SampleRange( layer.DragMin, layer.DragMax ) ) : height );

@@ -11,14 +11,14 @@ public sealed partial class ClientVfxSystem
 
 	private void PreloadWaterTrail()
 	{
-		_waterSlashMaterial = Material.Load( "spell_vfx/materials/m_spell_water_slash_ribbon.vmat" );
+		if ( !Manifest.IsPreloaded ) Manifest.Preload();
+		_waterSlashMaterial = Manifest.WaterSlashRibbonMaterial;
 	}
 
 	private void DrawWaterTrailRibbons()
 	{
 		if ( _waterSlashMaterial is null ) return;
-		Vector3 camera = Graphics.CameraPosition;
-		Vector3 forward = Graphics.CameraRotation.Forward;
+		GetDrawCamera( out Vector3 camera, out _, out Vector3 forward );
 		int count = 0;
 		for ( int i = 0; i < _elementalSlots.Length; i++ )
 		{
@@ -82,7 +82,7 @@ public sealed partial class ClientVfxSystem
 			_waterSlashVertices[count++] = d;
 		}
 		if ( count > 0 )
-			Graphics.Draw( _waterSlashVertices.AsSpan( 0, count ), count, _waterSlashMaterial, null, Graphics.PrimitiveType.Triangles );
+			SubmitVertices( _waterSlashVertices, count, _waterSlashMaterial );
 	}
 
 	private static float WaterTrailDistance( ElementalPathSample a, ElementalPathSample b )

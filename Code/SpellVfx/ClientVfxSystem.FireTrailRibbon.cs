@@ -41,8 +41,7 @@ public sealed partial class ClientVfxSystem
 		Material material = Manifest.FireSlashRibbonMaterial;
 		if ( material is null ) return;
 
-		Vector3 camera = Graphics.CameraPosition;
-		Vector3 cameraForward = Graphics.CameraRotation.Forward;
+		GetDrawCamera( out Vector3 camera, out _, out Vector3 cameraForward );
 		int count = 0;
 
 		for ( int i = 0; i < _fireTrails.Length; i++ )
@@ -146,7 +145,7 @@ public sealed partial class ClientVfxSystem
 		}
 
 		if ( count > 0 )
-			Graphics.Draw( _fireTrailRibbonVertices.AsSpan( 0, count ), count, material, null, Graphics.PrimitiveType.Triangles );
+			SubmitVertices( _fireTrailRibbonVertices, count, material );
 	}
 
 	private void DrawFireTrailFlames()
@@ -154,9 +153,7 @@ public sealed partial class ClientVfxSystem
 		Material material = Manifest.FireSlashFlameMaterial;
 		if ( material is null ) return;
 
-		Vector3 camera = Graphics.CameraPosition;
-		Rotation cameraRot = Graphics.CameraRotation;
-		Vector3 cameraForward = cameraRot.Forward;
+		GetDrawCamera( out Vector3 camera, out Rotation cameraRot, out Vector3 cameraForward );
 		int count = 0;
 
 		if ( _flameParticlePool.IsValid() && _flameParticlePool.ParticleCount > 0 )
@@ -221,7 +218,7 @@ public sealed partial class ClientVfxSystem
 		}
 
 		if ( count > 0 )
-			Graphics.Draw( _fireTrailFlameVertices.AsSpan( 0, count ), count, material, null, Graphics.PrimitiveType.Triangles );
+			SubmitVertices( _fireTrailFlameVertices, count, material );
 	}
 
 	private void AppendSlashFlameOctagon( Vector3 center, Vector3 halfRight, Vector3 halfUp, float alpha, float time,

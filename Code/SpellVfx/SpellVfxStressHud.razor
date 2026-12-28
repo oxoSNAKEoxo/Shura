@@ -36,8 +36,8 @@
 
 		<div class="section">
 			<div class="row">
-				<span class="lbl">Crowd / Loop</span>
-				<span class="val">@($"{_stats.AvatarCount} avatars / {_stats.LoopingSpellCopies}x")</span>
+				<span class="lbl">Crowd / Persist / Casts</span>
+				<span class="val">@($"{_stats.AvatarCount} / {_stats.ActivePersistentSpells} / {_stats.TotalCastsDispatched}")</span>
 			</div>
 			<div class="row">
 				<span class="lbl">Meshes Cutout</span>
@@ -56,12 +56,20 @@
 				<span class="val">@($"{_metrics.SmokeParticles} / {ClientVfxSystem.MaxSmokeParticles}")</span>
 			</div>
 			<div class="row">
-				<span class="lbl">PointLights</span>
-				<span class="val">@($"{_metrics.ActiveLights} / {ClientVfxSystem.MaxPointLights}")</span>
+				<span class="lbl">Elemental Slots</span>
+				<span class="val">@($"{_metrics.ActiveElementalSlots} / {ClientVfxSystem.MaxElementalSlots}")</span>
 			</div>
 			<div class="row">
-				<span class="lbl">Decals (ring)</span>
-				<span class="val">@($"{_metrics.ActiveDecals} / {ClientVfxSystem.MaxDecals}")</span>
+				<span class="lbl">Elemental Part.</span>
+				<span class="val">@($"{_metrics.ElementalParticles} / {ClientVfxSystem.MaxElementParticles}")</span>
+			</div>
+			<div class="row">
+				<span class="lbl">PointLights / Decals</span>
+				<span class="val">@($"{_metrics.ActiveLights}/{ClientVfxSystem.MaxPointLights} | {_metrics.ActiveDecals}/{ClientVfxSystem.MaxDecals}")</span>
+			</div>
+			<div class="row">
+				<span class="lbl">Audio Voices</span>
+				<span class="val">@($"{_metrics.ActiveAudioVoices} / {ClientVfxSystem.MaxAudioVoices}")</span>
 			</div>
 			<div class="row">
 				<span class="lbl">Culled / Warmup</span>
@@ -75,20 +83,32 @@
 			<button class="btn @(_stats.EnableStressLoop ? "active" : "")" onclick=@ToggleLoop>
 				@(_stats.EnableStressLoop ? "Loop: ON" : "Loop: OFF")
 			</button>
+			<button class="btn @(_stats.AudioEnabled ? "active" : "")" onclick=@ToggleAudio>
+				@(_stats.AudioEnabled ? "Audio: ON" : "Audio: OFF")
+			</button>
 			<button class="btn" onclick=@ResetStats>Reset 1%</button>
 			<button class="btn" onclick=@ReWarmup>PSO 1f</button>
 		</div>
 
 		<div class="controls">
 			<button class="btn @(_stats.CycleAllElements ? "active" : "")" onclick=@CycleAll>All</button>
-			<button class="btn @ElementBtnClass( SpellElementId.Arcane )" onclick=@(() => SelectElement( SpellElementId.Arcane ))>Arc</button>
 			<button class="btn @ElementBtnClass( SpellElementId.Fire )" onclick=@(() => SelectElement( SpellElementId.Fire ))>Fire</button>
-			<button class="btn @ElementBtnClass( SpellElementId.Water )" onclick=@(() => SelectElement( SpellElementId.Water ))>Wat</button>
 			<button class="btn @ElementBtnClass( SpellElementId.Lightning )" onclick=@(() => SelectElement( SpellElementId.Lightning ))>Lgt</button>
-			<button class="btn @ElementBtnClass( SpellElementId.Corruption )" onclick=@(() => SelectElement( SpellElementId.Corruption ))>Cor</button>
+			<button class="btn @ElementBtnClass( SpellElementId.Water )" onclick=@(() => SelectElement( SpellElementId.Water ))>Wat</button>
 		</div>
 
-		<div class="hint">Console: overlay_gpu 1 | F11 ProfileScope</div>
+		<div class="controls">
+			<button class="btn @CategoryBtnClass( SpellStressCategory.All )" onclick=@(() => SelectCategory( SpellStressCategory.All ))>All</button>
+			<button class="btn @CategoryBtnClass( SpellStressCategory.Projectile )" onclick=@(() => SelectCategory( SpellStressCategory.Projectile ))>Proj</button>
+			<button class="btn @CategoryBtnClass( SpellStressCategory.Hit )" onclick=@(() => SelectCategory( SpellStressCategory.Hit ))>Hit</button>
+			<button class="btn @CategoryBtnClass( SpellStressCategory.Zone )" onclick=@(() => SelectCategory( SpellStressCategory.Zone ))>Zone</button>
+			<button class="btn @CategoryBtnClass( SpellStressCategory.Aura )" onclick=@(() => SelectCategory( SpellStressCategory.Aura ))>Aura</button>
+			<button class="btn @CategoryBtnClass( SpellStressCategory.Dash )" onclick=@(() => SelectCategory( SpellStressCategory.Dash ))>Dash</button>
+			<button class="btn @CategoryBtnClass( SpellStressCategory.Trail )" onclick=@(() => SelectCategory( SpellStressCategory.Trail ))>Trail</button>
+			<button class="btn @CategoryBtnClass( SpellStressCategory.Tether )" onclick=@(() => SelectCategory( SpellStressCategory.Tether ))>Tether</button>
+		</div>
+
+		<div class="hint">A/D Orbit | W/S Zoom | R Reset | overlay_gpu 1 | F11</div>
 	</div>
 </root>
 
@@ -133,13 +153,18 @@
 	}
 
 	private void ToggleLoop() => _harness?.ToggleLoop();
+	private void ToggleAudio() => _harness?.ToggleAudio();
 	private void ResetStats() => _harness?.ResetStats();
 	private void ReWarmup() => _harness?.TriggerReWarmup();
 	private void CycleAll() => _harness?.EnableCycleAll();
 	private void SelectElement( SpellElementId element ) => _harness?.SelectElement( element );
+	private void SelectCategory( SpellStressCategory category ) => _harness?.SelectCategory( category );
 
 	private string ElementBtnClass( SpellElementId element ) =>
 		!_stats.CycleAllElements && _stats.SelectedElement == element ? "active" : "";
+
+	private string CategoryBtnClass( SpellStressCategory category ) =>
+		_stats.SelectedCategory == category ? "active" : "";
 
 	private static string FrameClass( float ms )
 	{
@@ -161,8 +186,10 @@
 		return HashCode.Combine(
 			_uiTick / 6,
 			_stats.EnableStressLoop,
+			_stats.AudioEnabled,
 			_stats.CycleAllElements,
-			_stats.SelectedElement
+			_stats.SelectedElement,
+			_stats.SelectedCategory
 		);
 	}
 }

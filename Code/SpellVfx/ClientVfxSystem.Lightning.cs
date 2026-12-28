@@ -14,20 +14,17 @@ public sealed partial class ClientVfxSystem
 
 	private void PreloadLightningTrail()
 	{
-		_lightningSlashMaterial = Material.Load( "spell_vfx/materials/m_spell_lightning_slash.vmat" );
-		_lightningSwordMaterial = Material.Load( "spell_vfx/materials/m_spell_lightning_sword.vmat" );
-		Texture swordMask = Texture.Load( "spell_vfx/textures/t_spell_lightning_sword_rgba.png" );
-		if ( _lightningSwordMaterial is not null && swordMask is not null && _lightningSwordMaterial.GetTexture( "g_tNoiseMask" ) is null )
-			_lightningSwordMaterial.Set( "NoiseMask", swordMask );
-		_lightningSwordModel = Model.Load( "spell_vfx/models/sm_spell_lightning_sword.vmdl" );
+		if ( !Manifest.IsPreloaded ) Manifest.Preload();
+		_lightningSlashMaterial = Manifest.LightningSlashMaterial;
+		_lightningSwordMaterial = Manifest.LightningSwordMaterial;
+		_lightningSwordModel = Manifest.LightningSwordModel;
 	}
 
 	// Shura's slash ribbon samples the two edges of the weapon, and each point lives 0.159091 s.
 	private void DrawLightningTrailRibbons()
 	{
 		if ( _lightningSlashMaterial is null ) return;
-		Vector3 camera = Graphics.CameraPosition;
-		Vector3 forward = Graphics.CameraRotation.Forward;
+		GetDrawCamera( out Vector3 camera, out _, out Vector3 forward );
 		int count = 0;
 		for ( int i = 0; i < _elementalSlots.Length; i++ )
 		{
@@ -98,7 +95,7 @@ public sealed partial class ClientVfxSystem
 			_lightningSlashVertices[count++] = d;
 		}
 		if ( count > 0 )
-			Graphics.Draw( _lightningSlashVertices.AsSpan( 0, count ), count, _lightningSlashMaterial, null, Graphics.PrimitiveType.Triangles );
+			SubmitVertices( _lightningSlashVertices, count, _lightningSlashMaterial );
 	}
 
 	private void UpdateLightningSword( ref ElementalSlot slot )
@@ -304,13 +301,15 @@ public sealed partial class ClientVfxSystem
 
 	private readonly record struct LightningCloudFlash( Vector3 Position, float Strength );
 
+	private const float LightningZoneSalvoInterval = 0.46f;
+	private const float LightningTetherPulseRate = 2.25f;
+
 	private void DrawLightningZone( in ElementalSlot slot, SpellVfxLayerDef main, SpellVfxLayerDef detail,
 		Vector3 camera, Vector3 forward, ref int count )
 	{
-		const float interval = 0.46f;
 		float radius = Math.Clamp( slot.Spell.ZoneRadiusUnits, 20f, 180f );
-		int cycle = (int)(slot.Age / interval);
-		float cycleAge = slot.Age - cycle * interval;
+		int cycle = (int)(slot.Age / LightningZoneSalvoInterval);
+		float cycleAge = slot.Age - cycle * LightningZoneSalvoInterval;
 		int strikes = slot.Tier == SpellVfxDistanceTier.NearFull ? 5 : 2;
 		Span<LightningCloudFlash> glows = stackalloc LightningCloudFlash[strikes];
 		int glowsCount = 0;
@@ -440,7 +439,7 @@ public sealed partial class ClientVfxSystem
 		int impulses = slot.Tier == SpellVfxDistanceTier.NearFull ? 3 : 1;
 		for ( int i = 0; i < impulses; i++ )
 		{
-			float cycle = slot.Age * 2.25f + i / (float)impulses;
+			float cycle = slot.Age * LightningTetherPulseRate + i / (float)impulses;
 			float progress = cycle % 1f;
 			int seed = (int)cycle * 53 + i * 73 + slot.Index * 31;
 			float window = MathF.Sin( progress * MathF.PI );

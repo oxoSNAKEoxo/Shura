@@ -31,6 +31,8 @@ public sealed partial class ClientVfxSystem
 		public float EmberCredit;
 		public bool Active;
 		public bool HasSpan;
+		public SoundHandle Audio;
+		public SoundHandle CrackleAudio;
 	}
 
 	/// <summary>Starts a client-side directional link. Offsets are in each endpoint's local space.</summary>
@@ -70,7 +72,16 @@ public sealed partial class ClientVfxSystem
 			if ( !existing.Active && existing.Opacity <= 0f && freeIndex < 0 ) freeIndex = i;
 		}
 		if ( freeIndex < 0 ) return false;
+		bool isNew = !_fireTethers[freeIndex].Active;
+		StopSpellAudio( ref _fireTethers[freeIndex].Audio, 0.15f );
+		StopSpellAudio( ref _fireTethers[freeIndex].CrackleAudio, 0.15f );
 		_fireTethers[freeIndex] = tether;
+		if ( isNew )
+		{
+			Vector3 start = source.WorldTransform.PointToWorld( sourceAnchor );
+			Vector3 end = target.WorldTransform.PointToWorld( targetAnchor );
+			PlaySpellAudio( SpellElementId.Fire, "tether-start", (start + end) * 0.5f );
+		}
 		return true;
 	}
 
@@ -80,7 +91,12 @@ public sealed partial class ClientVfxSystem
 		for ( int i = 0; i < _fireTethers.Length; i++ )
 		{
 			ref FireTetherSlot tether = ref _fireTethers[i];
-			if ( tether.Source == source && tether.Target == target ) tether.Active = false;
+			if ( tether.Source == source && tether.Target == target )
+			{
+				tether.Active = false;
+				StopSpellAudio( ref tether.Audio, 0.35f );
+				StopSpellAudio( ref tether.CrackleAudio, 0.35f );
+			}
 		}
 	}
 
@@ -93,6 +109,11 @@ public sealed partial class ClientVfxSystem
 
 			tether.Age += dt;
 			tether.Active = tether.Active && tether.Source.IsValid() && tether.Source.Active && tether.Target.IsValid() && tether.Target.Active;
+			if ( !tether.Active )
+			{
+				StopSpellAudio( ref tether.Audio, 0.35f );
+				StopSpellAudio( ref tether.CrackleAudio, 0.35f );
+			}
 			float fadeOut = Math.Clamp( tether.Ribbon?.TrailLifetimeSeconds ?? 0.20f, 0.06f, 0.8f );
 			tether.Opacity = Math.Clamp( tether.Opacity + dt * (tether.Active ? 10f : -1f / fadeOut), 0f, 1f );
 			if ( !tether.Active && tether.Opacity <= 0f )
@@ -135,6 +156,11 @@ public sealed partial class ClientVfxSystem
 			if ( !tether.HasSpan ) continue;
 
 			Vector3 center = (tether.Start + tether.End) * 0.5f;
+			if ( tether.Active )
+			{
+				UpdateSpellLoop( ref tether.Audio, SpellElementId.Fire, "flame-loop", center );
+				UpdateSpellLoop( ref tether.CrackleAudio, SpellElementId.Fire, "crackle-loop", center );
+			}
 			tether.Tier = EvaluateCulling( center, tether.Length * 0.5f + 32f, out _ );
 			if ( tether.Active && tether.Tier < SpellVfxDistanceTier.FarSilhouette )
 				EmitFireTetherEmbers( ref tether, previousStart, previousEnd, previousBow, interpolate, dt );

@@ -1,0 +1,23 @@
+Layer0
+{
+	shader "spell_vfx/shaders/master_spell_vfx_fire_sprite_gpu.shader"
+	TextureAtlas "spell_vfx/textures/t_spell_smoke_atlas.png"
+
+	g_vGrid "[4 4]"
+	g_flAlphaBlendAmount "1.0"
+	g_flEmissionIntensity "4.5"
+	g_flMaskPower "1.0"
+	g_flHdrKnee "1.0"
+	g_flHdrShoulder "1.0"
+
+	g_vLowColor "[0.06 0.058 0.055]"
+	g_vCoreColor "[0.32 0.305 0.29]"
+	g_flCoreStart "0.0"
+	g_flCoreEnd "1.0"
+	g_flRadialBias "0.0"
+
+	g_flCameraFadeNear "64.0"
+	g_flApparentSizeFadeMin "0.20"
+	g_flApparentSizeFadeMax "0.45"
+	g_flSoftDepthRangeCm "50.0"
+}

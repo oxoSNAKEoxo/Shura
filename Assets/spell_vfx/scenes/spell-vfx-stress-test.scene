@@ -24,7 +24,7 @@
           "Flags": 0,
           "Author": null,
           "Changes": null,
-          "Description": "Isolated crowd stress-test bench for the Borealis 80/20 Spell VFX system (50-80 avatars, 50 looping casts).",
+          "Description": "Isolated crowd stress-test bench exercising all 21 Spell VFX (Fire, Lightning, Water x Projectile, Hit, Zone, Aura, Dash, Trail, Tether) and audio across 64 avatars.",
           "Group": "Spell VFX",
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
@@ -526,13 +526,16 @@
           "__guid": "d4c17a8e-52f3-4b9c-8e1a-77a3f1b20023",
           "__enabled": true,
           "Flags": 0,
+          "AudioEnabled": true,
           "AvatarCount": 64,
           "AvatarModel": null,
-          "CastCycleSeconds": 0.5,
+          "CastCycleSeconds": 1,
           "CrowdRadiusMeters": 14,
           "CycleAllElements": true,
+          "EnableCameraOrbit": true,
           "EnableStressLoop": true,
           "LoopingSpellCopies": 50,
+          "SelectedCategory": "All",
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
           "OnComponentEnabled": null,
@@ -610,7 +613,7 @@
     "WantsSystemScene": true,
     "Metadata": {
       "Title": "Spell VFX Stress Test",
-      "Description": "Isolated crowd stress-test bench for the Borealis 80/20 Spell VFX system (50-80 avatars, 50 looping casts).",
+      "Description": "Isolated crowd stress-test bench exercising all 21 Spell VFX (Fire, Lightning, Water x Projectile, Hit, Zone, Aura, Dash, Trail, Tether) and audio across 64 avatars.",
       "Group": "Spell VFX"
     },
     "NavMesh": {
@@ -647,7 +650,7 @@
   },
   "ResourceVersion": 3,
   "Title": "Spell VFX Stress Test",
-  "Description": "Isolated crowd stress-test bench for the Borealis 80/20 Spell VFX system (50-80 avatars, 50 looping casts).",
+  "Description": "Isolated crowd stress-test bench exercising all 21 Spell VFX (Fire, Lightning, Water x Projectile, Hit, Zone, Aura, Dash, Trail, Tether) and audio across 64 avatars.",
   "__references": [],
   "__version": 3
 }

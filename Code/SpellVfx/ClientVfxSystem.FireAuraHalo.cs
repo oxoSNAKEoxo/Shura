@@ -16,8 +16,7 @@ public sealed partial class ClientVfxSystem
 		Material material = Manifest.FireAuraHaloMaterial;
 		if ( material is null ) return;
 
-		Vector3 cameraPosition = Graphics.CameraPosition;
-		Vector3 forward = Graphics.CameraRotation.Forward;
+		GetDrawCamera( out Vector3 cameraPosition, out _, out Vector3 forward );
 		int count = 0;
 		for ( int i = 0; i < _fireAuras.Length; i++ )
 		{
@@ -60,7 +59,7 @@ public sealed partial class ClientVfxSystem
 		AppendFireDashWakes( cameraPosition, forward, ref count );
 		AppendFireTetherRibbons( cameraPosition, forward, ref count );
 		if ( count > 0 )
-			Graphics.Draw( _fireAuraHaloVertices.AsSpan( 0, count ), count, material, null, Graphics.PrimitiveType.Triangles );
+			SubmitVertices( _fireAuraHaloVertices, count, material );
 	}
 
 	private void AppendFireAuraHalo( Vector3 start, Vector3 end, float radius, float elapsed,
