@@ -14,7 +14,7 @@ public sealed partial class ClientVfxSystem
 	private int _elementalParticleCount;
 	private int _elementalHandle;
 
-	private readonly record struct ElementalPathSample( Vector3 Position, Vector3 Tip, float Time, float Distance = 0f );
+	private readonly record struct ElementalPathSample( Vector3 Position, Vector3 Tip, float Time, float Distance = 0f, float TipDistance = 0f );
 
 	private struct ElementalSlot
 	{
@@ -289,12 +289,14 @@ public sealed partial class ClientVfxSystem
 			Vector3 from = slot.PreviousFrom + (slot.From - slot.PreviousFrom) * t;
 			Vector3 to = slot.PreviousTo + (slot.To - slot.PreviousTo) * t;
 			float distance = 0f;
+			float tipDistance = 0f;
 			if ( slot.PathCount > 0 )
 			{
 				ElementalPathSample last = ElementPathPoint( in slot, slot.PathCount - 1 );
 				distance = last.Distance + ((from + to - last.Position - last.Tip) * 0.5f).Length;
+				tipDistance = last.TipDistance + (to - last.Tip).Length;
 			}
-			AppendElementPath( ref slot, new( from, to, slot.NextTrailSample, distance ) );
+			AppendElementPath( ref slot, new( from, to, slot.NextTrailSample, distance, tipDistance ) );
 			slot.NextTrailSample += interval;
 		}
 	}

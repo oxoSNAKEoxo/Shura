@@ -29,10 +29,11 @@
       "SizeMin": 23.3074,
       "SizeMax": 38.8457,
       "SpawnRadiusMin": 0,
-      "SpawnRadiusMax": 13.7795,
+      "SpawnRadiusMax": 7.0,
       "EmissionDuration": 0,
       "TrailLifetimeSeconds": 0.2,
-      "EmissionRate": 221,
+      "EmissionRate": 0,
+      "DistancePerParticleCm": 14,
       "LifetimeMin": 0.293939,
       "LifetimeMax": 0.734848
     },

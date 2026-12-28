@@ -369,7 +369,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		if ( CurrentSpell?.IsDash == true )
 			return (int)MathF.Ceiling( (DashAnticipation + CurrentSpell.DashDurationSeconds + 1.15f) * TimelineFps );
 		if ( CurrentSpell?.IsTrail == true )
-			return IsElementalPreview && ReferenceSlash.Value.Length > 1
+			return ReferenceSlash.Value.Length > 1
 				? (int)MathF.Ceiling( (ReferenceSlash.Value[^1].Time + 0.88f) * TimelineFps ) : 288;
 		if ( CurrentSpell?.IsTether == true ) return (int)(TimelineFps * TetherPreviewDuration);
 		if ( IsElementalPreview && CurrentMode == StudioViewMode.Flight ) return ComputeFullModeEndFrame();
@@ -592,7 +592,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		_yaw = isAura ? 180f : isDash ? -144f : isTrail ? -125f : DefaultYaw;
 		_pitch = isZone ? ZonePitch : isTrail ? 16f : isAura || isDash ? 7f : DefaultPitch;
 		_orbitDistance = isAura ? 192f : isContact ? 145f : isTrail ? 220f : isDash ? Math.Max( 230f, CurrentSpell.DashDistanceUnits * 1.12f ) : DefaultDistance;
-		if ( isTrail && IsElementalPreview && ReferenceSlash.Value.Length > 1 )
+		if ( isTrail && ReferenceSlash.Value.Length > 1 )
 			_orbitDistance = 310f;
 		bool isWater = CurrentSpell?.Element == SpellElementId.Water;
 		if ( IsElementalPreview && !isZone && !isAura && !isContact && !isDash && !isTrail && !isTether )
@@ -1085,7 +1085,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 	private void UpdateTrailPreviewPose( float time )
 	{
 		if ( CurrentSpell?.IsTrail != true || !AuraWeapon.IsValid() ) return;
-		if ( IsElementalPreview && ReferenceSlash.Value.Length > 1 )
+		if ( ReferenceSlash.Value.Length > 1 )
 		{
 			ApplyReferenceSlash( time, CurrentSpell.Element );
 			return;

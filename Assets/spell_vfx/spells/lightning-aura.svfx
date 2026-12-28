@@ -1,11 +1,11 @@
 {
   "DisplayName": "Aura de Foudre",
   "Element": "Lightning",
-  "Summary": "Les motifs Bolt entourent le porteur. Sur une arme, le maillage électrique de Sword épouse la lame.",
+  "Summary": "Les arcs électriques et les motifs Bolt entourent le porteur comme la lame.",
   "Layers": [
     {
       "Id": "aura_main",
-      "DisplayName": "Volume Sword et arcs de l’aura",
+      "DisplayName": "Arcs électriques de l’aura",
       "Phase": "Aura",
       "Kind": "ElementMain",
       "Enabled": true,

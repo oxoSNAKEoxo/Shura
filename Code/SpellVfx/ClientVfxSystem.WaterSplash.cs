@@ -80,28 +80,41 @@ public sealed partial class ClientVfxSystem
 
 	private void DrawWaterSlashSplashes( in ElementalSlot slot, SpellVfxLayerDef detail, Vector3 camera, Vector3 forward )
 	{
-		const float spacing = 20f * InchesPerCm;
+		float spacing = MathF.Max( 1.5f, (detail.DistancePerParticleCm > 0f ? detail.DistancePerParticleCm : 32f) * InchesPerCm );
 		float life = detail.LifetimeMax > 0f ? detail.LifetimeMax : 0.53f;
+		int stride = slot.Tier == SpellVfxDistanceTier.NearFull ? 1 : 2;
 		for ( int i = 1; i < slot.PathCount; i++ )
 		{
 			ElementalPathSample previous = ElementPathPoint( in slot, i - 1 );
 			ElementalPathSample sample = ElementPathPoint( in slot, i );
-			float span = sample.Distance - previous.Distance;
-			if ( span <= 0f || slot.Age - sample.Time >= life ) continue;
-			int first = (int)MathF.Floor( previous.Distance / spacing ) + 1;
-			int last = (int)MathF.Floor( sample.Distance / spacing );
-			int stride = slot.Tier == SpellVfxDistanceTier.NearFull ? 1 : 2;
-			for ( int birth = first + first % stride; birth <= last; birth += stride )
+			if ( previous.Time >= slot.EndAge ) break;
+			float span = sample.TipDistance - previous.TipDistance;
+			if ( span <= 0.0001f || slot.Age - sample.Time >= life ) continue;
+			int first = (int)MathF.Floor( previous.TipDistance / spacing ) + 1;
+			int last = (int)MathF.Floor( sample.TipDistance / spacing );
+			int offset = ((first % stride) + stride) % stride;
+			if ( offset != 0 ) first += stride - offset;
+			for ( int birth = first; birth <= last; birth += stride )
 			{
-				float t = Math.Clamp( (birth * spacing - previous.Distance) / span, 0f, 1f );
-				float age = slot.Age - Blend( previous.Time, sample.Time, t );
+				float t = Math.Clamp( (birth * spacing - previous.TipDistance) / span, 0f, 1f );
+				float birthTime = Blend( previous.Time, sample.Time, t );
+				if ( birthTime > slot.EndAge ) continue;
+				float age = slot.Age - birthTime;
 				if ( age < 0f || age >= life ) continue;
 				int seed = slot.Handle * 31 + birth * 53;
 				float normalized = age / life;
 				float scale = 0.68f + 0.32f * LightningRandom( seed + 1 );
 				float curve = MathF.Min( 1.17f, WaterSplashCurve( normalized ) * 1.18f );
-				Vector3 center = Vector3.Lerp( (previous.Position + previous.Tip) * 0.5f, (sample.Position + sample.Tip) * 0.5f, t );
-				Vector3 position = center + Vector3.Down * (0.5f * 600f * InchesPerCm * age * age);
+				Vector3 basePos = Vector3.Lerp( previous.Position, sample.Position, t );
+				Vector3 tip = Vector3.Lerp( previous.Tip, sample.Tip, t );
+				Vector3 axis = (tip - basePos).Normal;
+				WaterBasis( axis, out Vector3 side, out Vector3 up );
+				float minR = MathF.Max( 0f, detail.SpawnRadiusMin );
+				float maxR = MathF.Max( minR, detail.SpawnRadiusMax );
+				float radius = maxR > 0f ? Blend( minR, maxR, MathF.Sqrt( LightningRandom( seed + 7 ) ) ) : 0f;
+				float angle = LightningRandom( seed + 19 ) * MathF.Tau;
+				Vector3 anchor = tip + radius * (side * MathF.Cos( angle ) + up * MathF.Sin( angle ));
+				Vector3 position = anchor + Vector3.Down * (0.5f * 600f * InchesPerCm * age * age);
 				float alpha = MathF.Min( 1f, normalized * 12f ) * MathF.Pow( 1f - normalized, 1.8f ) * slot.Opacity;
 				DrawWaterSplashSprite( position, 18f * scale * curve, 18f * scale * curve, alpha, normalized,
 					MathF.Tau * LightningRandom( seed + 13 ), camera, forward );

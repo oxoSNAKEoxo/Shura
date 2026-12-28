@@ -26,8 +26,11 @@
       "MaterialOrAsset": "spell_vfx/materials/m_spell_water_body.vmat",
       "SizeMin": 1,
       "SizeMax": 3,
+      "SpawnRadiusMin": 0,
+      "SpawnRadiusMax": 7.0,
       "EmissionDuration": 0,
       "TrailLifetimeSeconds": 0.322727,
+      "DistancePerParticleCm": 32,
       "LifetimeMin": 0.53,
       "LifetimeMax": 0.53
     },
