@@ -205,9 +205,17 @@ public sealed partial class ClientVfxSystem
 		if ( !_gpuSparkInitialized || _sparkSpawnStagingCount >= MaxGpuSparkSpawnPerFrame )
 			return;
 		_sparkSpawnStaging[_sparkSpawnStagingCount++] = particle;
-		// Track CPU-side expiry mirror to avoid periodic ReadBufferAsync stalls on the main thread.
-		_gpuSparkExpiries[_gpuSparkCpuCursor % MaxAdditiveParticles] = _gpuSparkCpuClock + particle.VelocityAndLife.w;
-		_gpuSparkCpuCursor++;
+		// Mirror GPU FreeList saturation refusal: only fill an expired slot, never overwrite a live spark.
+		for ( int i = 0; i < _gpuSparkExpiries.Length; i++ )
+		{
+			int idx = (_gpuSparkCpuCursor + i) % _gpuSparkExpiries.Length;
+			if ( _gpuSparkExpiries[idx] <= _gpuSparkCpuClock )
+			{
+				_gpuSparkExpiries[idx] = _gpuSparkCpuClock + particle.VelocityAndLife.w;
+				_gpuSparkCpuCursor = (idx + 1) % _gpuSparkExpiries.Length;
+				break;
+			}
+		}
 	}
 
 	private void UpdateGpuSparkCpuCount( float dt )
@@ -260,6 +268,7 @@ public sealed partial class ClientVfxSystem
 		{
 			if ( _translucentRenderer is not null )
 				_translucentRenderer.RenderingEnabled = true;
+			DisposeGpuGeometry();
 			DetachAllGpuSparkCommandLists();
 		}
 	}
@@ -283,7 +292,6 @@ public sealed partial class ClientVfxSystem
 			return;
 
 		_gpuSparkFrameCounter++;
-		_gpuUnifiedVertexCursor = 0;
 		if ( _translucentRenderer is not null )
 			_translucentRenderer.RenderingEnabled = !UseGpuParticles;
 		UpdateAuraAnchorsStaging();
@@ -664,5 +672,154 @@ public sealed partial class ClientVfxSystem
 			}
 			Log.Info( $"[SparkParity] t={target * dt:F3}s ({target} steps): maxPosErr={maxPosErr:F6} u, maxAgeErr={maxLifeErr:F6} ms, aliveMismatch={aliveMismatch}" );
 		}
+
+		RunSparkFreeListParityTest();
+	}
+
+	private void RunSparkFreeListParityTest()
+	{
+		const int poolCap = 64;
+		const int overflowSpawn = 96;
+		const int groupsPerPool = (poolCap + GpuSparkThreadGroupSize - 1) / GpuSparkThreadGroupSize;
+		const int groupsOverflow = (overflowSpawn + GpuSparkThreadGroupSize - 1) / GpuSparkThreadGroupSize;
+
+		using var pBuf = new GpuBuffer<GpuSparkParticle>( poolCap, GpuBuffer.UsageFlags.Structured, "ParityFL_Sparks" );
+		using var fiBuf = new GpuBuffer<uint>( poolCap, GpuBuffer.UsageFlags.Structured, "ParityFL_FreeIndices" );
+		using var fcBuf = new GpuBuffer<int>( 1, GpuBuffer.UsageFlags.Structured, "ParityFL_FreeCount" );
+		using var qBuf = new GpuBuffer<GpuSparkParticle>( overflowSpawn, GpuBuffer.UsageFlags.Structured, "ParityFL_Queue" );
+		using var aBuf = new GpuBuffer<GpuAuraAnchor>( 32, GpuBuffer.UsageFlags.Structured, "ParityFL_Anchors" );
+		using var rBuf = new GpuBuffer<GpuSparkRenderInstance>( poolCap, GpuBuffer.UsageFlags.Structured, "ParityFL_Instances" );
+		using var iBuf = new GpuBuffer<GpuBuffer.IndirectDrawArguments>( 1, GpuBuffer.UsageFlags.Structured | GpuBuffer.UsageFlags.IndirectDrawArguments, "ParityFL_Indirect" );
+
+		var attrs = new RenderAttributes();
+		attrs.Set( "SparkParticles", pBuf );
+		attrs.Set( "SparkFreeIndices", fiBuf );
+		attrs.Set( "SparkFreeCount", fcBuf );
+		attrs.Set( "SparkSpawnRequests", qBuf );
+		attrs.Set( "AuraAnchors", aBuf );
+		attrs.Set( "SparkInstances", rBuf );
+		attrs.Set( "SparkIndirectArgs", iBuf );
+		attrs.Set( "MaxSparks", poolCap );
+
+		var state = new GpuSparkParticle[poolCap];
+		var freeCountOut = new int[1];
+
+		// 1. ClearAll: all slots dead, FreeCount == poolCap.
+		attrs.Set( "DispatchMode", CsModeClearAll );
+		_sparkComputeShader.DispatchWithAttributes( attrs, groupsPerPool, 1, 1 );
+		pBuf.GetData( state.AsSpan() );
+		fcBuf.GetData( freeCountOut.AsSpan() );
+		int aliveAfterClear = 0;
+		for ( int i = 0; i < poolCap; i++ )
+			if ( state[i].SizeAndAlpha.w > 0.5f ) aliveAfterClear++;
+
+		// 2. Spawn 96 requests into a 64-slot pool: 32 short (0.05s), 32 medium (2.0s), 32 overflow (5.0s).
+		var spawnReqs = new GpuSparkParticle[overflowSpawn];
+		for ( int i = 0; i < overflowSpawn; i++ )
+		{
+			float life = i < 32 ? 0.05f : (i < 64 ? 2.0f : 5.0f);
+			spawnReqs[i] = new GpuSparkParticle
+			{
+				PositionAndAge = new Vector4( 0f, 0f, 0f, 0f ),
+				VelocityAndLife = new Vector4( 0f, 0f, 0f, life ),
+				OriginAndSeed = new Vector4( 0f, 0f, 0f, i + 1 ),
+				CurlAndScale = new Vector4( 0f, 0f, 0f, 1f ),
+				SizeAndAlpha = new Vector4( 1f, 1f, 1f, 1f ),
+				Params = new Vector4( 0f, 1f, 0f, 0f ),
+				Extra = new Vector4( SparkModeImpact, 0f, 0f, 0f )
+			};
+		}
+		qBuf.SetData( spawnReqs );
+		attrs.Set( "DispatchMode", CsModeSpawn );
+		attrs.Set( "SpawnOffset", 0 );
+		attrs.Set( "SpawnCount", overflowSpawn );
+		_sparkComputeShader.DispatchWithAttributes( attrs, groupsOverflow, 1, 1 );
+
+		pBuf.GetData( state.AsSpan() );
+		fcBuf.GetData( freeCountOut.AsSpan() );
+		int aliveAfterOverflow = 0;
+		int freeAfterOverflow = freeCountOut[0];
+		int shortCount = 0;
+		var uniqueIds = new HashSet<int>();
+		var longIds = new HashSet<int>();
+		for ( int i = 0; i < poolCap; i++ )
+		{
+			if ( state[i].SizeAndAlpha.w <= 0.5f ) continue;
+			aliveAfterOverflow++;
+			int reqId = (int)MathF.Round( state[i].OriginAndSeed.w );
+			uniqueIds.Add( reqId );
+			if ( state[i].VelocityAndLife.w < 0.1f ) shortCount++;
+			else longIds.Add( reqId );
+		}
+
+		// 3. Simulate dt=0.10s so short-lived particles expire while long-lived ones survive.
+		attrs.Set( "DispatchMode", CsModeSimulate );
+		attrs.Set( "StepDt", 0.10f );
+		_sparkComputeShader.DispatchWithAttributes( attrs, groupsPerPool, 1, 1 );
+
+		pBuf.GetData( state.AsSpan() );
+		fcBuf.GetData( freeCountOut.AsSpan() );
+		int aliveAfterExpiry = 0;
+		int freeAfterExpiry = freeCountOut[0];
+		int survivingLongAfterExpiry = 0;
+		for ( int i = 0; i < poolCap; i++ )
+		{
+			if ( state[i].SizeAndAlpha.w <= 0.5f ) continue;
+			aliveAfterExpiry++;
+			int reqId = (int)MathF.Round( state[i].OriginAndSeed.w );
+			if ( longIds.Contains( reqId ) ) survivingLongAfterExpiry++;
+		}
+
+		// 4. Spawn shortCount + 16 new requests (IDs 1001..): freed slots must be reused, zero long-lived overwritten.
+		int reuseSpawnCount = shortCount + 16;
+		var reuseReqs = new GpuSparkParticle[reuseSpawnCount];
+		for ( int i = 0; i < reuseSpawnCount; i++ )
+		{
+			reuseReqs[i] = new GpuSparkParticle
+			{
+				PositionAndAge = new Vector4( 0f, 0f, 0f, 0f ),
+				VelocityAndLife = new Vector4( 0f, 0f, 0f, 3.0f ),
+				OriginAndSeed = new Vector4( 0f, 0f, 0f, 1001 + i ),
+				CurlAndScale = new Vector4( 0f, 0f, 0f, 1f ),
+				SizeAndAlpha = new Vector4( 1f, 1f, 1f, 1f ),
+				Params = new Vector4( 0f, 1f, 0f, 0f ),
+				Extra = new Vector4( SparkModeImpact, 0f, 0f, 0f )
+			};
+		}
+		qBuf.SetData( reuseReqs.AsSpan( 0, reuseSpawnCount ), 0 );
+		attrs.Set( "DispatchMode", CsModeSpawn );
+		attrs.Set( "SpawnOffset", 0 );
+		attrs.Set( "SpawnCount", reuseSpawnCount );
+		_sparkComputeShader.DispatchWithAttributes( attrs, (reuseSpawnCount + GpuSparkThreadGroupSize - 1) / GpuSparkThreadGroupSize, 1, 1 );
+
+		pBuf.GetData( state.AsSpan() );
+		fcBuf.GetData( freeCountOut.AsSpan() );
+		int aliveAfterReuse = 0;
+		int freeAfterReuse = freeCountOut[0];
+		int survivingLongAfterReuse = 0;
+		int reusedNewCount = 0;
+		for ( int i = 0; i < poolCap; i++ )
+		{
+			if ( state[i].SizeAndAlpha.w <= 0.5f ) continue;
+			aliveAfterReuse++;
+			int reqId = (int)MathF.Round( state[i].OriginAndSeed.w );
+			if ( longIds.Contains( reqId ) ) survivingLongAfterReuse++;
+			else if ( reqId >= 1001 ) reusedNewCount++;
+		}
+
+		bool passed = aliveAfterClear == 0
+			&& aliveAfterOverflow == poolCap
+			&& uniqueIds.Count == poolCap
+			&& freeAfterOverflow == 0
+			&& aliveAfterExpiry == longIds.Count
+			&& survivingLongAfterExpiry == longIds.Count
+			&& freeAfterExpiry == shortCount
+			&& aliveAfterReuse == poolCap
+			&& freeAfterReuse == 0
+			&& survivingLongAfterReuse == longIds.Count
+			&& reusedNewCount == shortCount;
+
+		string status = passed ? "PASS" : "FAIL";
+		Log.Info( $"[SparkParity][FreeList] {status} | clear(alive={aliveAfterClear}) | overflow(alive={aliveAfterOverflow}/{poolCap}, unique={uniqueIds.Count}, free={freeAfterOverflow}) | expiry(alive={aliveAfterExpiry}/{longIds.Count}, free={freeAfterExpiry}/{shortCount}) | reuse(alive={aliveAfterReuse}/{poolCap}, free={freeAfterReuse}, longIntact={survivingLongAfterReuse}/{longIds.Count}, new={reusedNewCount}/{shortCount})" );
 	}
 }

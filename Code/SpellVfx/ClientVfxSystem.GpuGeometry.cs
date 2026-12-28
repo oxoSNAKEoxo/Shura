@@ -7,7 +7,8 @@ namespace SpellVfx;
 
 public sealed partial class ClientVfxSystem
 {
-	private const int MaxUnifiedGpuVertices = 262_144;
+	private const int MaxUnifiedGpuVerticesPerCamera = 65_536;
+	private const int MaxUnifiedGpuVerticesTotal = MaxSparkDrawCameras * MaxUnifiedGpuVerticesPerCamera;
 	private const int MaxGpuOctagonInstancesPerCamera = 4096;
 	private const int MaxGpuOctagonInstances = MaxGpuOctagonInstancesPerCamera;
 	private const int OctagonBucketCount = 4; // 0 = Smoke, 1 = Flame, 2 = ZoneFlame, 3 = Core
@@ -26,13 +27,14 @@ public sealed partial class ClientVfxSystem
 	private GpuBuffer<Vertex> _gpuUnifiedVertices;
 	private GpuBuffer<GpuOctagonInstance> _gpuOctagonInstances;
 	private GpuBuffer<GpuBuffer.IndirectDrawArguments> _gpuOctagonIndirectArgs;
-	private readonly Vertex[] _unifiedVertexStaging = new Vertex[MaxUnifiedGpuVertices];
-	private readonly GpuOctagonInstance[] _octagonStaging = new GpuOctagonInstance[MaxGpuOctagonInstancesPerCamera];
+	private Vertex[] _unifiedVertexStaging;
+	private GpuOctagonInstance[] _octagonStaging;
 	private readonly GpuBuffer.IndirectDrawArguments[] _octagonIndirectStaging = new GpuBuffer.IndirectDrawArguments[OctagonBucketCount];
 	private readonly RenderAttributes[] _octagonBucketAttrs = new RenderAttributes[MaxGpuOctagonIndirectTotal];
 
 	private int _gpuUnifiedVertexCursor;
-	private int _gpuUnifiedFrameStart;
+	private int _gpuUnifiedVertexDrops;
+	private float _nextUnifiedVertexDropWarnTime;
 	private int _gpuOctagonCursor;
 	private int _activeCameraSlot;
 	private CommandList _activeDrawCmd;
@@ -45,7 +47,9 @@ public sealed partial class ClientVfxSystem
 	{
 		if ( Application.IsHeadless || _gpuUnifiedVertices is not null )
 			return;
-		_gpuUnifiedVertices = new GpuBuffer<Vertex>( MaxUnifiedGpuVertices, GpuBuffer.UsageFlags.Vertex, "SpellVfx_UnifiedVertices" );
+		_unifiedVertexStaging = new Vertex[MaxUnifiedGpuVerticesPerCamera];
+		_octagonStaging = new GpuOctagonInstance[MaxGpuOctagonInstancesPerCamera];
+		_gpuUnifiedVertices = new GpuBuffer<Vertex>( MaxUnifiedGpuVerticesTotal, GpuBuffer.UsageFlags.Vertex, "SpellVfx_UnifiedVertices" );
 		_gpuOctagonInstances = new GpuBuffer<GpuOctagonInstance>( MaxGpuOctagonInstancesTotal, GpuBuffer.UsageFlags.Structured, "SpellVfx_OctagonInstances" );
 		_gpuOctagonIndirectArgs = new GpuBuffer<GpuBuffer.IndirectDrawArguments>( MaxGpuOctagonIndirectTotal,
 			GpuBuffer.UsageFlags.Structured | GpuBuffer.UsageFlags.IndirectDrawArguments, "SpellVfx_OctagonIndirectArgs" );
@@ -64,8 +68,11 @@ public sealed partial class ClientVfxSystem
 		_gpuUnifiedVertices = null;
 		_gpuOctagonInstances = null;
 		_gpuOctagonIndirectArgs = null;
+		_unifiedVertexStaging = null;
+		_octagonStaging = null;
 		_gpuUnifiedVertexCursor = 0;
-		_gpuUnifiedFrameStart = 0;
+		_gpuUnifiedVertexDrops = 0;
+		_nextUnifiedVertexDropWarnTime = 0f;
 		_gpuOctagonCursor = 0;
 		_activeCameraSlot = 0;
 		_activeDrawCmd = null;
@@ -91,19 +98,28 @@ public sealed partial class ClientVfxSystem
 		if ( count <= 0 || material is null )
 			return;
 
-		if ( _activeDrawCmd is null || _gpuUnifiedVertices is null )
+		if ( _activeDrawCmd is null || _gpuUnifiedVertices is null || _unifiedVertexStaging is null )
 		{
 			Graphics.Draw( vertices.AsSpan( 0, count ), count, material, null, Graphics.PrimitiveType.Triangles );
 			return;
 		}
 
-		if ( _gpuUnifiedVertexCursor + count > MaxUnifiedGpuVertices )
+		if ( _gpuUnifiedVertexCursor + count > MaxUnifiedGpuVerticesPerCamera )
+		{
+			_gpuUnifiedVertexDrops++;
+			if ( Time.Now >= _nextUnifiedVertexDropWarnTime )
+			{
+				Log.Warning( $"[SpellVfx] Unified procedural vertex budget exceeded for camera slot {_activeCameraSlot} ({_gpuUnifiedVertexCursor}+{count} > {MaxUnifiedGpuVerticesPerCamera}, drops={_gpuUnifiedVertexDrops})." );
+				_nextUnifiedVertexDropWarnTime = Time.Now + 1f;
+			}
 			return;
+		}
 
-		int start = _gpuUnifiedVertexCursor;
-		vertices.AsSpan( 0, count ).CopyTo( _unifiedVertexStaging.AsSpan( start, count ) );
+		int localStart = _gpuUnifiedVertexCursor;
+		vertices.AsSpan( 0, count ).CopyTo( _unifiedVertexStaging.AsSpan( localStart, count ) );
 		_gpuUnifiedVertexCursor += count;
-		_activeDrawCmd.Draw( _gpuUnifiedVertices, material, start, count, null, Graphics.PrimitiveType.Triangles );
+		int gpuStart = _activeCameraSlot * MaxUnifiedGpuVerticesPerCamera + localStart;
+		_activeDrawCmd.Draw( _gpuUnifiedVertices, material, gpuStart, count, null, Graphics.PrimitiveType.Triangles );
 	}
 
 	private Material GetGpuOctagonMaterial( SpritePoolMode mode ) => mode switch
@@ -144,7 +160,7 @@ public sealed partial class ClientVfxSystem
 		_overrideCamRot = camera.WorldRotation;
 		_overrideCamFwd = _overrideCamRot.Forward;
 		_gpuOctagonCursor = 0;
-		_gpuUnifiedFrameStart = _gpuUnifiedVertexCursor;
+		_gpuUnifiedVertexCursor = 0;
 		Array.Clear( _octagonIndirectStaging );
 
 		try
@@ -184,10 +200,10 @@ public sealed partial class ClientVfxSystem
 			DrawElementalVfx();
 
 			// Single batched upload for all procedural geometry recorded for this camera.
-			int uploadedVerts = _gpuUnifiedVertexCursor - _gpuUnifiedFrameStart;
-			if ( uploadedVerts > 0 && _gpuUnifiedVertices is not null )
+			int gpuVertexBase = safeSlot * MaxUnifiedGpuVerticesPerCamera;
+			if ( _gpuUnifiedVertexCursor > 0 && _gpuUnifiedVertices is not null && _unifiedVertexStaging is not null )
 			{
-				_gpuUnifiedVertices.SetData( _unifiedVertexStaging.AsSpan( _gpuUnifiedFrameStart, uploadedVerts ), _gpuUnifiedFrameStart );
+				_gpuUnifiedVertices.SetData( _unifiedVertexStaging.AsSpan( 0, _gpuUnifiedVertexCursor ), gpuVertexBase );
 			}
 		}
 		finally

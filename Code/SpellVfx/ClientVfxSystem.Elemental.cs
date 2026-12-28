@@ -133,7 +133,7 @@ public sealed partial class ClientVfxSystem
 				LastAudioMotion = float.NegativeInfinity
 			};
 			BeginElementalAudio( ref _elementalSlots[i] );
-			_activeElementalIndices[_activeElementalCount++] = i;
+			InsertActiveElementalIndex( i );
 			return _elementalHandle;
 		}
 		return 0;
@@ -160,6 +160,25 @@ public sealed partial class ClientVfxSystem
 			if ( layer.Kind == kind && layer.Phase == phase ) return layer;
 		}
 		return null;
+	}
+
+	private void InsertActiveElementalIndex( int slotIndex )
+	{
+		int insertPos = _activeElementalCount;
+		while ( insertPos > 0 && _activeElementalIndices[insertPos - 1] > slotIndex )
+		{
+			_activeElementalIndices[insertPos] = _activeElementalIndices[insertPos - 1];
+			insertPos--;
+		}
+		_activeElementalIndices[insertPos] = slotIndex;
+		_activeElementalCount++;
+	}
+
+	private void RemoveActiveElementalIndexAt( int activePos )
+	{
+		_activeElementalCount--;
+		if ( activePos < _activeElementalCount )
+			Array.Copy( _activeElementalIndices, activePos + 1, _activeElementalIndices, activePos, _activeElementalCount - activePos );
 	}
 
 	private void ClearElementalVfx()
@@ -190,7 +209,7 @@ public sealed partial class ClientVfxSystem
 			ref ElementalSlot slot = ref _elementalSlots[i];
 			if ( slot.Spell is null )
 			{
-				_activeElementalIndices[a] = _activeElementalIndices[--_activeElementalCount];
+				RemoveActiveElementalIndexAt( a );
 				continue;
 			}
 			slot.Age += dt;
@@ -205,7 +224,7 @@ public sealed partial class ClientVfxSystem
 				}
 				else ReleaseLightningSword( ref slot );
 				slot = default;
-				_activeElementalIndices[a] = _activeElementalIndices[--_activeElementalCount];
+				RemoveActiveElementalIndexAt( a );
 				continue;
 			}
 
