@@ -301,14 +301,15 @@ public sealed partial class ClientVfxSystem
 		UpdateAuraAnchorsStaging();
 		EnsureSimCommandList( primaryCamera, stage );
 		RecordSparkSimulation( _sparkSimCommandList );
+		EnsurePrimaryCameraSlot( primaryCamera );
 
-		// Attach draw command list to every enabled camera in the scene (supports multi-camera PoC).
+		// Attach draw command list to every enabled camera in the scene (slot 0 reserved for Scene.Camera).
 		foreach ( CameraComponent cam in Scene.GetAllComponents<CameraComponent>() )
 		{
 			if ( !cam.IsValid() || !cam.Enabled || !cam.GameObject.Active )
 				continue;
 
-			int slot = GetOrAttachSparkCameraEntry( cam, stage );
+			int slot = GetOrAttachSparkCameraEntry( cam, stage, cam == primaryCamera );
 			if ( slot < 0 )
 				continue;
 
@@ -356,10 +357,93 @@ public sealed partial class ClientVfxSystem
 		camera.AddCommandList( _sparkSimCommandList, stage, -10 );
 	}
 
-	private int GetOrAttachSparkCameraEntry( CameraComponent camera, Stage stage )
+	private void EnsurePrimaryCameraSlot( CameraComponent primaryCamera )
 	{
-		int freeSlot = -1;
+		if ( _sparkCameraEntries[0].Camera == primaryCamera )
+			return;
+
+		// Purge stale/inactive entries first so free slots are reclaimed before demoting or evicting.
 		for ( int i = 0; i < _sparkCameraEntries.Length; i++ )
+		{
+			ref SparkCameraEntry entry = ref _sparkCameraEntries[i];
+			if ( entry.CommandList is not null && (!entry.Camera.IsValid() || !entry.Camera.Enabled || !entry.Camera.GameObject.Active) )
+			{
+				if ( entry.Camera.IsValid() )
+					entry.Camera.RemoveCommandList( entry.CommandList, entry.Stage );
+				entry = default;
+			}
+		}
+
+		// If the new primary camera already occupies a secondary slot, swap entries without detaching CommandLists.
+		for ( int i = 1; i < _sparkCameraEntries.Length; i++ )
+		{
+			if ( _sparkCameraEntries[i].Camera == primaryCamera )
+			{
+				SparkCameraEntry tmp = _sparkCameraEntries[0];
+				_sparkCameraEntries[0] = _sparkCameraEntries[i];
+				_sparkCameraEntries[i] = tmp;
+				return;
+			}
+		}
+
+		// Otherwise demote the old primary camera to a secondary slot, evicting the last secondary if all slots are full.
+		if ( _sparkCameraEntries[0].CommandList is not null )
+		{
+			int targetSlot = -1;
+			for ( int i = 1; i < _sparkCameraEntries.Length; i++ )
+			{
+				if ( _sparkCameraEntries[i].CommandList is null )
+				{
+					targetSlot = i;
+					break;
+				}
+			}
+
+			if ( targetSlot < 0 )
+			{
+				targetSlot = _sparkCameraEntries.Length - 1;
+				ref SparkCameraEntry evicted = ref _sparkCameraEntries[targetSlot];
+				if ( evicted.Camera.IsValid() && evicted.CommandList is not null )
+					evicted.Camera.RemoveCommandList( evicted.CommandList, evicted.Stage );
+				evicted = default;
+			}
+
+			_sparkCameraEntries[targetSlot] = _sparkCameraEntries[0];
+			_sparkCameraEntries[0] = default;
+		}
+	}
+
+	private int GetOrAttachSparkCameraEntry( CameraComponent camera, Stage stage, bool isPrimary )
+	{
+		if ( isPrimary )
+		{
+			ref SparkCameraEntry primaryEntry = ref _sparkCameraEntries[0];
+			if ( primaryEntry.Camera == camera && primaryEntry.CommandList is not null )
+			{
+				if ( primaryEntry.Stage != stage )
+				{
+					camera.RemoveCommandList( primaryEntry.CommandList, primaryEntry.Stage );
+					primaryEntry.Stage = stage;
+					camera.AddCommandList( primaryEntry.CommandList, stage, 0 );
+				}
+				return 0;
+			}
+
+			var primaryCmd = new CommandList( "SpellVfxSparkDraw_0" );
+			camera.AddCommandList( primaryCmd, stage, 0 );
+			primaryEntry = new SparkCameraEntry
+			{
+				Camera = camera,
+				CommandList = primaryCmd,
+				Stage = stage,
+				Attributes = new RenderAttributes(),
+				LastFrameSeen = _gpuSparkFrameCounter
+			};
+			return 0;
+		}
+
+		int freeSlot = -1;
+		for ( int i = 1; i < _sparkCameraEntries.Length; i++ )
 		{
 			ref SparkCameraEntry entry = ref _sparkCameraEntries[i];
 			if ( entry.Camera == camera )
