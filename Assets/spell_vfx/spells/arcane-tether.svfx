@@ -1,0 +1,42 @@
+{
+  "DisplayName": "Lien de magie brute",
+  "Element": "Arcane",
+  "Summary": "Un voile lumineux continu relie deux entités et laisse échapper de petits éclats.",
+  "Layers": [
+    {
+      "Id": "tether_pearl",
+      "DisplayName": "Lien nacré",
+      "Phase": "Tether",
+      "Kind": "ElementMain",
+      "Enabled": true,
+      "RenderMode": "Ruban nacré",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_arcane_ribbon.vmat",
+      "SizeMin": 2,
+      "SizeMax": 7,
+      "EmissionDuration": 0,
+      "TrailLifetimeSeconds": 0.24
+    },
+    {
+      "Id": "tether_glints",
+      "DisplayName": "Éclats du lien",
+      "Phase": "Tether",
+      "Kind": "ElementParticles",
+      "Enabled": true,
+      "RenderMode": "Éclats lumineux · Pool",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_arcane_glint.vmat",
+      "BurstCount": 0,
+      "EmissionRate": 20,
+      "EmissionDuration": 0,
+      "LifetimeMin": 0.25,
+      "LifetimeMax": 0.52,
+      "SpeedMin": 10,
+      "SpeedMax": 34,
+      "SizeMin": 0.28,
+      "SizeMax": 0.65,
+      "DragMin": 1,
+      "DragMax": 2.2
+    }
+  ],
+  "__references": [],
+  "__version": 0
+}

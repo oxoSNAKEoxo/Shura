@@ -1,4 +1,6 @@
 @using System
+@using Sandbox.Modals
+@using Sandbox.Network
 @using Sandbox.UI
 @namespace Shura
 @inherits PanelComponent
@@ -67,6 +69,24 @@
 				<div class="waiting-card">
 					<div class="waiting-title">Waiting for opponent</div>
 					<div class="waiting-sub">@match.PlayerCount / @CaptureMatch.MaxDuelPlayers</div>
+					<div class="waiting-privacy">@WaitingPrivacyLabel( match )</div>
+					@if ( !string.IsNullOrEmpty( match.LobbyCode ) )
+					{
+						<div class="waiting-code-box">
+							<span class="waiting-code-label">DUEL CODE</span>
+							<span class="waiting-code-value">@match.LobbyCode</span>
+						</div>
+					}
+					<div class="waiting-actions">
+						@if ( !string.IsNullOrEmpty( match.LobbyCode ) )
+						{
+							<div class="waiting-btn primary" onclick=@(() => CopyRoomCode( match.LobbyCode ))>@(_copiedUntil > 0f ? "Copied!" : "Copy Code")</div>
+						}
+						@if ( !Application.IsStandalone )
+						{
+							<div class="waiting-btn" onclick=@OpenInviteFriends>Invite Friends</div>
+						}
+					</div>
 				</div>
 			</div>
 		}
@@ -95,6 +115,7 @@
 	private bool _waypointOffscreen;
 	private bool _waypointInside;
 	private float _waypointAngleDeg;
+	private TimeUntil _copiedUntil;
 
 	private CaptureMatch Match => Scene.GetAllComponents<CaptureMatch>().FirstOrDefault();
 	private MatchTeam LocalTeam => Scene.GetAllComponents<MatchTeam>().FirstOrDefault( x => !x.IsProxy );
@@ -196,6 +217,34 @@
 		return team.Team == match.AttackingTeam ? "ATTACK · CAPTURE THE ENEMY BASE" : "DEFEND · PROTECT YOUR BASE";
 	}
 
+	private static string WaitingPrivacyLabel( CaptureMatch match )
+	{
+		if ( match.ActiveLobbyPrivacy == LobbyPrivacy.Private )
+			return "PRIVATE DUEL · INVITE ONLY (S&BOX PRIVACY)";
+		if ( match.ActiveLobbyPrivacy == LobbyPrivacy.FriendsOnly )
+			return "PRIVATE DUEL · FRIENDS ONLY (S&BOX PRIVACY)";
+		if ( !match.IsPublicLobby )
+			return "PRIVATE DUEL · FRIENDS OR CODE TO JOIN";
+		return "PUBLIC DUEL · OPEN TO MATCHMAKING";
+	}
+
+	private void CopyRoomCode( string code )
+	{
+		if ( string.IsNullOrEmpty( code ) )
+			return;
+		Clipboard.SetText( code );
+		_copiedUntil = 2f;
+	}
+
+	private static void OpenInviteFriends()
+	{
+		Game.Overlay.ShowFriendsList( new FriendsListModalOptions
+		{
+			ShowOnlineMembers = true,
+			ShowOfflineMembers = false
+		} );
+	}
+
 	private static string FinishHeadline( CaptureMatch match, MatchTeam team )
 	{
 		if ( match.WinningTeam < 0 )
@@ -219,6 +268,10 @@
 		hash.Add( match.Phase );
 		hash.Add( match.WinningTeam );
 		hash.Add( match.PlayerCount );
+		hash.Add( match.ActiveLobbyPrivacy );
+		hash.Add( match.IsPublicLobby );
+		hash.Add( match.LobbyCode );
+		hash.Add( _copiedUntil > 0f );
 		hash.Add( match.IsOvertime );
 		hash.Add( match.IsContested );
 		hash.Add( match.LastRoundReason );

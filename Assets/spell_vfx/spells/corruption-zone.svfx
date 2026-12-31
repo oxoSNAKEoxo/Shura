@@ -1,0 +1,45 @@
+{
+  "DisplayName": "Zone de corruption",
+  "Element": "Corruption",
+  "ZoneRadiusUnits": 70,
+  "Summary": "Une nappe rouge brun se déploie au sol, parcourue de reflets verts et violets.",
+  "Layers": [
+    {
+      "Id": "zone_liquid",
+      "DisplayName": "Nappe au sol",
+      "Phase": "Zone",
+      "Kind": "ElementMain",
+      "Enabled": true,
+      "RenderMode": "Surface liquide irisée",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_corruption_ribbon.vmat",
+      "SizeMin": 3,
+      "SizeMax": 8,
+      "EmissionDuration": 3,
+      "LifetimeMin": 3,
+      "LifetimeMax": 3
+    },
+    {
+      "Id": "zone_drops",
+      "DisplayName": "Gouttes de la zone",
+      "Phase": "Zone",
+      "Kind": "ElementParticles",
+      "Enabled": true,
+      "RenderMode": "Gouttes de corruption",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_corruption_flake.vmat",
+      "BurstCount": 0,
+      "EmissionRate": 38,
+      "EmissionDuration": 3,
+      "LifetimeMin": 0.35,
+      "LifetimeMax": 0.7,
+      "SpeedMin": 10,
+      "SpeedMax": 30,
+      "SizeMin": 0.45,
+      "SizeMax": 1.05,
+      "DragMin": 1.5,
+      "DragMax": 2.5,
+      "GravityDown": 85
+    }
+  ],
+  "__references": [],
+  "__version": 0
+}

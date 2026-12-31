@@ -51,13 +51,16 @@ internal static partial class TechniqueDefinitions
 			new( Sound: FireballAudioFolder + "cast.sound",
 				StartOn: TechniqueAudioEvent.Preparation,
 				StopOn: TechniqueAudioEvent.Cancelled,
-				FollowUntil: TechniqueAudioEvent.Launch ),
+				FollowUntil: TechniqueAudioEvent.Launch,
+				Volume: 0.85f ),
 			new( Sound: FireballAudioFolder + "flight.sound",
 				StartOn: TechniqueAudioEvent.Launch,
 				StopOn: TechniqueAudioEvent.Impact | TechniqueAudioEvent.End,
-				FollowUntil: TechniqueAudioEvent.End ),
+				FollowUntil: TechniqueAudioEvent.End,
+				Volume: 0.75f ),
 			new( Sound: FireballAudioFolder + "impact.sound",
-				StartOn: TechniqueAudioEvent.Impact )
+				StartOn: TechniqueAudioEvent.Impact,
+				Volume: 0.95f )
 		]
 	};
 }

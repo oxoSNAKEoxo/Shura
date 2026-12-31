@@ -29,19 +29,23 @@ public sealed partial class ClientVfxSystem
 		Vector3 camera, Vector3 forward )
 	{
 		float age = slot.PhaseAge;
+		float splashAge = age - (main?.Kind == SpellVfxLayerKind.ElementSplash ? main.DelaySeconds : 0f);
 		bool heavy = slot.Phase == SpellVfxPhase.Explosion;
 		float scale = heavy ? 1f : 0.72f;
-		if ( main is not null )
+		if ( main is not null && splashAge >= 0f )
 		{
 			int count = main.BurstCount > 0 ? Math.Min( 18, main.BurstCount ) : heavy ? 18 : 12;
 			if ( slot.Tier == SpellVfxDistanceTier.MidReduced ) count /= 2;
 			float minLife = Math.Clamp( main.LifetimeMin, 0.05f, 1f );
 			float maxLife = Math.Clamp( main.LifetimeMax, minLife, 1f );
+			// Shura applies drag 1/s and gravity −178.688 cm/s². Integrate their smooth
+			// reference motion here without retaining or allocating per-cast particles.
+			float integratedDrag = 1f - MathF.Exp( -splashAge );
 			for ( int i = 0; i < count; i++ )
 			{
 				int seed = slot.Index * 73 + i * 127;
 				float life = Blend( minLife, maxLife, LightningRandom( seed + 17 ) );
-				float normalized = age / life;
+				float normalized = splashAge / life;
 				if ( normalized >= 1f ) continue;
 
 				float azimuth = MathF.Tau * LightningRandom( seed + 3 );
@@ -49,11 +53,8 @@ public sealed partial class ClientVfxSystem
 				float ring = MathF.Sqrt( MathF.Max( 0f, 1f - z * z ) );
 				Vector3 direction = new( ring * MathF.Cos( azimuth ), ring * MathF.Sin( azimuth ), z );
 				float speed = Blend( 219.230804f, 395.132721f, LightningRandom( seed + 5 ) ) * InchesPerCm * scale;
-				// Shura applies drag 1/s and gravity −178.688 cm/s². Integrate their smooth
-				// reference motion here without retaining or allocating per-cast particles.
-				float integratedDrag = 1f - MathF.Exp( -age );
 				Vector3 location = slot.To + direction * (speed * integratedDrag)
-					+ Vector3.Down * (178.688f * InchesPerCm * (age - integratedDrag) * scale);
+					+ Vector3.Down * (178.688f * InchesPerCm * (splashAge - integratedDrag) * scale);
 				float width = Blend( main.SizeMin, MathF.Max( main.SizeMin, main.SizeMax ), LightningRandom( seed + 21 ) );
 				float height = Blend( 70f, 113.320763f, LightningRandom( seed + 23 ) ) * InchesPerCm * scale;
 				float growth = WaterSplashCurve( normalized );
@@ -151,7 +152,10 @@ public sealed partial class ClientVfxSystem
 				if ( age < 0f || age >= life ) continue;
 				int seed = slot.Handle * 31 + birth * 53;
 				float normalized = age / life;
-				float scale = 0.68f + 0.32f * LightningRandom( seed + 1 );
+				float sizeMix = LightningRandom( seed + 1 );
+				float size = detail.Kind == SpellVfxLayerKind.ElementSplash
+					? Blend( detail.SizeMin, MathF.Max( detail.SizeMin, detail.SizeMax ), sizeMix )
+					: 18f * (0.68f + 0.32f * sizeMix);
 				float curve = MathF.Min( 1.17f, WaterSplashCurve( normalized ) * 1.18f );
 				Vector3 basePos = Vector3.Lerp( previous.Position, sample.Position, t );
 				Vector3 tip = Vector3.Lerp( previous.Tip, sample.Tip, t );
@@ -164,7 +168,7 @@ public sealed partial class ClientVfxSystem
 				Vector3 anchor = tip + radius * (side * MathF.Cos( angle ) + up * MathF.Sin( angle ));
 				Vector3 position = anchor + Vector3.Down * (0.5f * 600f * InchesPerCm * age * age);
 				float alpha = MathF.Min( 1f, normalized * 12f ) * MathF.Pow( 1f - normalized, 1.8f ) * slot.Opacity;
-				DrawWaterSplashSprite( position, 18f * scale * curve, 18f * scale * curve, alpha, normalized,
+				DrawWaterSplashSprite( position, size * curve, size * curve, alpha, normalized,
 					MathF.Tau * LightningRandom( seed + 13 ), camera, forward );
 			}
 		}

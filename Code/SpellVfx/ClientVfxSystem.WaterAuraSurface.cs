@@ -11,12 +11,12 @@ public sealed partial class ClientVfxSystem
 
 	// Each patch is an open part of the same thin shell. Spaces between the
 	// patches let the actor or weapon remain visible from every direction.
-	private readonly record struct WaterAuraPatch( float Angle, float Height, float Arc, float Length );
+	private readonly record struct AuraPatch( float Angle, float Height, float Arc, float Length, float Tilt = 0f );
 
 	private void PreloadWaterAuraSurface()
 	{
 		if ( _waterAuraMaterial is null ) return;
-		_waterAuraBodyModel ??= CreateWaterAuraModel( "spell_vfx_water_aura_body",
+		_waterAuraBodyModel ??= CreateAuraModel( "spell_vfx_water_aura_body", _waterAuraMaterial,
 		[
 			new( 0.19f, 0.11f, 0.72f, 0.13f ),
 			new( 1.24f, -0.01f, 0.76f, 0.16f ),
@@ -30,7 +30,7 @@ public sealed partial class ClientVfxSystem
 			new( 2.71f, -0.33f, 0.55f, 0.075f ),
 			new( 4.74f, -0.30f, 0.53f, 0.070f )
 		] );
-		_waterAuraWeaponModel ??= CreateWaterAuraModel( "spell_vfx_water_aura_blade",
+		_waterAuraWeaponModel ??= CreateAuraModel( "spell_vfx_water_aura_blade", _waterAuraMaterial,
 		[
 			new( 0.00f, 0.14f, 0.64f, 0.30f ),
 			new( 1.62f, -0.10f, 0.60f, 0.29f ),
@@ -39,16 +39,18 @@ public sealed partial class ClientVfxSystem
 		] );
 	}
 
-	private Model CreateWaterAuraModel( string name, ReadOnlySpan<WaterAuraPatch> patches )
+	private static Model CreateAuraModel( string name, Material material, ReadOnlySpan<AuraPatch> patches, int along = 12, int across = 6, float uvStep = 0f )
 	{
-		const int along = 12;
-		const int across = 6;
 		var vertices = new List<Vertex>( patches.Length * (along + 1) * (across + 1) );
 		var indices = new List<int>( patches.Length * along * across * 6 );
+		Vector3 minimum = new( -1.08f, -1.08f, -0.55f );
+		Vector3 maximum = -minimum;
 
 		for ( int patch = 0; patch < patches.Length; patch++ )
 		{
-			WaterAuraPatch shape = patches[patch];
+			AuraPatch shape = patches[patch];
+			Vector3 tiltAxis = new( -MathF.Sin( shape.Angle ), MathF.Cos( shape.Angle ), 0f );
+			Rotation tilt = Rotation.FromAxis( tiltAxis, shape.Tilt );
 			int start = vertices.Count;
 			for ( int row = 0; row <= along; row++ )
 			{
@@ -66,9 +68,13 @@ public sealed partial class ClientVfxSystem
 					Vector3 tangent = new( -radial.y, radial.x, 0f );
 					float drift = 0.062f * lateral * envelope * MathF.Sin( shape.Angle + 0.5f )
 						+ 0.025f * MathF.Sin( angle * 5f + patch );
-					Vector3 point = radial * radius + Vector3.Up * (shape.Height + vertical * shape.Length + drift);
+					Vector3 point = tilt * (radial * radius + Vector3.Up * (shape.Height + vertical * shape.Length + drift));
+					radial = tilt * radial;
+					tangent = tilt * tangent;
+					minimum = Vector3.Min( minimum, point );
+					maximum = Vector3.Max( maximum, point );
 					vertices.Add( new Vertex( point, radial, new Vector4( tangent.x, tangent.y, tangent.z, 1f ),
-						new Vector2( u, v ) ) );
+						new Vector2( u + patch * uvStep, v ) ) );
 				}
 			}
 			for ( int row = 0; row < along; row++ )
@@ -89,10 +95,10 @@ public sealed partial class ClientVfxSystem
 			}
 		}
 
-		var mesh = new Mesh( _waterAuraMaterial );
+		var mesh = new Mesh( material );
 		mesh.CreateVertexBuffer( vertices.Count, vertices );
 		mesh.CreateIndexBuffer( indices.Count, indices );
-		mesh.Bounds = new BBox( new Vector3( -1.08f, -1.08f, -0.55f ), new Vector3( 1.08f, 1.08f, 0.55f ) );
+		mesh.Bounds = new BBox( minimum, maximum );
 		return new ModelBuilder().WithName( name ).AddMesh( mesh, 0 ).Create();
 	}
 

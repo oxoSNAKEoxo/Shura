@@ -27,6 +27,11 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 {
 	public const int RoundsToWin = 5;
 	public const int MaxDuelPlayers = 2;
+	public const string LobbyDataModeKey = "sh_mode";
+	public const string LobbyModeDuel = "duel";
+	public const string LobbyDataJoinableKey = "sh_join";
+	public const string LobbyDataPublicKey = "sh_pub";
+	public const string LobbyDataCodeKey = "sh_code";
 
 	[Property] public GameObject PlayerPrefab { get; set; }
 	[Property, Title( "Départ attaquant" )] public GameObject AttackerSpawn { get; set; }
@@ -52,6 +57,9 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 	[Sync( SyncFlags.FromHost )] public int LastRoundWinner { get; private set; } = -1;
 	[Sync( SyncFlags.FromHost )] public bool IsOvertime { get; private set; }
 	[Sync( SyncFlags.FromHost )] public bool IsContested { get; private set; }
+	[Sync( SyncFlags.FromHost )] public LobbyPrivacy ActiveLobbyPrivacy { get; private set; } = LobbyPrivacy.Public;
+	[Sync( SyncFlags.FromHost )] public bool IsPublicLobby { get; private set; } = true;
+	[Sync( SyncFlags.FromHost )] public string LobbyCode { get; private set; }
 
 	private readonly Dictionary<Connection, int> _teams = new();
 	private float _timeRemaining;
@@ -80,9 +88,24 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 		Gizmo.Draw.Line( bottom - Vector3.Left * radius, top - Vector3.Left * radius );
 	}
 
+	internal static void PublishLobbyData( bool isPublic, bool joinable, string roomCode = null )
+	{
+		if ( !Networking.IsActive || !Networking.IsHost )
+			return;
+
+		Networking.SetData( LobbyDataModeKey, LobbyModeDuel );
+		Networking.SetData( LobbyDataPublicKey, isPublic ? "1" : "0" );
+		Networking.SetData( LobbyDataJoinableKey, joinable ? "1" : "0" );
+		Networking.SetData( LobbyDataCodeKey, roomCode ?? string.Empty );
+	}
+
 	protected override Task OnLoad()
 	{
 		if ( !Scene.IsEditor && !Networking.IsActive )
+		{
+			MainMenuController.PendingLobbyPrivacy = MainMenuController.ResolveEffectivePrivacy( LobbyPrivacy.Public );
+			MainMenuController.PendingLobbyIsPublic = true;
+			MainMenuController.PendingLobbyCode = null;
 			Networking.CreateLobby( new LobbyConfig
 			{
 				Name = "Shura · 1v1 Duel",
@@ -91,12 +114,29 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 				MaxPlayers = MaxDuelPlayers,
 				DestroyWhenHostLeaves = true
 			} );
+		}
+
+		if ( Networking.IsHost )
+		{
+			ActiveLobbyPrivacy = MainMenuController.PendingLobbyPrivacy;
+			IsPublicLobby = MainMenuController.PendingLobbyIsPublic;
+			LobbyCode = MainMenuController.PendingLobbyCode;
+			PublishLobbyData( IsPublicLobby, Phase != MatchPhase.Finished, LobbyCode );
+		}
+
 		return Task.CompletedTask;
 	}
 
 	void Component.INetworkListener.OnActive( Connection connection )
 	{
 		if ( !Networking.IsHost || _teams.ContainsKey( connection ) ) return;
+		if ( _teams.Count == 0 )
+		{
+			ActiveLobbyPrivacy = MainMenuController.PendingLobbyPrivacy;
+			IsPublicLobby = MainMenuController.PendingLobbyIsPublic;
+			LobbyCode = MainMenuController.PendingLobbyCode;
+		}
+		PublishLobbyData( IsPublicLobby, Phase != MatchPhase.Finished, LobbyCode );
 		RemoveDisconnected();
 		if ( _teams.Count >= MaxDuelPlayers || Phase == MatchPhase.Finished ) return;
 		_teams[connection] = _teams.Values.Contains( 0 ) ? 1 : 0;
@@ -300,6 +340,7 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 			WinningTeam = TeamAScore >= RoundsToWin ? 0 : 1;
 			Phase = MatchPhase.Finished;
 			SecondsRemaining = 0;
+			PublishLobbyData( IsPublicLobby, false, LobbyCode );
 			return;
 		}
 		Phase = MatchPhase.Intermission;
@@ -324,6 +365,7 @@ public sealed class CaptureMatch : Component, Component.INetworkListener
 		LastRoundReason = RoundEndReason.None;
 		LastRoundWinner = -1;
 		Phase = MatchPhase.Waiting;
+		PublishLobbyData( IsPublicLobby, true, LobbyCode );
 		RemoveDisconnected();
 		foreach ( var connection in Connection.All.Where( c => c.IsActive && !_teams.ContainsKey( c ) ).ToArray() )
 		{

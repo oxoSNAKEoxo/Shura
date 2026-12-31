@@ -1,0 +1,42 @@
+{
+  "DisplayName": "Aura de corruption",
+  "Element": "Corruption",
+  "Summary": "Un film rouge brun coule autour du porteur. Des reflets verts et des marbrures violettes glissent sur sa surface.",
+  "Layers": [
+    {
+      "Id": "aura_shell",
+      "DisplayName": "Film liquide irisé",
+      "Phase": "Aura",
+      "Kind": "ElementMain",
+      "Enabled": true,
+      "RenderMode": "Surface de corruption",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_corruption_shell.vmat",
+      "SizeMin": 3,
+      "SizeMax": 6,
+      "EmissionDuration": 0
+    },
+    {
+      "Id": "aura_fragments",
+      "DisplayName": "Gouttes libres",
+      "Phase": "Aura",
+      "Kind": "ElementParticles",
+      "Enabled": true,
+      "RenderMode": "Gouttes de corruption",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_corruption_flake.vmat",
+      "BurstCount": 0,
+      "EmissionRate": 25,
+      "EmissionDuration": 0,
+      "LifetimeMin": 0.38,
+      "LifetimeMax": 0.8,
+      "SpeedMin": 9,
+      "SpeedMax": 24,
+      "SizeMin": 0.45,
+      "SizeMax": 1.05,
+      "DragMin": 1.5,
+      "DragMax": 3,
+      "GravityDown": 60
+    }
+  ],
+  "__references": [],
+  "__version": 0
+}

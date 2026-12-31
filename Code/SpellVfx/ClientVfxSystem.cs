@@ -313,6 +313,7 @@ public sealed partial class ClientVfxSystem : Component
 		ClearFireTrails();
 		Array.Clear( _fireTethers );
 		ClearElementalVfx();
+		ClearAlteration();
 		DestroyPools();
 	}
 
@@ -336,6 +337,7 @@ public sealed partial class ClientVfxSystem : Component
 		ClearFireTrails();
 		Array.Clear( _fireTethers );
 		ClearElementalVfx();
+		ClearAlteration();
 		for ( int i = 0; i < MaxPooledMeshes; i++ )
 		{
 			if ( _meshPool[i].Active ) DeactivateMeshSlot( ref _meshPool[i] );
@@ -464,6 +466,7 @@ public sealed partial class ClientVfxSystem : Component
 		_fireVfxSimTime += dt;
 		StepSpellAudio( dt );
 		SimulateElementalVfx( dt );
+		SimulateAlteration( dt );
 		float lodSwitchSq = LodSwitchDistanceUnits * LodSwitchDistanceUnits;
 		CameraComponent activeCamera = Scene?.Camera;
 		SimulateFireAuras( dt );
@@ -2171,6 +2174,20 @@ public sealed partial class ClientVfxSystem : Component
 		{
 			Vector3 scale = Vector3.One * 3f;
 			AcquireMesh( _waterAuraBodyModel, _waterAuraMaterial, anchor - camera.WorldRotation.Up * 16f,
+				Rotation.Identity, scale, scale, warmupDuration, Color.White, false );
+		}
+
+		if ( _arcaneBodyModel is not null && _arcanePearlMaterial is not null )
+		{
+			Vector3 scale = new( 5f, 5f, 14f );
+			AcquireMesh( _arcaneBodyModel, _arcanePearlMaterial, anchor - camera.WorldRotation.Up * 22f,
+				Rotation.Identity, scale, scale, warmupDuration, Color.White, false );
+		}
+
+		if ( _corruptionBodyModel is not null && _corruptionShellMaterial is not null )
+		{
+			Vector3 scale = new( 5f, 5f, 14f );
+			AcquireMesh( _corruptionBodyModel, _corruptionShellMaterial, anchor - camera.WorldRotation.Up * 26f,
 				Rotation.Identity, scale, scale, warmupDuration, Color.White, false );
 		}
 

@@ -110,6 +110,8 @@ internal sealed class VfxReviewOverview
 		for ( var i = 0; i < materials.Length; i++ )
 		{
 			var material = materials[i];
+			if ( material.Name == global::SpellVfx.ClientVfxSystem.CorruptionSurfacePreviewPath )
+				global::SpellVfx.ClientVfxSystem.BindCorruptionFlow( material );
 			var name = System.IO.Path.GetFileNameWithoutExtension( material.Name );
 			var position = CellPosition( i, EffectColumns, Left, LeftWidth, top + 77f, SurfaceRowHeight );
 			var root = new GameObject( _stage, true, name );

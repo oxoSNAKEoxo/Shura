@@ -1,0 +1,5 @@
+Layer0
+{
+	shader "spell_vfx/shaders/spell_vfx_arcane_pearl.shader"
+	g_flPatchFade "0"
+}

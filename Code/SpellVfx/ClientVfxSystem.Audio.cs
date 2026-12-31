@@ -63,15 +63,21 @@ public sealed partial class ClientVfxSystem
 
 	private SoundHandle PlaySpellAudio( SpellElementId element, string cue, Vector3 position, float fadeIn = 0f, bool isLoop = false )
 	{
-		if ( !CanPlaySpellAudio ) return null;
 		string folder = element switch
 		{
 			SpellElementId.Fire => "fire",
 			SpellElementId.Lightning => "lightning",
 			SpellElementId.Water => "water",
+			SpellElementId.Arcane => "arcane",
+			SpellElementId.Corruption => "corruption",
 			_ => null
 		};
-		if ( folder is null ) return null;
+		return PlaySpellAudio( folder, cue, position, fadeIn, isLoop );
+	}
+
+	private SoundHandle PlaySpellAudio( string folder, string cue, Vector3 position, float fadeIn = 0f, bool isLoop = false )
+	{
+		if ( folder is null || !CanPlaySpellAudio ) return null;
 
 		PruneInactiveAudioVoices();
 		int cap = Math.Clamp( MaxConcurrentAudioVoices, 8, 64 );
@@ -197,13 +203,13 @@ public sealed partial class ClientVfxSystem
 			case SpellVfxPhase.Contact:
 				PlaySpellAudio( element, "hit", slot.Origin );
 				break;
-			case SpellVfxPhase.Zone when element == SpellElementId.Water:
+			case SpellVfxPhase.Zone when element is SpellElementId.Water or SpellElementId.Arcane or SpellElementId.Corruption:
 				PlaySpellAudio( element, "zone-start", slot.Origin );
 				break;
-			case SpellVfxPhase.Aura:
+			case SpellVfxPhase.Aura when element is SpellElementId.Lightning or SpellElementId.Water:
 				PlaySpellAura( element, slot.Source.WorldPosition + Vector3.Up * 24f );
 				break;
-			case SpellVfxPhase.Tether when element == SpellElementId.Water:
+			case SpellVfxPhase.Tether when element is SpellElementId.Water or SpellElementId.Arcane or SpellElementId.Corruption:
 				Vector3 center = (slot.Source.WorldPosition + slot.Target.WorldPosition) * 0.5f + Vector3.Up * 47.5f;
 				PlaySpellAudio( element, "tether-start", center );
 				break;
@@ -243,7 +249,7 @@ public sealed partial class ClientVfxSystem
 			case SpellVfxPhase.Flight:
 				if ( IsSpellAudioActive( slot.AudioVoice ) ) slot.AudioVoice.Position = slot.To;
 				break;
-			case SpellVfxPhase.Aura:
+			case SpellVfxPhase.Aura when element is SpellElementId.Lightning or SpellElementId.Water:
 				if ( !slot.Source.IsValid() ) break;
 				Vector3 auraCenter = slot.Source.WorldPosition + Vector3.Up * 32f;
 				if ( !HasNearbyElementalAuraLoop( slot.Index, element, auraCenter ) )
@@ -251,17 +257,16 @@ public sealed partial class ClientVfxSystem
 				else
 					StopSpellAudio( ref slot.AudioVoice, 0.15f );
 				break;
-			case SpellVfxPhase.Zone:
+			case SpellVfxPhase.Zone when element == SpellElementId.Lightning:
 				if ( slot.Age >= slot.Duration - 0.45f )
 				{
 					StopElementalAudio( ref slot );
 					break;
 				}
-				if ( element != SpellElementId.Water )
-					UpdateSpellLoop( ref slot.AudioVoice, element, "zone-loop", slot.Origin );
-				if ( element == SpellElementId.Lightning ) UpdateLightningZoneAudio( ref slot );
+				UpdateSpellLoop( ref slot.AudioVoice, element, "zone-loop", slot.Origin );
+				UpdateLightningZoneAudio( ref slot );
 				break;
-			case SpellVfxPhase.Tether:
+			case SpellVfxPhase.Tether when element is SpellElementId.Lightning or SpellElementId.Water:
 				Vector3 mid = (slot.From + slot.To) * 0.5f;
 				if ( element == SpellElementId.Water )
 				{

@@ -214,6 +214,15 @@ MainMenuHud {
 		margin-top: 4px;
 	}
 
+	.privacy-notice {
+		padding: 10px 14px;
+		background-color: rgba(194, 59, 43, 0.12);
+		border-left: 2px solid $vermilion-bright;
+		font-size: 13px;
+		line-height: 1.4;
+		color: $parchment;
+	}
+
 	.brush-cta {
 		flex-direction: column;
 		align-items: flex-start;
@@ -254,6 +263,28 @@ MainMenuHud {
 		align-items: center;
 		gap: 14px;
 		padding-left: 6px;
+	}
+
+	.code-join-row {
+		align-items: center;
+		gap: 10px;
+	}
+
+	.code-input {
+		flex: 1 1 0;
+		padding: 8px 12px;
+		background-color: rgba(14, 12, 11, 0.85);
+		border: 1px solid $ink-border-strong;
+		font-family: $font-display;
+		font-size: 15px;
+		font-weight: 600;
+		letter-spacing: 3px;
+		text-transform: uppercase;
+		color: $ivory;
+	}
+
+	.code-input:focus {
+		border-color: $vermilion-bright;
 	}
 
 	.text-action {

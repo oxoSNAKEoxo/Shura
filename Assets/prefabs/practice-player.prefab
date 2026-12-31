@@ -60,7 +60,7 @@
           "Name": "unknown",
           "Id": "00000000-0000-0000-0000-000000000000"
         },
-        "FootstepVolume": 1,
+        "FootstepVolume": 2.5,
         "HideBodyInFirstPerson": true,
         "HoldToJump": false,
         "JumpSpeed": 268.32816,

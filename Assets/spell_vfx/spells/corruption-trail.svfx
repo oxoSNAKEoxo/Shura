@@ -1,0 +1,61 @@
+{
+  "DisplayName": "Traînée de corruption",
+  "Element": "Corruption",
+  "Summary": "Une nappe liquide suit le geste de la lame et s'efface derrière elle.",
+  "Layers": [
+    {
+      "Id": "trail_liquid",
+      "DisplayName": "Traînée liquide",
+      "Phase": "Trail",
+      "Kind": "ElementMain",
+      "Enabled": true,
+      "RenderMode": "Surface liquide irisée",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_corruption_ribbon.vmat",
+      "SizeMin": 4,
+      "SizeMax": 8,
+      "EmissionDuration": 0,
+      "TrailLifetimeSeconds": 0.42,
+      "LifetimeMin": 0.42,
+      "LifetimeMax": 0.42
+    },
+    {
+      "Id": "trail_drops",
+      "DisplayName": "Gouttes du geste",
+      "Phase": "Trail",
+      "Kind": "ElementParticles",
+      "Enabled": true,
+      "RenderMode": "Gouttes de corruption",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_corruption_flake.vmat",
+      "BurstCount": 0,
+      "EmissionRate": 64,
+      "EmissionDuration": 0,
+      "LifetimeMin": 0.26,
+      "LifetimeMax": 0.52,
+      "SpeedMin": 18,
+      "SpeedMax": 55,
+      "SizeMin": 0.48,
+      "SizeMax": 1.15,
+      "DragMin": 1.3,
+      "DragMax": 2.8,
+      "DistancePerParticleCm": 9,
+      "GravityDown": 100
+    },
+    {
+      "Id": "trail_splashes",
+      "DisplayName": "Éclaboussures de lame",
+      "Phase": "Trail",
+      "Kind": "ElementSplash",
+      "Enabled": true,
+      "RenderMode": "Water Splash · Corruption",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_corruption_flake.vmat",
+      "DistancePerParticleCm": 36,
+      "LifetimeMax": 0.44,
+      "SizeMin": 10,
+      "SizeMax": 18,
+      "SpawnRadiusMin": 1,
+      "SpawnRadiusMax": 4
+    }
+  ],
+  "__references": [],
+  "__version": 0
+}

@@ -34,18 +34,18 @@ internal static partial class TechniqueDefinitions
 				StopOn: TechniqueAudioEvent.Launch | TechniqueAudioEvent.Cancelled | TechniqueAudioEvent.End,
 				FollowUntil: TechniqueAudioEvent.Launch,
 				FadeOut: 0.08f,
-				Volume: 0.75f,
+				Volume: 0.7f,
 				Pitch: 1.25f ),
 			new( Sound: "audio/techniques/lightning/cast.sound",
 				StartOn: TechniqueAudioEvent.Launch,
 				StopOn: TechniqueAudioEvent.Impact | TechniqueAudioEvent.End,
 				FollowUntil: TechniqueAudioEvent.End,
 				FadeOut: 0.12f,
-				Volume: 0.95f,
+				Volume: 0.85f,
 				Pitch: 0.9f ),
 			new( Sound: "audio/techniques/lightning/impact.sound",
 				StartOn: TechniqueAudioEvent.Impact,
-				Volume: 1f,
+				Volume: 0.95f,
 				Pitch: 0.92f )
 		]
 	};

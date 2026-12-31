@@ -1,0 +1,21 @@
+Layer0
+{
+	shader "spell_vfx/ancien/shaders/master_spell_vfx_fire_sprite.shader"
+	TextureAtlas "spell_vfx/ancien/textures/t_spell_braise_atlas.png"
+
+	g_vGrid "[4 4]"
+	g_flEmissionIntensity "5.8"
+	g_flMaskPower "0.80"
+	g_flHdrKnee "1.0"
+	g_flHdrShoulder "5.0"
+
+	g_vLowColor "[1.0 0.0445 0.0]"
+	g_vCoreColor "[1.0 0.905 0.506]"
+	g_flCoreStart "0.30"
+	g_flCoreEnd "0.88"
+	g_flRadialBias "0.52"
+
+	g_flCameraFadeNear "28.0"
+	g_flApparentSizeFadeMin "0.38"
+	g_flApparentSizeFadeMax "0.65"
+}

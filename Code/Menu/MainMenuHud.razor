@@ -72,14 +72,28 @@
 							</div>
 						</div>
 
+						@if ( ctrl.LaunchPrivacyRestriction != LobbyPrivacy.Public )
+						{
+							<div class="privacy-notice">
+								@(ctrl.LaunchPrivacyRestriction == LobbyPrivacy.Private
+									? "s&box session is set to Private — duels you create require an invite and won't appear in matchmaking."
+									: "s&box session is set to Friends Only — only Steam friends can join duels you create.")
+							</div>
+						}
+
 						<div class="play-secondary">
 							<div class="text-action @(ctrl.IsJoining ? "disabled" : "")" onclick=@(() => ctrl.CreateMatchLobby( LobbyPrivacy.Public, false ))>
 								Create Public Duel
 							</div>
 							<span class="action-sep">·</span>
-							<div class="text-action @(ctrl.IsJoining ? "disabled" : "")" onclick=@(() => ctrl.CreateMatchLobby( LobbyPrivacy.Private, false ))>
+							<div class="text-action @(ctrl.IsJoining ? "disabled" : "")" onclick=@ctrl.CreatePrivateDuel>
 								Create Private Duel
 							</div>
+						</div>
+
+						<div class="code-join-row">
+							<TextEntry @ref="_codeEntry" class="code-input" Placeholder="Join with code…" onsubmit=@JoinByCode />
+							<div class="join-btn @(ctrl.IsJoining ? "disabled" : "")" onclick=@JoinByCode>Join Code</div>
 						</div>
 
 						<div class="ink-rule"></div>
@@ -221,9 +235,16 @@
 
 	private MenuTab _tab = MenuTab.Play;
 	private int[] _build = PlayerBuildStorage.Load();
+	private TextEntry _codeEntry = default;
 
 	private MainMenuController Controller => Scene.GetAllComponents<MainMenuController>().FirstOrDefault();
 	private void OpenSettings() => Components.Get<GraphicsSettingsHud>()?.Open();
+
+	private void JoinByCode()
+	{
+		if ( Controller is { } ctrl )
+			_ = ctrl.JoinByCodeAsync( _codeEntry?.Text );
+	}
 
 	private void ApplyPreset( int index )
 	{
@@ -242,6 +263,7 @@
 			hash.Add( ctrl.IsJoining );
 			hash.Add( ctrl.StatusMessage );
 			hash.Add( ctrl.Lobbies.Count );
+			hash.Add( ctrl.LaunchPrivacyRestriction );
 		}
 		for ( var i = 0; i < _build.Length; i++ )
 			hash.Add( _build[i] );

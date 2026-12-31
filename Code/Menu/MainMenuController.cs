@@ -13,6 +13,40 @@ public sealed class MainMenuController : Component
 	public const string MatchScene = "scenes/capture-match.scene";
 	public const string PracticeScene = "scenes/multiplayer-practice.scene";
 
+	internal static LobbyPrivacy PendingLobbyPrivacy { get; set; } = LobbyPrivacy.Public;
+	internal static bool PendingLobbyIsPublic { get; set; } = true;
+	internal static string PendingLobbyCode { get; set; }
+
+	private const string RoomCodeAlphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+	public static string GenerateRoomCode()
+	{
+		Span<char> chars = stackalloc char[6];
+		for ( var i = 0; i < chars.Length; i++ )
+			chars[i] = RoomCodeAlphabet[Random.Shared.Next( RoomCodeAlphabet.Length )];
+		return new string( chars );
+	}
+
+	public static string NormalizeRoomCode( string raw )
+	{
+		if ( string.IsNullOrWhiteSpace( raw ) )
+			return string.Empty;
+
+		return new string( raw.Where( c => !char.IsWhiteSpace( c ) && c != '-' ).Select( char.ToUpperInvariant ).ToArray() );
+	}
+
+	public LobbyPrivacy LaunchPrivacyRestriction => ResolveEffectivePrivacy( LobbyPrivacy.Public );
+
+	public static LobbyPrivacy ResolveEffectivePrivacy( LobbyPrivacy requested )
+	{
+		var launchPrivacy = LaunchArguments.Privacy;
+		if ( requested == LobbyPrivacy.Private || launchPrivacy == LobbyPrivacy.Private )
+			return LobbyPrivacy.Private;
+		if ( requested == LobbyPrivacy.FriendsOnly || launchPrivacy == LobbyPrivacy.FriendsOnly )
+			return LobbyPrivacy.FriendsOnly;
+		return LobbyPrivacy.Public;
+	}
+
 	public List<LobbyInformation> Lobbies { get; private set; } = new();
 	public bool IsLoadingLobbies { get; private set; }
 	public bool IsJoining { get; private set; }
@@ -69,9 +103,14 @@ public sealed class MainMenuController : Component
 		Revision++;
 		try
 		{
-			var results = await Networking.QueryLobbies();
+			var filters = new Dictionary<string, string>
+			{
+				[CaptureMatch.LobbyDataModeKey] = CaptureMatch.LobbyModeDuel,
+				[CaptureMatch.LobbyDataJoinableKey] = "1"
+			};
+			var results = await Networking.QueryLobbies( filters );
 			Lobbies = results
-				.Where( l => !l.IsHidden && !l.IsOutdated )
+				.Where( l => !l.IsOutdated && (!l.IsHidden || (l.OwnerId != 0 && new Friend( l.OwnerId ).IsFriend)) )
 				.OrderBy( l => l.IsFull )
 				.ThenByDescending( l => l.Members )
 				.ToList();
@@ -99,7 +138,13 @@ public sealed class MainMenuController : Component
 
 		try
 		{
-			var results = await Networking.QueryLobbies();
+			var filters = new Dictionary<string, string>
+			{
+				[CaptureMatch.LobbyDataModeKey] = CaptureMatch.LobbyModeDuel,
+				[CaptureMatch.LobbyDataJoinableKey] = "1",
+				[CaptureMatch.LobbyDataPublicKey] = "1"
+			};
+			var results = await Networking.QueryLobbies( filters );
 			var match = results.FirstOrDefault( l =>
 				!l.IsFull && !l.IsHidden && !l.IsOutdated &&
 				l.Members > 0 && l.MaxMembers <= CaptureMatch.MaxDuelPlayers );
@@ -123,14 +168,27 @@ public sealed class MainMenuController : Component
 		CreateMatchLobby( LobbyPrivacy.Public, false );
 	}
 
-	public void CreateMatchLobby( LobbyPrivacy privacy, bool hidden )
+	public void CreatePrivateDuel() =>
+		CreateMatchLobby( LobbyPrivacy.Public, hidden: true, isPublicDuel: false, roomCode: GenerateRoomCode() );
+
+	public void CreateMatchLobby( LobbyPrivacy privacy, bool hidden, bool isPublicDuel = true, string roomCode = null )
 	{
 		if ( IsJoining )
 			return;
 
+		var effectivePrivacy = ResolveEffectivePrivacy( privacy );
+		PendingLobbyPrivacy = effectivePrivacy;
+		PendingLobbyIsPublic = isPublicDuel && effectivePrivacy == LobbyPrivacy.Public;
+		PendingLobbyCode = roomCode;
+
 		_connectingToLobby = false;
 		IsJoining = true;
-		StatusMessage = "Creating duel…";
+		if ( isPublicDuel && effectivePrivacy != LobbyPrivacy.Public )
+			StatusMessage = "Creating duel (restricted by s&box privacy)…";
+		else if ( !string.IsNullOrEmpty( roomCode ) )
+			StatusMessage = $"Creating private duel ({roomCode})…";
+		else
+			StatusMessage = "Creating duel…";
 		Revision++;
 
 		var hostName = Connection.Local?.DisplayName;
@@ -138,12 +196,73 @@ public sealed class MainMenuController : Component
 		Networking.CreateLobby( new LobbyConfig
 		{
 			Name = title,
-			Privacy = privacy,
+			Privacy = effectivePrivacy,
 			Hidden = hidden,
 			MaxPlayers = CaptureMatch.MaxDuelPlayers,
 			DestroyWhenHostLeaves = true
 		} );
+		CaptureMatch.PublishLobbyData( PendingLobbyIsPublic, true, roomCode );
 		Scene.Load( MatchScene );
+	}
+
+	public async Task JoinByCodeAsync( string rawCode )
+	{
+		if ( IsJoining )
+			return;
+
+		var code = NormalizeRoomCode( rawCode );
+		if ( string.IsNullOrEmpty( code ) || code.Length < 4 )
+		{
+			StatusMessage = "Enter a valid duel code.";
+			Revision++;
+			return;
+		}
+
+		IsJoining = true;
+		StatusMessage = $"Searching for duel {code}…";
+		Revision++;
+
+		try
+		{
+			var filters = new Dictionary<string, string>
+			{
+				[CaptureMatch.LobbyDataModeKey] = CaptureMatch.LobbyModeDuel,
+				[CaptureMatch.LobbyDataJoinableKey] = "1",
+				[CaptureMatch.LobbyDataCodeKey] = code
+			};
+			var results = await Networking.QueryLobbies( filters );
+			var match = results.FirstOrDefault( l =>
+				!l.IsOutdated && l.Members > 0 && l.MaxMembers <= CaptureMatch.MaxDuelPlayers );
+
+			if ( match.LobbyId == 0 )
+			{
+				IsJoining = false;
+				StatusMessage = $"No open duel found for code {code}.";
+				Revision++;
+				return;
+			}
+
+			if ( match.IsFull )
+			{
+				IsJoining = false;
+				StatusMessage = $"Duel {code} is already full.";
+				Revision++;
+				return;
+			}
+
+			StatusMessage = $"Connecting to duel {code}…";
+			_connectingToLobby = true;
+			_joinTimeout = JoinTimeoutSeconds;
+			Revision++;
+			Networking.Connect( match.LobbyId.ToString() );
+		}
+		catch ( Exception ex )
+		{
+			Log.Warning( $"JoinByCode failed for {code}: {ex.Message}" );
+			IsJoining = false;
+			StatusMessage = "Failed to search for duel code.";
+			Revision++;
+		}
 	}
 
 	public void JoinLobby( LobbyInformation lobby )

@@ -9,6 +9,8 @@
 //       R = slash_ribbon_body, G = slash_ribbon_core, B = cloud_dissolve, A = fractal_noise.
 //   - Mode 1 (g_flMode >= 0.5): Elongated slash flames using packed 512x512 RGBA
 //       R = fire_mask, G = fractal_noise.g, B = fractal_noise.r, A = 255.
+//   - Mode 2: procedural Arcane membrane. U across the strip, V along it and TEXCOORD1.y for grazing light.
+//   - Mode 3: Corruption liquid strip using the Water height texture and two opposing flows.
 //   - All 4 packed channels are decoded sRGB -> linear (pow 2.2) to match Shura's SrgbRead(true).
 //   - Core texture is sampled with g_sClamp (matching fire_slash_ribbon.shader:120) so the
 //     bright tip streak never wraps onto the opposite blade edge.
@@ -80,8 +82,8 @@ Texture2D g_tPacked < Channel( RGBA, Box( TexturePacked ), Linear ); OutputForma
 SamplerState g_sWrap < Filter( BILINEAR ); AddressU( WRAP ); AddressV( WRAP ); >;
 SamplerState g_sClamp < Filter( BILINEAR ); AddressU( CLAMP ); AddressV( CLAMP ); >;
 
-// 0 = SlashRibbon, 1 = SlashFlame (uniform float, zero PSO permutations)
-float g_flMode < Default( 0.0 ); Range( 0, 1 ); UiGroup( "Mode,5/10" ); >;
+// 0 = SlashRibbon, 1 = SlashFlame, 2 = ArcaneMembrane (uniform float, zero PSO permutations)
+float g_flMode < Default( 0.0 ); Range( 0, 3 ); UiGroup( "Mode,5/10" ); >;
 
 // Shared HDR & emission controls
 float g_flEmissionIntensity < Default( 1.0 ); Range( 0, 50 ); UiGroup( "Emission,20/10" ); >;
@@ -166,6 +168,44 @@ float3 PaletteTint( float signal )
 	}
 
 	float guard = cameraFade * apparentFade * softDepth;
+
+	if ( g_flMode > 2.5 )
+	{
+		float swell = g_tPacked.Sample( g_sWrap, uv * float2( 1.6, 0.48 ) - simTime * float2( 0.055, 0.18 ) ).r;
+		float returning = g_tPacked.Sample( g_sWrap, uv * float2( 2.7, 0.87 ) + simTime * float2( 0.09, 0.12 ) ).r;
+		float across = abs( uv.x - 0.5 - (swell - returning) * 0.13 );
+		float body = 1.0 - smoothstep( 0.24, 0.48, across );
+		float surface = swell * 0.68 + returning * 0.32;
+		float filterWidth = min( fwidth( surface ), 0.12 );
+		float crest = smoothstep( 0.46 - filterWidth, 0.70 + filterWidth, surface );
+		float violet = smoothstep( 0.56, 0.76, returning ) * (1.0 - smoothstep( 0.19, 0.37, across ));
+		float green = smoothstep( 0.28, 0.38, across ) * (1.0 - smoothstep( 0.39, 0.48, across ));
+		green *= smoothstep( 0.37, 0.64, swell );
+		float grazing = smoothstep( 0.44, 0.94, input.ExtraData.y );
+		float alpha = saturate( body * input.UvFadeVar.z * guard * (0.61 + crest * 0.27) );
+		float3 color = PaletteTint( 0.12 + crest * 0.75 );
+		color += float3( 0.28, 0.067, 0.37 ) * violet;
+		color = lerp( color, float3( 0.23, 0.47, 0.15 ), green * 0.82 );
+		return float4( color * (alpha * g_flEmissionIntensity * (0.78 + grazing * crest * 0.62)), alpha );
+	}
+
+	if ( g_flMode > 1.5 )
+	{
+		float phase = uv.y * 5.3 - simTime * 5.8;
+		float trace = sin( phase ) * 0.15 + sin( phase * 1.71 + uv.x * 5.0 ) * 0.075;
+		float across = uv.x - 0.5;
+		float edgeFade = 1.0 - smoothstep( 0.27, 0.50, abs( across ) );
+		float ridgeDistance = abs( across - trace );
+		float filterWidth = min( fwidth( ridgeDistance ), 0.14 );
+		float crest = 1.0 - smoothstep( 0.055, 0.17 + filterWidth, ridgeDistance );
+		float sheet = 1.0 - smoothstep( 0.06, 0.39, ridgeDistance );
+		float glint = smoothstep( 0.49, 0.97, input.ExtraData.y );
+		float pulse = smoothstep( 0.24, 0.94, sin( uv.y * 3.4 - simTime * 9.0 + crest * 0.42 ) );
+		float signal = saturate( (0.12 + sheet * 0.32 + crest * 0.48) * edgeFade * input.UvFadeVar.z * guard );
+		float energy = signal * g_flEmissionIntensity * (0.62 + sheet * 0.51 + crest * (0.78 + glint * 0.80 + pulse * 1.24));
+		float3 color = PaletteTint( max( sheet * 0.55, crest ) );
+		return float4( color * SoftKneeHdr( energy, g_flHdrKnee, g_flHdrShoulder ), signal * 0.48 );
+	}
 
 	if ( g_flMode < 0.5 )
 	{

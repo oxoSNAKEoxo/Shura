@@ -1,0 +1,47 @@
+{
+  "DisplayName": "Dash de magie brute",
+  "Element": "Arcane",
+  "DashDistanceUnits": 190,
+  "DashDurationSeconds": 0.26,
+  "Summary": "Le voile nacré suit le personnage pendant sa ruée, étiré en un sillage continu.",
+  "Layers": [
+    {
+      "Id": "dash_pearl",
+      "DisplayName": "Voile et sillage nacré",
+      "Phase": "Dash",
+      "Kind": "ElementMain",
+      "Enabled": true,
+      "RenderMode": "Ruban nacré",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_arcane_ribbon.vmat",
+      "SizeMin": 4,
+      "SizeMax": 8,
+      "EmissionDuration": 0.26,
+      "TrailLifetimeSeconds": 0.42,
+      "LifetimeMin": 0.32,
+      "LifetimeMax": 0.32
+    },
+    {
+      "Id": "dash_glints",
+      "DisplayName": "Éclats du dash",
+      "Phase": "Dash",
+      "Kind": "ElementParticles",
+      "Enabled": true,
+      "RenderMode": "Éclats lumineux · Pool",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_arcane_glint.vmat",
+      "BurstCount": 0,
+      "EmissionRate": 52,
+      "EmissionDuration": 0.26,
+      "LifetimeMin": 0.22,
+      "LifetimeMax": 0.52,
+      "SpeedMin": 45,
+      "SpeedMax": 105,
+      "SizeMin": 0.3,
+      "SizeMax": 0.72,
+      "DragMin": 1.5,
+      "DragMax": 3,
+      "DistancePerParticleCm": 11
+    }
+  ],
+  "__references": [],
+  "__version": 0
+}

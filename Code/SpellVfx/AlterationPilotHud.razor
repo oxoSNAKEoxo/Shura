@@ -1,0 +1,49 @@
+@using System
+@using System.Linq
+@using Sandbox
+@using Sandbox.UI
+@namespace SpellVfx
+@inherits PanelComponent
+
+<root class="alteration-hud">
+	<div class="panel">
+		<div class="title">ALTÉRATION</div>
+		<div class="label">Soin</div>
+		<button class="btn @SelectedClass( AlterationPilotMode.InstantHeal )" onclick=@(() => Select( AlterationPilotMode.InstantHeal ))>Soin instantané</button>
+		<button class="btn @SelectedClass( AlterationPilotMode.ChanneledHeal )" onclick=@(() => Select( AlterationPilotMode.ChanneledHeal ))>Soin canalisé · allié</button>
+		<button class="btn @SelectedClass( AlterationPilotMode.SelfHeal )" onclick=@(() => Select( AlterationPilotMode.SelfHeal ))>Soin canalisé · soi</button>
+		<div class="label">Altérations</div>
+		<button class="btn @SelectedClass( AlterationPilotMode.Densification )" onclick=@(() => Select( AlterationPilotMode.Densification ))>Densification</button>
+		<button class="btn @SelectedClass( AlterationPilotMode.Purge )" onclick=@(() => Select( AlterationPilotMode.Purge ))>Purge</button>
+		<button class="btn @SelectedClass( AlterationPilotMode.EquipmentBuff )" onclick=@(() => Select( AlterationPilotMode.EquipmentBuff ))>Équipement · buff</button>
+		<button class="btn @SelectedClass( AlterationPilotMode.EquipmentDebuff )" onclick=@(() => Select( AlterationPilotMode.EquipmentDebuff ))>Équipement · debuff</button>
+		<button class="btn @SelectedClass( AlterationPilotMode.EquipmentBoth )" onclick=@(() => Select( AlterationPilotMode.EquipmentBoth ))>Équipement · les deux</button>
+		<div class="actions">
+			<button class="btn" onclick=@Replay>Rejouer</button>
+			<button class="btn" onclick=@Interrupt>Interrompre</button>
+		</div>
+		<div class="hint">Espace · rejouer</div>
+		<div class="hint">A/D · orbiter · Molette · zoom</div>
+		@if ( _studio.IsValid() && _studio.Interrupted )
+		{
+			<div class="hint">Effet interrompu</div>
+		}
+	</div>
+</root>
+
+@code
+{
+	private AlterationPilotShowcase _studio;
+
+	protected override void OnUpdate()
+	{
+		_studio ??= Scene.GetAllComponents<AlterationPilotShowcase>().FirstOrDefault();
+	}
+
+	protected override int BuildHash() => HashCode.Combine( _studio?.StateVersion ?? 0 );
+	private string SelectedClass( AlterationPilotMode mode ) => _studio.IsValid() && _studio.Mode == mode ? "active" : "";
+	private void Select( AlterationPilotMode mode ) => _studio?.SetMode( mode );
+	private void Replay() => _studio?.Replay();
+	private void Interrupt() => _studio?.Interrupt();
+}
+

@@ -16,7 +16,7 @@ public readonly record struct SpellVfxHandle(
 public sealed partial class ClientVfxSystem
 {
 	/// <summary>
-	/// Unified entry point for launching any SpellVfx preset (Fire, Lightning, or Water) across all 7 shapes.
+	/// Unified entry point for launching a supported SpellVfx preset.
 	/// Preserves all existing element-specific methods for backwards compatibility.
 	/// </summary>
 	public SpellVfxHandle BeginSpell(
@@ -37,7 +37,7 @@ public sealed partial class ClientVfxSystem
 
 		SpellVfxPhase phase = ResolvePrimaryPhase( spell, isLayerEnabled );
 
-		if ( spell.Element is SpellElementId.Lightning or SpellElementId.Water )
+		if ( spell.Element is SpellElementId.Lightning or SpellElementId.Water or SpellElementId.Arcane or SpellElementId.Corruption )
 		{
 			int handle = BeginElementalVfx( spell, origin, direction, source, target, isLayerEnabled );
 			return handle > 0 ? new SpellVfxHandle( spell.Element, phase, handle, source, target ) : default;

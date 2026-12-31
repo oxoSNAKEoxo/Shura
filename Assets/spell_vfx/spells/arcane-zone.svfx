@@ -1,0 +1,44 @@
+{
+  "DisplayName": "Zone de magie brute",
+  "Element": "Arcane",
+  "ZoneRadiusUnits": 74,
+  "Summary": "Un champ nacré s'étend au sol, animé de reflets et d'éclats qui s'élèvent.",
+  "Layers": [
+    {
+      "Id": "zone_pearl",
+      "DisplayName": "Champ nacré",
+      "Phase": "Zone",
+      "Kind": "ElementMain",
+      "Enabled": true,
+      "RenderMode": "Ruban nacré",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_arcane_ribbon.vmat",
+      "SizeMin": 3,
+      "SizeMax": 8,
+      "EmissionDuration": 3,
+      "LifetimeMin": 3,
+      "LifetimeMax": 3
+    },
+    {
+      "Id": "zone_glints",
+      "DisplayName": "Éclats de la zone",
+      "Phase": "Zone",
+      "Kind": "ElementParticles",
+      "Enabled": true,
+      "RenderMode": "Éclats lumineux · Pool",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_arcane_glint.vmat",
+      "BurstCount": 0,
+      "EmissionRate": 24,
+      "EmissionDuration": 3,
+      "LifetimeMin": 0.28,
+      "LifetimeMax": 0.6,
+      "SpeedMin": 12,
+      "SpeedMax": 40,
+      "SizeMin": 0.28,
+      "SizeMax": 0.68,
+      "DragMin": 1,
+      "DragMax": 2
+    }
+  ],
+  "__references": [],
+  "__version": 0
+}

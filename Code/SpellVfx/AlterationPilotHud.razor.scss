@@ -1,0 +1,69 @@
+.alteration-hud {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	pointer-events: none;
+	font-family: "Segoe UI", sans-serif;
+	color: #e6ecf5;
+}
+
+.alteration-hud .panel {
+	position: absolute;
+	top: 16px;
+	left: 16px;
+	width: 244px;
+	padding: 14px;
+	background-color: rgba(12, 15, 22, 0.88);
+	border: 1px solid rgba(151, 221, 193, 0.35);
+	border-radius: 6px;
+	flex-direction: column;
+	gap: 5px;
+	pointer-events: all;
+}
+
+.alteration-hud .title {
+	font-size: 15px;
+	font-weight: 700;
+	color: #d6fff0;
+	margin-bottom: 5px;
+}
+
+.alteration-hud .label {
+	margin-top: 6px;
+	color: #a7b6c4;
+	font-size: 11px;
+	text-transform: uppercase;
+}
+
+.alteration-hud .btn {
+	padding: 6px 9px;
+	background-color: rgba(255, 255, 255, 0.07);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 3px;
+	color: #e6ecf5;
+	font-size: 12px;
+	cursor: pointer;
+}
+
+.alteration-hud .btn:hover {
+	background-color: rgba(160, 224, 196, 0.18);
+}
+
+.alteration-hud .btn.active {
+	background-color: rgba(89, 175, 139, 0.35);
+	border-color: rgba(162, 237, 199, 0.75);
+}
+
+.alteration-hud .actions {
+	display: flex;
+	flex-direction: row;
+	gap: 6px;
+	margin-top: 8px;
+}
+
+.alteration-hud .hint {
+	font-size: 10px;
+	color: #adbbc5;
+}

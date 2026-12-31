@@ -1,0 +1,45 @@
+{
+  "DisplayName": "Traînée de magie brute",
+  "Element": "Arcane",
+  "Summary": "Un ruban nacré suit le mouvement de la lame et s'efface derrière elle.",
+  "Layers": [
+    {
+      "Id": "trail_pearl",
+      "DisplayName": "Ruban nacré",
+      "Phase": "Trail",
+      "Kind": "ElementMain",
+      "Enabled": true,
+      "RenderMode": "Ruban nacré",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_arcane_ribbon.vmat",
+      "SizeMin": 4,
+      "SizeMax": 8,
+      "EmissionDuration": 0,
+      "TrailLifetimeSeconds": 0.42,
+      "LifetimeMin": 0.42,
+      "LifetimeMax": 0.42
+    },
+    {
+      "Id": "trail_glints",
+      "DisplayName": "Éclats du geste",
+      "Phase": "Trail",
+      "Kind": "ElementParticles",
+      "Enabled": true,
+      "RenderMode": "Éclats lumineux · Pool",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_arcane_glint.vmat",
+      "BurstCount": 0,
+      "EmissionRate": 38,
+      "EmissionDuration": 0,
+      "LifetimeMin": 0.22,
+      "LifetimeMax": 0.52,
+      "SpeedMin": 22,
+      "SpeedMax": 65,
+      "SizeMin": 0.3,
+      "SizeMax": 0.72,
+      "DragMin": 1.2,
+      "DragMax": 2.8,
+      "DistancePerParticleCm": 18
+    }
+  ],
+  "__references": [],
+  "__version": 0
+}

@@ -51,6 +51,8 @@ public sealed partial class ClientVfxSystem
 		public int WaterMeshIndex;
 		public int WaterAuraMeshIndex;
 		public int LightningSwordMeshIndex;
+		public int ArcaneMeshIndex;
+		public int CorruptionMeshIndex;
 		public SoundHandle AudioVoice;
 		public float NextAudioPulse;
 		public float LastAudioMotion;
@@ -79,7 +81,7 @@ public sealed partial class ClientVfxSystem
 		GameObject source = null, GameObject target = null, Func<string, bool> layerFilter = null )
 	{
 		if ( Application.IsHeadless || !_poolsInitialized || spell?.Layers is not { Count: > 0 }
-			|| spell.Element is not (SpellElementId.Lightning or SpellElementId.Water) ) return 0;
+			|| spell.Element is not (SpellElementId.Lightning or SpellElementId.Water or SpellElementId.Arcane or SpellElementId.Corruption) ) return 0;
 		if ( source.IsValid() && source.Scene != Scene || target.IsValid() && target.Scene != Scene ) return 0;
 
 		ulong mask = 0;
@@ -87,7 +89,11 @@ public sealed partial class ClientVfxSystem
 		bool first = true;
 		bool hasExplosion = false;
 		float zoneDuration = 0f;
+		float explosionLifetime = 0f;
 		float stopTail = 0.28f;
+		bool arcane = spell.Element == SpellElementId.Arcane;
+		bool corruption = spell.Element == SpellElementId.Corruption;
+		bool hasWake = arcane || corruption;
 		for ( int i = 0; i < Math.Min( 64, spell.Layers.Count ); i++ )
 		{
 			SpellVfxLayerDef layer = spell.Layers[i];
@@ -96,11 +102,13 @@ public sealed partial class ClientVfxSystem
 			if ( first || layer.Phase == SpellVfxPhase.Flight ) phase = layer.Phase;
 			first = false;
 			hasExplosion |= layer.Phase == SpellVfxPhase.Explosion;
+			if ( layer.Phase == SpellVfxPhase.Explosion )
+				explosionLifetime = MathF.Max( explosionLifetime, layer.DelaySeconds + layer.LifetimeMax );
 			if ( layer.Phase == SpellVfxPhase.Zone ) zoneDuration = Math.Max( zoneDuration, layer.EmissionDuration );
 			if ( layer.Phase == SpellVfxPhase.Trail )
 				stopTail = MathF.Max( stopTail, MathF.Max( layer.TrailLifetimeSeconds, layer.LifetimeMax ) );
-			if ( layer.Phase == SpellVfxPhase.Dash && layer.Kind == SpellVfxLayerKind.ElementSplash )
-				stopTail = MathF.Max( stopTail, layer.LifetimeMax );
+			if ( layer.Phase == SpellVfxPhase.Dash && (layer.Kind == SpellVfxLayerKind.ElementSplash || hasWake) )
+				stopTail = MathF.Max( stopTail, MathF.Max( layer.TrailLifetimeSeconds, layer.LifetimeMax ) );
 		}
 		if ( mask == 0 ) return 0;
 		if ( phase is SpellVfxPhase.Aura or SpellVfxPhase.Dash or SpellVfxPhase.Trail or SpellVfxPhase.Tether && !source.IsValid() ) return 0;
@@ -108,14 +116,14 @@ public sealed partial class ClientVfxSystem
 
 		float flight = Math.Clamp( spell.FlightDistanceUnits / MathF.Max( 1f, spell.ProjectileSpeedUnits ), 0.06f, 4f );
 		bool water = spell.Element == SpellElementId.Water;
-		float explosionTail = water ? 1.05f : 0.92f;
+		float explosionTail = hasWake ? MathF.Max( 0.33f, explosionLifetime + 0.12f ) : water ? 1.05f : 0.92f;
 		float duration = phase switch
 		{
 			SpellVfxPhase.Flight => flight + (hasExplosion ? explosionTail : 0f),
 			SpellVfxPhase.Explosion => explosionTail,
-			SpellVfxPhase.Contact => water ? 1.05f : 0.65f,
+			SpellVfxPhase.Contact => water ? 1.05f : arcane ? 0.48f : corruption ? 0.57f : 0.65f,
 			SpellVfxPhase.Zone => (zoneDuration > 0f ? zoneDuration : 3.2f) + 0.45f,
-			SpellVfxPhase.Dash => Math.Clamp( spell.DashDurationSeconds, 0.04f, 1f ) + 0.85f,
+			SpellVfxPhase.Dash => Math.Clamp( spell.DashDurationSeconds, 0.04f, 1f ) + (hasWake ? stopTail + 0.04f : 0.85f),
 			_ => float.PositiveInfinity
 		};
 
@@ -129,7 +137,8 @@ public sealed partial class ClientVfxSystem
 				Phase = phase, Origin = origin, Direction = direction.LengthSquared > 0.001f ? direction.Normal : Vector3.Forward,
 				From = origin, To = origin, Duration = duration, FlightDuration = phase == SpellVfxPhase.Flight ? flight : 0f,
 				EndAge = float.PositiveInfinity, StopTail = stopTail, Tier = SpellVfxDistanceTier.Culled,
-				WaterMeshIndex = -1, WaterAuraMeshIndex = -1, LightningSwordMeshIndex = -1,
+				WaterMeshIndex = -1, WaterAuraMeshIndex = -1, LightningSwordMeshIndex = -1, ArcaneMeshIndex = -1,
+				CorruptionMeshIndex = -1,
 				LastAudioMotion = float.NegativeInfinity
 			};
 			BeginElementalAudio( ref _elementalSlots[i] );
@@ -222,6 +231,8 @@ public sealed partial class ClientVfxSystem
 					ReleaseWaterVolume( ref slot );
 					ReleaseWaterAuraSurface( ref slot );
 				}
+				else if ( slot.Spell.Element == SpellElementId.Arcane ) ReleaseArcaneSurface( ref slot );
+				else if ( slot.Spell.Element == SpellElementId.Corruption ) ReleaseCorruptionSurface( ref slot );
 				else ReleaseLightningSword( ref slot );
 				slot = default;
 				RemoveActiveElementalIndexAt( a );
@@ -244,7 +255,9 @@ public sealed partial class ClientVfxSystem
 			UpdateElementAnchors( ref slot, dt );
 			float release = slot.Age - fadeStart;
 			// A slash samples the individual ribbon and sprite lifetimes after emission stops.
-			slot.Opacity = slot.Phase == SpellVfxPhase.Trail ? 1f : Math.Clamp( 1f - release / 0.25f, 0f, 1f );
+			bool sampleFade = slot.Phase == SpellVfxPhase.Trail
+				|| (slot.Phase == SpellVfxPhase.Dash && (slot.Spell.Element is SpellElementId.Arcane or SpellElementId.Corruption));
+			slot.Opacity = sampleFade ? 1f : Math.Clamp( 1f - release / 0.25f, 0f, 1f );
 			slot.Length = (slot.To - slot.From).Length;
 			if ( arrived ) PlaySpellAudio( slot.Spell.Element, "explosion", slot.To );
 			UpdateElementalAudio( ref slot );
@@ -263,9 +276,13 @@ public sealed partial class ClientVfxSystem
 				if ( slot.Phase == SpellVfxPhase.Aura ) UpdateWaterAuraSurface( ref slot );
 				else UpdateWaterVolume( ref slot );
 			}
+			else if ( slot.Spell.Element == SpellElementId.Arcane ) UpdateArcaneSurface( ref slot );
+			else if ( slot.Spell.Element == SpellElementId.Corruption ) UpdateCorruptionSurface( ref slot );
 			else UpdateLightningSword( ref slot );
 			if ( slot.Tier >= SpellVfxDistanceTier.FarSilhouette || slot.Age >= slot.EndAge ) continue;
 			if ( slot.Spell.Element == SpellElementId.Lightning ) EmitLightning( ref slot, dt );
+			else if ( slot.Spell.Element == SpellElementId.Arcane ) EmitArcane( ref slot, dt );
+			else if ( slot.Spell.Element == SpellElementId.Corruption ) EmitCorruption( ref slot, dt );
 			else EmitWater( ref slot, dt );
 		}
 	}

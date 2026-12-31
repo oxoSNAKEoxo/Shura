@@ -1,0 +1,44 @@
+{
+  "DisplayName": "Impact de magie brute",
+  "Element": "Arcane",
+  "ImpactScale": 1,
+  "Summary": "Une impulsion nacrée se déploie au contact et projette de petits éclats de lumière.",
+  "Layers": [
+    {
+      "Id": "contact_pearl",
+      "DisplayName": "Impulsion nacrée",
+      "Phase": "Contact",
+      "Kind": "ElementMain",
+      "Enabled": true,
+      "RenderMode": "Surface nacrée",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_arcane_pearl.vmat",
+      "BurstCount": 1,
+      "LifetimeMin": 0.32,
+      "LifetimeMax": 0.32,
+      "SizeMin": 4,
+      "SizeMax": 30
+    },
+    {
+      "Id": "contact_glints",
+      "DisplayName": "Éclats de contact",
+      "Phase": "Contact",
+      "Kind": "ElementParticles",
+      "Enabled": true,
+      "RenderMode": "Éclats lumineux · Pool",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_arcane_glint.vmat",
+      "BurstCount": 18,
+      "EmissionRate": 0,
+      "EmissionDuration": 0.03,
+      "LifetimeMin": 0.12,
+      "LifetimeMax": 0.32,
+      "SpeedMin": 85,
+      "SpeedMax": 165,
+      "SizeMin": 0.24,
+      "SizeMax": 0.58,
+      "DragMin": 3,
+      "DragMax": 5
+    }
+  ],
+  "__references": [],
+  "__version": 0
+}

@@ -6,8 +6,8 @@
       "__version": 2,
       "Flags": 0,
       "Name": "Caméra de composition",
-      "Position": "-495,-246,154",
-      "Rotation": "-0.00543053634,0.109333023,0.0493104048,0.99276644",
+      "Position": "-403.098206,-178.748383,269.228088",
+      "Rotation": "0.0642017871,0.474316537,-0.0668975934,0.875457883",
       "Scale": "1,1,1",
       "Tags": "",
       "Enabled": true,
@@ -113,6 +113,18 @@
               "_type": "component",
               "component_id": "f25d35ce-913c-4c6d-9f81-f0cdeefb3029",
               "go": "08f49704-4578-4ad6-8202-f28a6ce7e0aa",
+              "component_type": "VfxReviewElement"
+            },
+            {
+              "_type": "component",
+              "component_id": "531b0792-f8c5-444a-af33-36705e3aaa10",
+              "go": "0ea80c6e-9bd2-42dd-bb50-6a1a7671e899",
+              "component_type": "VfxReviewElement"
+            },
+            {
+              "_type": "component",
+              "component_id": "9f847fe9-9cdc-4989-8a56-6551d7388877",
+              "go": "2fd3594c-764f-48de-8e6a-6417a7059b80",
               "component_type": "VfxReviewElement"
             }
           ],
@@ -345,6 +357,88 @@
             }
           ],
           "Children": []
+        },
+        {
+          "__guid": "0ea80c6e-9bd2-42dd-bb50-6a1a7671e899",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "Arcane",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "",
+          "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "Shura.VfxReviewElement",
+              "__guid": "531b0792-f8c5-444a-af33-36705e3aaa10",
+              "__enabled": true,
+              "Flags": 0,
+              "Effects": [],
+              "ElementFolder": "arcane",
+              "ElementName": "Arcane",
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "ProjectileVariants": [],
+              "SurfaceMaterials": [
+                {
+                  "Id": "0fe72fab-8ec8-440b-9a7e-135803053ece",
+                  "Path": "vfx/arcane/materials/pearl-preview.vmat"
+                }
+              ]
+            }
+          ],
+          "Children": []
+        },
+        {
+          "__guid": "2fd3594c-764f-48de-8e6a-6417a7059b80",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "Corruption",
+          "Position": "0,0,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "",
+          "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "Shura.VfxReviewElement",
+              "__guid": "9f847fe9-9cdc-4989-8a56-6551d7388877",
+              "__enabled": true,
+              "Flags": 0,
+              "Effects": [],
+              "ElementFolder": "corruption",
+              "ElementName": "Corruption",
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "ProjectileVariants": [],
+              "SurfaceMaterials": [
+                {
+                  "Id": "d4a08ea9-58bc-48cc-848d-fde1395d691e",
+                  "Path": "vfx/corruption/materials/film-preview.vmat"
+                }
+              ]
+            }
+          ],
+          "Children": []
         }
       ]
     },
@@ -494,7 +588,8 @@
           "OnComponentEnabled": null,
           "OnComponentFixedUpdate": null,
           "OnComponentStart": null,
-          "OnComponentUpdate": null
+          "OnComponentUpdate": null,
+          "PreviewInEditor": true
         }
       ],
       "Children": []
@@ -523,6 +618,19 @@
       "IncludedBodies": "",
       "DeferGeneration": false,
       "CustomBounds": false
+    },
+    "Lightmap": {
+      "Size": "Size4096",
+      "Quality": "Medium",
+      "Denoise": true,
+      "RealtimeSunShadows": true,
+      "Bounces": 2,
+      "AmbientOcclusion": 128,
+      "BakeFog": true,
+      "ProbeSpacing": 64,
+      "LuxelSize": 0,
+      "Textures": null,
+      "FittedProbes": "00000000-0000-0000-0000-000000000000"
     },
     "GameObjectSystems": {
       "Sandbox.Clutter.ClutterGridSystem": {

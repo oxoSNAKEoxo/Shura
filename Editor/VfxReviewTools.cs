@@ -90,7 +90,11 @@ public static partial class VfxReviewTools
 			if ( isEffect && PrefabFile.Load( path ) is { } prefab && HasReviewEffect( prefab ) )
 				GetEntry( folder ).Effects.Add( prefab );
 			else if ( isSurface && Material.Load( path ) is { } material )
+			{
+				if ( path == global::SpellVfx.ClientVfxSystem.CorruptionSurfacePreviewPath )
+					global::SpellVfx.ClientVfxSystem.BindCorruptionFlow( material );
 				GetEntry( folder ).Surfaces.Add( material );
+			}
 			else if ( isSpell && TechniqueCatalog.FindByVisualPrefab( path ) is null
 				&& PrefabFile.Load( path ) is { } spell
 				&& ProjectileVfxComposition.IsDeclaredBy( spell ) )

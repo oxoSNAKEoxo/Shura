@@ -106,7 +106,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 	private bool _trailPreviewRegistered;
 	private bool _tetherPreviewRegistered;
 	private bool _pilotAudioSuppressed;
-	private bool IsElementalPreview => CurrentSpell?.Element is SpellElementId.Lightning or SpellElementId.Water;
+	private bool IsElementalPreview => CurrentSpell?.Element is SpellElementId.Lightning or SpellElementId.Water or SpellElementId.Arcane or SpellElementId.Corruption;
 
 	protected override void OnEnabled()
 	{
@@ -502,6 +502,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 	{
 		CurrentMode = mode;
 		IsolatedLayerId = null;
+		if ( CurrentSpell?.Element is SpellElementId.Arcane or SpellElementId.Corruption ) ResetCamera();
 		RebuildVisibleLayers();
 		ApplyModeVisibility();
 		Restart( newSeed: false );
@@ -630,6 +631,8 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		bool isTether = CurrentSpell?.IsTether == true;
 		_focusCenter = new Vector3( 0f, 0f, isZone ? 18f : isTrail ? 48f : isAura || isDash ? 36f : 52f );
 		_yaw = isAura ? 180f : isDash ? -144f : isTrail ? -125f : DefaultYaw;
+		if ( isContact && CurrentSpell.Element == SpellElementId.Arcane ) _yaw = -135f;
+		if ( isContact && CurrentSpell.Element == SpellElementId.Corruption ) _yaw = -148f;
 		_pitch = isZone ? ZonePitch : isTrail ? 16f : isAura || isDash ? 7f : DefaultPitch;
 		_orbitDistance = isAura ? 192f : isContact ? 145f : isTrail ? 220f : isDash ? Math.Max( 230f, CurrentSpell.DashDistanceUnits * 1.12f ) : DefaultDistance;
 		if ( isTrail && ReferenceSlash.Value.Length > 1 )
@@ -645,6 +648,20 @@ public sealed class SpellVfxFirePilotShowcase : Component
 			_focusCenter = new Vector3( 0f, 0f, 12f );
 			_pitch = 32f;
 			_orbitDistance = Math.Max( 260f, CurrentSpell.ZoneRadiusUnits * 3.25f );
+		}
+		if ( CurrentSpell?.Element is SpellElementId.Arcane or SpellElementId.Corruption )
+		{
+			if ( isZone )
+			{
+				_pitch = 26f;
+				_orbitDistance = Math.Max( 220f, CurrentSpell.ZoneRadiusUnits * 3.1f );
+			}
+			else if ( CurrentMode == StudioViewMode.Explosion && !isAura && !isContact && !isDash && !isTrail && !isTether )
+			{
+				_focusCenter = Vector3.Up * 52f;
+				_yaw = -138f;
+				_orbitDistance = 178f;
+			}
 		}
 		if ( isTether )
 		{
@@ -791,7 +808,9 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		if ( !CurrentSpell.IsGroundZone && !CurrentSpell.IsContactImpact )
 		{
 			// Center the full flight on the camera. Explosion-only starts at the same endpoint.
-			Vector3 impact = _focusCenter + Vector3.Forward * (CurrentSpell.FlightDistanceUnits * 0.5f);
+			Vector3 impact = CurrentSpell.Element is SpellElementId.Arcane or SpellElementId.Corruption
+				? Vector3.Up * 52f
+				: _focusCenter + Vector3.Forward * (CurrentSpell.FlightDistanceUnits * 0.5f);
 			SpellVfxLayerDef isolated = GetIsolatedLayer();
 			bool explosionOnly = CurrentMode == StudioViewMode.Explosion || isolated?.Phase == SpellVfxPhase.Explosion;
 			origin = explosionOnly ? impact : impact - Vector3.Forward * CurrentSpell.FlightDistanceUnits;
@@ -901,7 +920,7 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		TryAddSpellByPath( ClientVfxSystem.FireDashDefinitionPath );
 		TryAddSpellByPath( ClientVfxSystem.FireTrailDefinitionPath );
 		TryAddSpellByPath( ClientVfxSystem.FireTetherDefinitionPath );
-		foreach ( string element in new[] { "lightning", "water" } )
+		foreach ( string element in new[] { "lightning", "water", "arcane", "corruption" } )
 		{
 			foreach ( string primitive in new[] { "projectile", "hit", "zone", "aura", "dash", "trail", "tether" } )
 				TryAddSpellByPath( $"spell_vfx/spells/{element}-{primitive}.svfx" );
@@ -1081,9 +1100,13 @@ public sealed class SpellVfxFirePilotShowcase : Component
 		}
 		if ( AuraWeapon.IsValid() )
 		{
-			AuraWeapon.WorldPosition = _weaponStart.Position + Vector3.Up * (MathF.Sin( phase * 2f ) * 8f)
-				+ Vector3.Right * (MathF.Sin( phase * 2f ) * 6f);
-			AuraWeapon.WorldRotation = _weaponStart.Rotation * Rotation.From( new Angles( 0f, MathF.Sin( phase ) * 32f, MathF.Sin( phase * 2f ) * 16f ) );
+			float weaponPhase = phase;
+			if ( CurrentSpell.Element == SpellElementId.Arcane )
+				weaponPhase = MathF.Tau * SmoothStep01( (time - 0.85f) / 6.30f );
+			AuraWeapon.WorldPosition = _weaponStart.Position + Vector3.Up * (MathF.Sin( weaponPhase * 2f ) * 8f)
+				+ Vector3.Right * (MathF.Sin( weaponPhase * 2f ) * 6f);
+			AuraWeapon.WorldRotation = _weaponStart.Rotation * Rotation.From( new Angles( 0f,
+				MathF.Sin( weaponPhase ) * 32f, MathF.Sin( weaponPhase * 2f ) * 16f ) );
 		}
 	}
 

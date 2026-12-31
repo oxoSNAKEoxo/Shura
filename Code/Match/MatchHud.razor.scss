@@ -295,7 +295,7 @@ MatchHud {
 	.waiting-overlay {
 		position: absolute;
 		inset: 0;
-		pointer-events: none;
+		pointer-events: all;
 		justify-content: center;
 		align-items: center;
 		background-color: rgba(18, 18, 20, 0.62);
@@ -305,8 +305,8 @@ MatchHud {
 	.waiting-card {
 		flex-direction: column;
 		align-items: center;
-		gap: 8px;
-		padding: 24px 64px;
+		gap: 10px;
+		padding: 28px 64px;
 		background-image: url(ui/brush-stroke-wide.png);
 		background-size: 100% 100%;
 		background-repeat: no-repeat;
@@ -328,5 +328,72 @@ MatchHud {
 		font-weight: 600;
 		letter-spacing: 3px;
 		color: $parchment;
+	}
+
+	.waiting-privacy {
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 2px;
+		color: $ash;
+		text-transform: uppercase;
+	}
+
+	.waiting-code-box {
+		flex-direction: column;
+		align-items: center;
+		gap: 2px;
+		margin-top: 4px;
+		padding: 10px 28px;
+		background-color: rgba(10, 9, 8, 0.9);
+		border: 1px solid $vermilion;
+	}
+
+	.waiting-code-label {
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 3px;
+		color: $ash;
+		text-transform: uppercase;
+	}
+
+	.waiting-code-value {
+		font-family: $font-display;
+		font-size: 28px;
+		font-weight: 700;
+		letter-spacing: 8px;
+		color: $ivory;
+	}
+
+	.waiting-actions {
+		margin-top: 6px;
+		gap: 12px;
+	}
+
+	.waiting-btn {
+		padding: 9px 26px;
+		background-color: rgba(20, 18, 16, 0.9);
+		border: 1px solid $ink-border-strong;
+		font-family: $font-display;
+		font-size: 14px;
+		font-weight: 700;
+		letter-spacing: 2px;
+		text-transform: uppercase;
+		color: $ivory;
+		cursor: pointer;
+	}
+
+	.waiting-btn:hover {
+		border-color: $vermilion-bright;
+		background-color: rgba(194, 59, 43, 0.25);
+	}
+
+	.waiting-btn.primary {
+		border-color: $vermilion;
+		background-color: rgba(194, 59, 43, 0.28);
+	}
+
+	.waiting-btn.primary:hover {
+		border-color: $vermilion-bright;
+		background-color: $vermilion;
 	}
 }

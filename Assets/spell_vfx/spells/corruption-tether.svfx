@@ -1,0 +1,43 @@
+{
+  "DisplayName": "Lien de corruption",
+  "Element": "Corruption",
+  "Summary": "Un filet liquide relie les deux entités et libère quelques gouttes.",
+  "Layers": [
+    {
+      "Id": "tether_liquid",
+      "DisplayName": "Filet liquide",
+      "Phase": "Tether",
+      "Kind": "ElementMain",
+      "Enabled": true,
+      "RenderMode": "Surface liquide irisée",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_corruption_ribbon.vmat",
+      "SizeMin": 2,
+      "SizeMax": 7,
+      "EmissionDuration": 0,
+      "TrailLifetimeSeconds": 0.24
+    },
+    {
+      "Id": "tether_drops",
+      "DisplayName": "Gouttes du lien",
+      "Phase": "Tether",
+      "Kind": "ElementParticles",
+      "Enabled": true,
+      "RenderMode": "Gouttes de corruption",
+      "MaterialOrAsset": "spell_vfx/materials/m_spell_corruption_flake.vmat",
+      "BurstCount": 0,
+      "EmissionRate": 30,
+      "EmissionDuration": 0,
+      "LifetimeMin": 0.3,
+      "LifetimeMax": 0.58,
+      "SpeedMin": 8,
+      "SpeedMax": 27,
+      "SizeMin": 0.45,
+      "SizeMax": 1.02,
+      "DragMin": 1.3,
+      "DragMax": 2.4,
+      "GravityDown": 80
+    }
+  ],
+  "__references": [],
+  "__version": 0
+}

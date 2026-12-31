@@ -31,7 +31,7 @@ internal static partial class TechniqueDefinitions
 				StopOn: TechniqueAudioEvent.End,
 				FollowUntil: TechniqueAudioEvent.End,
 				FadeOut: 0.15f,
-				Volume: 0.95f,
+				Volume: 0.85f,
 				Pitch: 0.8f ),
 			new( Sound: "audio/techniques/water/impact.sound",
 				StartOn: TechniqueAudioEvent.Impact,

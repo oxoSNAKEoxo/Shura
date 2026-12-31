@@ -25,14 +25,14 @@ internal static partial class TechniqueDefinitions
 				StartOn: TechniqueAudioEvent.Launch,
 				StopOn: TechniqueAudioEvent.End,
 				FollowUntil: TechniqueAudioEvent.End,
-				Volume: 0.8f,
+				Volume: 0.7f,
 				Pitch: 1.15f ),
 			new( Sound: "audio/techniques/fireball/flight.sound",
 				StartOn: TechniqueAudioEvent.Launch,
 				StopOn: TechniqueAudioEvent.End,
 				FollowUntil: TechniqueAudioEvent.End,
 				FadeOut: 0.18f,
-				Volume: 0.95f,
+				Volume: 0.75f,
 				Pitch: 1.08f )
 		]
 	};

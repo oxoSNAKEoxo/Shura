@@ -1,0 +1,14 @@
+Layer0
+{
+	shader "spell_vfx/shaders/master_spell_vfx_fire_sprite.shader"
+	TextureAtlas "spell_vfx/textures/t_spell_water_flow_atlas.png"
+	g_vGrid "[4 4]"
+	g_flAlphaBlendAmount "1"
+	g_flEmissionIntensity "2.6"
+	g_vLowColor "[0.11 0.031 0.046]"
+	g_vCoreColor "[0.48 0.175 0.138]"
+	g_flCameraFadeNear "28"
+	g_flApparentSizeFadeMin "0.33"
+	g_flApparentSizeFadeMax "0.58"
+	g_flSoftDepthRangeCm "5"
+}

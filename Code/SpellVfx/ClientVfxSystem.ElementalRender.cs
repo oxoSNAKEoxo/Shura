@@ -30,6 +30,9 @@ public sealed partial class ClientVfxSystem
 		_waterDetailMaterial = Manifest.WaterDetailMaterial;
 		PreloadWaterVolume();
 		PreloadWaterAuraSurface();
+		PreloadArcane();
+		PreloadCorruption();
+		PreloadAlteration();
 		PreloadLightningTrail();
 		PreloadWaterTrail();
 	}
@@ -92,6 +95,22 @@ public sealed partial class ClientVfxSystem
 		if ( _waterDetailCount > 0 && _waterDetailMaterial is not null )
 			SubmitVertices( _elementEnergyVertices, _waterDetailCount, _waterDetailMaterial );
 		DrawWaterTrailRibbons();
+		DrawElementalRibbons( SpellElementId.Arcane, _arcaneRibbonMaterial, camera, forward );
+		DrawElementalRibbons( SpellElementId.Corruption, _corruptionRibbonMaterial, camera, forward );
+		DrawCorruptionSplashes( camera, forward );
+
+		count = 0;
+		AppendElementParticles( SpellElementId.Arcane, camera, forward, ref count );
+		if ( _warmupFramesRemaining > 0 )
+			AppendElementBillboard( camera + forward * 120f, 3f, 0.02f, 0.65f, camera, forward, ref count );
+		DrawElementBatch( _elementEnergyVertices, count, _arcaneGlintMaterial );
+
+		count = 0;
+		AppendElementParticles( SpellElementId.Corruption, camera, forward, ref count );
+		if ( _warmupFramesRemaining > 0 )
+			AppendElementBillboard( camera + forward * 120f, 3f, 0.02f, 0f, camera, forward, ref count );
+		DrawElementBatch( _elementEnergyVertices, count, _corruptionFlakeMaterial );
+		DrawAlteration( camera, forward );
 	}
 
 	private void DrawElementBatch( Vertex[] vertices, int count, Material material )
@@ -116,7 +135,7 @@ public sealed partial class ClientVfxSystem
 			else
 			{
 				AppendElementBillboard( p.Position, p.Size * Blend( 1f, 0.52f, age ), alpha, 0.65f, camera, forward,
-					ref count, frame: element == SpellElementId.Water ? 12f : 0f );
+					ref count, frame: element is SpellElementId.Water or SpellElementId.Corruption ? 12f : 0f );
 			}
 		}
 	}
